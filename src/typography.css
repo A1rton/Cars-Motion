@@ -1,0 +1,22 @@
+@font-face {
+  font-family: 'STIX Two Text';
+  src: url('@fontsource-variable/stix-two-text/files/stix-two-text-latin-wght-normal.woff2') format('woff2');
+  font-weight: 400 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Source Sans 3';
+  src: url('@fontsource-variable/source-sans-3/files/source-sans-3-latin-wght-normal.woff2') format('woff2');
+  font-weight: 200 900;
+  font-display: swap;
+}
+:root {
+  --font-display: 'Corporate A', 'CorpoA', 'STIX Two Text', Georgia, serif;
+  --font-text: 'Corporate S', 'CorpoS', 'Source Sans 3', Arial, sans-serif;
+}
+button, input, select, textarea, .vd-maker { font-family: var(--font-text); }
+:is(.page-shell, dialog) :is(h1, h2, h3, .vd-name) {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: -.034em;
+}
