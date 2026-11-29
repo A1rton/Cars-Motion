@@ -164,8 +164,9 @@ def verify_browser_context(context, url):
     page.goto(url)
     page.wait_for_function("document.querySelector('#year').textContent === String(new Date().getFullYear())")
     page.wait_for_function("""async () => {
-        const fonts = await document.fonts.load('400 16px "Inter Variable"');
-        return fonts.length > 0 && fonts.every(font => font.status === 'loaded');
+        const fonts = (await Promise.all(['STIX Two Text', 'Source Sans 3'].map(name =>
+            document.fonts.load('400 16px "' + name + '"')))).flat();
+        return fonts.length === 2 && fonts.every(font => font.status === 'loaded');
     }""")
     page.locator("img[loading=lazy]").evaluate_all("(images) => images.forEach(img => img.loading = 'eager')")
     page.wait_for_function("""Array.from(document.images)

@@ -1,4 +1,3 @@
-import '@fontsource-variable/inter'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { Flip } from 'gsap/Flip'
@@ -8,6 +7,8 @@ import { mountAutoRoutes } from './auto-routes.js'
 import { prepareButtonMotion } from './button-motion.js'
 import { revealContent } from './content-motion.js'
 import { createHeroCar } from './hero-car.js'
+
+import './typography.css'
 
 gsap.registerPlugin(ScrollTrigger, Flip)
 prepareButtonMotion()
