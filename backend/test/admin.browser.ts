@@ -22,6 +22,15 @@ page.on('pageerror',error => errors.push(error.message));
 page.on('dialog',dialog => dialog.accept());
 const screenshots = resolve(process.env.ARTIFACTS_DIR || '../.work/admin-captures');
 await mkdir(screenshots,{recursive:true});
+
+async function saveForm(endpoint: string) {
+  const saved = page.waitForResponse(response => response.url() === context.config.APP_ORIGIN + endpoint && response.request().method() === 'PUT');
+  await page.getByRole('button',{name:'Guardar cambios',exact:true}).click();
+  const response = await saved;
+  assert.equal(response.status(),200,await response.text());
+  await page.locator('button[type=submit]:not([disabled])').first().waitFor();
+}
+
 try {
   await page.goto(context.config.APP_ORIGIN + '/admin/');
   await page.getByRole('heading',{name:'Bienvenido de nuevo'}).waitFor();
@@ -61,17 +70,16 @@ try {
   await page.getByRole('button',{name:'Cargar fotografías',exact:true}).click();
   await page.locator('#gallery .photo-card').waitFor();
   await page.getByLabel('Publicación',{exact:true}).selectOption('published');
-  await page.getByRole('button',{name:'Guardar cambios',exact:true}).click();
-  await page.waitForFunction(() => document.querySelector<HTMLSelectElement>('[name=publication]')?.value === 'published');
+  await saveForm('/api/admin/vehicles/qa-unidad');
   await page.getByRole('link',{name:'Contacto y WhatsApp',exact:true}).click();
   await page.getByLabel('Nombre comercial',{exact:true}).fill('Concesionaria de prueba QA');
   await page.getByLabel('WhatsApp principal',{exact:true}).fill('+5491100000000');
-  await page.getByRole('button',{name:'Guardar cambios',exact:true}).click();
+  await saveForm('/api/admin/contact');
   await page.getByRole('link',{name:'Vehículos',exact:true}).click();
   await page.getByRole('link',{name:'Editar',exact:true}).click();
   await page.getByLabel('Precio',{exact:true}).fill('22500');
   await page.getByLabel('Disponibilidad',{exact:true}).selectOption('out_of_stock');
-  await page.getByRole('button',{name:'Guardar cambios',exact:true}).click();
+  await saveForm('/api/admin/vehicles/qa-unidad');
   await page.getByRole('link',{name:'Volver al inventario',exact:true}).click();
   await page.getByText('Fuera de stock',{exact:true}).last().waitFor();
   await page.screenshot({path:resolve(screenshots,'inventory-desktop.png'),fullPage:true});
@@ -93,7 +101,7 @@ try {
   await page.getByRole('link',{name:'Vehículos',exact:true}).click();
   await page.getByRole('link',{name:'Editar',exact:true}).click();
   await page.getByLabel('Publicación',{exact:true}).selectOption('draft');
-  await page.getByRole('button',{name:'Guardar cambios',exact:true}).click();
+  await saveForm('/api/admin/vehicles/qa-unidad');
   await page.getByRole('button',{name:'Abrir menú',exact:true}).click();
   await page.getByRole('button',{name:'Cerrar sesión',exact:true}).click();
   await page.getByRole('heading',{name:'Bienvenido de nuevo'}).waitFor();
