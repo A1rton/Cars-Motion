@@ -3,7 +3,7 @@ import { z } from 'zod';
 export const slug = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, 'Usá letras minúsculas, números y guiones.').max(100);
 export const text = (max = 200) => z.string().trim().max(max).nullable().default(null);
 export const phone = z.string().regex(/^\+[1-9][0-9]{7,14}$/, 'Usá formato internacional, por ejemplo +54 seguido del número completo.').nullable().default(null);
-const money = z.number().finite().min(0).max(999999999999.99).refine(value => Math.abs(value * 100 - Math.round(value * 100)) < .01, 'Usá hasta dos decimales.').nullable().default(null);
+const money = z.number().finite().min(0).max(999999999999.99).refine(value => value === Number(value.toFixed(2)), 'Usá hasta dos decimales.').nullable().default(null);
 const facts = z.array(z.object({ label: z.string().trim().min(1).max(100), value: z.string().trim().min(1).max(500) }).strict()).max(50).default([]);
 const optionalNumber = (max: number) => z.number().finite().min(0).max(max).nullable().default(null);
 export const specifications = z.object({

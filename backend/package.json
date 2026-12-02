@@ -14,7 +14,8 @@
     "admin:create": "tsx --env-file-if-exists=.env src/cli.ts bootstrap",
     "admin:reset-password": "tsx --env-file-if-exists=.env src/cli.ts reset-password",
     "storage:clean": "tsx --env-file-if-exists=.env src/cli.ts clean",
-    "test": "tsx --test test/*.test.ts"
+    "test": "tsx --test test/*.test.ts",
+    "test:browser": "tsx test/admin.browser.ts"
   },
   "dependencies": {
     "@fastify/cookie": "11.1.5",
@@ -28,6 +29,7 @@
   "devDependencies": {
     "@types/node": "22.20.7",
     "@types/pg": "8.23.1",
+    "playwright": "1.58.0",
     "tsx": "4.23.15",
     "typescript": "5.9.3"
   }

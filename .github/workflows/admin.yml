@@ -1,0 +1,55 @@
+name: Backend y administración
+on:
+  push:
+    paths: ['backend/**', 'admin/**', '.github/workflows/admin.yml']
+  pull_request:
+    paths: ['backend/**', 'admin/**', '.github/workflows/admin.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  phase-one:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_HOST_AUTH_METHOD: trust
+          POSTGRES_DB: carsmotion_test
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      TEST_DATABASE_URL: postgresql://postgres@localhost:5432/carsmotion_test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: |
+            backend/package-lock.json
+            admin/package-lock.json
+      - run: npm ci
+        working-directory: backend
+      - run: npm ci
+        working-directory: admin
+      - run: npm run build
+        working-directory: backend
+      - run: npm run build
+        working-directory: admin
+      - run: npm test
+        working-directory: backend
+      - run: npx playwright install --with-deps chromium
+        working-directory: backend
+      - run: npm run test:browser
+        working-directory: backend
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: admin-browser-captures
+          path: .work/admin-captures
+          if-no-files-found: ignore

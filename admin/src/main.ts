@@ -18,6 +18,7 @@ const navigation = [
 function showLogin() {
   user = null;
   renderVersion++;
+  app.classList.remove('menu-open');
   app.innerHTML = `<main class="login"><section class="login-brand"><a class="wordmark" href="#">CARS MOTION</a><div><p class="eyebrow">Administración</p><h1>Tu concesionaria,<br>en un solo lugar.</h1><p>Inventario, publicaciones y contacto comercial.</p></div><span>Gestión de vehículos nuevos y usados</span></section><section class="login-form"><div><p class="eyebrow">Acceso del equipo</p><h2>Bienvenido de nuevo</h2><p>Ingresá con tu cuenta administrativa.</p><form id="login-form">${field({ name:'email',label:'Correo electrónico',type:'email',required:true })}${field({ name:'password',label:'Contraseña',type:'password',required:true })}${formFooter('Ingresar')}</form><p class="hint">Si necesitás recuperar el acceso, contactá al responsable del servidor.</p></div></section></main>`;
   const form = app.querySelector<HTMLFormElement>('form')!;
   form.querySelector<HTMLInputElement>('[name=password]')!.autocomplete = 'current-password';
@@ -44,6 +45,7 @@ function passwordForm(main: HTMLElement) {
 async function render() {
   if (!user) return;
   const version = ++renderVersion;
+  app.classList.remove('menu-open');
   const [page = 'summary', id] = location.hash.slice(1).split('/');
   app.innerHTML = `<a class="skip" href="#workspace">Saltar al contenido</a><aside class="sidebar"><a class="wordmark" href="#summary">CARS MOTION</a><span class="sidebar-caption">Administración</span><nav aria-label="Menú administrativo">${navigation.filter(([, , permission]) => !permission || allowed(permission)).map(([key,title]) => `<a href="#${key}" ${page === key ? 'aria-current="page"' : ''}>${title}</a>`).join('')}</nav><details class="upcoming"><summary>Próximas etapas</summary><p>Configurador · Fase 2</p><p>Contenido web · Fase 3</p><p>Financiación informativa · Fase 3</p><p>Estadísticas de interacción · Fase 3</p></details><div class="account"><strong>${escape(user.name)}</strong><small>${labels[user.role_id]}</small><button id="logout" type="button">Cerrar sesión</button></div></aside><div class="workspace"><header class="topbar"><button id="menu-toggle" aria-expanded="false" aria-label="Abrir menú">Menú</button><span>Panel de la concesionaria</span><span>${new Intl.DateTimeFormat('es-AR',{day:'numeric',month:'long',year:'numeric'}).format(new Date())}</span></header><main id="workspace" tabindex="-1"><p role="status">Cargando…</p></main></div>`;
   app.querySelector<HTMLButtonElement>('#logout')!.onclick = () => action(async () => { await api('admin/logout','POST'); showLogin(); });
@@ -54,7 +56,8 @@ async function render() {
   const main = app.querySelector<HTMLElement>('main#workspace')!;
   try {
     if (user.must_change_password || page === 'settings') return passwordForm(main);
-    if (page === 'vehicles') {
+    if (page === 'new-vehicle') await renderEditor(main, null, !!allowed('inventory:write'));
+    else if (page === 'vehicles') {
       if (id) await renderEditor(main, id, !!allowed('inventory:write'));
       else await renderInventory(main, !!allowed('inventory:write'));
     } else if (page === 'catalog') await renderCatalog(main);
@@ -67,7 +70,7 @@ async function render() {
       const { counts, recent } = await api('admin/dashboard');
       if (version !== renderVersion) return;
       const names: Record<string, string> = { total:'Total de vehículos',published:'Publicados',new:'Nuevos',used:'Usados',available:'Disponibles',out_of_stock:'Fuera de stock',featured:'Destacados' };
-      main.innerHTML = `<header class="page-head"><div><p class="eyebrow">Tu inventario hoy</p><h1>Resumen</h1><p>Información actualizada de la concesionaria.</p></div>${allowed('inventory:write') ? '<a class="primary" href="#vehicles/new">Agregar vehículo</a>' : ''}</header><div class="metrics">${Object.entries(names).map(([key,label]) => `<article class="metric"><span>${label}</span><strong>${counts[key]}</strong></article>`).join('')}</div><section class="panel"><div class="section-head"><h2>Actividad reciente</h2><a href="#vehicles">Ver inventario</a></div>${table(['Fecha','Operación','Vehículo'],recent.map((item: Row) => [escape(new Date(item.created_at).toLocaleString('es-AR')),escape(({ 'vehicle.create':'Vehículo agregado','vehicle.update':'Vehículo actualizado','vehicle.duplicate':'Borrador duplicado','photo.create':'Fotografía agregada','photo.update':'Galería actualizada','photo.delete':'Fotografía eliminada' } as Row)[item.action] || item.action),`<a href="#vehicles/${escape(item.entity_id)}">${escape(item.entity_id)}</a>`]))}</section>`;
+      main.innerHTML = `<header class="page-head"><div><p class="eyebrow">Tu inventario hoy</p><h1>Resumen</h1><p>Información actualizada de la concesionaria.</p></div>${allowed('inventory:write') ? '<a class="primary" href="#new-vehicle">Agregar vehículo</a>' : ''}</header><div class="metrics">${Object.entries(names).map(([key,label]) => `<article class="metric"><span>${label}</span><strong>${counts[key]}</strong></article>`).join('')}</div><section class="panel"><div class="section-head"><h2>Actividad reciente</h2><a href="#vehicles">Ver inventario</a></div>${table(['Fecha','Operación','Vehículo'],recent.map((item: Row) => [escape(new Date(item.created_at).toLocaleString('es-AR')),escape(({ 'vehicle.create':'Vehículo agregado','vehicle.update':'Vehículo actualizado','vehicle.duplicate':'Borrador duplicado','photo.create':'Fotografía agregada','photo.update':'Galería actualizada','photo.delete':'Fotografía eliminada' } as Row)[item.action] || item.action),`<a href="#vehicles/${escape(item.entity_id)}">${escape(item.entity_id)}</a>`]))}</section>`;
     }
   } catch (error) {
     if (version === renderVersion && user) main.innerHTML = `<div class="empty"><h1>No se pudo cargar esta sección</h1><p>${escape((error as Error).message)}</p><button id="retry">Volver a intentar</button></div>`;

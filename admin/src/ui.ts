@@ -13,7 +13,7 @@ export function field(spec: Field, value: unknown = '') {
   else if (spec.type === 'checkbox') input = `<input ${attributes} type="checkbox" ${value ? 'checked' : ''}>`;
   else if (spec.options) input = `<select ${attributes}>${spec.options.map(([key, label]) => `<option value="${escape(key)}" ${String(value ?? '') === key ? 'selected' : ''}>${escape(label)}</option>`).join('')}</select>`;
   else input = `<input ${attributes} type="${spec.type || 'text'}" value="${escape(value)}" ${spec.min !== undefined ? 'min="' + spec.min + '"' : ''} ${spec.max ? 'max="' + spec.max + '"' : ''} ${spec.step ? 'step="' + spec.step + '"' : ''} ${spec.type === 'password' ? 'autocomplete="new-password" minlength="12" maxlength="128"' : ''}>`;
-  return `<div class="field ${spec.type === 'checkbox' ? 'check' : ''}"><label for="field-${name}">${escape(spec.label)}${spec.required ? ' *' : ''}</label>${input}${spec.help ? '<small>' + escape(spec.help) + '</small>' : ''}</div>`;
+  return `<div class="field ${spec.type === 'checkbox' ? 'check' : ''}"><label for="field-${name}">${escape(spec.label)}</label>${input}${spec.help ? '<small>' + escape(spec.help) + '</small>' : ''}</div>`;
 }
 
 export function readFields(form: HTMLFormElement, fields: Field[]) {

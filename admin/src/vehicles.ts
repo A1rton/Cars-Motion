@@ -12,14 +12,14 @@ export async function renderInventory(main: HTMLElement, writable: boolean) {
     { name:'currency',label:'Moneda',options:[['','Todas'],['ARS','ARS'],['USD','USD']] },
     { name:'sort',label:'Ordenar por',options:[['recent','Última modificación'],['name','Marca y modelo'],['price_asc','Menor precio'],['price_desc','Mayor precio']] },
   ];
-  main.innerHTML = `<header class="page-head"><div><p class="eyebrow">Inventario</p><h1>Vehículos</h1><p>Gestioná cada unidad y su publicación.</p></div>${writable ? '<a href="#vehicles/new" class="primary">Agregar vehículo</a>' : ''}</header><form class="filters">${filters.map(spec => field(spec)).join('')}<button type="submit">Buscar vehículos</button></form><div id="inventory-results"></div>`;
+  main.innerHTML = `<header class="page-head"><div><p class="eyebrow">Inventario</p><h1>Vehículos</h1><p>Gestioná cada unidad y su publicación.</p></div>${writable ? '<a href="#new-vehicle" class="primary">Agregar vehículo</a>' : ''}</header><form class="filters">${filters.map(spec => field(spec)).join('')}<button type="submit">Buscar vehículos</button></form><div id="inventory-results"></div>`;
   const form = main.querySelector<HTMLFormElement>('form')!;
   const result = main.querySelector<HTMLElement>('#inventory-results')!;
   async function load() {
     const query = new URLSearchParams({ page: String(page), limit:'15' });
     new FormData(form).forEach((value,key) => { if (value) query.set(key,String(value)); });
     const data = await api('admin/vehicles?' + query);
-    result.innerHTML = `<p class="result-count">${data.total} vehículos encontrados</p>` + table(['Vehículo','Unidad','Precio','Disponibilidad','Publicación',''],data.items.map((row: Row) => [
+    result.innerHTML = `<p class="result-count">${data.total === 1 ? '1 vehículo encontrado' : data.total + ' vehículos encontrados'}</p>` + table(['Vehículo','Unidad','Precio','Disponibilidad','Publicación',''],data.items.map((row: Row) => [
       `<div class="vehicle-cell">${row.images[0] ? '<img src="' + escape(row.images[0].small) + '" alt="">' : '<span class="photo-empty">Sin foto</span>'}<div><strong>${escape(row.brand_name)} ${escape(row.name)}</strong><small>${escape(row.version)}</small></div></div>`,
       escape(row.internal_code) + '<small>' + labels[row.condition] + (row.year ? ' · ' + row.year : '') + '</small>',
       escape(money(row.price,row.currency)),
@@ -37,8 +37,8 @@ export async function renderInventory(main: HTMLElement, writable: boolean) {
 const nullableBoolean: [string,string][] = [['','Sin confirmar'],['true','Sí'],['false','No']];
 const numberField = (name: string, label: string, max?: string): Field => ({name,label,type:'number',min:'0',step:'1',max});
 
-export async function renderEditor(main: HTMLElement, id: string, writable: boolean) {
-  const creating = id === 'new';
+export async function renderEditor(main: HTMLElement, id: string | null, writable: boolean) {
+  const creating = id === null;
   const [row,models,versions,categories,branches,brands] = await Promise.all([
     creating ? Promise.resolve({ condition:'new',publication:'draft',availability:'available',specifications:{},images:[] } as Row) : api('admin/vehicles/' + id),
     api('admin/models'),api('admin/versions'),api('admin/categories'),api('admin/branches'),api('admin/brands'),

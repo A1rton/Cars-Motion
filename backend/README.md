@@ -4,6 +4,8 @@ La Fase 1 incorpora un servicio Node.js 22 con TypeScript, Fastify y PostgreSQL 
 
 El sitio público y la demostración portable conservan sus datos de referencia. Los cambios de inventario se consultan en la API en tiempo real. La integración pública corresponde al desarrollador del frontend y se coordina en el issue #6. El panel requiere el servidor y PostgreSQL en ejecución.
 
+El contrato público, los permisos, filtros, cuerpos de escritura y ejemplos de integración están en [API.md](API.md).
+
 ## Preparación
 
 1. Instalá Node.js 22.12 o posterior y PostgreSQL 16 o posterior.
@@ -37,5 +39,9 @@ Las eliminaciones se registran en una cola transaccional. `npm run storage:clean
 ## Verificación
 
 `npm run build` verifica TypeScript. `TEST_DATABASE_URL` debe apuntar a una base PostgreSQL exclusiva para pruebas y `npm test` ejecuta pruebas integradas en un esquema temporal aislado. La cuenta de pruebas necesita permiso para crear esquemas. Las pruebas comprueban migraciones, permisos, sesiones, inventario, archivos y persistencia con una nueva instancia del servidor.
+
+Después de compilar el panel, ejecutá `npx playwright install chromium` y `npm run test:browser` desde `backend/`, con `TEST_DATABASE_URL` configurada. También podés usar Chrome instalado configurando `BROWSER_CHANNEL=chrome`. El recorrido de navegador crea una cuenta aleatoria y un esquema exclusivo, comprueba escritorio y móvil, guarda capturas en `.work/admin-captures` y elimina el esquema de prueba al terminar. Sus datos y fotografías de referencia pertenecen exclusivamente al entorno de pruebas.
+
+El workflow **Backend y administración** compila ambos proyectos y ejecuta estas comprobaciones en PostgreSQL 17. **Download ZIP** verifica el frontend y la entrega portable por separado.
 
 Desde la raíz, `node scripts/test-catalog-filters.mjs` y las comprobaciones de Download ZIP verifican la distribución pública. Los resultados concretos de esta entrega se registran en `VERIFICATION.md`.
