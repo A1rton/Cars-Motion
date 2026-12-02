@@ -1,0 +1,57 @@
+import Fastify from 'fastify';
+import cookie from '@fastify/cookie';
+import multipart from '@fastify/multipart';
+import { ZodError } from 'zod';
+import { readFile, readdir } from 'node:fs/promises';
+import { extname, join } from 'node:path';
+import type { Database } from './db.js';
+import type { Config } from './config.js';
+import { registerAuth } from './auth.js';
+import { registerInventory } from './inventory.js';
+import { registerPublic } from './public.js';
+import { registerStorage } from './storage.js';
+
+export async function buildApp(db: Database, config: Config) {
+  const app = Fastify({ bodyLimit: 1024 * 1024, trustProxy: false, logger: false, requestTimeout: 30000 });
+  await app.register(cookie);
+  await app.register(multipart, { limits: { fileSize: 10 * 1024 * 1024, files: 1, fields: 0, parts: 1 } });
+  app.addHook('onSend', async (_request, reply, payload) => {
+    reply.header('X-Content-Type-Options', 'nosniff').header('Referrer-Policy', 'no-referrer')
+      .header('X-Frame-Options', 'DENY')
+      .header('Content-Security-Policy', "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' blob:; font-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'");
+    if (config.NODE_ENV === 'production') reply.header('Strict-Transport-Security', 'max-age=31536000');
+    return payload;
+  });
+  app.setErrorHandler((error: Error & { statusCode?: number; code?: string }, _request, reply) => {
+    if (error instanceof ZodError) return reply.code(400).send({ error: 'Revisá los campos indicados.', details: error.issues.map(issue => ({ field: issue.path.join('.'), message: issue.message })) });
+    if (error.code === '23505') return reply.code(409).send({ error: 'El identificador, código o nombre ya está en uso.' });
+    if (['23503','23514','22P02'].includes(error.code || '')) return reply.code(400).send({ error: 'Los datos o sus relaciones son inválidos.' });
+    const status = error.statusCode && error.statusCode >= 400 && error.statusCode < 500 ? error.statusCode : 500;
+    if (status === 500) console.error('Error interno', error.code || error.name);
+    return reply.code(status).send({ error: status === 500 ? 'No se pudo completar la operación.' : error.message });
+  });
+  await registerAuth(app, db, config);
+  await registerInventory(app, db);
+  await registerStorage(app, db, config);
+  await registerPublic(app, db, config);
+  app.get('/api/health', async () => { await db.query('SELECT 1'); return { ok: true }; });
+
+  // Only exact paths discovered in the compiled admin directory are served.
+  const assets = new Map<string, { path: string; type: string }>();
+  const types: Record<string, string> = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.woff2': 'font/woff2', '.png': 'image/png', '.svg': 'image/svg+xml' };
+  async function scan(directory: string, prefix: string) {
+    for (const entry of await readdir(directory, { withFileTypes: true })) {
+      if (entry.isDirectory()) await scan(join(directory, entry.name), prefix + entry.name + '/');
+      else if (entry.isFile() && types[extname(entry.name)]) assets.set(prefix + entry.name, { path: join(directory, entry.name), type: types[extname(entry.name)] });
+    }
+  }
+  try { await scan(config.ADMIN_DIST, '/admin/'); } catch (error) { if ((error as NodeJS.ErrnoException).code !== 'ENOENT') throw error; }
+  app.get('/admin', async (_request, reply) => reply.redirect('/admin/'));
+  app.get('/admin/*', async (request, reply) => {
+    const path = request.url.split('?')[0];
+    const asset = assets.get(path === '/admin/' ? '/admin/index.html' : path);
+    if (!asset) return reply.code(404).send({ error: 'Compilá el panel siguiendo backend/README.md.' });
+    return reply.type(asset.type).header('Cache-Control','no-store').send(await readFile(asset.path));
+  });
+  return app;
+}

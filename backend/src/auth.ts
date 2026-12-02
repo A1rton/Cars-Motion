@@ -183,6 +183,8 @@ export async function registerAuth(app: FastifyInstance, db: Database, settings:
       await client.query('SELECT pg_advisory_xact_lock(102432)');
       const actor = (await client.query('SELECT * FROM administrators WHERE id=$1 FOR UPDATE', [request.user!.id])).rows[0];
       if (!actor.active || actor.role_id !== 'superadmin') throw new HttpError(403, 'Se requiere un superadministrador activo.');
+      const session = await client.query('SELECT 1 FROM sessions WHERE token_hash=$1 AND expires_at>now() AND last_seen_at>now()-interval \'30 minutes\'', [request.user!.tokenHash]);
+      if (!session.rowCount || actor.must_change_password) throw new HttpError(401, 'Volvé a iniciar sesión.');
       const row = (await client.query('SELECT * FROM administrators WHERE id=$1 FOR UPDATE', [id])).rows[0];
       if (!row) throw new HttpError(404, 'Cuenta inexistente.');
       requireRevision(row.revision, data.revision);
