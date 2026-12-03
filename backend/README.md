@@ -20,6 +20,28 @@ Para desarrollar el backend ejecutá `npm run dev`. Para desarrollar el panel ej
 
 ## Operación
 
+### Dos computadoras de desarrollo
+
+En Windows, desde la raíz de la rama `feature/admin-inventory`, con Node 22.12 o superior y npm en el PATH:
+
+```powershell
+if (!(Test-Path backend/.env)) { Copy-Item backend/.env.example backend/.env }
+# Configurá DATABASE_URL en backend/.env antes de preparar.
+.\backend\panel.ps1 Preparar
+.\backend\panel.ps1 CrearCuenta
+.\backend\panel.ps1 Iniciar
+```
+
+Preparar instala ambos proyectos desde sus lockfiles, compila y aplica las migraciones pendientes. CrearCuenta se usa una sola vez por base. Cada desarrollador elige su propia contraseña. El primer superadministrador da de alta al segundo desde Usuarios y permisos. Para arrancar otro día, iniciá PostgreSQL y ejecutá Iniciar. Abrí el origen exacto configurado en APP_ORIGIN seguido de /admin/. Comprobá la conexión en /api/health.
+
+Para probar juntos, ejecuten una sola instancia del backend con su base y su carpeta persistente STORAGE_DIR en el equipo anfitrión. Ambos pueden usar el mismo panel y ver las mismas fotos. El anfitrión debe elegir el nombre privado accesible desde las dos computadoras, configurar un proxy HTTPS hacia 127.0.0.1:3001 y poner ese origen HTTPS en APP_ORIGIN. Restrinjan el acceso a la red privada o VPN. La segunda computadora abre esa misma dirección. PostgreSQL puede escuchar solo en loopback cuando reside en el anfitrión.
+
+Si necesitan ejecutar dos backends a la vez, provisionen una base PostgreSQL de desarrollo compartida con usuarios autorizados para las migraciones y operaciones de la aplicación. Configuren DATABASE_URL en cada equipo mediante un canal privado, TLS con validación del certificado y acceso restringido a sus IP o VPN. Cada backend necesita su propio APP_ORIGIN y acceso al mismo volumen de imágenes con permisos de lectura y escritura. Una base remota por sí sola comparte los registros de las fotos. Los archivos se guardan en STORAGE_DIR. Elijan el anfitrión o proveedor, habiliten la conectividad privada y creen las cuentas personales en el entorno elegido.
+
+Para verificar un cambio, configurá TEST_DATABASE_URL en la terminal apuntando a una base exclusiva de pruebas y ejecutá `.\backend\panel.ps1 Probar` después de Preparar. Los casos crean esquemas temporales y prueban sesiones, permisos, inventario, fotografías, contacto, persistencia y el recorrido del panel. En Linux, con las dependencias del sistema de Chromium instaladas, usá los comandos npm de la sección Verificación.
+
+La Fase 1 incluye dashboard, cuentas y permisos, auditoría, inventario, precios, stock, marcas, modelos, versiones, fotografías y WhatsApp. Quedan pendientes la integración del catálogo público, el configurador, contenido comercial, estadísticas, recuperación por correo y despliegue de producción. Las capturas y el alcance de las pruebas están en [VERIFICATION.md](VERIFICATION.md).
+
 La base comienza sin unidades comerciales. Incluye los identificadores de las marcas existentes y categorías básicas. Creá un modelo y, si corresponde, una versión. Agregá la unidad, guardá el borrador, cargá fotografías con su descripción y confirmá su procedencia. Publicá cuando la información esté verificada. Una unidad usada requiere año, kilometraje y fotografías confirmadas de esa unidad para publicarse.
 
 El identificador público es permanente. Podés reutilizar un identificador de la demo al crear una publicación real que corresponda a él. Duplicar genera un borrador con un identificador y código propios, sin copiar fotografías de otra unidad.
