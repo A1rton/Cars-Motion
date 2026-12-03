@@ -12,6 +12,7 @@ const examples = [
 export function initCatalogShowcase(container, cards, published) {
   const slides = published ?? examples
   const hero = container.querySelector('.cm-hero')
+  hero.classList.toggle('cm-hero-inventory', Boolean(published?.length))
   hero.innerHTML = `
     <div class="cm-scene" aria-hidden="true"></div>
     <div class="cm-hero-content">
