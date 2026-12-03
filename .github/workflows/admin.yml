@@ -1,9 +1,9 @@
 name: Backend y administración
 on:
   push:
-    paths: ['backend/**', 'admin/**', '.github/workflows/admin.yml']
+    paths: ['backend/**', 'admin/**', 'src/**', 'dist/**', 'index.html', 'package*.json', '.github/workflows/admin.yml']
   pull_request:
-    paths: ['backend/**', 'admin/**', '.github/workflows/admin.yml']
+    paths: ['backend/**', 'admin/**', 'src/**', 'dist/**', 'index.html', 'package*.json', '.github/workflows/admin.yml']
   workflow_dispatch:
 permissions:
   contents: read
