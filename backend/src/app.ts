@@ -38,11 +38,11 @@ export async function buildApp(db: Database, config: Config) {
 
   // Only exact paths discovered in the compiled admin directory are served.
   const assets = new Map<string, { path: string; type: string }>();
-  const types: Record<string, string> = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.woff2': 'font/woff2', '.png': 'image/png', '.svg': 'image/svg+xml' };
-  async function scan(directory: string, prefix: string) {
+  const types: Record<string, string> = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.woff2': 'font/woff2', '.webp': 'image/webp', '.png': 'image/png', '.svg': 'image/svg+xml' };
+  async function scan(directory: string, prefix: string, target = assets) {
     for (const entry of await readdir(directory, { withFileTypes: true })) {
-      if (entry.isDirectory()) await scan(join(directory, entry.name), prefix + entry.name + '/');
-      else if (entry.isFile() && types[extname(entry.name)]) assets.set(prefix + entry.name, { path: join(directory, entry.name), type: types[extname(entry.name)] });
+      if (entry.isDirectory()) await scan(join(directory, entry.name), prefix + entry.name + '/', target);
+      else if (entry.isFile() && types[extname(entry.name)]) target.set(prefix + entry.name, { path: join(directory, entry.name), type: types[extname(entry.name)] });
     }
   }
   try { await scan(config.ADMIN_DIST, '/admin/'); } catch (error) { if ((error as NodeJS.ErrnoException).code !== 'ENOENT') throw error; }
@@ -53,5 +53,17 @@ export async function buildApp(db: Database, config: Config) {
     if (!asset) return reply.code(404).send({ error: 'Compilá el panel siguiendo backend/README.md.' });
     return reply.type(asset.type).header('Cache-Control','no-store').send(await readFile(asset.path));
   });
+  const publicAssets = new Map<string, { path: string; type: string }>();
+  try { await scan(config.PUBLIC_DIST, '/', publicAssets); }
+  catch (error) { if ((error as NodeJS.ErrnoException).code !== 'ENOENT') throw error; }
+  for (const [url, asset] of publicAssets) {
+    if (url === '/index.html') {
+      const index = (await readFile(asset.path, 'utf8')).replace('<head>', '<head><meta name="carsmotion-inventory" content="connected">');
+      for (const route of ['/', '/index.html']) app.get(route, async (_, reply) =>
+        reply.type(asset.type).header('Cache-Control','no-store').send(index));
+    } else {
+      app.get(url, async (_, reply) => reply.type(asset.type).send(await readFile(asset.path)));
+    }
+  }
   return app;
 }

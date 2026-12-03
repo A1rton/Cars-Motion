@@ -143,3 +143,7 @@ Marcas y categorías reciben `{id,name,active,sort_order}`. Los modelos agregan 
 `GET /api/admin/contact` obtiene la configuración editable. `PUT /api/admin/contact` requiere `contact:write` y los campos `business_name`, `whatsapp`, `phone`, `email`, `address`, `hours`, `message_new`, `message_used` y `revision`. Los números usan formato internacional con `+` y 8–15 dígitos. Los campos opcionales admiten `null`.
 
 Las plantillas aceptan `{marca}`, `{modelo}`, `{version}`, `{anio}`, `{kilometraje}`, `{precio}`, `{enlace}` e `{id}`. El servidor completa valores confirmados, codifica el mensaje y genera `https://wa.me/`. El número de una sucursal activa tiene prioridad sobre el principal. `actions.consult` es `null` cuando falta un número configurable. La apertura y envío se realizan por acción de la persona en WhatsApp. La Fase 1 proporciona el enlace de contacto. Las estadísticas de interacción pertenecen a una etapa posterior.
+
+### Inventario conectado
+
+`GET /api/public/vehicles?featured=true&limit=6` devuelve los destacados publicados de Inicio. Los elementos de la lista y la ficha incluyen `brandName`, precios con moneda, `offer`, `previousPrice`, disponibilidad comercial y campos de historial con valores nulos cuando corresponda. Los grupos técnicos y `configurations` se guardan en el objeto JSONB de especificaciones existente. Un nuevo admite hasta 40 combinaciones completas, distintas, de hasta 200 caracteres cada una. Un usado admite la lista vacía. El sitio agrega la combinación elegida al mensaje de WhatsApp antes de abrirlo.

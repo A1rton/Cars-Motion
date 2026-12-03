@@ -21,16 +21,17 @@ export function whatsappLink(row: Record<string, any>, settings: Record<string, 
 }
 
 function publicVehicle(row: Record<string, any>, settings: Record<string, any>, site: string) {
+  const used = row.condition === 'used';
   return {
     id: row.id, brand: row.brand, name: row.name, version: row.version, modelId: row.model_id, versionId: row.version_id,
-    condition: row.condition, year: row.year, category: row.category, color: row.color,
+    brandName: row.brand_name, condition: row.condition, year: row.year, category: row.category, color: row.color,
     price: row.price === null ? null : Number(row.price), currency: row.currency,
     previousPrice: row.previous_price === null ? null : Number(row.previous_price), offer: row.offer,
     financing: row.financing, immediate: row.availability === 'out_of_stock' ? false : row.immediate,
     warranty: row.warranty, description: row.description, availability: row.availability,
     availabilityLabel: row.availability === 'available' ? 'Disponible' : 'Fuera de stock',
-    featured: row.featured, mileage: row.mileage, unitState: row.unit_state, maintenance: row.maintenance,
-    serviceRecords: row.service_records, singleOwner: row.single_owner, location: row.location,
+    featured: row.featured, mileage: row.mileage, unitState: used ? row.unit_state : null, maintenance: used ? row.maintenance : null,
+    serviceRecords: used ? row.service_records : null, singleOwner: used ? row.single_owner : null, location: row.location,
     ...row.specifications,
     images: row.images.map((photo: Record<string, any>) => ({ src: photo.src, small: photo.small, alt: photo.alt, width: photo.width, height: photo.height })),
     actions: { consult: whatsappLink(row, settings, site) },

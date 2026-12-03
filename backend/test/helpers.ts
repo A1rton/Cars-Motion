@@ -18,7 +18,7 @@ export async function fixture() {
   await migrate(db);
   const directory = await mkdtemp(join(tmpdir(), 'cars-motion-test-'));
   const config: Config = { NODE_ENV: 'test', HOST: '127.0.0.1', PORT: 3001, DATABASE_URL: url.href,
-    APP_ORIGIN: 'http://localhost:3001', PUBLIC_SITE_URL: 'https://example.test', STORAGE_DIR: directory, ADMIN_DIST: join(directory, 'admin') };
+    APP_ORIGIN: 'http://localhost:3001', PUBLIC_SITE_URL: 'https://example.test', STORAGE_DIR: directory, PUBLIC_DIST: join(directory, 'public'), ADMIN_DIST: join(directory, 'admin') };
   return { db, config, async close() {
     await db.end();
     await root.query(`DROP SCHEMA ${schema} CASCADE`);

@@ -10,8 +10,8 @@ export const publicCondition = `v.publication='published' AND b.active AND m.act
 export const vehicleFrom = `FROM vehicles v JOIN models m ON m.id=v.model_id JOIN brands b ON b.id=m.brand_id
   LEFT JOIN versions ver ON ver.id=v.version_id LEFT JOIN categories cat ON cat.id=v.category_id
   LEFT JOIN branches br ON br.id=v.branch_id`;
-export const vehicleSelect = `SELECT v.*,m.name,b.id AS brand,b.name AS brand_name,ver.name AS version,cat.name AS category,
-  br.name AS location, CASE WHEN br.active THEN br.whatsapp END AS branch_whatsapp,
+export const vehicleSelect = `SELECT v.*,m.name,b.id AS brand,b.name AS brand_name,ver.name AS version,CASE WHEN cat.active THEN cat.name END AS category,
+  CASE WHEN br.active THEN br.name END AS location, CASE WHEN br.active THEN br.whatsapp END AS branch_whatsapp,
   COALESCE((SELECT jsonb_agg(jsonb_build_object('id',p.id,'alt',p.alt,'real_unit',p.real_unit,'cover',p.cover,
   'width',p.width,'height',p.height,'src','/media/'||p.id||'/full','small','/media/'||p.id||'/thumb') ORDER BY p.cover DESC,p.position,p.id)
   FROM photos p WHERE p.vehicle_id=v.id),'[]') AS images ${vehicleFrom}`;
@@ -27,6 +27,7 @@ export async function validatePublication(client: Transaction, data: z.infer<typ
   if ((data.price === null) !== (data.currency === null)) throw new HttpError(400, 'Completá precio y moneda juntos.');
   if (data.previous_price !== null && (data.price === null || data.previous_price < data.price)) throw new HttpError(400, 'El precio anterior debe ser mayor o igual al actual.');
   if (data.condition === 'new' && data.mileage !== null && data.mileage !== 0) throw new HttpError(400, 'Un vehículo nuevo solo admite kilometraje cero o sin informar.');
+  if (data.condition === 'used' && data.specifications.configurations.length) throw new HttpError(400, 'Las configuraciones son exclusivas de vehículos nuevos.');
   if (data.publication !== 'published') return;
   const model = await client.query(`SELECT m.id FROM models m JOIN brands b ON b.id=m.brand_id
     WHERE m.id=$1 AND m.active AND b.active`, [data.model_id]);
@@ -55,6 +56,7 @@ export async function listVehicles(db: Database, query: unknown, isPublic: boole
     const columns = isPublic ? 'b.name,m.name,ver.name,v.id' : 'b.name,m.name,ver.name,v.internal_code,v.id';
     where.push(`concat_ws(' ',${columns}) ILIKE $${values.length}`);
   }
+  filter('v.featured=', filters.featured);
   filter('b.id=', filters.brand);
   filter('v.model_id=', filters.model);
   filter('v.condition=', filters.condition);

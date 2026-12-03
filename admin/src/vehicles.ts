@@ -87,6 +87,12 @@ export async function renderEditor(main: HTMLElement, id: string | null, writabl
     numberField('power','Potencia (CV)','5000'),{name:'torque',label:'Torque (con unidad)'},{name:'consumption',label:'Consumo (con unidad)'},
     {name:'steering',label:'Dirección'},{name:'tractionControl',label:'Control de tracción',type:'boolean',options:nullableBoolean},
   ];
+  const history: Field[] = [
+    {name:'unit_state',label:'Estado de la unidad',type:'textarea'},
+    {name:'single_owner',label:'Único dueño',type:'boolean',options:nullableBoolean},
+    {name:'maintenance',label:'Historial de mantenimiento',type:'textarea'},
+    {name:'service_records',label:'Services registrados',type:'textarea'},
+  ];
   const unitFields = [...identity, ...details, ...commercial];
   const specInput = (spec: Field) => ({ ...spec, name:'spec_' + spec.name });
   const unitGrid = (fields: Field[]) => fields.map(spec => field(spec,row[spec.name])).join('');
@@ -102,6 +108,8 @@ export async function renderEditor(main: HTMLElement, id: string | null, writabl
     <form id="vehicle-form"><fieldset ${writable ? '' : 'disabled'}>
       <section class="panel editor-section"><h2>Identificación</h2><div class="form-grid">${unitGrid(identity)}</div></section>
       <section class="panel editor-section"><h2>Detalles del auto</h2><div class="form-grid editor-details">${unitGrid(details)}${specGrid(basicSpecs)}</div></section>
+      <section data-used class="panel editor-section"><h2>Historial del usado</h2><div class="form-grid">${unitGrid(history)}</div></section>
+      <section data-new class="panel editor-section"><h2>Configuración del nuevo</h2>${field({name:'combinations',label:'Combinaciones disponibles',type:'textarea',help:'Una configuración compatible completa por línea.'},(row.specifications.configurations || []).join('\n'))}</section>
       ${renderFeatures(row.specifications,writable)}
       <section class="panel editor-section"><h2>Información comercial</h2><div class="form-grid">${unitGrid(commercial)}</div></section>
       <section class="panel editor-section"><h2>Datos técnicos adicionales</h2><div class="form-grid">${specGrid(advancedSpecs)}</div></section>
@@ -110,6 +118,13 @@ export async function renderEditor(main: HTMLElement, id: string | null, writabl
     <section class="panel editor-section" id="photos"></section>
   </div>`;
   const form = main.querySelector<HTMLFormElement>('#vehicle-form')!;
+  const condition = form.querySelector<HTMLSelectElement>('[name=condition]')!;
+  function syncCondition() {
+    form.querySelector<HTMLElement>('[data-used]')!.hidden = condition.value !== 'used';
+    form.querySelector<HTMLElement>('[data-new]')!.hidden = condition.value !== 'new';
+  }
+  condition.addEventListener('change',syncCondition);
+  syncCondition();
   let dirty = false;
   function markDirty() { dirty = true; }
   form.addEventListener('input', markDirty);
@@ -126,13 +141,13 @@ export async function renderEditor(main: HTMLElement, id: string | null, writabl
     const values = readFields(form,unitFields);
     const specs = readFields(form,[...basicSpecs,...advancedSpecs].map(specInput));
     values.specifications = { ...Object.fromEntries(Object.entries(specs).map(([key,value]) => [key.slice(5),value])), ...features };
+    values.specifications.configurations = condition.value === 'new'
+      ? String(new FormData(form).get('combinations') || '').split(/\r?\n/).map(line => line.trim()).filter(Boolean) : [];
+    Object.assign(values, condition.value === 'used' ? readFields(form,history)
+      : Object.fromEntries(history.map(spec => [spec.name, row[spec.name] ?? null])));
     if (creating) values.publication = 'draft';
     else Object.assign(values, {
       revision: row.revision,
-      unit_state: row.unit_state,
-      maintenance: row.maintenance,
-      service_records: row.service_records,
-      single_owner: row.single_owner,
       observations: row.observations,
     });
     if (!creating && values.publication !== row.publication && !confirm('¿Confirmás cambiar la publicación a ' + labels[values.publication] + '?')) return;

@@ -11,6 +11,7 @@ export const specifications = z.object({
   doors: z.number().int().min(1).max(10).nullable().default(null),
   seats: z.number().int().min(1).max(100).nullable().default(null),
   consumption: text(), steering: text(), tractionControl: z.boolean().nullable().default(null),
+  configurations: z.array(z.string().trim().min(1).max(200)).max(40).refine(items => new Set(items).size === items.length, 'Hay combinaciones repetidas.').default([]),
   performance: facts, exterior: facts, interior: facts, safety: facts, technology: facts, dimensions: facts,
 }).strict();
 export const vehicle = z.object({
@@ -47,6 +48,7 @@ export const contact = z.object({
 }).strict();
 export const inventoryQuery = z.object({
   page: z.coerce.number().int().min(1).max(100000).default(1), limit: z.coerce.number().int().min(1).max(100).default(20),
+  featured: z.enum(['true','false']).optional(),
   search: z.string().max(150).default(''), brand: slug.optional(), model: slug.optional(),
   condition: z.enum(['new','used']).optional(), availability: z.enum(['available','out_of_stock']).optional(),
   publication: z.enum(['draft','published','archived']).optional(), currency: z.enum(['ARS','USD']).optional(),

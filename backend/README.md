@@ -2,7 +2,7 @@
 
 La Fase 1 incorpora un servicio Node.js 22 con TypeScript, Fastify y PostgreSQL 16 o posterior. PostgreSQL mantiene relaciones, restricciones, transacciones, sesiones y auditoría. Las consultas parametrizadas usan `pg`. Zod valida entradas y Sharp decodifica y vuelve a codificar las fotografías. El panel independiente usa Vite y TypeScript con la tipografía y los colores del sitio.
 
-El sitio público y la demostración portable conservan sus datos de referencia. Los cambios de inventario se consultan en la API en tiempo real. La integración pública corresponde al desarrollador del frontend y se coordina en el issue #6. El panel requiere el servidor y PostgreSQL en ejecución.
+El backend sirve el sitio conectado en `/`, el panel en `/admin/` y el inventario público en `/api/public/`. El ZIP portable conserva los ejemplos para uso offline. Al volver a abrir Inicio, Autos o una ficha, el sitio conectado consulta los datos publicados. Cada unidad usa el identificador permanente cargado en el panel.
 
 El contrato público, los permisos, filtros, cuerpos de escritura y ejemplos de integración están en [API.md](API.md).
 
@@ -14,7 +14,8 @@ El contrato público, los permisos, filtros, cuerpos de escritura y ejemplos de 
 4. Ejecutá `npm run db:migrate`. Las migraciones se aplican de manera transaccional, con bloqueo y verificación de checksum.
 5. Ejecutá `npm run admin:create`. El asistente solicita nombre, correo y contraseña oculta con confirmación. Solo crea la primera cuenta en una base sin administradores.
 6. Desde `admin/`, ejecutá `npm ci` y `npm run build`.
-7. Desde `backend/`, ejecutá `npm run build` y `npm start`. Abrí `http://localhost:3001/admin/`.
+7. Desde la raíz, ejecutá `npm ci` y `npm run build` para generar `dist/`, o usá la distribución comprometida en Git. Definí `PUBLIC_SITE_URL` con el origen público que debe aparecer en las consultas.
+8. Desde `backend/`, ejecutá `npm run build` y `npm start`. Abrí `http://localhost:3001/` para el sitio y `http://localhost:3001/admin/` para el panel.
 
 Para desarrollar el backend ejecutá `npm run dev`. Para desarrollar el panel ejecutá `npm run dev` en `admin/` y configurá `APP_ORIGIN=http://localhost:5174` en el backend. Vite reenvía `/api` y `/media` al puerto 3001.
 
@@ -22,7 +23,7 @@ Para desarrollar el backend ejecutá `npm run dev`. Para desarrollar el panel ej
 
 ### Dos computadoras de desarrollo
 
-En Windows, desde la raíz de la rama `feature/admin-inventory`, con Node 22.12 o superior y npm en el PATH:
+En Windows, desde la raíz del repositorio, con Node 22.12 o superior y npm en el PATH:
 
 ```powershell
 if (!(Test-Path backend/.env)) { Copy-Item backend/.env.example backend/.env }
