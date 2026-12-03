@@ -4,7 +4,7 @@ import { fields, matchesFilters, validPrice } from '../src/catalog-filters.js'
 // Test-only units exercise unpublished commercial fields without entering the catalogue.
 const used = {
   condition: 'used', brand: 'test', name: 'A', category: 'Compacto', version: 'Base',
-  price: 18000, currency: 'USD', year: 2022, availability: 'Disponible',
+  offer: true, price: 18000, currency: 'USD', year: 2022, availability: 'Disponible',
   location: 'Córdoba', financing: false, immediate: true, fuel: 'Nafta',
   transmission: 'Manual', engine: '2.0', tractionControl: true, steering: 'Eléctrica', power: 150,
   color: 'Azul', doors: 5, seats: 5, mileage: 32000, maintenance: 'Documentado',
@@ -34,5 +34,6 @@ assert.equal(matchesFilters(newer, { priceMin: '1000' }, 'USD'), false)
 assert.equal(validPrice({ currency: 'USD', price: null }), false)
 assert.equal(validPrice({ currency: 'GBP', price: 100 }), false)
 assert.equal(validPrice({ currency: 'ARS', price: -1 }), false)
+assert.equal(matchesFilters(newer, { singleOwner: 'false' }), false)
 assert.ok(validPrice({ currency: 'ARS', price: 0 }))
 console.log('Filtros del catálogo, límites inclusivos, moneda y datos sin publicar: OK.')

@@ -1,7 +1,8 @@
 import { revealContent } from './content-motion.js'
 import { initCatalog } from './catalog.js'
 import { initDetail } from './vehicle-detail.js'
-import { brands, vehicles } from './catalog-data.js'
+import { connected, loadBrands, loadVehicles, publicData } from './public-inventory.js'
+import { brands as demoBrands, vehicles as demoVehicles } from './catalog-data.js'
 
 export function mountAutoRoutes({ signal, closeOverlays, contact, reduced, refreshHome }) {
   const home = document.querySelector('#home-content')
@@ -12,6 +13,12 @@ export function mountAutoRoutes({ signal, closeOverlays, contact, reduced, refre
   const skip = document.querySelector('.skip-link')
   const navItems = document.querySelectorAll('.navigation a, .menu-primary a')
   let catalog, fiche, current = home, transition
+  let request, snapshot, pendingAuto = false
+  const status = document.createElement('section')
+  status.className = 'inventory-status'
+  status.setAttribute('role', 'status')
+  status.hidden = true
+  listing.before(status)
   const catalogHash = brand => brand && brand !== 'all' ? '#autos/' + brand : '#autos'
   function go(hash) {
     if (location.hash !== hash) {
@@ -24,22 +31,63 @@ export function mountAutoRoutes({ signal, closeOverlays, contact, reduced, refre
     const hash = catalogHash(brand)
     if (location.hash !== hash) history.pushState({}, '', hash)
   }
-  function render({ initial = false, restore = false } = {}) {
+  async function render({ initial = false, restore = false } = {}) {
     const [, key, slug] = location.hash.split('/')
     const isCatalog = /^#autos(?:\/|$)/.test(location.hash)
-    const model = isCatalog && key === 'ficha' ? vehicles.find(item => item.id === slug) : null
-    const view = model ? detail : isCatalog ? listing : home
+    request?.abort()
+    request = new AbortController()
+    const active = request.signal
+    let brands = demoBrands, vehicles = demoVehicles, model
+    pendingAuto = isCatalog
+    const isDetail = isCatalog && key === 'ficha'
+    const view = isDetail ? detail : isCatalog ? listing : home
+    status.hidden = true
     if (initial && view === home) return
     closeOverlays()
     if (current === listing && view !== listing) catalog?.hide()
     if (current === detail && view !== detail) fiche?.hide?.()
     transition?.revert()
+    if (connected && isCatalog) {
+      for (const element of views) element.hidden = true
+      status.hidden = false
+      status.textContent = 'Cargando ' + (isDetail ? 'la ficha…' : 'los vehículos…')
+      try {
+        const [makers, data] = await Promise.all([loadBrands(active),
+          isDetail ? publicData('vehicles/' + encodeURIComponent(slug || ''), active) : loadVehicles(active)])
+        if (active.aborted) return
+        brands = makers
+        if (isDetail) model = data
+        else {
+          vehicles = data
+          const updated = JSON.stringify([brands, vehicles])
+          if (updated !== snapshot) { catalog?.destroy(); catalog = undefined }
+          snapshot = updated
+        }
+      } catch (error) {
+        if (active.aborted) return
+        const missing = error.status === 404 && isDetail
+        status.textContent = missing ? 'Esta publicación ya no está disponible. ' : 'No se pudo conectar con el inventario. '
+        const action = document.createElement(missing ? 'a' : 'button')
+        action.textContent = missing ? 'Volver a Autos' : 'Reintentar'
+        if (missing) action.href = '#autos'
+        else action.onclick = () => render()
+        status.append(action)
+        current = view
+        document.title = 'Inventario | CarsMotion'
+        window.scrollTo({ top: 0, behavior: 'instant' })
+        return
+      }
+      status.hidden = true
+    } else if (isDetail) {
+      model = vehicles.find(item => item.id === slug)
+      if (!model) { history.replaceState({}, '', '#autos'); return render() }
+    }
     for (const element of views) {
       element.hidden = element !== view
     }
     let title = homeTitle
     if (view === listing) {
-      catalog ??= initCatalog(listing, { navigateBrand: chooseBrand })
+      catalog ??= initCatalog(listing, { navigateBrand: chooseBrand, brands, vehicles, connected })
       catalog.show(brands.some(brand => brand.id === key) ? key : 'all', current === home && !restore)
       title = 'Autos | CarsMotion'
     } else if (view === detail) {
@@ -47,8 +95,8 @@ export function mountAutoRoutes({ signal, closeOverlays, contact, reduced, refre
         back: () => history.state?.fromCatalog ? history.back() : go('#autos'),
         contact,
       })
-      fiche.show(model)
-      title = brands.find(brand => brand.id === model.brand).name + ' ' + model.name + ' | CarsMotion'
+      fiche.show(model, brands)
+      title = (model.brandName || brands.find(brand => brand.id === model.brand)?.name || model.brand) + ' ' + model.name + ' | CarsMotion'
     } else {
       refreshHome()
     }
@@ -87,15 +135,17 @@ export function mountAutoRoutes({ signal, closeOverlays, contact, reduced, refre
       window.scrollTo({ top: 0, behavior: reduced() ? 'instant' : 'smooth' })
       return
     }
-    if (link.hash.startsWith('#autos') || (link.hash === '#inicio' && current !== home)) {
+    if (link.hash.startsWith('#autos') || (link.hash === '#inicio' && (current !== home || pendingAuto))) {
       event.preventDefault()
       go(link.hash)
     }
   }, { signal })
   window.addEventListener('hashchange', () => {
-    if (current !== home || location.hash.startsWith('#autos')) render({ restore: true })
+    if (pendingAuto || current !== home || location.hash.startsWith('#autos')) render({ restore: true })
   }, { signal })
   signal.addEventListener('abort', () => {
+    request?.abort()
+    status.remove()
     transition?.kill()
     catalog?.destroy()
     fiche?.destroy()

@@ -225,3 +225,12 @@ html:has(.cm-filter-dialog[open]) { overflow: hidden; }
 
 .cm-version { margin: 0 0 4px; font-size: 14px; color: var(--ink); }
 @media (max-width:620px) { .cm-filter-open { grid-column: 1 / -1; } }
+
+.inventory-status { margin: clamp(32px, 7vw, 100px) var(--catalog-inset, 6%); min-height: 28vh; }
+.inventory-status :is(button,a) { text-decoration: underline; cursor: pointer; }
+.cm-hero.cm-hero-empty { min-height: 0; background: var(--ink, #171817); }
+.cm-unit-price, .cm-offer { display: block; margin-top: .45rem; }
+.cm-offer, .vd-offer { font-size: .9rem; color: #384c47; }
+.vd-configuration { display: grid; gap: .5rem; width: 100%; }
+.vd-configuration select { max-width: 100%; padding: .7rem; font: inherit; }
+.cm-hero [hidden], .vd-maker img[hidden], .vd-offer[hidden] { display: none; }

@@ -2,6 +2,8 @@ import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { Flip } from 'gsap/Flip'
 import './style.css'
+import { connected } from './public-inventory.js'
+import { mountPublicHome } from './public-home.js'
 import { brands } from './catalog-data.js'
 import { mountAutoRoutes } from './auto-routes.js'
 import { prepareButtonMotion } from './button-motion.js'
@@ -193,7 +195,7 @@ $$('dialog').forEach(dialog=>{
 const futureDialog=$('.future-dialog')
 
 const brandTrack = $('#brand-track')
-const brandButtons = $$('.brand-button')
+const brandButtons = () => $('.brand-button')
 const previousBrands = $('.brand-prev')
 const nextBrands = $('.brand-next')
 
@@ -222,40 +224,51 @@ on(window, 'resize', updateBrandArrows)
 updateBrandArrows()
 
 on(brandTrack, 'keydown', event => {
-  const index = brandButtons.indexOf(event.target)
+  const buttons = brandButtons()
+  const index = buttons.indexOf(event.target)
   if (index === -1) return
-  const destinations = { ArrowLeft: index - 1, ArrowRight: index + 1, Home: 0, End: brandButtons.length - 1 }
+  const destinations = { ArrowLeft: index - 1, ArrowRight: index + 1, Home: 0, End: buttons.length - 1 }
   if (!Object.hasOwn(destinations, event.key)) return
   event.preventDefault()
-  const target = brandButtons[Math.max(0, Math.min(brandButtons.length - 1, destinations[event.key]))]
+  const target = buttons[Math.max(0, Math.min(buttons.length - 1, destinations[event.key]))]
   target.focus({ preventScroll: true })
   target.scrollIntoView({ behavior: reduced() ? 'instant' : 'smooth', block: 'nearest', inline: 'nearest' })
 })
 
 // Keep the hit target still while the emblem follows the pointer's angle.
-brandButtons.forEach(button => {
-  on(button, 'pointermove', event => {
+on(brandTrack, 'pointermove', event => {
+    const button = event.target.closest('.brand-button')
+    if (!button) return
     if (event.pointerType !== 'mouse' || reduced()) return
     const bounds = button.getBoundingClientRect()
     const horizontal = (event.clientX - bounds.left) / bounds.width - 0.5
     const vertical = (event.clientY - bounds.top) / bounds.height - 0.5
     button.style.setProperty('--logo-rotate-x', `${-vertical * 16}deg`)
     button.style.setProperty('--logo-rotate-y', `${horizontal * 22}deg`)
-  })
-  const resetAngle = () => {
+})
+for (const name of ['pointerout','pointercancel','focusout']) on(brandTrack, name, event => {
+    const button = event.target.closest('.brand-button')
+    if (!button || button.contains(event.relatedTarget)) return
     button.style.removeProperty('--logo-rotate-x')
     button.style.removeProperty('--logo-rotate-y')
-  }
-  on(button, 'pointerleave', resetAngle)
-  on(button, 'pointercancel', resetAngle)
-  on(button, 'blur', resetAngle)
 })
 
-function showFuture(key, trigger, modelName) {
+async function showFuture(key, trigger, modelName) {
   const page = pages[key]
   if (!page) return
   const origin = menu.contains(trigger) ? menuButton : trigger
   setMenu(false, false)
+  if (connected && key === 'contacto') {
+    let message = 'WhatsApp todavía no está configurado.'
+    try {
+      const url = await commercialHome.contact()
+      if (url) { location.assign(url); return }
+    } catch { message = 'No se pudo cargar el contacto. Volvé a intentarlo.' }
+    $('#future-title').textContent = 'Contacto'
+    $('#future-description').textContent = message
+    openDialog(futureDialog, origin)
+    return
+  }
   $('#future-title').textContent = page.title
   $('#future-description').textContent = modelName
     ? 'Próximamente vas a poder consultarnos por el ' + modelName + '.'
@@ -302,6 +315,9 @@ on($('#image-next'),'click',()=>setImage(currentImage+1))
 on(imageDialog,'keydown',event=>{if(event.key==='ArrowRight'){event.preventDefault();setImage(currentImage+1)}if(event.key==='ArrowLeft'){event.preventDefault();setImage(currentImage-1)}})
 $('#year').textContent=String(new Date().getFullYear())
 
+const commercialHome = connected ? mountPublicHome(events.signal, refreshLayout) : null
+commercialHome?.refresh()
+
 mountAutoRoutes({
   signal: events.signal,
   closeOverlays() {
@@ -311,6 +327,7 @@ mountAutoRoutes({
   contact: (trigger, model) => showFuture('contacto', trigger, model.name),
   reduced,
   refreshHome() {
+    commercialHome?.refresh()
     updateBrandArrows()
     refreshLayout()
   },

@@ -1,6 +1,6 @@
 // Only published attributes participate. Undefined, false and zero have distinct meanings.
 export const fields = {
-  condition: 'Condición', brand: 'Marca', name: 'Modelo', category: 'Carrocería', version: 'Versión',
+  offer: 'En oferta', singleOwner: 'Único dueño', condition: 'Condición', brand: 'Marca', name: 'Modelo', category: 'Carrocería', version: 'Versión',
   priceMin: 'Precio mínimo', priceMax: 'Precio máximo', yearMin: 'Año desde', yearMax: 'Año hasta',
   mileageMin: 'Kilómetros desde', mileageMax: 'Kilómetros hasta', fuel: 'Combustible',
   tractionControl: 'Control de tracción', doors: 'Puertas', transmission: 'Transmisión', steering: 'Dirección',
@@ -31,6 +31,7 @@ export function matchesFilters(item, filters, currency) {
       const amount = item[numericKey]
       return Number.isFinite(amount) && (key.endsWith('Min') ? amount >= Number(value) : amount <= Number(value))
     }
+    if (key === 'singleOwner' && item.condition !== 'used') return false
     return known(item[key]) && String(item[key]) === value
   })
 }

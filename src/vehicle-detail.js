@@ -1,6 +1,6 @@
 import Swiper from 'swiper'
 import 'swiper/css'
-import { brands } from './catalog-data.js'
+import { money, offerText } from './public-inventory.js'
 import { catalogIcon as icon } from './catalog-icons.js'
 import gsap from 'gsap'
 import { prepareButtonMotion } from './button-motion.js'
@@ -90,6 +90,7 @@ function renderSpecifications(section, vehicle) {
     ['Motor', vehicle.engine], ['Potencia', withUnit(vehicle.power, 'CV')],
     ['Transmisión', vehicle.transmission], ['Tracción', vehicle.drive],
     ['Control de tracción', vehicle.tractionControl], ['Dirección', vehicle.steering],
+    ['Torque', vehicle.torque], ['Consumo', vehicle.consumption],
     ['Puertas', vehicle.doors], ['Plazas', vehicle.seats],
   ]])
   // Extended groups are optional arrays of documented { label, value } pairs.
@@ -101,7 +102,9 @@ function renderSpecifications(section, vehicle) {
     if (Array.isArray(vehicle[key])) groups.push([title, vehicle[key].map(fact => [fact.label, fact.value])])
   }
   groups.push(['Información comercial', [
-    ['Disponibilidad', vehicle.availability], ['Sucursal', vehicle.location],
+    ['Año', vehicle.condition === 'new' ? vehicle.year?.toString() : null],
+    ['Garantía', vehicle.condition === 'new' ? vehicle.warranty : null],
+    ['Disponibilidad', vehicle.availabilityLabel], ['Sucursal', vehicle.location],
     ['Financiación', vehicle.financing], ['Entrega inmediata', vehicle.immediate],
   ]])
   for (const [title, fields] of groups) {
@@ -149,6 +152,7 @@ export function initDetail(container, { back, contact }) {
         <div class="vd-info">
           <p class="vd-condition"></p>
           <div class="vd-price"><span class="vd-price-label"></span><strong aria-hidden="true"></strong><span class="sr-only"></span></div>
+          <p class="vd-offer"></p>
           <p class="vd-description"></p>
           <div class="vd-actions"></div>
         </div>
@@ -232,12 +236,13 @@ export function initDetail(container, { back, contact }) {
     model = undefined
   }
 
-  function show(vehicle) {
+  function show(vehicle, brands) {
     hide()
     model = vehicle
     const brand = brands.find(brand => brand.id === model.brand)
-    const maker = brand.name
-    find('.vd-maker img').src = brand.logo
+    const maker = vehicle.brandName || brand?.name || vehicle.brand
+    find('.vd-maker img').hidden = !brand?.logo
+    if (brand?.logo) find('.vd-maker img').src = brand.logo
     find('.vd-maker span').textContent = maker
     find('.vd-name').textContent = model.name
     find('#vd-view-title').textContent = maker + ' ' + model.name
@@ -247,7 +252,7 @@ export function initDetail(container, { back, contact }) {
     const version = model.reference || model.version
     find('.vd-version').textContent = version || ''
     find('.vd-version').hidden = !version
-    find('.vd-condition').textContent = isNew ? 'Nuevo · 0 km' : isUsed ? 'Vehículo usado' : 'Modelo de referencia'
+    find('.vd-condition').textContent = isListing ? [isNew ? 'Nuevo' : 'Usado', model.availabilityLabel].filter(Boolean).join(' · ') : 'Modelo de referencia'
     const price = find('.vd-price')
     price.hidden = !((model.demo || isListing) && Number.isFinite(model.price) && model.price >= 0 && ['ARS','USD'].includes(model.currency))
     if (!price.hidden) {
@@ -274,6 +279,13 @@ export function initDetail(container, { back, contact }) {
         })
       }
     }
+    const offer = find('.vd-offer')
+    offer.hidden = !model.offer
+    offer.textContent = offerText(model)
+    if (model.offer && !price.hidden && model.previousPrice > model.price) {
+      const previous = element('del', '', money(model.previousPrice, model.currency))
+      offer.append(' · Antes ', previous)
+    }
     const description = find('.vd-description')
     description.textContent = model.description || (isListing ? '' : 'La imagen presenta el modelo. Consultá por unidades, precios y disponibilidad.')
     description.hidden = !description.textContent
@@ -288,18 +300,29 @@ export function initDetail(container, { back, contact }) {
       actions.append(link)
       return true
     }
-    if (isNew) addAction('Configurar vehículo', model.configuratorUrl)
-    if (!addAction('Consultar vehículo', model.actions?.consult)) {
-      const inquiry = element('button', actions.childElementCount ? 'vd-secondary text-link' : 'vd-contact pill-button button-dark', 'Consultar por este modelo')
+    const consult = destination(model.actions?.consult)
+    if (isNew && model.configurations?.length) {
+      const options = document.createElement('select')
+      const label = element('label', 'vd-configuration', 'Configurar vehículo')
+      options.add(new Option('Elegí una combinación', ''))
+      for (const option of model.configurations) options.add(new Option(option, option))
+      label.append(options)
+      actions.append(label)
+      options.onchange = () => {
+        if (!consult) return
+        const url = new URL(consult)
+        if (options.value) url.searchParams.set('text', (url.searchParams.get('text') || '') + '\nConfiguración: ' + options.value)
+        actions.querySelector('a').href = url.href
+      }
+    }
+    if (consult) addAction('Consultar por WhatsApp', consult)
+    else if (isListing) actions.append(element('p', 'vd-contact-status', 'WhatsApp sin configurar.'))
+    else {
+      const inquiry = element('button', 'vd-contact pill-button button-dark', 'Consultar por este modelo')
       inquiry.type = 'button'
       inquiry.insertAdjacentHTML('beforeend', icon('arrow-right'))
       inquiry.onclick = () => contact(inquiry, model)
       actions.append(inquiry)
-    }
-    if (isUsed) {
-      addAction('Reservar', model.actions?.reserve)
-      if (model.financing === true) addAction('Solicitar financiación', model.actions?.finance)
-      addAction('Agendar una visita', model.actions?.visit)
     }
     renderSpecifications(find('.vd-specs'), model)
     prepareButtonMotion(container)

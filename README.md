@@ -25,7 +25,7 @@ El lanzador elige la arquitectura automáticamente, incluso desde un proceso de 
 
 La franja de marcas permite recorrer nueve emblemas con las flechas laterales o deslizando en una pantalla táctil. Cada emblema abre la colección filtrada por marca. El inicio también incluye un menú adaptable, filtros, ampliación de fotografías y un control para pausar las animaciones. Imágenes, fuentes y JavaScript están incluidos localmente.
 
-En **Autos** podés buscar modelos, combinar filtros, cambiar el orden y abrir las fichas con imágenes y datos técnicos del fabricante. El catálogo es de referencia. Los precios, años y kilometrajes de ejemplo son ilustrativos. Nosotros, Financiación y Contacto conservan sus avisos de próxima disponibilidad.
+En **Autos** podés buscar modelos, combinar filtros, cambiar el orden y abrir las fichas con imágenes y datos técnicos del fabricante. En el ZIP portable, el catálogo es de referencia. Los precios, años y kilometrajes de ejemplo son ilustrativos. En la demo offline, Contacto muestra un aviso. En la versión conectada, Inicio y Autos leen las publicaciones del panel y Contacto usa su WhatsApp. Para ejecutar el sitio conectado y el panel en el mismo servidor, seguí la [guía del backend](backend/README.md).
 
 ## Editar el código (solo para desarrolladores)
 
