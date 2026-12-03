@@ -25,7 +25,7 @@ El lanzador elige la arquitectura automáticamente, incluso desde un proceso de 
 
 La franja de marcas permite recorrer nueve emblemas con las flechas laterales o deslizando en una pantalla táctil. Cada emblema abre la colección filtrada por marca. El inicio también incluye un menú adaptable, filtros, ampliación de fotografías y un control para pausar las animaciones. Imágenes, fuentes y JavaScript están incluidos localmente.
 
-En **Autos** podés buscar modelos, combinar filtros, cambiar el orden, guardar favoritos en el navegador y recorrer las fotos y los datos de cada ficha. El catálogo es de referencia. Las imágenes y los datos fotográficos no acreditan stock ni precio de venta. Nosotros, Financiación y Contacto conservan sus avisos de próxima disponibilidad.
+En **Autos** podés buscar modelos, combinar filtros, cambiar el orden y abrir las fichas con imágenes y datos técnicos del fabricante. El catálogo es de referencia. Los precios, años y kilometrajes de ejemplo son ilustrativos. Nosotros, Financiación y Contacto conservan sus avisos de próxima disponibilidad.
 
 ## Editar el código (solo para desarrolladores)
 

@@ -2,7 +2,7 @@ import Swiper from 'swiper'
 import 'swiper/css'
 import { brands } from './catalog-data.js'
 import { catalogIcon as icon } from './catalog-icons.js'
-import { isFavorite, toggleFavorite } from './favorites.js'
+import gsap from 'gsap'
 import { prepareButtonMotion } from './button-motion.js'
 import './vehicle-detail.css'
 
@@ -72,6 +72,11 @@ function destination(value) {
 function renderSpecifications(section, vehicle) {
   section.replaceChildren()
   const groups = []
+  if (vehicle.demo) {
+    groups.push(['Unidad de ejemplo', [
+      ['Año', String(vehicle.year)], ['Kilometraje', withUnit(vehicle.mileage, 'km')],
+    ]])
+  }
   if (vehicle.condition === 'used') {
     groups.push(['Estado e historial', [
       ['Año', vehicle.year?.toString()], ['Kilometraje', withUnit(vehicle.mileage, 'km')],
@@ -84,6 +89,7 @@ function renderSpecifications(section, vehicle) {
     ['Carrocería', vehicle.category], [vehicle.condition ? 'Color' : 'Color de la imagen', vehicle.color], ['Combustible', vehicle.fuel],
     ['Motor', vehicle.engine], ['Potencia', withUnit(vehicle.power, 'CV')],
     ['Transmisión', vehicle.transmission], ['Tracción', vehicle.drive],
+    ['Control de tracción', vehicle.tractionControl], ['Dirección', vehicle.steering],
     ['Puertas', vehicle.doors], ['Plazas', vehicle.seats],
   ]])
   // Extended groups are optional arrays of documented { label, value } pairs.
@@ -105,6 +111,14 @@ function renderSpecifications(section, vehicle) {
     block.append(element('h2', '', title), list)
     section.append(block)
   }
+  if (vehicle.source) {
+    const link = element('a', 'vd-source text-link', 'Ver documentación del fabricante')
+    link.href = vehicle.source
+    link.target = '_blank'
+    link.rel = 'noopener noreferrer'
+    link.insertAdjacentHTML('beforeend', icon('arrow-up-right'))
+    section.append(link)
+  }
 }
 
 export function initDetail(container, { back, contact }) {
@@ -112,10 +126,9 @@ export function initDetail(container, { back, contact }) {
     <div class="vd-shell">
       <div class="vd-nav">
         <a class="vd-back" href="#autos">${icon('arrow-left')}<span class="motion-underline">Volver a Autos</span></a>
-        <button type="button" class="vd-save" aria-pressed="false">${icon('heart')}<span class="motion-underline">Guardar</span></button>
       </div>
       <div class="vd-layout">
-        <h1 class="vd-heading" tabindex="-1"><span class="vd-maker"></span><span class="vd-name"></span><span class="vd-version"></span></h1>
+        <h1 class="vd-heading" tabindex="-1"><span class="vd-maker"><img alt=""><span></span></span><span class="vd-name"></span><span class="vd-version"></span></h1>
         <section class="vd-gallery" aria-label="Fotografías del modelo" aria-roledescription="carrusel">
           <div class="vd-frame">
             <div class="swiper vd-slider" tabindex="0" aria-label="Galería del modelo">
@@ -135,7 +148,7 @@ export function initDetail(container, { back, contact }) {
         </section>
         <div class="vd-info">
           <p class="vd-condition"></p>
-          <p class="vd-price"></p>
+          <div class="vd-price"><span class="vd-price-label"></span><strong aria-hidden="true"></strong><span class="sr-only"></span></div>
           <p class="vd-description"></p>
           <div class="vd-actions"></div>
         </div>
@@ -164,17 +177,9 @@ export function initDetail(container, { back, contact }) {
   const slides = find('.swiper-wrapper')
   const thumbs = find('.vd-thumbs')
   const expand = find('.vd-expand')
-  const save = find('.vd-save')
   let model
   let slider
-
-  function syncFavorite() {
-    if (!model) return
-    const saved = isFavorite(model.id)
-    save.setAttribute('aria-pressed', String(saved))
-    save.querySelector('span').textContent = saved ? 'Guardado' : 'Guardar'
-    save.setAttribute('aria-label', saved ? 'Quitar de favoritos' : 'Guardar en favoritos')
-  }
+  let priceAnimation
 
   function syncPhoto(index) {
     const image = model.images[index]
@@ -213,8 +218,6 @@ export function initDetail(container, { back, contact }) {
     find('.vd-close').focus({ preventScroll: true })
   }
   find('.vd-close').onclick = () => dialog.close()
-  save.onclick = () => { toggleFavorite(model.id); syncFavorite() }
-  window.addEventListener('carsmotion:favorites', syncFavorite)
   find('.vd-back').onclick = event => {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
     event.preventDefault()
@@ -222,6 +225,7 @@ export function initDetail(container, { back, contact }) {
   }
 
   function hide() {
+    priceAnimation?.kill()
     if (dialog.open) dialog.close()
     slider?.destroy(true, true)
     slider = undefined
@@ -231,19 +235,45 @@ export function initDetail(container, { back, contact }) {
   function show(vehicle) {
     hide()
     model = vehicle
-    const maker = brands.find(brand => brand.id === model.brand).name
-    find('.vd-maker').textContent = maker
+    const brand = brands.find(brand => brand.id === model.brand)
+    const maker = brand.name
+    find('.vd-maker img').src = brand.logo
+    find('.vd-maker span').textContent = maker
     find('.vd-name').textContent = model.name
     find('#vd-view-title').textContent = maker + ' ' + model.name
     const isNew = model.condition === 'new'
     const isUsed = model.condition === 'used'
     const isListing = isNew || isUsed
-    find('.vd-version').textContent = model.version ? (model.condition ? model.version : 'Versión sugerida · ' + model.version) : ''
-    find('.vd-version').hidden = !model.version
+    const version = model.reference || model.version
+    find('.vd-version').textContent = version || ''
+    find('.vd-version').hidden = !version
     find('.vd-condition').textContent = isNew ? 'Nuevo · 0 km' : isUsed ? 'Vehículo usado' : 'Modelo de referencia'
     const price = find('.vd-price')
-    price.hidden = !(isListing && Number.isFinite(model.price) && model.price >= 0 && ['ARS','USD'].includes(model.currency))
-    if (!price.hidden) price.textContent = (isNew ? 'Precio base · ' : '') + model.currency + ' ' + numbers.format(model.price)
+    price.hidden = !((model.demo || isListing) && Number.isFinite(model.price) && model.price >= 0 && ['ARS','USD'].includes(model.currency))
+    if (!price.hidden) {
+      const amount = price.querySelector('strong')
+      const format = value => vehicle.currency + ' ' + numbers.format(value)
+      const finalAmount = format(vehicle.price)
+      price.querySelector('.vd-price-label').textContent = model.demo ? 'Precio de ejemplo' : isNew ? 'Precio base' : 'Precio'
+      price.querySelector('.sr-only').textContent = finalAmount
+      amount.textContent = finalAmount
+      if (!reduced()) {
+        const counter = { value: 0 }
+        amount.textContent = format(0)
+        priceAnimation = gsap.to(counter, {
+          value: vehicle.price, duration: .82, ease: 'power3.out',
+          onUpdate() {
+            if (reduced()) {
+              amount.textContent = finalAmount
+              this.kill()
+              return
+            }
+            amount.textContent = format(Math.round(counter.value))
+          },
+          onComplete() { amount.textContent = finalAmount },
+        })
+      }
+    }
     const description = find('.vd-description')
     description.textContent = model.description || (isListing ? '' : 'La imagen presenta el modelo. Consultá por unidades, precios y disponibilidad.')
     description.hidden = !description.textContent
@@ -273,7 +303,6 @@ export function initDetail(container, { back, contact }) {
     }
     renderSpecifications(find('.vd-specs'), model)
     prepareButtonMotion(container)
-    syncFavorite()
     slides.replaceChildren()
     thumbs.replaceChildren()
     const hasImages = Boolean(model.images?.length)
@@ -319,7 +348,6 @@ export function initDetail(container, { back, contact }) {
   }
   function destroy() {
     hide()
-    window.removeEventListener('carsmotion:favorites', syncFavorite)
     container.replaceChildren()
   }
   return { show, hide, destroy }
