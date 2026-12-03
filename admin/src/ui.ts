@@ -1,5 +1,5 @@
 export type Row = Record<string, any>;
-export type Field = { name: string; label: string; type?: string; required?: boolean; options?: [string, string][]; help?: string; min?: string; max?: string; step?: string };
+export type Field = { name: string; label: string; type?: string; required?: boolean; options?: [string, string][]; suggestions?: string[]; help?: string; min?: string; max?: string; step?: string };
 export const escape = (value: unknown) => String(value ?? '').replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]!));
 export const money = (value: unknown, currency: string) => value === null || value === undefined ? 'A consultar' : currency + ' ' + Number(value).toLocaleString('es-AR', { maximumFractionDigits: 2 });
 export const labels: Record<string, string> = { new: 'Nuevo', used: 'Usado', available: 'Disponible', out_of_stock: 'Fuera de stock', draft: 'Borrador', published: 'Publicado', archived: 'Archivado', superadmin: 'Superadministrador', admin: 'Administrador', seller: 'Vendedor' };
@@ -8,11 +8,12 @@ export const options = (...values: string[]): [string, string][] => values.map(v
 export function field(spec: Field, value: unknown = '') {
   const name = escape(spec.name);
   const attributes = `name="${name}" id="field-${name}" ${spec.required ? 'required' : ''}`;
+  const list = spec.suggestions ? `<datalist id="suggestions-${name}">${spec.suggestions.map(item => `<option value="${escape(item)}"></option>`).join('')}</datalist>` : '';
   let input;
   if (spec.type === 'textarea') input = `<textarea ${attributes} rows="3">${escape(value)}</textarea>`;
   else if (spec.type === 'checkbox') input = `<input ${attributes} type="checkbox" ${value ? 'checked' : ''}>`;
   else if (spec.options) input = `<select ${attributes}>${spec.options.map(([key, label]) => `<option value="${escape(key)}" ${String(value ?? '') === key ? 'selected' : ''}>${escape(label)}</option>`).join('')}</select>`;
-  else input = `<input ${attributes} type="${spec.type || 'text'}" value="${escape(value)}" ${spec.min !== undefined ? 'min="' + spec.min + '"' : ''} ${spec.max ? 'max="' + spec.max + '"' : ''} ${spec.step ? 'step="' + spec.step + '"' : ''} ${spec.type === 'password' ? 'autocomplete="new-password" minlength="12" maxlength="128"' : ''}>`;
+  else input = `<input ${attributes} type="${spec.type || 'text'}" value="${escape(value)}" ${list ? `list="suggestions-${name}"` : ''} ${spec.min !== undefined ? 'min="' + spec.min + '"' : ''} ${spec.max ? 'max="' + spec.max + '"' : ''} ${spec.step ? 'step="' + spec.step + '"' : ''} ${spec.type === 'password' ? 'autocomplete="new-password" minlength="12" maxlength="128"' : ''}>${list}`;
   return `<div class="field ${spec.type === 'checkbox' ? 'check' : ''}"><label for="field-${name}">${escape(spec.label)}</label>${input}${spec.help ? '<small>' + escape(spec.help) + '</small>' : ''}</div>`;
 }
 

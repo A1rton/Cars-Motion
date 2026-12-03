@@ -1,4 +1,5 @@
 import { api, action, escape, field, formFooter, bindForm, readFields, notify, table, money, labels, options, type Field, type Row } from './ui';
+import { bindFeatures, readFeatures, renderFeatures } from './vehicle-features';
 
 export async function renderInventory(main: HTMLElement, writable: boolean) {
   const brands = await api('admin/brands');
@@ -50,48 +51,77 @@ export async function renderEditor(main: HTMLElement, id: string | null, writabl
       ${canManageCatalog ? '<a class="primary" href="#catalog/models">Ir a Modelos</a>' : ''}</section>`;
     return;
   }
-  const sections: { title: string; fields: Field[] }[] = [
-    { title:'Identificación',fields:[
-      ...(creating ? [{ name:'id',label:'Identificador público',required:true,help:'Permanente. Usá minúsculas y guiones, por ejemplo ford-focus-unidad-12.' }] : []),
-      { name:'internal_code',label:'Código interno',required:true },
+  const identity: Field[] = [
       { name:'model_id',label:'Marca y modelo',required:true,options:[['','Seleccionar modelo'],...models.map((model: Row) => [model.id,brandNames.get(model.brand_id) + ' · ' + model.name])] },
       { name:'version_id',label:'Versión',options:[['','Sin especificar'],...versions.filter((version: Row) => version.model_id === row.model_id).map((version: Row) => [version.id,version.name])] },
+      { name:'internal_code',label:'Código interno',required:true },
+      ...(creating ? [{ name:'id',label:'Identificador público',required:true,help:'Permanente. Usá minúsculas y guiones, por ejemplo ford-focus-unidad-12.' }] : []),
+  ];
+  const details: Field[] = [
+      { name:'availability',label:'Disponibilidad',options:options('available','out_of_stock') },
       { name:'condition',label:'Condición',required:true,options:options('new','used') },
       { ...numberField('year','Año',String(new Date().getFullYear()+2)),min:'1900' },
+      numberField('mileage','Kilometraje (km)','10000000'),
       { name:'category_id',label:'Carrocería',options:[['','Sin especificar'],...categories.map((category: Row) => [category.id,category.name])] },
       { name:'color',label:'Color' },
-      { name:'branch_id',label:'Sucursal',options:[['','Sin asignar'],...branches.map((branch: Row) => [branch.id,branch.name])] },
-    ] },
+  ];
+  const sections: { title: string; fields: Field[] }[] = [
     { title:'Información comercial',fields:[
       {...numberField('price','Precio'),step:'0.01'}, { name:'currency',label:'Moneda',options:[['','Sin precio publicado'],['ARS','ARS'],['USD','USD']] },
+      { name:'branch_id',label:'Sucursal',options:[['','Sin asignar'],...branches.map((branch: Row) => [branch.id,branch.name])] },
+      {name:'publication',label:'Publicación',options:options('draft','published','archived'),help:creating ? 'Guardá primero un borrador para cargar fotografías.' : undefined},
       {...numberField('previous_price','Precio anterior'),step:'0.01'}, {name:'offer',label:'En oferta',type:'checkbox'},
       {name:'financing',label:'Financiación disponible',type:'boolean',options:nullableBoolean},
       {name:'immediate',label:'Entrega inmediata',type:'boolean',options:nullableBoolean},
       {name:'warranty',label:'Garantía',type:'textarea'}, {name:'description',label:'Descripción pública',type:'textarea'},
-    ] },
-    { title:'Publicación y disponibilidad',fields:[
-      {name:'availability',label:'Disponibilidad',options:options('available','out_of_stock')},
-      {name:'publication',label:'Publicación',options:options('draft','published','archived'),help:creating ? 'Guardá primero un borrador para cargar fotografías.' : 'El stock se administra de forma independiente.'},
       {name:'featured',label:'Destacar vehículo',type:'checkbox'},
     ] },
-    { title:'Estado e historial de la unidad usada',fields:[
-      numberField('mileage','Kilometraje'), {name:'unit_state',label:'Estado general',type:'textarea'},
+    { title:'Historial y notas de la unidad',fields:[
+      {name:'unit_state',label:'Estado general',type:'textarea'},
       {name:'maintenance',label:'Historial de mantenimiento',type:'textarea'}, {name:'service_records',label:'Services registrados',type:'textarea'},
       {name:'single_owner',label:'Único dueño verificado',type:'boolean',options:nullableBoolean},
       {name:'observations',label:'Observaciones internas',type:'textarea',help:'Accesibles al personal autorizado.'},
     ] },
   ];
-  const specFields: Field[] = [
-    {name:'engine',label:'Motorización'},numberField('power','Potencia (CV)'),{name:'torque',label:'Torque (con unidad)'},
-    {name:'fuel',label:'Combustible'},{name:'transmission',label:'Transmisión'},{name:'drive',label:'Tracción'},
-    numberField('doors','Puertas','10'),numberField('seats','Plazas','100'),{name:'consumption',label:'Consumo (con unidad)'},
+  const basicSpecs: Field[] = [
+    {name:'engine',label:'Motor'},
+    {name:'fuel',label:'Combustible',suggestions:['Nafta','Diésel','GNC','Híbrido','Eléctrico']},
+    {name:'transmission',label:'Transmisión',suggestions:['Manual','Automática','CVT']},
+    {name:'drive',label:'Tracción',suggestions:['Delantera','Trasera','Integral','4x4']},
+    {...numberField('doors','Puertas','10'),min:'1'},
+    {...numberField('seats','Capacidad (plazas)','100'),min:'1'},
+  ];
+  const advancedSpecs: Field[] = [
+    numberField('power','Potencia (CV)','5000'),{name:'torque',label:'Torque (con unidad)'},{name:'consumption',label:'Consumo (con unidad)'},
     {name:'steering',label:'Dirección'},{name:'tractionControl',label:'Control de tracción',type:'boolean',options:nullableBoolean},
   ];
-  const groups: [string,string][] = [['performance','Rendimiento'],['exterior','Equipamiento exterior'],['interior','Equipamiento interior'],['safety','Seguridad'],['technology','Tecnología'],['dimensions','Dimensiones']];
-  main.innerHTML = `<header class="page-head"><div><a href="#vehicles" class="back">Volver al inventario</a><h1>${creating ? 'Agregar vehículo' : escape(row.brand_name + ' ' + row.name)}</h1><p>${creating ? 'Completá la información confirmada de la unidad.' : escape(row.internal_code) + ' · ' + escape(row.id)}</p></div>${!creating && writable ? '<button id="duplicate">Duplicar como borrador</button>' : ''}</header><form id="vehicle-form"><fieldset ${writable ? '' : 'disabled'}>${sections.map(section => `<section class="panel"><h2>${section.title}</h2><div class="form-grid">${section.fields.map(spec => field(spec,row[spec.name])).join('')}</div></section>`).join('')}<section class="panel"><h2>Especificaciones técnicas</h2><div class="form-grid">${specFields.map(spec => field({...spec,name:'spec_' + spec.name},row.specifications[spec.name])).join('')}</div><div class="form-grid">${groups.map(([key,label]) => field({name:'group_' + key,label,type:'textarea',help:'Una característica por línea, con el formato Nombre = Valor.'},(row.specifications[key] || []).map((fact: Row) => fact.label + ' = ' + fact.value).join('\n'))).join('')}</div></section>${writable ? formFooter(creating ? 'Guardar borrador' : 'Guardar cambios') : ''}</fieldset></form><section class="panel" id="photos"></section>`;
+  const unitFields = [...identity, ...details, ...sections.flatMap(section => section.fields)];
+  const specInput = (spec: Field) => ({ ...spec, name:'spec_' + spec.name });
+  const unitGrid = (fields: Field[]) => fields.map(spec => field(spec,row[spec.name])).join('');
+  const specGrid = (fields: Field[]) => fields.map(spec => field(specInput(spec),row.specifications[spec.name])).join('');
+  main.innerHTML = `<div class="vehicle-editor">
+    <header class="page-head">
+      <div><a href="#vehicles" class="back">Volver al inventario</a>
+        <h1>${creating ? 'Agregar vehículo' : escape(row.brand_name + ' ' + row.name)}</h1>
+        ${creating ? '' : `<p>${escape(row.internal_code)} <span class="status ${escape(row.publication)}">${escape(labels[row.publication])}</span></p>`}
+      </div>
+      ${!creating && writable ? '<button id="duplicate">Duplicar como borrador</button>' : ''}
+    </header>
+    <form id="vehicle-form"><fieldset ${writable ? '' : 'disabled'}>
+      <section class="panel editor-section"><h2>Identificación</h2><div class="form-grid">${unitGrid(identity)}</div></section>
+      <section class="panel editor-section"><h2>Detalles del auto</h2><div class="form-grid editor-details">${unitGrid(details)}${specGrid(basicSpecs)}</div></section>
+      ${renderFeatures(row.specifications,writable)}
+      ${sections.map(section => `<section class="panel editor-section"><h2>${section.title}</h2><div class="form-grid">${unitGrid(section.fields)}</div></section>`).join('')}
+      <section class="panel editor-section"><h2>Datos técnicos adicionales</h2><div class="form-grid">${specGrid(advancedSpecs)}</div></section>
+      ${writable ? `<div class="editor-save">${formFooter(creating ? 'Guardar borrador' : 'Guardar cambios')}</div>` : ''}
+    </fieldset></form>
+    <section class="panel editor-section" id="photos"></section>
+  </div>`;
   const form = main.querySelector<HTMLFormElement>('#vehicle-form')!;
   let dirty = false;
-  form.addEventListener('input', () => { dirty = true; });
+  function markDirty() { dirty = true; }
+  form.addEventListener('input', markDirty);
+  bindFeatures(form, markDirty);
   const modelInput = form.querySelector<HTMLSelectElement>('[name=model_id]')!;
   modelInput.onchange = () => {
     const versionInput = form.querySelector<HTMLSelectElement>('[name=version_id]')!;
@@ -99,18 +129,11 @@ export async function renderEditor(main: HTMLElement, id: string | null, writabl
   };
   if (creating) form.querySelector<HTMLSelectElement>('[name=publication]')!.disabled = true;
   bindForm(form, async () => {
-    const values = readFields(form,sections.flatMap(section => section.fields));
-    values.specifications = readFields(form,specFields.map(spec => ({...spec,name:'spec_' + spec.name})));
-    values.specifications = Object.fromEntries(Object.entries(values.specifications).map(([key,value]) => [key.slice(5),value]));
-    const data = new FormData(form);
-    for (const [key] of groups) {
-      const lines = String(data.get('group_' + key) || '').split('\n').map(line => line.trim()).filter(Boolean);
-      values.specifications[key] = lines.map(line => {
-        const at = line.indexOf('=');
-        if (at < 1 || !line.slice(at+1).trim()) throw new Error('Usá Nombre = Valor en las características adicionales.');
-        return {label:line.slice(0,at).trim(),value:line.slice(at+1).trim()};
-      });
-    }
+    const features = readFeatures(form);
+    if (!features) return;
+    const values = readFields(form,unitFields);
+    const specs = readFields(form,[...basicSpecs,...advancedSpecs].map(specInput));
+    values.specifications = { ...Object.fromEntries(Object.entries(specs).map(([key,value]) => [key.slice(5),value])), ...features };
     if (creating) values.publication = 'draft';
     else values.revision = row.revision;
     if (!creating && values.publication !== row.publication && !confirm('¿Confirmás cambiar la publicación a ' + labels[values.publication] + '?')) return;
