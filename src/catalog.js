@@ -1,7 +1,8 @@
 import { prepareButtonMotion } from './button-motion.js'
 import { fields, ranges, conditionNames, known, validPrice, matchesFilters, labelFor, normalize, collator } from './catalog-filters.js'
 import { Flip } from 'gsap/Flip'
-import { brands, imageUrl, vehicles } from './catalog-data.js'
+import { brands, vehicles } from './catalog-data.js'
+import { initCatalogShowcase } from './catalog-showcase.js'
 import { catalogIcon as icon } from './catalog-icons.js'
 import './catalog.css'
 
@@ -34,7 +35,7 @@ function buildCard(vehicle) {
   frame.append(img)
   const info = el('div', 'cm-card-info')
   info.append(el('p', 'cm-maker', brandName.get(vehicle.brand)), el('h3','cm-model',vehicle.name))
-  info.append(el('p', 'cm-version', vehicle.condition ? vehicle.version : 'Versión sugerida · ' + vehicle.version))
+  info.append(el('p', 'cm-version', vehicle.version || 'Versión a confirmar'))
   const gearbox = vehicle.transmission || 'Transmisión a confirmar'
   info.append(el('p', 'cm-category', [gearbox, vehicle.doors && vehicle.doors + ' puertas'].filter(Boolean).join(' · ')))
   link.append(frame, info)
@@ -48,12 +49,7 @@ export function initCatalog(container, { navigateBrand }) {
   let animation
   const smallViewport = matchMedia('(max-width: 900px)')
   container.innerHTML = `
-    <header class="cm-hero">
-      <picture><source media="(max-width:600px)" srcset="${imageUrl('porsche-sunset-800.webp')}"><img alt="" src="${imageUrl('porsche-sunset-1600.webp')}"></picture>
-      <div class="cm-hero-content">
-        <div><h1 class="cm-title" tabindex="-1">Catálogo de autos</h1></div>
-      </div>
-    </header>
+    <header class="cm-hero"></header>
     <div class="cm-content"><div class="cm-layout">
       <section class="cm-results" aria-labelledby="cm-models">
         <header class="cm-result-head"><div><h2 id="cm-models">Modelos</h2><span class="cm-count" role="status"></span></div>
@@ -82,6 +78,7 @@ export function initCatalog(container, { navigateBrand }) {
     prepareButtonMotion(card)
     return [vehicle.id, card]
   }))
+  const showcase = initCatalogShowcase(container, cards)
   const grid = find('.cm-grid')
   const search = find('input[type=search]')
   const order = find('#catalog-order')
@@ -308,8 +305,11 @@ export function initCatalog(container, { navigateBrand }) {
       if (fresh) clearAll()
       setBrand(brandName.has(brand) ? brand : '')
       render()
+      showcase.show(fresh)
     },
+    hide() { showcase.hide() },
     destroy() {
+      showcase.destroy()
       smallViewport.removeEventListener('change', mountPanel)
       if (dialog.open) dialog.close()
       animation?.kill()

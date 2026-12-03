@@ -31,6 +31,7 @@ export function mountAutoRoutes({ signal, closeOverlays, contact, reduced, refre
     const view = model ? detail : isCatalog ? listing : home
     if (initial && view === home) return
     closeOverlays()
+    if (current === listing && view !== listing) catalog?.hide()
     if (current === detail && view !== detail) fiche?.hide?.()
     transition?.revert()
     for (const element of views) {
