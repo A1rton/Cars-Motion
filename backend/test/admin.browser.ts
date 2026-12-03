@@ -72,6 +72,7 @@ try {
   await page.getByLabel('Identificador público',{exact:true}).fill('qa-unidad');
   await page.getByLabel('Código interno',{exact:true}).fill('QA-001');
   await page.getByLabel('Marca y modelo',{exact:true}).selectOption('qa-modelo');
+  assert.equal(await page.getByRole('heading',{name:'Historial y notas de la unidad',exact:true}).count(),0);
   await page.getByLabel('Condición',{exact:true}).selectOption('used');
   await page.getByLabel('Año',{exact:true}).fill('2022');
   await page.getByLabel('Kilometraje (km)',{exact:true}).fill('12000');
@@ -102,12 +103,15 @@ try {
   await page.getByLabel('Nombre comercial',{exact:true}).fill('Concesionaria de prueba QA');
   await page.getByLabel('WhatsApp principal',{exact:true}).fill('+5491100000000');
   await saveForm('/api/admin/contact');
+  await context.db.query("UPDATE vehicles SET maintenance=$1, observations=$2 WHERE id=$3",['Mantenimiento registrado','Nota anterior','qa-unidad']);
   await page.getByRole('link',{name:'Vehículos',exact:true}).click();
   await page.getByRole('link',{name:'Editar',exact:true}).click();
   await vehicleForm.getByLabel('Precio',{exact:true}).fill('22500');
   await vehicleForm.getByLabel('Disponibilidad',{exact:true}).selectOption('out_of_stock');
   await page.getByLabel('Frenos ABS',{exact:true}).uncheck();
   await saveForm('/api/admin/vehicles/qa-unidad','published');
+  const { rows: [previousNotes] } = await context.db.query('SELECT maintenance, observations FROM vehicles WHERE id=$1',['qa-unidad']);
+  assert.deepEqual(previousNotes,{maintenance:'Mantenimiento registrado',observations:'Nota anterior'});
   await page.getByRole('link',{name:'Volver al inventario',exact:true}).click();
   await page.getByText('Fuera de stock',{exact:true}).last().waitFor();
   await page.screenshot({path:resolve(screenshots,'inventory-desktop.png'),fullPage:true});

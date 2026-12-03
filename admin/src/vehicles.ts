@@ -65,8 +65,7 @@ export async function renderEditor(main: HTMLElement, id: string | null, writabl
       { name:'category_id',label:'Carrocería',options:[['','Sin especificar'],...categories.map((category: Row) => [category.id,category.name])] },
       { name:'color',label:'Color' },
   ];
-  const sections: { title: string; fields: Field[] }[] = [
-    { title:'Información comercial',fields:[
+  const commercial: Field[] = [
       {...numberField('price','Precio'),step:'0.01'}, { name:'currency',label:'Moneda',options:[['','Sin precio publicado'],['ARS','ARS'],['USD','USD']] },
       { name:'branch_id',label:'Sucursal',options:[['','Sin asignar'],...branches.map((branch: Row) => [branch.id,branch.name])] },
       {name:'publication',label:'Publicación',options:options('draft','published','archived'),help:creating ? 'Guardá primero un borrador para cargar fotografías.' : undefined},
@@ -75,13 +74,6 @@ export async function renderEditor(main: HTMLElement, id: string | null, writabl
       {name:'immediate',label:'Entrega inmediata',type:'boolean',options:nullableBoolean},
       {name:'warranty',label:'Garantía',type:'textarea'}, {name:'description',label:'Descripción pública',type:'textarea'},
       {name:'featured',label:'Destacar vehículo',type:'checkbox'},
-    ] },
-    { title:'Historial y notas de la unidad',fields:[
-      {name:'unit_state',label:'Estado general',type:'textarea'},
-      {name:'maintenance',label:'Historial de mantenimiento',type:'textarea'}, {name:'service_records',label:'Services registrados',type:'textarea'},
-      {name:'single_owner',label:'Único dueño verificado',type:'boolean',options:nullableBoolean},
-      {name:'observations',label:'Observaciones internas',type:'textarea',help:'Accesibles al personal autorizado.'},
-    ] },
   ];
   const basicSpecs: Field[] = [
     {name:'engine',label:'Motor'},
@@ -95,7 +87,7 @@ export async function renderEditor(main: HTMLElement, id: string | null, writabl
     numberField('power','Potencia (CV)','5000'),{name:'torque',label:'Torque (con unidad)'},{name:'consumption',label:'Consumo (con unidad)'},
     {name:'steering',label:'Dirección'},{name:'tractionControl',label:'Control de tracción',type:'boolean',options:nullableBoolean},
   ];
-  const unitFields = [...identity, ...details, ...sections.flatMap(section => section.fields)];
+  const unitFields = [...identity, ...details, ...commercial];
   const specInput = (spec: Field) => ({ ...spec, name:'spec_' + spec.name });
   const unitGrid = (fields: Field[]) => fields.map(spec => field(spec,row[spec.name])).join('');
   const specGrid = (fields: Field[]) => fields.map(spec => field(specInput(spec),row.specifications[spec.name])).join('');
@@ -111,7 +103,7 @@ export async function renderEditor(main: HTMLElement, id: string | null, writabl
       <section class="panel editor-section"><h2>Identificación</h2><div class="form-grid">${unitGrid(identity)}</div></section>
       <section class="panel editor-section"><h2>Detalles del auto</h2><div class="form-grid editor-details">${unitGrid(details)}${specGrid(basicSpecs)}</div></section>
       ${renderFeatures(row.specifications,writable)}
-      ${sections.map(section => `<section class="panel editor-section"><h2>${section.title}</h2><div class="form-grid">${unitGrid(section.fields)}</div></section>`).join('')}
+      <section class="panel editor-section"><h2>Información comercial</h2><div class="form-grid">${unitGrid(commercial)}</div></section>
       <section class="panel editor-section"><h2>Datos técnicos adicionales</h2><div class="form-grid">${specGrid(advancedSpecs)}</div></section>
       ${writable ? `<div class="editor-save">${formFooter(creating ? 'Guardar borrador' : 'Guardar cambios')}</div>` : ''}
     </fieldset></form>
@@ -135,7 +127,14 @@ export async function renderEditor(main: HTMLElement, id: string | null, writabl
     const specs = readFields(form,[...basicSpecs,...advancedSpecs].map(specInput));
     values.specifications = { ...Object.fromEntries(Object.entries(specs).map(([key,value]) => [key.slice(5),value])), ...features };
     if (creating) values.publication = 'draft';
-    else values.revision = row.revision;
+    else Object.assign(values, {
+      revision: row.revision,
+      unit_state: row.unit_state,
+      maintenance: row.maintenance,
+      service_records: row.service_records,
+      single_owner: row.single_owner,
+      observations: row.observations,
+    });
     if (!creating && values.publication !== row.publication && !confirm('¿Confirmás cambiar la publicación a ' + labels[values.publication] + '?')) return;
     const result = await api('admin/vehicles' + (creating ? '' : '/' + id),creating ? 'POST' : 'PUT',values);
     dirty = false;
