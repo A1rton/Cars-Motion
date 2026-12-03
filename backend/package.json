@@ -1,0 +1,36 @@
+{
+  "name": "cars-motion-backend",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "tsx watch --env-file-if-exists=.env src/server.ts",
+    "build": "tsc",
+    "start": "node --env-file-if-exists=.env dist/server.js",
+    "db:migrate": "tsx --env-file-if-exists=.env src/cli.ts migrate",
+    "admin:create": "tsx --env-file-if-exists=.env src/cli.ts bootstrap",
+    "admin:reset-password": "tsx --env-file-if-exists=.env src/cli.ts reset-password",
+    "storage:clean": "tsx --env-file-if-exists=.env src/cli.ts clean",
+    "test": "tsx --test test/*.test.ts",
+    "test:browser": "tsx test/admin.browser.ts"
+  },
+  "dependencies": {
+    "@fastify/cookie": "11.1.5",
+    "@fastify/multipart": "9.4.0",
+    "argon2": "0.44.0",
+    "fastify": "5.12.8",
+    "pg": "8.23.1",
+    "sharp": "0.35.6",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.7",
+    "@types/pg": "8.23.1",
+    "playwright": "1.58.0",
+    "tsx": "4.23.15",
+    "typescript": "5.9.3"
+  }
+}
