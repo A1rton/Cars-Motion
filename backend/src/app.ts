@@ -24,8 +24,8 @@ export async function buildApp(db: Database, config: Config) {
   });
   app.setErrorHandler((error: Error & { statusCode?: number; code?: string }, _request, reply) => {
     if (error instanceof ZodError) return reply.code(400).send({ error: 'Revisá los campos indicados.', details: error.issues.map(issue => ({ field: issue.path.join('.'), message: issue.message })) });
-    if (error.code === '23505') return reply.code(409).send({ error: 'El identificador, código o nombre ya está en uso.' });
-    if (['23503','23514','22P02'].includes(error.code || '')) return reply.code(400).send({ error: 'Los datos o sus relaciones son inválidos.' });
+    if (error.code === 'ER_DUP_ENTRY') return reply.code(409).send({ error: 'El identificador, código o nombre ya está en uso.' });
+    if (['ER_NO_REFERENCED_ROW_2','ER_ROW_IS_REFERENCED_2','ER_CHECK_CONSTRAINT_VIOLATED','ER_CONSTRAINT_FAILED','ER_DATA_TOO_LONG','ER_TRUNCATED_WRONG_VALUE_FOR_FIELD'].includes(error.code || '')) return reply.code(400).send({ error: 'Los datos o sus relaciones son inválidos.' });
     const status = error.statusCode && error.statusCode >= 400 && error.statusCode < 500 ? error.statusCode : 500;
     if (status === 500) console.error('Error interno', error.code || error.name);
     return reply.code(status).send({ error: status === 500 ? 'No se pudo completar la operación.' : error.message });

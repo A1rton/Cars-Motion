@@ -4,7 +4,7 @@
 
 Base de integración: main en 3e63ab5. Las ramas feature/admin-foundation, feature/admin-auth y feature/admin-inventory ya son ancestros de esa base. Los cambios de Autos de frontend/mas-vendidos están incorporados mediante PR. La propuesta de colaboración de equipo/flujo-pr se revisó por separado. El trabajo se realiza en otro worktree y conserva la copia local, su README adicional y su stash.
 
-El sitio público usa Vite, JavaScript, GSAP, Flip y Swiper. Antes de esta integración sus tarjetas, carrusel y fichas provenían del módulo de ejemplos. Los filtros operaban correctamente sobre esa colección pero nunca consultaban PostgreSQL. El Inicio presenta fotografías editoriales propias. El panel Vite/TypeScript edita inventario mediante Fastify. PostgreSQL conserva las unidades, taxonomías, contacto, sesiones, bitácora y metadatos de fotos. El almacenamiento conserva los archivos y miniaturas. Las migraciones y el editor ya distinguen publicación y disponibilidad. El servidor aplica autenticación por sesión, permisos por rol, origen, CSRF, validación de datos y control de revisión en escrituras.
+El sitio público usa Vite, JavaScript, GSAP, Flip y Swiper. Antes de esta integración sus tarjetas, carrusel y fichas provenían del módulo de ejemplos. Los filtros operaban correctamente sobre esa colección pero nunca consultaban la base de datos. El Inicio presenta fotografías editoriales propias. El panel Vite/TypeScript edita inventario mediante Fastify. MariaDB conserva las unidades, taxonomías, contacto, sesiones, bitácora y metadatos de fotos. El almacenamiento conserva los archivos y miniaturas. Las migraciones y el editor ya distinguen publicación y disponibilidad. El servidor aplica autenticación por sesión, permisos por rol, origen, CSRF, validación de datos y control de revisión en escrituras.
 
 La API ya separaba los datos públicos de las filas administrativas. El panel solo conservaba el historial anterior al editar, sin ofrecer controles de carga. Las opciones compatibles de un vehículo nuevo carecían de representación. En la ficha faltaban las ofertas, la disponibilidad traducida y algunos datos técnicos. Los botones de consulta generales eran marcadores para una sección futura.
 
@@ -45,7 +45,7 @@ En la distribución estática local y el lanzador de Windows se usan los ejemplo
 
 ## Pruebas realizadas
 
-Se usó PostgreSQL 17 temporal con un esquema aislado, dos sesiones independientes de navegador (administrador y visitante), el compilado público y el panel compilado. Las capturas del recorrido se generan en `.work/admin-captures/`. El workflow de administración conserva las capturas como artefacto. Los importes, números de contacto, imágenes y registros utilizados en las pruebas pertenecen a la prueba.
+Se repitieron las pruebas con MariaDB 10.4.32 de XAMPP en bases temporales. El recorrido usó dos sesiones independientes de navegador (administrador y visitante), el sitio y el panel compilados. Las capturas del recorrido se generan en `.work/admin-captures/`. El workflow de administración conserva las capturas como artefacto. Los importes, números de contacto, imágenes y registros utilizados en las pruebas pertenecen a la prueba.
 
 | Comprobación | Evidencia |
 |---|---|
@@ -61,4 +61,4 @@ Se usó PostgreSQL 17 temporal con un esquema aislado, dos sesiones independient
 | 13–14. Identidad y adaptación | Se revisaron capturas reales de Inicio, catálogo, ficha y filtros móviles. El formulario administrativo se verificó a 1440, 1024, 768 y 390 px. En el catálogo conectado la foto destacada se encuadra completa. |
 | 15. Persistencia | La prueba cerró la aplicación y volvió a abrirla con otra conexión a la misma base y almacenamiento. Releyó precio y foto, y verificó la sesión persistente. |
 
-La compilación del sitio se reprodujo dos veces, se verificaron los 97 archivos del manifiesto y se probó el CMD desde un ZIP de Git con Node y npm fuera del PATH. La demo recorrió Inicio, filtros, fichas y animación del Porsche. La puesta en producción requiere el servidor, su base real, almacenamiento persistente de fotos y la configuración de contacto de la concesionaria.
+La compilación del sitio se reprodujo dos veces, se verificaron los 97 archivos del manifiesto y se probó el CMD desde un ZIP de Git con Node y npm fuera del PATH. La demo recorrió Inicio, filtros, fichas y animación del Porsche. La puesta en producción requiere el servidor, su base MariaDB, almacenamiento persistente de fotos y la configuración de contacto de la concesionaria.

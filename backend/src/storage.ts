@@ -88,7 +88,7 @@ export async function registerStorage(app: FastifyInstance, db: Database, config
           if (target === 'vehicles' && existing.length >= 30) throw new HttpError(400, 'El máximo es de 30 fotografías por vehículo.');
           if (row.condition === 'used' && row.publication === 'published' && data.real_unit !== 'true') throw new HttpError(400, 'Confirmá que la foto corresponde a la unidad publicada.');
           if (target === 'brands') {
-            for (const old of existing) await client.query('INSERT INTO storage_garbage VALUES ($1,now()) ON CONFLICT DO NOTHING', [old.storage_key]);
+            for (const old of existing) await client.query('INSERT INTO storage_garbage VALUES ($1,now()) ON DUPLICATE KEY UPDATE storage_key=storage_key', [old.storage_key]);
             await client.query('DELETE FROM photos WHERE brand_id=$1', [id]);
           }
           const photoId = randomUUID();
@@ -99,7 +99,7 @@ export async function registerStorage(app: FastifyInstance, db: Database, config
           return { id: photoId };
         });
       } catch (error) {
-        await db.query('INSERT INTO storage_garbage VALUES ($1,now()) ON CONFLICT DO NOTHING', [photo.key]);
+        await db.query('INSERT INTO storage_garbage VALUES ($1,now()) ON DUPLICATE KEY UPDATE storage_key=storage_key', [photo.key]);
         await cleanStorage(db, config.STORAGE_DIR);
         throw error;
       } finally { await cleanStorage(db, config.STORAGE_DIR); }
@@ -134,11 +134,14 @@ export async function registerStorage(app: FastifyInstance, db: Database, config
       const parent = photo.vehicle_id || photo.brand_id;
       const row = (await client.query(`SELECT * FROM ${table} WHERE id=$1 FOR UPDATE`, [parent])).rows[0];
       requireRevision(row.revision, revision);
-      if (photo.vehicle_id && row.publication === 'published' && (await client.query('SELECT count(*) FROM photos WHERE vehicle_id=$1', [parent])).rows[0].count === '1') throw new HttpError(400, 'Despublicá el vehículo antes de quitar su última foto.');
+      if (photo.vehicle_id && row.publication === 'published' && (await client.query('SELECT count(*) AS count FROM photos WHERE vehicle_id=$1', [parent])).rows[0].count === 1) throw new HttpError(400, 'Despublicá el vehículo antes de quitar su última foto.');
       await client.query('DELETE FROM photos WHERE id=$1', [id]);
-      if (photo.cover) await client.query('UPDATE photos SET cover=true WHERE id=(SELECT id FROM photos WHERE vehicle_id=$1 ORDER BY position,id LIMIT 1)', [parent]);
+      if (photo.cover) {
+        const { rows: [next] } = await client.query('SELECT id FROM photos WHERE vehicle_id=$1 ORDER BY position,id LIMIT 1', [parent]);
+        if (next) await client.query('UPDATE photos SET cover=true WHERE id=$1', [next.id]);
+      }
       await client.query(`UPDATE ${table} SET revision=revision+1 WHERE id=$1`, [parent]);
-      await client.query('INSERT INTO storage_garbage VALUES ($1,now()) ON CONFLICT DO NOTHING', [photo.storage_key]);
+      await client.query('INSERT INTO storage_garbage VALUES ($1,now()) ON DUPLICATE KEY UPDATE storage_key=storage_key', [photo.storage_key]);
       await audit(client, request.user!.id, 'photo.delete', parent, { photo_id: id });
       return { ok: true };
     });

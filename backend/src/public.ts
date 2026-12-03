@@ -4,7 +4,7 @@ import type { Config } from './config.js';
 import { authorized, permit } from './auth.js';
 import { audit, type Database } from './db.js';
 import { HttpError, requireRevision } from './errors.js';
-import { listVehicles, publicCondition, vehicleSelect } from './inventory.js';
+import { listVehicles, findVehicle, publicCondition } from './inventory.js';
 import { contact, slug } from './validation.js';
 
 export function whatsappLink(row: Record<string, any>, settings: Record<string, any>, site: string) {
@@ -61,7 +61,7 @@ export async function registerPublic(app: FastifyInstance, db: Database, config:
     return { ...data, branches };
   });
   app.get('/api/public/brands', async () => (await db.query(`SELECT b.id,b.name,b.sort_order,
-    CASE WHEN p.id IS NOT NULL THEN '/media/'||p.id||'/thumb' END AS logo
+    CASE WHEN p.id IS NOT NULL THEN CONCAT('/media/',p.id,'/thumb') END AS logo
     FROM brands b LEFT JOIN photos p ON p.brand_id=b.id WHERE b.active ORDER BY b.sort_order,b.name`)).rows);
   app.get('/api/public/vehicles', async request => {
     const result = await listVehicles(db, request.query, true);
@@ -70,7 +70,7 @@ export async function registerPublic(app: FastifyInstance, db: Database, config:
   });
   app.get('/api/public/vehicles/:id', async request => {
     const { id } = z.object({ id: slug }).parse(request.params);
-    const row = (await db.query(vehicleSelect + ' WHERE v.id=$1 AND ' + publicCondition, [id])).rows[0];
+    const row = await findVehicle(db, 'v.id=$1 AND ' + publicCondition, id);
     if (!row) throw new HttpError(404, 'Publicación inexistente.');
     const settings = (await db.query('SELECT * FROM contact_settings')).rows[0];
     return publicVehicle(row, settings, config.PUBLIC_SITE_URL);

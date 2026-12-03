@@ -25,7 +25,7 @@ export async function authenticate(request: FastifyRequest, db: Database) {
   if (!token || !/^[a-f0-9]{64}$/.test(token)) throw new HttpError(401, 'Iniciá sesión para continuar.');
   const result = await db.query(`SELECT a.*, s.csrf_hash FROM sessions s
     JOIN administrators a ON a.id=s.administrator_id
-    WHERE s.token_hash=$1 AND s.expires_at>now() AND s.last_seen_at>now()-interval '30 minutes' AND a.active`, [digest(token)]);
+    WHERE s.token_hash=$1 AND s.expires_at>now() AND s.last_seen_at>now()-INTERVAL 30 MINUTE AND a.active`, [digest(token)]);
   if (!result.rowCount) throw new HttpError(401, 'La sesión venció. Volvé a ingresar.');
   const row = result.rows[0];
   const grants = await db.query('SELECT permission_id FROM role_permissions WHERE role_id=$1', [row.role_id]);
@@ -47,7 +47,7 @@ export async function authorized<T>(db: Database, request: FastifyRequest, permi
       JOIN sessions s ON s.administrator_id=a.id
       JOIN role_permissions p ON p.role_id=a.role_id AND p.permission_id=$2
       WHERE s.token_hash=$1 AND a.active AND NOT a.must_change_password AND s.expires_at>now()
-      AND s.last_seen_at>now()-interval '30 minutes' FOR SHARE OF a,s`, [request.user!.tokenHash, permission]);
+      AND s.last_seen_at>now()-INTERVAL 30 MINUTE LOCK IN SHARE MODE`, [request.user!.tokenHash, permission]);
     if (!check.rowCount) throw new HttpError(403, 'La sesión o los permisos cambiaron. Volvé a ingresar.');
     return work(client);
   });
@@ -57,7 +57,7 @@ export async function bootstrap(db: Database, input: { name: string; email: stri
   const data = z.object({ name: z.string().trim().min(1).max(120), email, password }).parse(input);
   const hash = await hashPassword(data.password);
   return transaction(db, async client => {
-    await client.query('SELECT pg_advisory_xact_lock(102432)');
+    await client.query("SELECT id FROM roles WHERE id='superadmin' FOR UPDATE");
     if ((await client.query('SELECT 1 FROM administrators LIMIT 1')).rowCount) throw new HttpError(409, 'La primera cuenta ya existe.');
     const id = randomUUID();
     await client.query('INSERT INTO administrators (id,name,email,password_hash,role_id) VALUES ($1,$2,$3,$4,$5)', [id, data.name, data.email, hash, 'superadmin']);
@@ -69,9 +69,10 @@ export async function bootstrap(db: Database, input: { name: string; email: stri
 export async function resetPassword(db: Database, address: string, value: string) {
   const hash = await hashPassword(value);
   await transaction(db, async client => {
-    const result = await client.query('UPDATE administrators SET password_hash=$1,must_change_password=true,revision=revision+1 WHERE email=$2 RETURNING id', [hash, email.parse(address)]);
-    if (!result.rowCount) throw new HttpError(404, 'Cuenta inexistente.');
-    const id = result.rows[0].id;
+    const { rows: [account] } = await client.query('SELECT id FROM administrators WHERE email=$1 FOR UPDATE', [email.parse(address)]);
+    if (!account) throw new HttpError(404, 'Cuenta inexistente.');
+    const id = account.id;
+    await client.query('UPDATE administrators SET password_hash=$1,must_change_password=true,revision=revision+1 WHERE id=$2', [hash, id]);
     await client.query('DELETE FROM sessions WHERE administrator_id=$1', [id]);
     await audit(client, null, 'account.recovery.cli', id);
   });
@@ -107,8 +108,9 @@ export async function registerAuth(app: FastifyInstance, db: Database, settings:
       let limited = false;
       await client.query('DELETE FROM login_limits WHERE reset_at < now()');
       for (const [key, limit] of buckets) {
-        const row = await client.query(`INSERT INTO login_limits VALUES ($1,1,now()+interval '15 minutes')
-          ON CONFLICT (key) DO UPDATE SET attempts=login_limits.attempts+1 RETURNING attempts`, [key]);
+        await client.query(`INSERT INTO login_limits VALUES ($1,1,now()+INTERVAL 15 MINUTE)
+          ON DUPLICATE KEY UPDATE attempts=attempts+1`, [key]);
+        const row = await client.query('SELECT attempts FROM login_limits WHERE bucket=$1', [key]);
         limited ||= row.rows[0].attempts > limit;
       }
       return limited;
@@ -123,11 +125,11 @@ export async function registerAuth(app: FastifyInstance, db: Database, settings:
     const token = randomBytes(32).toString('hex');
     const csrf = randomBytes(32).toString('hex');
     await transaction(db, async client => {
-      const current = (await client.query('SELECT * FROM administrators WHERE id=$1 FOR SHARE', [row.id])).rows[0];
+      const current = (await client.query('SELECT * FROM administrators WHERE id=$1 LOCK IN SHARE MODE', [row.id])).rows[0];
       if (!current.active || current.password_hash !== row.password_hash) throw new HttpError(401, 'Volvé a iniciar sesión.');
-      await client.query('DELETE FROM sessions WHERE expires_at<now() OR last_seen_at<now()-interval \'30 minutes\' OR token_hash=$1', [digest(request.cookies.cm_session || '')]);
-      await client.query('INSERT INTO sessions (token_hash,administrator_id,csrf_hash,expires_at) VALUES ($1,$2,$3,now()+interval \'8 hours\')', [digest(token), row.id, digest(csrf)]);
-      await client.query('DELETE FROM login_limits WHERE key=$1', [buckets[0][0]]);
+      await client.query('DELETE FROM sessions WHERE expires_at<now() OR last_seen_at<now()-INTERVAL 30 MINUTE OR token_hash=$1', [digest(request.cookies.cm_session || '')]);
+      await client.query('INSERT INTO sessions (token_hash,administrator_id,csrf_hash,expires_at) VALUES ($1,$2,$3,now()+INTERVAL 8 HOUR)', [digest(token), row.id, digest(csrf)]);
+      await client.query('DELETE FROM login_limits WHERE bucket=$1', [buckets[0][0]]);
       await audit(client, row.id, 'session.login', row.id);
     });
     reply.setCookie('cm_session', token, { ...cookieOptions, httpOnly: true });
@@ -180,10 +182,10 @@ export async function registerAuth(app: FastifyInstance, db: Database, settings:
     if (id === request.user!.id) throw new HttpError(400, 'Pedile a otro superadministrador que cambie tu cuenta.');
     // Serialize employee changes before acquiring account locks.
     return transaction(db, async client => {
-      await client.query('SELECT pg_advisory_xact_lock(102432)');
+      await client.query("SELECT id FROM roles WHERE id='superadmin' FOR UPDATE");
       const actor = (await client.query('SELECT * FROM administrators WHERE id=$1 FOR UPDATE', [request.user!.id])).rows[0];
       if (!actor.active || actor.role_id !== 'superadmin') throw new HttpError(403, 'Se requiere un superadministrador activo.');
-      const session = await client.query('SELECT 1 FROM sessions WHERE token_hash=$1 AND expires_at>now() AND last_seen_at>now()-interval \'30 minutes\'', [request.user!.tokenHash]);
+      const session = await client.query('SELECT 1 FROM sessions WHERE token_hash=$1 AND expires_at>now() AND last_seen_at>now()-INTERVAL 30 MINUTE', [request.user!.tokenHash]);
       if (!session.rowCount || actor.must_change_password) throw new HttpError(401, 'Volvé a iniciar sesión.');
       const row = (await client.query('SELECT * FROM administrators WHERE id=$1 FOR UPDATE', [id])).rows[0];
       if (!row) throw new HttpError(404, 'Cuenta inexistente.');
@@ -196,7 +198,13 @@ export async function registerAuth(app: FastifyInstance, db: Database, settings:
   });
   app.get('/api/admin/roles', async request => {
     permit(request, 'users:write');
-    return (await db.query('SELECT role_id,array_agg(permission_id ORDER BY permission_id) AS permissions FROM role_permissions GROUP BY role_id')).rows;
+    const { rows } = await db.query('SELECT role_id,permission_id FROM role_permissions ORDER BY role_id,permission_id');
+    const groups = new Map<string, string[]>();
+    for (const row of rows) {
+      if (!groups.has(row.role_id)) groups.set(row.role_id, []);
+      groups.get(row.role_id)!.push(row.permission_id);
+    }
+    return [...groups].map(([role_id, permissions]) => ({ role_id, permissions }));
   });
   app.put('/api/admin/roles/:id', async request => {
     permit(request, 'users:write');

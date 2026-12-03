@@ -22,13 +22,12 @@
     "@fastify/multipart": "9.4.0",
     "argon2": "0.44.0",
     "fastify": "5.12.8",
-    "pg": "8.23.1",
+    "mysql2": "3.26.1",
     "sharp": "0.35.6",
     "zod": "4.6.7"
   },
   "devDependencies": {
     "@types/node": "22.20.7",
-    "@types/pg": "8.23.1",
     "playwright": "1.58.0",
     "tsx": "4.23.15",
     "typescript": "5.9.3"

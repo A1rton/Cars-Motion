@@ -10,13 +10,13 @@ Un error devuelve `{"error":"Mensaje para la persona"}`. La validación agrega `
 
 Los `PUT` reemplazan los campos editables del recurso y exigen su `revision` actual. Campos opcionales omitidos vuelven a su valor por defecto. Ante un 409, recargá el registro y reconciliá los cambios antes de reenviar. La interfaz mantiene los datos del formulario al fallar el guardado. Las cargas, eliminaciones y cambios de fotos también incrementan la revisión del vehículo o marca.
 
-`null` representa un dato desconocido o sin publicar. Los precios administrativos se devuelven como cadenas decimales de PostgreSQL. La API pública los serializa como números. Las escrituras aceptan números con hasta dos decimales. Precio y moneda se completan juntos. Las comparaciones y el orden por precio requieren una moneda explícita.
+`null` representa un dato desconocido o sin publicar. Los precios administrativos se devuelven como cadenas decimales de MariaDB. La API pública los serializa como números. Las escrituras aceptan números con hasta dos decimales. Precio y moneda se completan juntos. Las comparaciones y el orden por precio requieren una moneda explícita.
 
 ## Acceso público
 
 | Método y ruta | Respuesta |
 | --- | --- |
-| `GET /api/health` | `{ok:true}` cuando PostgreSQL responde |
+| `GET /api/health` | `{ok:true}` cuando MariaDB responde |
 | `GET /api/public/brands` | Marcas activas con `id`, `name`, `sort_order`, `logo` opcional |
 | `GET /api/public/vehicles` | `{items,total,page,limit}` con publicaciones visibles |
 | `GET /api/public/vehicles/:id` | Una publicación visible o 404 |

@@ -6,7 +6,7 @@ export function config() {
     NODE_ENV: z.enum(['development','test','production']).default('development'),
     HOST: z.string().default('127.0.0.1'),
     PORT: z.coerce.number().int().min(1).max(65535).default(3001),
-    DATABASE_URL: z.string().url(),
+    DATABASE_URL: z.url({ protocol: /^mysql$/ }).refine(value => new URL(value).pathname.length > 1, 'Indicá la base de XAMPP en DATABASE_URL.'),
     APP_ORIGIN: z.string().url().default('http://localhost:3001'),
     PUBLIC_SITE_URL: z.string().url().optional(),
     STORAGE_DIR: z.string().default('./storage'),
