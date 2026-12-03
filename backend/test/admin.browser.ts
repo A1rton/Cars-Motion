@@ -17,18 +17,29 @@ const app = await buildApp(context.db,context.config);
 await app.listen({host:'127.0.0.1',port:3002});
 const browser = await chromium.launch({channel:process.env.BROWSER_CHANNEL || undefined,headless:true});
 const page = await browser.newPage({viewport:{width:1440,height:1000}});
+const visitor = await browser.newContext({baseURL:context.config.APP_ORIGIN});
+const vehicleForm = page.locator('#vehicle-form');
+const publicationField = vehicleForm.getByLabel('Publicación',{exact:true});
+const publicVehiclePath = '/api/public/vehicles/qa-unidad';
 const errors: string[] = [];
 page.on('pageerror',error => errors.push(error.message));
 page.on('dialog',dialog => dialog.accept());
 const screenshots = resolve(process.env.ARTIFACTS_DIR || '../.work/admin-captures');
 await mkdir(screenshots,{recursive:true});
 
-async function saveForm(endpoint: string) {
-  const saved = page.waitForResponse(response => response.url() === context.config.APP_ORIGIN + endpoint && response.request().method() === 'PUT');
-  await page.getByRole('button',{name:'Guardar cambios',exact:true}).click();
-  const response = await saved;
+async function saveForm(endpoint: string, publication?: 'draft' | 'published') {
+  const saveButton = page.getByRole('button',{name:'Guardar cambios',exact:true,disabled:false});
+  const [response] = await Promise.all([
+    page.waitForResponse(response => response.url() === context.config.APP_ORIGIN + endpoint && response.request().method() === 'PUT'),
+    saveButton.click(),
+  ]);
   assert.equal(response.status(),200,await response.text());
-  await page.locator('button[type=submit]:not([disabled])').first().waitFor();
+  if (publication) {
+    assert.equal(response.request().postDataJSON().publication,publication,'El formulario debe enviar el estado elegido.');
+    const savedVehicle = (await context.db.query('SELECT publication FROM vehicles WHERE id=$1',['qa-unidad'])).rows[0];
+    assert.equal(savedVehicle.publication,publication,'La publicación debe quedar persistida antes de continuar.');
+  }
+  await saveButton.waitFor();
 }
 
 try {
@@ -69,21 +80,22 @@ try {
   await page.getByLabel('Confirmo que estas fotografías muestran esta unidad real').check();
   await page.getByRole('button',{name:'Cargar fotografías',exact:true}).click();
   await page.locator('#gallery .photo-card').waitFor();
-  await page.getByLabel('Publicación',{exact:true}).selectOption('published');
-  await saveForm('/api/admin/vehicles/qa-unidad');
+  await publicationField.selectOption('published');
+  await saveForm('/api/admin/vehicles/qa-unidad','published');
   await page.getByRole('link',{name:'Contacto y WhatsApp',exact:true}).click();
   await page.getByLabel('Nombre comercial',{exact:true}).fill('Concesionaria de prueba QA');
   await page.getByLabel('WhatsApp principal',{exact:true}).fill('+5491100000000');
   await saveForm('/api/admin/contact');
   await page.getByRole('link',{name:'Vehículos',exact:true}).click();
   await page.getByRole('link',{name:'Editar',exact:true}).click();
-  await page.getByLabel('Precio',{exact:true}).fill('22500');
-  await page.getByLabel('Disponibilidad',{exact:true}).selectOption('out_of_stock');
-  await saveForm('/api/admin/vehicles/qa-unidad');
+  await vehicleForm.getByLabel('Precio',{exact:true}).fill('22500');
+  await vehicleForm.getByLabel('Disponibilidad',{exact:true}).selectOption('out_of_stock');
+  await saveForm('/api/admin/vehicles/qa-unidad','published');
   await page.getByRole('link',{name:'Volver al inventario',exact:true}).click();
   await page.getByText('Fuera de stock',{exact:true}).last().waitFor();
   await page.screenshot({path:resolve(screenshots,'inventory-desktop.png'),fullPage:true});
-  const publicResponse = await page.request.get(context.config.APP_ORIGIN + '/api/public/vehicles/qa-unidad');
+  const publicResponse = await visitor.request.get(publicVehiclePath);
+  assert.equal(publicResponse.status(),200,await publicResponse.text());
   const published = await publicResponse.json();
   assert.equal(published.price,22500);
   assert.equal(published.availability,'out_of_stock');
@@ -100,13 +112,14 @@ try {
   await page.getByRole('button',{name:'Abrir menú',exact:true}).click();
   await page.getByRole('link',{name:'Vehículos',exact:true}).click();
   await page.getByRole('link',{name:'Editar',exact:true}).click();
-  await page.getByLabel('Publicación',{exact:true}).selectOption('draft');
-  await saveForm('/api/admin/vehicles/qa-unidad');
+  await publicationField.selectOption('draft');
+  await saveForm('/api/admin/vehicles/qa-unidad','draft');
+  const unpublished = await visitor.request.get(publicVehiclePath);
+  assert.equal(unpublished.status(),404,await unpublished.text());
   await page.getByRole('button',{name:'Abrir menú',exact:true}).click();
   await page.getByRole('button',{name:'Cerrar sesión',exact:true}).click();
   await page.getByRole('heading',{name:'Bienvenido de nuevo'}).waitFor();
   await page.screenshot({path:resolve(screenshots,'login-mobile.png'),fullPage:true});
-  assert.equal((await page.request.get(context.config.APP_ORIGIN + '/api/public/vehicles/qa-unidad')).status(),404);
   assert.equal((await page.request.get(context.config.APP_ORIGIN + '/api/admin/vehicles')).status(),401);
   assert.deepEqual(errors,[]);
   console.log('OK: recorrido administrativo completo en Chrome, escritorio 1440 y móvil 390.');
