@@ -54,14 +54,18 @@ async function taxonomy(container: HTMLElement, resource: string) {
   container.querySelectorAll<HTMLButtonElement>('[data-edit]').forEach(button => { button.onclick = () => edit(items.find((item: Row) => item.id === button.dataset.edit)); });
 }
 
-export async function renderCatalog(main: HTMLElement) {
+export async function renderCatalog(main: HTMLElement, section?: string) {
+  const initialResource = section === 'models' ? 'models' : 'brands';
   main.innerHTML = `<header class="page-head"><div><p class="eyebrow">Catálogo comercial</p><h1>Marcas y modelos</h1><p>Definí los modelos y versiones a los que pertenece cada unidad.</p></div></header><div class="tabs" role="group" aria-label="Entidades del catálogo">${[['brands','Marcas'],['models','Modelos'],['versions','Versiones'],['categories','Carrocerías']].map(([id,label],index) => `<button data-resource="${id}" aria-pressed="${index === 0}">${label}</button>`).join('')}</div><section class="panel" id="taxonomy"></section>`;
   const container = main.querySelector<HTMLElement>('#taxonomy')!;
   main.querySelectorAll<HTMLButtonElement>('[data-resource]').forEach(button => { button.onclick = () => action(async () => {
     main.querySelectorAll('[data-resource]').forEach(item => item.setAttribute('aria-pressed',String(item === button)));
     await taxonomy(container,button.dataset.resource!);
   }); });
-  await taxonomy(container,'brands');
+  main.querySelectorAll<HTMLButtonElement>('[data-resource]').forEach(button => {
+    button.setAttribute('aria-pressed', String(button.dataset.resource === initialResource));
+  });
+  await taxonomy(container,initialResource);
 }
 
 export async function renderContact(main: HTMLElement) {

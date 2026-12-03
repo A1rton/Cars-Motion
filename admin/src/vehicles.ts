@@ -37,13 +37,19 @@ export async function renderInventory(main: HTMLElement, writable: boolean) {
 const nullableBoolean: [string,string][] = [['','Sin confirmar'],['true','Sí'],['false','No']];
 const numberField = (name: string, label: string, max?: string): Field => ({name,label,type:'number',min:'0',step:'1',max});
 
-export async function renderEditor(main: HTMLElement, id: string | null, writable: boolean) {
+export async function renderEditor(main: HTMLElement, id: string | null, writable: boolean, canManageCatalog: boolean) {
   const creating = id === null;
   const [row,models,versions,categories,branches,brands] = await Promise.all([
     creating ? Promise.resolve({ condition:'new',publication:'draft',availability:'available',specifications:{},images:[] } as Row) : api('admin/vehicles/' + id),
     api('admin/models'),api('admin/versions'),api('admin/categories'),api('admin/branches'),api('admin/brands'),
   ]);
   const brandNames = new Map(brands.map((brand: Row) => [brand.id,brand.name]));
+  if (creating && writable && !models.length) {
+    main.innerHTML = `<header class="page-head"><div><a href="#vehicles" class="back">Volver al inventario</a><h1>Agregar vehículo</h1></div></header>
+      <section class="panel empty"><h2>Todavía no hay modelos</h2><p>${canManageCatalog ? 'Creá un modelo y asociálo a su marca. Después volvé para agregar el vehículo.' : 'Pedile a alguien con permiso para gestionar el catálogo que cargue un modelo para la marca del vehículo.'}</p>
+      ${canManageCatalog ? '<a class="primary" href="#catalog/models">Ir a Modelos</a>' : ''}</section>`;
+    return;
+  }
   const sections: { title: string; fields: Field[] }[] = [
     { title:'Identificación',fields:[
       ...(creating ? [{ name:'id',label:'Identificador público',required:true,help:'Permanente. Usá minúsculas y guiones, por ejemplo ford-focus-unidad-12.' }] : []),
@@ -112,7 +118,7 @@ export async function renderEditor(main: HTMLElement, id: string | null, writabl
     dirty = false;
     notify('Vehículo guardado.');
     if (creating) location.hash = '#vehicles/' + result.id;
-    else await renderEditor(main,id,writable);
+    else await renderEditor(main,id,writable,canManageCatalog);
   });
   main.querySelector<HTMLButtonElement>('#duplicate')?.addEventListener('click', () => action(async () => {
     if (!confirm('¿Crear un borrador con un nuevo código y sus datos generales? Luego podés cargar las fotos de la nueva unidad.')) return;
@@ -129,7 +135,7 @@ export async function renderEditor(main: HTMLElement, id: string | null, writabl
     const items = images.map(photo => ({ id:photo.id,cover:photo.cover,alt:photos.querySelector<HTMLInputElement>(`[data-alt="${photo.id}"]`)!.value,real_unit:photos.querySelector<HTMLInputElement>(`[data-real="${photo.id}"]`)!.checked }));
     await api('admin/vehicles/' + id + '/photos','PUT',{revision:row.revision,photos:items});
     notify('Galería actualizada.');
-    await renderEditor(main,id,writable);
+    await renderEditor(main,id,writable,canManageCatalog);
   }
   photos.querySelector<HTMLButtonElement>('#save-photos')?.addEventListener('click', () => action(() => savePhotos(row.images)));
   photos.querySelectorAll<HTMLButtonElement>('[data-cover]').forEach(button => { button.onclick = () => action(() => savePhotos(row.images.map((photo: Row,index: number) => ({...photo,cover:index === Number(button.dataset.cover)})))); });
@@ -144,7 +150,7 @@ export async function renderEditor(main: HTMLElement, id: string | null, writabl
     if (!confirm('¿Eliminar esta fotografía?')) return;
     await api('admin/photos/' + button.dataset.delete,'DELETE',{revision:row.revision});
     notify('Fotografía eliminada.');
-    await renderEditor(main,id,writable);
+    await renderEditor(main,id,writable,canManageCatalog);
   }); });
   let files: File[] = [];
   let urls: string[] = [];
@@ -179,7 +185,7 @@ export async function renderEditor(main: HTMLElement, id: string | null, writabl
       notify(`${completed} fotografías cargadas. ${(error as Error).message}`,true);
     } finally {
       urls.forEach(URL.revokeObjectURL);
-      await renderEditor(main,id,writable);
+      await renderEditor(main,id,writable,canManageCatalog);
     }
   });
 }

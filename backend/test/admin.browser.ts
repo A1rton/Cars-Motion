@@ -56,7 +56,11 @@ try {
   await page.getByLabel('Nombre',{exact:true}).fill('Marca de prueba');
   await page.getByRole('button',{name:'Guardar cambios',exact:true}).click();
   await page.getByRole('dialog').waitFor({state:'hidden'});
-  await page.getByRole('button',{name:'Modelos',exact:true}).click();
+  await page.getByRole('link',{name:'Vehículos',exact:true}).click();
+  await page.getByRole('link',{name:'Agregar vehículo',exact:true}).click();
+  await page.getByRole('heading',{name:'Todavía no hay modelos',exact:true}).waitFor();
+  await page.getByRole('link',{name:'Ir a Modelos',exact:true}).click();
+  await page.getByRole('heading',{name:'Modelos',exact:true}).waitFor();
   await page.getByRole('button',{name:'Agregar',exact:true}).click();
   await page.getByLabel('Identificador',{exact:true}).fill('qa-modelo');
   await page.getByLabel('Nombre',{exact:true}).fill('Modelo de prueba');
