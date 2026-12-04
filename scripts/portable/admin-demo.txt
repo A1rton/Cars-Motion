@@ -1,0 +1,12 @@
+Cars Motion para Windows de 64 bits
+
+1. Extraé todo el ZIP, por ejemplo en Descargas\CarsMotion.
+2. Para recorrer la página, hacé doble clic en Abrir CarsMotion.cmd.
+3. Para gestionar autos, abrí Abrir Panel de Administracion.cmd.
+   La primera vez te va a pedir nombre, correo y una contraseña propia.
+   Después entrás con esa misma cuenta. Usá Ver página para abrir el sitio desde el panel.
+4. Para cerrar la demo, presioná Enter en la ventana de Cars Motion.
+
+La cuenta, los vehículos y las fotos se guardan en %LOCALAPPDATA%\CarsMotion-Demo.
+Los datos se mantienen al volver a abrir el ZIP extraído o al descargar otra versión.
+El catálogo de esta copia muestra las unidades que publicás desde tu panel local.

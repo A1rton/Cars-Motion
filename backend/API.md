@@ -1,0 +1,149 @@
+# API de Cars Motion · Fase 1
+
+La API y el panel se sirven desde el mismo origen. Los ejemplos siguientes usan registros de prueba. El inventario real se carga desde `/admin/`. Los identificadores son slugs permanentes y permiten conservar los favoritos y enlaces existentes `#autos/ficha/{id}`. El esquema relacional está en `migrations/001_foundation.sql`.
+
+## Convenciones
+
+JSON UTF-8. Las escrituras administrativas reciben `Content-Type: application/json`, la cookie de sesión, `Origin` igual a `APP_ORIGIN` y `X-CSRF-Token` con el valor de la cookie `cm_csrf`. La cookie `cm_session` es HttpOnly. El navegador envía ambas cookies automáticamente con `credentials: 'same-origin'`.
+
+Un error devuelve `{"error":"Mensaje para la persona"}`. La validación agrega `details`, una lista de `{field,message}`. Los códigos son 400 para datos inválidos, 401 para sesión ausente o vencida, 403 para permisos u origen inválidos, 404 para registros inaccesibles, 409 para identificadores duplicados o ediciones concurrentes, 413 para archivos grandes y 429 para exceso de intentos de ingreso.
+
+Los `PUT` reemplazan los campos editables del recurso y exigen su `revision` actual. Campos opcionales omitidos vuelven a su valor por defecto. Ante un 409, recargá el registro y reconciliá los cambios antes de reenviar. La interfaz mantiene los datos del formulario al fallar el guardado. Las cargas, eliminaciones y cambios de fotos también incrementan la revisión del vehículo o marca.
+
+`null` representa un dato desconocido o sin publicar. Los precios administrativos se devuelven como cadenas decimales de MariaDB. La API pública los serializa como números. Las escrituras aceptan números con hasta dos decimales. Precio y moneda se completan juntos. Las comparaciones y el orden por precio requieren una moneda explícita.
+
+## Acceso público
+
+| Método y ruta | Respuesta |
+| --- | --- |
+| `GET /api/health` | `{ok:true}` cuando MariaDB responde |
+| `GET /api/public/brands` | Marcas activas con `id`, `name`, `sort_order`, `logo` opcional |
+| `GET /api/public/vehicles` | `{items,total,page,limit}` con publicaciones visibles |
+| `GET /api/public/vehicles/:id` | Una publicación visible o 404 |
+| `GET /api/public/contact` | Datos comerciales y sucursales activas |
+| `GET /media/:id/full` | Fotografía WebP optimizada |
+| `GET /media/:id/thumb` | Miniatura WebP |
+
+Una publicación pública requiere `publication=published`, marca y modelo activos y, cuando corresponda, versión activa. Las fotografías de borradores o archivos requieren una sesión administrativa con permiso de inventario. Las respuestas y los archivos usan políticas de caché que permiten reflejar una despublicación inmediatamente.
+
+Los filtros son `page` (desde 1), `limit` (1–100, por defecto 20), `search`, `brand`, `model`, `condition`, `availability`, `currency`, `priceMin`, `priceMax`, `yearMin`, `yearMax`, `mileageMin` y `mileageMax`. `sort` admite `recent`, `name`, `price_asc` y `price_desc`. El parámetro `publication` únicamente filtra la vista administrativa. Las marcas de la demostración conservan sus identificadores.
+
+```js
+const response = await fetch('/api/public/vehicles?condition=used&currency=USD&priceMax=30000');
+if (!response.ok) throw new Error('No se pudo cargar el inventario');
+const { items, total } = await response.json();
+```
+
+Ejemplo abreviado de una publicación de prueba.
+
+```json
+{
+  "id": "unidad-ejemplo",
+  "brand": "ford",
+  "name": "Modelo de prueba",
+  "modelId": "modelo-ejemplo",
+  "versionId": null,
+  "version": null,
+  "condition": "used",
+  "year": 2022,
+  "mileage": 12000,
+  "price": 22500,
+  "currency": "USD",
+  "availability": "out_of_stock",
+  "availabilityLabel": "Fuera de stock",
+  "immediate": false,
+  "images": [],
+  "actions": { "consult": null }
+}
+```
+
+La respuesta real incluye las imágenes publicadas con `src`, `small`, `alt`, `width` y `height`. También incluye los campos comerciales y técnicos confirmados, con el formato consumido por las fichas actuales. `internal_code`, `observations`, revisiones, auditoría, credenciales y procedencia administrativa de fotos se mantienen dentro de los endpoints administrativos.
+
+Para la integración del frontend, `brand` sigue siendo el identificador de marca y `name` el nombre de modelo. La ficha puede presentar `availabilityLabel` como texto de disponibilidad, conservar `availability` para las decisiones de interfaz y usar `actions.consult` como destino de consulta. Los grupos `performance`, `exterior`, `interior`, `safety`, `technology` y `dimensions` son listas de `{label,value}`. Las imágenes se resuelven contra el origen del backend.
+
+```js
+const catalog = items.map(item => ({ ...item, availability: item.availabilityLabel }));
+const contactResponse = await fetch('/api/public/contact');
+const contact = await contactResponse.json();
+// Renderizá los textos con textContent y conservá item.id para favoritos y enlaces.
+```
+
+El despliegue público puede servir `/api` y `/media` mediante un reverse proxy hacia este backend y `/admin` desde el mismo servicio. El sitio público actual continúa con `src/catalog-data.js` hasta la integración acordada con frontend.
+
+## Sesiones y empleados
+
+| Método y ruta | Cuerpo o resultado |
+| --- | --- |
+| `POST /api/auth/login` | `{email,password}`, establece cookies |
+| `GET /api/admin/session` | Cuenta actual, rol, permisos y `must_change_password` |
+| `POST /api/admin/logout` | Revoca la sesión actual |
+| `POST /api/admin/password` | `{current_password,password}`, revoca todas las sesiones de la cuenta |
+| `GET /api/admin/users` | Cuentas administrativas, requiere `users:write` |
+| `POST /api/admin/users` | `{name,email,password,role_id}`, requiere cambio de contraseña inicial |
+| `PUT /api/admin/users/:id` | `{name,role_id,active,revision}`, revoca sesiones de la cuenta modificada |
+| `GET /api/admin/roles` | Permisos asignados a cada rol |
+| `PUT /api/admin/roles/:id` | `{permissions:[...]}` para `admin` o `seller`, revoca sesiones del rol |
+
+El bootstrap inicial y la recuperación asistida se ejecutan mediante los comandos del servidor documentados en el README. El cambio de contraseña inicial habilita el resto del panel. Cada contraseña requiere 12–128 caracteres. Los hashes usan Argon2id, 64 MiB, tres iteraciones y un hilo. Las sesiones vencen a las ocho horas o tras treinta minutos de inactividad. El login permite cinco intentos fallidos por cuenta y treinta intentos por IP cada quince minutos, con contadores persistentes.
+
+Los permisos disponibles son `inventory:read`, `inventory:write`, `catalog:write`, `contact:write`, `users:write` y `audit:read`. La asignación inicial figura en las migraciones. La gestión de empleados y permisos permanece en superadministradores. Una persona necesita otro superadministrador para modificar su propia cuenta. El servidor revalida los permisos en las operaciones protegidas.
+
+## Inventario
+
+| Método y ruta | Operación y permiso |
+| --- | --- |
+| `GET /api/admin/dashboard` | Contadores reales y actividad de inventario, `inventory:read` |
+| `GET /api/admin/vehicles` | Inventario paginado, mismos filtros públicos más `publication`, `inventory:read` |
+| `GET /api/admin/vehicles/:id` | Registro editable y fotos, `inventory:read` |
+| `POST /api/admin/vehicles` | Alta como borrador, `inventory:write` |
+| `PUT /api/admin/vehicles/:id` | Edición, publicación, despublicación y archivo, `inventory:write` |
+| `POST /api/admin/vehicles/:id/duplicate` | `{revision}`, crea otro borrador con identificador y código propios |
+| `GET /api/admin/audit?page=1` | 50 operaciones por página, `audit:read` |
+
+El cuerpo de alta incluye `id`, `internal_code`, `model_id` y `condition`. El esquema completo y sus límites están en `src/validation.ts`. Los campos opcionales se agrupan a continuación.
+
+| Grupo | Campos |
+| --- | --- |
+| Identificación | `version_id`, `year`, `category_id`, `color`, `branch_id` |
+| Comercial | `price`, `currency`, `previous_price`, `offer`, `financing`, `immediate`, `warranty`, `description`, `featured` |
+| Estado | `availability` con `available` o `out_of_stock`, `publication` con `draft`, `published` o `archived` |
+| Unidad usada | `mileage`, `unit_state`, `maintenance`, `service_records`, `single_owner`, `observations` |
+| Especificaciones | `specifications` con `engine`, `power`, `torque`, `fuel`, `transmission`, `drive`, `doors`, `seats`, `consumption`, `steering`, `tractionControl` y los seis grupos de fichas |
+
+Una unidad nueva acepta kilometraje cero o desconocido. Publicar requiere al menos una fotografía y referencias activas. Publicar una unidad usada también requiere año, kilometraje y confirmación administrativa de que todas sus fotos corresponden a esa unidad. Al pasar a fuera de stock, el servidor desactiva entrega inmediata. Duplicar conserva los datos generales y crea un borrador que requiere cargar y verificar los datos de la nueva unidad.
+
+```json
+{
+  "id": "unidad-ejemplo",
+  "internal_code": "DEMO-001",
+  "model_id": "modelo-ejemplo",
+  "condition": "new",
+  "publication": "draft",
+  "availability": "available",
+  "specifications": {}
+}
+```
+
+## Marcas, modelos, versiones y sucursales
+
+`/api/admin/brands`, `/api/admin/models`, `/api/admin/versions`, `/api/admin/categories` y `/api/admin/branches` aceptan `GET` y `POST`. `PUT /api/admin/{recurso}/:id` edita con `revision`. Los identificadores permanecen estables. La desactivación se realiza con `active=false`.
+
+Marcas y categorías reciben `{id,name,active,sort_order}`. Los modelos agregan `brand_id` y las versiones agregan `model_id`. Las versiones deben pertenecer al modelo seleccionado para la unidad. Las sucursales reciben `{id,name,address,whatsapp,hours,active}`. Consultar requiere `inventory:read`, modificar taxonomía requiere `catalog:write` y modificar sucursales requiere `contact:write`.
+
+## Fotografías
+
+`POST /api/admin/vehicles/:id/photos?revision=1&alt=Descripción&real_unit=true` recibe `multipart/form-data` con un único campo `file`. El panel envía cada archivo de una selección múltiple en una petición y actualiza la revisión entre cargas. El máximo es de treinta fotos por unidad, diez MB por archivo y veinticuatro megapíxeles. Se decodifican JPEG, PNG y WebP estáticos, se elimina metadata y se generan WebP de hasta 2000×1600 y miniaturas de hasta 800×640.
+
+`PUT /api/admin/vehicles/:id/photos` recibe `{revision,photos:[{id,alt,real_unit,cover}]}`. La lista debe contener exactamente las fotos actuales, en el orden deseado, con una portada. `DELETE /api/admin/photos/:id` recibe `{revision}`. Eliminar la portada elige otra de forma transaccional. Eliminar la última foto requiere despublicar primero.
+
+`POST /api/admin/brands/:id/photos?revision=1&alt=Logotipo` carga o reemplaza el logotipo mediante el mismo procesamiento. Requiere `catalog:write`. El borrado usa el endpoint de fotos y la revisión de la marca. Los nombres originales de archivos nunca se usan como rutas de almacenamiento.
+
+## Contacto y WhatsApp
+
+`GET /api/admin/contact` obtiene la configuración editable. `PUT /api/admin/contact` requiere `contact:write` y los campos `business_name`, `whatsapp`, `phone`, `email`, `address`, `hours`, `message_new`, `message_used` y `revision`. Los números usan formato internacional con `+` y 8–15 dígitos. Los campos opcionales admiten `null`.
+
+Las plantillas aceptan `{marca}`, `{modelo}`, `{version}`, `{anio}`, `{kilometraje}`, `{precio}`, `{enlace}` e `{id}`. El servidor completa valores confirmados, codifica el mensaje y genera `https://wa.me/`. El número de una sucursal activa tiene prioridad sobre el principal. `actions.consult` es `null` cuando falta un número configurable. La apertura y envío se realizan por acción de la persona en WhatsApp. La Fase 1 proporciona el enlace de contacto. Las estadísticas de interacción pertenecen a una etapa posterior.
+
+### Inventario conectado
+
+`GET /api/public/vehicles?featured=true&limit=6` devuelve los destacados publicados de Inicio. Los elementos de la lista y la ficha incluyen `brandName`, precios con moneda, `offer`, `previousPrice`, disponibilidad comercial y campos de historial con valores nulos cuando corresponda. Los grupos técnicos y `configurations` se guardan en el objeto JSONB de especificaciones existente. Un nuevo admite hasta 40 combinaciones completas, distintas, de hasta 200 caracteres cada una. Un usado admite la lista vacía. El sitio agrega la combinación elegida al mensaje de WhatsApp antes de abrirlo.

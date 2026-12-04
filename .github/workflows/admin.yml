@@ -1,0 +1,56 @@
+name: Backend y administración
+on:
+  push:
+    paths: ['backend/**', 'admin/**', 'src/**', 'dist/**', 'index.html', 'package*.json', '.github/workflows/admin.yml']
+  pull_request:
+    paths: ['backend/**', 'admin/**', 'src/**', 'dist/**', 'index.html', 'package*.json', '.github/workflows/admin.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  phase-one:
+    runs-on: ubuntu-24.04
+    services:
+      mariadb:
+        image: mariadb:10.4.32
+        env:
+          MYSQL_ROOT_PASSWORD: carsmotion_ci
+          MYSQL_ROOT_HOST: '%'
+        ports: ['127.0.0.1:3306:3306']
+        options: >-
+          --health-cmd "mysqladmin ping -h 127.0.0.1 --silent"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 15
+    env:
+      TEST_DATABASE_URL: mysql://root:carsmotion_ci@127.0.0.1:3306/
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: |
+            backend/package-lock.json
+            admin/package-lock.json
+      - run: npm ci
+        working-directory: backend
+      - run: npm ci
+        working-directory: admin
+      - run: npm run build
+        working-directory: backend
+      - run: npm run build
+        working-directory: admin
+      - run: npm test
+        working-directory: backend
+      - run: npx playwright install --with-deps chromium
+        working-directory: backend
+      - run: npm run test:browser
+        working-directory: backend
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: admin-browser-captures
+          path: .work/admin-captures
+          if-no-files-found: ignore
+          include-hidden-files: true

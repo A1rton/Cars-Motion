@@ -1,14 +1,10 @@
-import gsap from 'gsap'
+import { prepareButtonMotion } from './button-motion.js'
+import { fields, ranges, conditionNames, known, validPrice, matchesFilters, labelFor, normalize, collator } from './catalog-filters.js'
 import { Flip } from 'gsap/Flip'
-import { brands, imageUrl, vehicles } from './catalog-data.js'
+import { money, offerText } from './public-inventory.js'
+import { initCatalogShowcase } from './catalog-showcase.js'
 import { catalogIcon as icon } from './catalog-icons.js'
-import { isFavorite, toggleFavorite } from './favorites.js'
 import './catalog.css'
-
-const brandName = new Map(brands.map(brand => [brand.id, brand.name]))
-const normalize = text => text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim()
-const collator = new Intl.Collator('es-AR', { numeric: true, sensitivity: 'base' })
-const fullName = vehicle => `${brandName.get(vehicle.brand)} ${vehicle.name}`
 
 function el(tag, className, text) {
   const node = document.createElement(tag)
@@ -17,160 +13,324 @@ function el(tag, className, text) {
   return node
 }
 
-function buildCard(vehicle) {
+function buildCard(vehicle, maker) {
   const photo = vehicle.images[0]
   const card = el('article', 'catalog-card')
   card.dataset.id = vehicle.id
   const link = el('a', 'cm-card-link')
   link.href = '#autos/ficha/' + vehicle.id
-  link.setAttribute('aria-label', 'Ver ficha de ' + fullName(vehicle))
+  link.setAttribute('aria-label', 'Ver ficha de ' + maker + ' ' + vehicle.name)
   const frame = el('div', 'cm-card-frame')
   const img = el('img', 'cm-photo')
   img.src = photo.small
   img.srcset = `${photo.small} 800w, ${photo.src} 1600w`
-  img.sizes = '(min-width: 1050px) 30vw, (min-width: 650px) 45vw, 95vw'
+  img.sizes = '(min-width: 1450px) 22vw, (min-width: 901px) 32vw, (min-width: 620px) 45vw, 95vw'
   img.alt = photo.alt
   img.loading = 'lazy'
   img.decoding = 'async'
   img.style.objectPosition = photo.position || '50% 50%'
   frame.append(img)
   const info = el('div', 'cm-card-info')
-  info.append(el('p', 'cm-maker', brandName.get(vehicle.brand)), el('h3','cm-model',vehicle.name))
-  const year = vehicle.year
-  info.append(el('p', 'cm-category', year ? `${vehicle.category} · ${year}` : vehicle.category))
-  const arrow = el('span', 'cm-card-arrow')
-  arrow.innerHTML = icon('arrow-up-right')
-  info.append(arrow)
+  info.append(el('p', 'cm-maker', maker), el('h3','cm-model',vehicle.name))
+  if (vehicle.version) info.append(el('p', 'cm-version', vehicle.version))
+  const gearbox = vehicle.transmission || (vehicle.demo ? 'Transmisión a confirmar' : '')
+  const drivetrain = [gearbox, vehicle.doors && vehicle.doors + ' puertas'].filter(Boolean).join(' · ')
+  if (drivetrain) info.append(el('p', 'cm-category', drivetrain))
+  if (!vehicle.demo) {
+    const summary = [vehicle.year, vehicle.condition === 'used' && Number.isFinite(vehicle.mileage) && vehicle.mileage.toLocaleString('es-AR') + ' km',
+      vehicle.availability === 'out_of_stock' && vehicle.availabilityLabel].filter(Boolean)
+    if (summary.length) info.append(el('p', 'cm-category', summary.join(' · ')))
+    if (validPrice(vehicle)) info.append(el('strong', 'cm-unit-price', money(vehicle.price, vehicle.currency)))
+    if (vehicle.offer) info.append(el('span', 'cm-offer', offerText(vehicle)))
+  }
   link.append(frame, info)
-  const save = el('button','cm-save')
-  save.type = 'button'
-  save.innerHTML = icon('heart')
-  save.setAttribute('aria-label', 'Guardar ' + fullName(vehicle) + ' en favoritos')
-  save.setAttribute('aria-pressed', String(isFavorite(vehicle.id)))
-  save.onclick = () => toggleFavorite(vehicle.id)
-  card.append(link, save)
+  card.append(link)
   return card
 }
 
-export function initCatalog(container, {navigateBrand}) {
-  const state = { brand: 'all', onlySaved: false }
+
+export function initCatalog(container, { navigateBrand, brands, vehicles, connected, initialState }) {
+  const brandName = new Map(brands.map(brand => [brand.id, brand.name]))
+  const maker = vehicle => vehicle.brandName || brandName.get(vehicle.brand) || vehicle.brand
+  const fullName = vehicle => maker(vehicle) + ' ' + vehicle.name
+  const filters = { ...initialState?.filters }
+  let animation
+  const smallViewport = matchMedia('(max-width: 900px)')
   container.innerHTML = `
-    <header class="cm-hero">
-      <picture><source media="(max-width:600px)" srcset="${imageUrl('porsche-sunset-800.webp')}"><img alt="" src="${imageUrl('porsche-sunset-1600.webp')}"></picture>
-      <div class="cm-hero-content"><nav aria-label="Ruta de navegación"><a href="#inicio">Inicio</a><span aria-hidden="true">/</span>Autos</nav>
-        <h1 class="cm-title" tabindex="-1">Autos</h1></div>
-      <span class="cm-hero-caption">Porsche 911</span>
-    </header>
-    <div class="cm-content">
-      <div class="cm-brands" role="group" aria-label="Filtrar por marca"></div>
-      <div class="cm-toolbar" role="search" aria-label="Buscar y filtrar autos">
-        <label class="cm-search">${icon('search')}<span class="sr-only">Buscar marca o modelo</span><input type="search" placeholder="Buscar marca o modelo" autocomplete="off"></label>
-        <label class="cm-select-label"><span>Carrocería</span><span class="cm-select-wrap"><select id="catalog-body"><option value="all">Todas</option></select>${icon('chevron-down')}</span></label>
-        <label class="cm-select-label"><span>Ordenar por</span><span class="cm-select-wrap"><select id="catalog-order"><option value="featured">Destacados</option><option value="asc">Marca A–Z</option><option value="desc">Marca Z–A</option></select>${icon('chevron-down')}</span></label>
-        <button type="button" class="cm-saved-filter" aria-pressed="false">${icon('heart')} Favoritos <span></span></button>
-      </div>
-      <div class="cm-result-head"><h2>Modelos</h2><div class="cm-result-tools"><button type="button" class="cm-clear" hidden>Limpiar filtros</button><span class="cm-count" role="status"></span></div></div>
-      <div class="cm-grid"></div>
-      <div class="catalog-empty" hidden><h3></h3><p></p><button type="button" data-catalog-reset>Ver todos los modelos ${icon('arrow-right')}</button></div>
-    </div>`
-  const find = s => container.querySelector(s)
+    <header class="cm-hero"></header>
+    <div class="cm-content"><div class="cm-layout">
+      <section class="cm-results" aria-labelledby="cm-models">
+        <header class="cm-result-head"><div><h2 id="cm-models">Modelos</h2><span class="cm-count" role="status"></span></div>
+          <label class="cm-order"><span>Ordenar por</span><select id="catalog-order"><option value="featured">Destacados</option><option value="asc">Marca A–Z</option><option value="desc">Marca Z–A</option></select></label>
+        </header>
+        <div class="cm-search-row">
+          <label class="cm-search">${icon('search')}<span class="sr-only">Buscar marca o modelo</span><input type="search" placeholder="Buscar marca o modelo" autocomplete="off"></label>
+          <button type="button" class="cm-open-filters cm-filter-open pill-button button-dark" aria-haspopup="dialog" aria-controls="cm-dialog">${icon('sliders-horizontal')} Filtrar <span data-filter-count>0</span></button>
+        </div>
+        <div class="cm-active cm-chips" role="group" aria-label="Filtros activos" hidden><button type="button" class="cm-clear text-link">Limpiar filtros</button></div>
+        <div class="cm-grid"></div>
+        <div class="catalog-empty" hidden><h3></h3><p></p><button class="pill-button button-dark" type="button" data-catalog-reset>Ver todos los modelos ${icon('arrow-right')}</button></div>
+      </section>
+      <aside class="cm-sidebar" aria-label="Filtrar catálogo"><div class="cm-filter-panel">
+        <div class="cm-panel-head"><h2 id="cm-filter-title">Filtros</h2>
+          <button type="button" data-motion-icon class="cm-close-filters button-light" aria-label="Cerrar filtros">${icon('x')}</button></div>
+        <div class="cm-filter-groups"></div>
+        <button type="button" class="cm-filter-done pill-button button-dark">Ver resultados <span data-mobile-results></span> ${icon('arrow-right')}</button>
+      </div></aside>
+    </div></div>
+    <dialog id="cm-dialog" class="cm-filter-dialog" aria-labelledby="cm-filter-title"></dialog>`
+
+  const find = selector => container.querySelector(selector)
+  const cards = new Map(vehicles.map(vehicle => {
+    const card = buildCard(vehicle, maker(vehicle))
+    prepareButtonMotion(card)
+    return [vehicle.id, card]
+  }))
+  const showcase = initCatalogShowcase(container, cards, connected ? vehicles.filter(v => v.featured).map(v => ({ ...v.images[0], id:v.id, name:fullName(v) })) : undefined)
   const grid = find('.cm-grid')
-  const empty = find('.catalog-empty')
-  const search = find('input')
-  const body = find('#catalog-body')
+  const search = find('input[type=search]')
   const order = find('#catalog-order')
-  const onlySaved = find('.cm-saved-filter')
-  const bar = find('.cm-brands')
-  const cards = new Map(vehicles.map(v => [v.id,buildCard(v)]))
-  const categories = [...new Set(vehicles.map(v => v.category))].sort(collator.compare)
-  for (const category of categories) body.add(new Option(category,category))
-  for (const brand of [{id:'all',name:'Todas',logo:null}, ...brands]) {
-    const btn = el('button','cm-brand')
-    btn.type = 'button'
-    btn.dataset.brand = brand.id
-    btn.title = brand.name
-    btn.setAttribute('aria-label', brand.id === 'all' ? 'Todas las marcas' : brand.name)
-    if (brand.logo) {
-      const img = el('img', '')
-      img.alt = ''
-      img.src = brand.logo
-      btn.append(img)
-    } else btn.textContent = brand.name
-    btn.onclick = () => {
-      if (state.brand === brand.id) return
-      state.brand = brand.id
-      render(true)
-      navigateBrand(brand.id)
-    }
-    bar.append(btn)
+  search.value = initialState?.search || ''
+  order.value = initialState?.order || 'featured'
+  const active = find('.cm-active')
+  const clear = find('.cm-clear')
+  const dialog = find('.cm-filter-dialog')
+  const panel = find('.cm-filter-panel')
+  const controls = new Map()
+
+  function group(title, expanded = false) {
+    const group = el('details', 'cm-filter-group cm-group')
+    group.open = expanded
+    const summary = el('summary', '', title)
+    summary.insertAdjacentHTML('beforeend', icon('chevron-down'))
+    const content = el('div', 'cm-fields')
+    group.append(summary, content)
+    find('.cm-filter-groups').append(group)
+    return content
   }
 
-  let animation
-  function render(animate = false) {
-    const tokens = normalize(search.value).split(/\s+/).filter(Boolean)
-    const selected = vehicles.filter(v => {
-      const haystack = normalize(fullName(v) + ' ' + v.category)
-      return (state.brand === 'all' || state.brand === v.brand) &&
-        (body.value === 'all' || body.value === v.category) &&
-        (!state.onlySaved || isFavorite(v.id)) && tokens.every(token => haystack.includes(token))
-    })
-    if (order.value !== 'featured') selected.sort((a,b) => collator.compare(fullName(a),fullName(b)) * (order.value === 'asc' ? 1 : -1))
-    for (const btn of bar.children) btn.setAttribute('aria-pressed', String(btn.dataset.brand === state.brand))
-    onlySaved.setAttribute('aria-pressed', String(state.onlySaved))
-    onlySaved.querySelector('span').textContent = vehicles.filter(v => isFavorite(v.id)).length
-    const active = document.activeElement
-    animation?.progress(1).kill()
-    const canMove = animate && !matchMedia('(prefers-reduced-motion: reduce)').matches && !document.documentElement.classList.contains('motion-paused') && !container.hidden
-    const survivors = selected.map(v => cards.get(v.id)).filter(node => grid.contains(node))
-    const before = canMove && survivors.length ? Flip.getState(survivors) : null
-    for (const v of selected) cards.get(v.id).querySelector('.cm-save').setAttribute('aria-pressed', String(isFavorite(v.id)))
-    grid.replaceChildren(...selected.map(v => cards.get(v.id)))
-    if (before) animation = Flip.from(before, {targets:survivors,duration:.32,ease:'power2.out'})
-    if (active?.matches('.cm-save')) {
-      if (grid.contains(active)) active.focus({preventScroll:true})
-      else onlySaved.focus({preventScroll:true})
+  function choices(parent, key, options) {
+    const buttons = el('div', key === 'brand' ? 'cm-brands' : 'cm-conditions')
+    buttons.setAttribute('role', 'group')
+    buttons.setAttribute('aria-label', fields[key])
+    for (const {id, name, logo} of options) {
+      const button = el('button', key === 'brand' ? 'cm-brand' : 'cm-choice')
+      button.type = 'button'
+      button.dataset[key] = id
+      button.setAttribute('aria-label', name)
+      if (logo) {
+        const img = el('img', '')
+        img.alt = ''
+        img.src = logo
+        button.title = name
+        button.append(img)
+      } else {
+        button.textContent = name
+        button.dataset.motionPlain = ''
+      }
+      button.onclick = () => change(key, id === 'all' ? '' : id)
+      buttons.append(button)
     }
+    parent.append(buttons)
+  }
+
+  function addSelect(parent, key) {
+    const field = el('label', 'cm-field')
+    const select = el('select', '')
+    select.id = key === 'category' ? 'catalog-body' : 'catalog-' + key
+    select.setAttribute('aria-label', fields[key])
+    select.onchange = () => change(key, select.value)
+    field.append(el('span', '', fields[key]), select)
+    parent.append(field)
+    controls.set(key, select)
+  }
+
+  function addRange(parent, minKey, maxKey) {
+    const pair = el('div', 'cm-range')
+    for (const key of [minKey, maxKey]) {
+      const field = el('label', 'cm-field')
+      const input = el('input', '')
+      input.type = 'number'
+      input.min = '0'
+      input.step = ranges[key] !== 'price' ? '1' : 'any'
+      input.inputMode = ranges[key] !== 'price' ? 'numeric' : 'decimal'
+      input.placeholder = 'Sin límite'
+      input.oninput = () => {
+        if (!input.validity.valid) { input.reportValidity(); return }
+        change(key, input.value)
+      }
+      field.append(el('span', '', fields[key]), input)
+      pair.append(field)
+      controls.set(key, input)
+    }
+    parent.append(pair)
+  }
+
+  const condition = group('Condición', true)
+  choices(condition, 'condition', [{id:'all',name:'Todos'}, {id:'new',name:connected ? 'Nuevos' : '0 km'}, {id:'used',name:'Usados'}])
+  if (!connected && !vehicles.some(vehicle => conditionNames[vehicle.condition])) {
+    condition.append(el('p', 'cm-filter-note', 'Los modelos de referencia todavía no tienen condición publicada.'))
+  }
+  if (connected) {
+    addSelect(condition, 'offer')
+    if (vehicles.some(v => v.condition === 'used' && known(v.singleOwner))) addSelect(condition, 'singleOwner')
+  }
+  const models = group('Marca y modelo', true)
+  choices(models, 'brand', [{id:'all',name:'Todas'}, ...brands])
+  for (const key of ['name', 'category', 'version']) addSelect(models, key)
+  const amounts = group('Precio, año y kilómetros')
+  const currencies = [...new Set(vehicles.filter(validPrice).map(v => v.currency))]
+  let priceCurrency = currencies.includes('ARS') ? 'ARS' : currencies[0] || 'ARS'
+  if (currencies.length > 1) {
+    const label = el('label', 'cm-field', 'Moneda del precio')
+    const unit = el('select', '')
+    for (const code of currencies) unit.add(new Option(code, code))
+    unit.value = priceCurrency
+    unit.onchange = () => { priceCurrency = unit.value; render() }
+    label.append(unit)
+    amounts.append(label)
+  }
+  addRange(amounts, 'priceMin', 'priceMax')
+  addRange(amounts, 'yearMin', 'yearMax')
+  addRange(amounts, 'mileageMin', 'mileageMax')
+  const specs = group('Características técnicas')
+  for (const key of ['fuel','tractionControl','doors','transmission','steering']) addSelect(specs, key)
+
+  function updateControls() {
+    const withinBrand = filters.brand ? vehicles.filter(v => v.brand === filters.brand) : vehicles
+    for (const [key, control] of controls) {
+      if (ranges[key]) {
+        control.placeholder = ranges[key] === 'price' ? priceCurrency : 'Sin límite'
+        if (control.value !== (filters[key] || '')) control.value = filters[key] || ''
+        continue
+      }
+      let source = vehicles
+      if (key === 'singleOwner') source = vehicles.filter(v => v.condition === 'used')
+      if (key === 'name') source = withinBrand
+      if (key === 'version') source = withinBrand.filter(v => !filters.name || v.name === filters.name)
+      const values = [...new Set(source.map(v => v[key]).filter(known).map(String))].sort(collator.compare)
+      const signature = JSON.stringify(values)
+      if (control.dataset.options !== signature) {
+        control.replaceChildren(new Option(values.length ? 'Todos' : 'Sin datos publicados',''))
+        for (const value of values) control.add(new Option(labelFor(key, value, brandName), value))
+        control.dataset.options = signature
+      }
+      control.disabled = !values.length
+      control.value = filters[key] || ''
+    }
+    for (const button of panel.querySelectorAll('[data-brand], [data-condition]')) {
+      const key = button.hasAttribute('data-brand') ? 'brand' : 'condition'
+      button.setAttribute('aria-pressed', String(button.dataset[key] === (filters[key] || 'all')))
+    }
+  }
+
+  function setBrand(value) {
+    if ((filters.brand || '') !== value) {
+      delete filters.name
+      delete filters.version
+    }
+    if (value) filters.brand = value
+    else delete filters.brand
+  }
+
+  function change(key, value) {
+    if (key === 'brand') { setBrand(value); navigateBrand(value || 'all') }
+    else if (value) filters[key] = value
+    else delete filters[key]
+    if (key === 'name') delete filters.version
+    render(!ranges[key])
+  }
+
+  function chips() {
+    active.querySelectorAll('.cm-chip').forEach(chip => chip.remove())
+    const entries = Object.entries(filters).map(([key, value]) => [key, fields[key] + ' · ' + labelFor(key, value, brandName) + (ranges[key] === 'price' ? ' ' + priceCurrency : '')])
+    if (search.value.trim()) entries.push(['search', search.value.trim()])
+    for (const [key, label] of entries) {
+      const chip = el('button', 'cm-chip', label)
+      chip.type = 'button'
+      chip.setAttribute('aria-label', 'Quitar filtro ' + label)
+      chip.insertAdjacentHTML('beforeend', icon('x'))
+      chip.onclick = () => {
+        if (key === 'search') search.value = ''
+        else change(key, '')
+        if (key === 'search') render(true)
+        const nextFocus = active.querySelector('.cm-chip') || search
+        nextFocus.focus({preventScroll:true})
+      }
+      active.insertBefore(chip, clear)
+    }
+    active.hidden = !entries.length
+    find('[data-filter-count]').textContent = entries.length
+  }
+
+  function render(animate = false) {
+    updateControls()
+    chips()
+    const tokens = normalize(search.value).split(/\s+/).filter(Boolean)
+    const selected = vehicles.filter(v => matchesFilters(v, filters, priceCurrency) &&
+      tokens.every(token => normalize(fullName(v) + ' ' + v.category + ' ' + (v.version || '')).includes(token)))
+    if (connected && order.value === 'featured') selected.sort((a,b) => Number(b.featured) - Number(a.featured))
+    if (order.value !== 'featured') {
+      const direction = order.value === 'asc' ? 1 : -1
+      selected.sort((a,b) => direction * collator.compare(fullName(a), fullName(b)))
+    }
+    animation?.progress(1).kill()
+    const canMove = animate && !container.hidden && !matchMedia('(prefers-reduced-motion: reduce)').matches &&
+      !document.documentElement.classList.contains('motion-paused')
+    const survivors = selected.map(v => cards.get(v.id)).filter(card => grid.contains(card))
+    const before = canMove && survivors.length ? Flip.getState(survivors) : null
+    grid.replaceChildren(...selected.map(v => cards.get(v.id)))
+    if (before) animation = Flip.from(before, { targets:survivors, duration:.5, ease:'power2.inOut' })
     find('.cm-count').textContent = selected.length === 1 ? '1 modelo' : selected.length + ' modelos'
-    find('.cm-clear').hidden = !selected.length || !(tokens.length || body.value !== 'all' || state.onlySaved || state.brand !== 'all')
+    find('[data-mobile-results]').textContent = '(' + selected.length + ')'
+    const empty = find('.catalog-empty')
     empty.hidden = selected.length > 0
     if (!selected.length) {
-      const noFavorites = state.onlySaved && !vehicles.some(v => isFavorite(v.id))
-      empty.querySelector('h3').textContent = noFavorites ? 'Todavía no guardaste modelos.' : 'Sin modelos para esta selección.'
-      empty.querySelector('p').textContent = noFavorites ? 'Usá el corazón de cada modelo para guardarlo acá.' : 'Probá con otra marca o ajustá los filtros.'
+      empty.querySelector('h3').textContent = vehicles.length ? 'Sin resultados para esta selección.' : 'Todavía no hay vehículos publicados.'
+      empty.querySelector('p').hidden = empty.querySelector('button').hidden = !vehicles.length
+      empty.querySelector('p').textContent = 'Quitá un filtro o probá con otra búsqueda.'
     }
   }
-  onlySaved.onclick = () => {state.onlySaved = !state.onlySaved; render(true)}
-  search.oninput = () => render()
-  body.onchange = order.onchange = () => render(true)
-  function clearFilters() {
+
+  function clearAll() {
+    Object.keys(filters).forEach(key => delete filters[key])
     search.value = ''
-    body.value = 'all'
     order.value = 'featured'
-    state.onlySaved = false
-    state.brand = 'all'
   }
   function reset() {
-    clearFilters()
-    render(true)
+    clearAll()
     navigateBrand('all')
-    bar.scrollLeft = 0
+    render(true)
     search.focus({preventScroll:true})
   }
-  find('.cm-clear').onclick = find('[data-catalog-reset]').onclick = reset
-  const syncFavorites = () => { if (!container.hidden) render() }
-  window.addEventListener('carsmotion:favorites', syncFavorites)
+
+  function mountPanel() {
+    if (!smallViewport.matches && dialog.open) dialog.close()
+    const host = smallViewport.matches ? dialog : find('.cm-sidebar')
+    if (panel.parentElement !== host) host.append(panel)
+  }
+  mountPanel()
+  smallViewport.addEventListener('change', mountPanel)
+  find('.cm-open-filters').onclick = () => dialog.showModal()
+  find('.cm-close-filters').onclick = find('.cm-filter-done').onclick = () => dialog.close()
+  dialog.onclick = event => { if (event.target === dialog) dialog.close() }
+  search.oninput = () => render()
+  order.onchange = () => render(true)
+  clear.onclick = find('[data-catalog-reset]').onclick = reset
+  prepareButtonMotion(container)
   return {
+    getState() { return { filters: { ...filters }, search: search.value, order: order.value } },
     show(brand, fresh) {
-      if (fresh) clearFilters()
-      state.brand = brandName.has(brand) ? brand : 'all'
+      if (fresh) clearAll()
+      setBrand(brandName.has(brand) ? brand : '')
       render()
-      const active = bar.querySelector('[aria-pressed="true"]')
-      if (active && bar.scrollWidth > bar.clientWidth) {
-        bar.scrollLeft += active.getBoundingClientRect().left - bar.getBoundingClientRect().left - (bar.clientWidth - active.clientWidth) / 2
-      }
+      showcase.show(fresh)
     },
+    hide() { showcase.hide() },
     destroy() {
-      window.removeEventListener('carsmotion:favorites', syncFavorites)
+      showcase.destroy()
+      smallViewport.removeEventListener('change', mountPanel)
+      if (dialog.open) dialog.close()
       animation?.kill()
       container.replaceChildren()
     }

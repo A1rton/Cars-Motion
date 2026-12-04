@@ -31,7 +31,7 @@ def payload(root):
 def verify(root, refresh=False, git=False):
     files = payload(root)
     require('dist/index.html' in files, 'Falta dist/index.html')
-    notices = ['Inter-OFL.txt', 'GSAP-README.md', 'GSAP-package.json',
+    notices = ['STIX-Two-Text-OFL.txt', 'Source-Sans-3-OFL.txt', 'GSAP-README.md', 'GSAP-package.json',
                'Cardog-LICENSE.txt', 'Vite-LICENSE.md']
     notices += [f'Go{library}-{notice}.txt' for library in ('', '-x-crypto', '-x-net', '-x-sys', '-x-text')
                 for notice in ('LICENSE', 'PATENTS')]

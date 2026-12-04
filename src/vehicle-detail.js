@@ -1,8 +1,9 @@
 import Swiper from 'swiper'
 import 'swiper/css'
-import { brands } from './catalog-data.js'
+import { money, offerText } from './public-inventory.js'
 import { catalogIcon as icon } from './catalog-icons.js'
-import { isFavorite, toggleFavorite } from './favorites.js'
+import gsap from 'gsap'
+import { prepareButtonMotion } from './button-motion.js'
 import './vehicle-detail.css'
 
 function element(tag, className, text) {
@@ -32,21 +33,111 @@ function reduced() {
     document.documentElement.classList.contains('motion-paused')
 }
 
+const numbers = new Intl.NumberFormat('es-AR', { maximumFractionDigits: 2 })
+
+function display(value) {
+  if (typeof value === 'boolean') return value ? 'Sí' : 'No'
+  if (typeof value === 'number' && Number.isFinite(value)) return numbers.format(value)
+  return typeof value === 'string' ? value.trim() : ''
+}
+
+function withUnit(value, unit) {
+  return Number.isFinite(value) && value >= 0 ? numbers.format(value) + ' ' + unit : ''
+}
+
+function factList(fields) {
+  const list = element('dl', 'vd-facts')
+  for (const [label, value] of fields) {
+    const formatted = display(value)
+    if (!formatted) continue
+    const row = element('div', 'vd-fact')
+    row.append(element('dt', '', label), element('dd', '', formatted))
+    list.append(row)
+  }
+  return list
+}
+
+// Destinations come from a verified listing. A URL is optional even when the
+// vehicle has a published price or financing terms.
+function destination(value) {
+  if (typeof value !== 'string' || !value.trim()) return null
+  try {
+    const url = new URL(value)
+    return url.protocol === 'https:' && !url.username && !url.password ? url.href : null
+  } catch {
+    return null
+  }
+}
+
+function renderSpecifications(section, vehicle) {
+  section.replaceChildren()
+  const groups = []
+  if (vehicle.demo) {
+    groups.push(['Unidad de ejemplo', [
+      ['Año', String(vehicle.year)], ['Kilometraje', withUnit(vehicle.mileage, 'km')],
+    ]])
+  }
+  if (vehicle.condition === 'used') {
+    groups.push(['Estado e historial', [
+      ['Año', vehicle.year?.toString()], ['Kilometraje', withUnit(vehicle.mileage, 'km')],
+      ['Estado de la unidad', vehicle.unitState], ['Mantenimiento', vehicle.maintenance],
+      ['Services registrados', vehicle.serviceRecords], ['Único dueño', vehicle.singleOwner],
+      ['Garantía', vehicle.warranty],
+    ]])
+  }
+  groups.push(['Especificaciones', [
+    ['Carrocería', vehicle.category], [vehicle.condition ? 'Color' : 'Color de la imagen', vehicle.color], ['Combustible', vehicle.fuel],
+    ['Motor', vehicle.engine], ['Potencia', withUnit(vehicle.power, 'CV')],
+    ['Transmisión', vehicle.transmission], ['Tracción', vehicle.drive],
+    ['Control de tracción', vehicle.tractionControl], ['Dirección', vehicle.steering],
+    ['Torque', vehicle.torque], ['Consumo', vehicle.consumption],
+    ['Puertas', vehicle.doors], ['Plazas', vehicle.seats],
+  ]])
+  // Extended groups are optional arrays of documented { label, value } pairs.
+  for (const [title, key] of [
+    ['Rendimiento', 'performance'], ['Equipamiento exterior', 'exterior'],
+    ['Equipamiento interior', 'interior'], ['Seguridad', 'safety'],
+    ['Tecnología', 'technology'], ['Dimensiones', 'dimensions'],
+  ]) {
+    if (Array.isArray(vehicle[key])) groups.push([title, vehicle[key].map(fact => [fact.label, fact.value])])
+  }
+  groups.push(['Información comercial', [
+    ['Año', vehicle.condition === 'new' ? vehicle.year?.toString() : null],
+    ['Garantía', vehicle.condition === 'new' ? vehicle.warranty : null],
+    ['Disponibilidad', vehicle.availabilityLabel], ['Sucursal', vehicle.location],
+    ['Financiación', vehicle.financing], ['Entrega inmediata', vehicle.immediate],
+  ]])
+  for (const [title, fields] of groups) {
+    const list = factList(fields)
+    if (!list.childElementCount) continue
+    const block = element('section', 'vd-spec-group')
+    block.append(element('h2', '', title), list)
+    section.append(block)
+  }
+  if (vehicle.source) {
+    const link = element('a', 'vd-source text-link', 'Ver documentación del fabricante')
+    link.href = vehicle.source
+    link.target = '_blank'
+    link.rel = 'noopener noreferrer'
+    link.insertAdjacentHTML('beforeend', icon('arrow-up-right'))
+    section.append(link)
+  }
+}
+
 export function initDetail(container, { back, contact }) {
   container.innerHTML = `
     <div class="vd-shell">
       <div class="vd-nav">
         <a class="vd-back" href="#autos">${icon('arrow-left')}<span class="motion-underline">Volver a Autos</span></a>
-        <button type="button" class="vd-save" aria-pressed="false">${icon('heart')}<span>Guardar</span></button>
       </div>
       <div class="vd-layout">
-        <h1 class="vd-heading" tabindex="-1"><span class="vd-maker"></span><span class="vd-name"></span></h1>
+        <h1 class="vd-heading" tabindex="-1"><span class="vd-maker"><img alt=""><span></span></span><span class="vd-name"></span><span class="vd-version"></span></h1>
         <section class="vd-gallery" aria-label="Fotografías del modelo" aria-roledescription="carrusel">
           <div class="vd-frame">
             <div class="swiper vd-slider" tabindex="0" aria-label="Galería del modelo">
               <div class="swiper-wrapper"></div>
             </div>
-            <button type="button" class="vd-expand vd-icon" aria-label="Ampliar fotografía">${icon('expand')}</button>
+            <button type="button" class="vd-expand vd-icon" data-motion-round aria-label="Ampliar fotografía">${icon('expand')}</button>
           </div>
           <div class="vd-strip">
             <div class="vd-thumbs" aria-label="Seleccionar fotografía" role="group"></div>
@@ -59,11 +150,14 @@ export function initDetail(container, { back, contact }) {
           <small class="vd-credit"></small>
         </section>
         <div class="vd-info">
+          <p class="vd-condition"></p>
+          <div class="vd-price"><span class="vd-price-label"></span><strong aria-hidden="true"></strong><span class="sr-only"></span></div>
+          <p class="vd-offer"></p>
           <p class="vd-description"></p>
-          <dl class="vd-facts"></dl>
-          <button type="button" class="vd-contact pill-button button-dark">Consultar por este modelo ${icon('arrow-up-right')}</button>
+          <div class="vd-actions"></div>
         </div>
       </div>
+      <div class="vd-specs"></div>
     </div>
     <dialog class="vd-lightbox" aria-labelledby="vd-view-title">
       <div class="vd-light-inner">
@@ -87,17 +181,9 @@ export function initDetail(container, { back, contact }) {
   const slides = find('.swiper-wrapper')
   const thumbs = find('.vd-thumbs')
   const expand = find('.vd-expand')
-  const save = find('.vd-save')
   let model
   let slider
-
-  function syncFavorite() {
-    if (!model) return
-    const saved = isFavorite(model.id)
-    save.setAttribute('aria-pressed', String(saved))
-    save.querySelector('span').textContent = saved ? 'Guardado' : 'Guardar'
-    save.setAttribute('aria-label', saved ? 'Quitar de favoritos' : 'Guardar en favoritos')
-  }
+  let priceAnimation
 
   function syncPhoto(index) {
     const image = model.images[index]
@@ -114,6 +200,7 @@ export function initDetail(container, { back, contact }) {
   }
 
   function go(index) {
+    if (!slider) return
     const count = model.images.length
     slider.slideTo((index + count) % count, reduced() ? 0 : 320)
   }
@@ -135,9 +222,6 @@ export function initDetail(container, { back, contact }) {
     find('.vd-close').focus({ preventScroll: true })
   }
   find('.vd-close').onclick = () => dialog.close()
-  save.onclick = () => { toggleFavorite(model.id); syncFavorite() }
-  window.addEventListener('carsmotion:favorites', syncFavorite)
-  find('.vd-contact').onclick = event => contact(event.currentTarget, model)
   find('.vd-back').onclick = event => {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
     event.preventDefault()
@@ -145,34 +229,113 @@ export function initDetail(container, { back, contact }) {
   }
 
   function hide() {
+    priceAnimation?.kill()
     if (dialog.open) dialog.close()
     slider?.destroy(true, true)
     slider = undefined
     model = undefined
   }
 
-  function show(vehicle) {
+  function show(vehicle, brands) {
     hide()
     model = vehicle
-    const maker = brands.find(brand => brand.id === model.brand).name
-    find('.vd-maker').textContent = maker
+    const brand = brands.find(brand => brand.id === model.brand)
+    const maker = vehicle.brandName || brand?.name || vehicle.brand
+    find('.vd-maker img').hidden = !brand?.logo
+    if (brand?.logo) find('.vd-maker img').src = brand.logo
+    find('.vd-maker span').textContent = maker
     find('.vd-name').textContent = model.name
     find('#vd-view-title').textContent = maker + ' ' + model.name
-    find('.vd-description').textContent = model.description
-    find('.vd-facts').replaceChildren(...model.facts.map(fact => {
-      const row = element('div', 'vd-fact')
-      row.append(element('dt', '', fact.label), element('dd', '', fact.value))
-      return row
-    }))
-    syncFavorite()
+    const isNew = model.condition === 'new'
+    const isUsed = model.condition === 'used'
+    const isListing = isNew || isUsed
+    const version = model.reference || model.version
+    find('.vd-version').textContent = version || ''
+    find('.vd-version').hidden = !version
+    find('.vd-condition').textContent = isListing ? [isNew ? 'Nuevo' : 'Usado', model.availabilityLabel].filter(Boolean).join(' · ') : 'Modelo de referencia'
+    const price = find('.vd-price')
+    price.hidden = !((model.demo || isListing) && Number.isFinite(model.price) && model.price >= 0 && ['ARS','USD'].includes(model.currency))
+    if (!price.hidden) {
+      const amount = price.querySelector('strong')
+      const format = value => vehicle.currency + ' ' + numbers.format(value)
+      const finalAmount = format(vehicle.price)
+      price.querySelector('.vd-price-label').textContent = model.demo ? 'Precio de ejemplo' : isNew ? 'Precio base' : 'Precio'
+      price.querySelector('.sr-only').textContent = finalAmount
+      amount.textContent = finalAmount
+      if (!reduced()) {
+        const counter = { value: 0 }
+        amount.textContent = format(0)
+        priceAnimation = gsap.to(counter, {
+          value: vehicle.price, duration: .82, ease: 'power3.out',
+          onUpdate() {
+            if (reduced()) {
+              amount.textContent = finalAmount
+              this.kill()
+              return
+            }
+            amount.textContent = format(Math.round(counter.value))
+          },
+          onComplete() { amount.textContent = finalAmount },
+        })
+      }
+    }
+    const offer = find('.vd-offer')
+    offer.hidden = !model.offer
+    offer.textContent = offerText(model)
+    if (model.offer && !price.hidden && model.previousPrice > model.price) {
+      const previous = element('del', '', money(model.previousPrice, model.currency))
+      offer.append(' · Antes ', previous)
+    }
+    const description = find('.vd-description')
+    description.textContent = model.description || (isListing ? '' : 'La imagen presenta el modelo. Consultá por unidades, precios y disponibilidad.')
+    description.hidden = !description.textContent
+    const actions = find('.vd-actions')
+    actions.replaceChildren()
+    function addAction(label, url) {
+      const href = destination(url)
+      if (!href) return false
+      const link = element('a', actions.childElementCount ? 'vd-secondary text-link' : 'pill-button button-dark', label)
+      link.href = href
+      link.insertAdjacentHTML('beforeend', icon('arrow-up-right'))
+      actions.append(link)
+      return true
+    }
+    const consult = destination(model.actions?.consult)
+    if (isNew && model.configurations?.length) {
+      const options = document.createElement('select')
+      const label = element('label', 'vd-configuration', 'Configurar vehículo')
+      options.add(new Option('Elegí una combinación', ''))
+      for (const option of model.configurations) options.add(new Option(option, option))
+      label.append(options)
+      actions.append(label)
+      options.onchange = () => {
+        if (!consult) return
+        const url = new URL(consult)
+        if (options.value) url.searchParams.set('text', (url.searchParams.get('text') || '') + '\nConfiguración: ' + options.value)
+        actions.querySelector('a').href = url.href
+      }
+    }
+    if (consult) addAction('Consultar por WhatsApp', consult)
+    else if (isListing) actions.append(element('p', 'vd-contact-status', 'WhatsApp sin configurar.'))
+    else {
+      const inquiry = element('button', 'vd-contact pill-button button-dark', 'Consultar por este modelo')
+      inquiry.type = 'button'
+      inquiry.insertAdjacentHTML('beforeend', icon('arrow-right'))
+      inquiry.onclick = () => contact(inquiry, model)
+      actions.append(inquiry)
+    }
+    renderSpecifications(find('.vd-specs'), model)
+    prepareButtonMotion(container)
     slides.replaceChildren()
     thumbs.replaceChildren()
+    const hasImages = Boolean(model.images?.length)
+    find('.vd-gallery').hidden = !hasImages
+    find('.vd-layout').classList.toggle('vd-text-only', !hasImages)
+    if (!hasImages) return
     const multiple = model.images.length > 1
     find('.vd-strip').hidden = !multiple
     find('.vd-light-controls').hidden = !multiple
     find('.vd-slider').tabIndex = multiple ? 0 : -1
-    const first = model.images[0]
-    find('.vd-frame').style.setProperty('--vd-ratio', first.width && first.height ? first.width + ' / ' + first.height : '16 / 9')
     model.images.forEach((image, index) => {
       const photo = element('img', 'vd-photo')
       photo.src = image.src
@@ -208,7 +371,6 @@ export function initDetail(container, { back, contact }) {
   }
   function destroy() {
     hide()
-    window.removeEventListener('carsmotion:favorites', syncFavorite)
     container.replaceChildren()
   }
   return { show, hide, destroy }
