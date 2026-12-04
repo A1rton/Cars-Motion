@@ -1,6 +1,6 @@
 # Trabajar en Cars Motion
 
-Estas instrucciones rigen para las personas y las sesiones de Codex que trabajen en este repositorio. La web se puede ejecutar en Windows sin conexión. Code → Download ZIP ofrece el sitio de referencia. El ZIP de Releases incluye el sitio conectado y el panel, con los componentes necesarios para Windows x64.
+Estas instrucciones rigen para las personas y las sesiones de Codex que trabajen en este repositorio. La web se puede ejecutar en Windows sin conexión. Code → Download ZIP incluye el sitio de referencia y el panel portable x64. Al actualizar el paquete del panel, regenerá su ZIP con scripts/portable/build-admin-demo.ps1, actualizá la huella del lanzador raíz y regenerá SHA256SUMS.txt. El ZIP de Releases incluye el sitio conectado y el panel, con los componentes necesarios para Windows x64.
 
 ## Arquitectura y áreas
 
