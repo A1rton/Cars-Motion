@@ -1,16 +1,16 @@
 # Trabajar en Cars Motion
 
-Estas instrucciones rigen para las personas y las sesiones de Codex que trabajen en este repositorio. La entrega pública es una web estática que también se puede ejecutar en Windows desde el ZIP de GitHub, sin conexión y sin instalar Node.js.
+Estas instrucciones rigen para las personas y las sesiones de Codex que trabajen en este repositorio. La web se puede ejecutar en Windows sin conexión. Code → Download ZIP ofrece el sitio de referencia. El ZIP de Releases incluye el sitio conectado y el panel, con los componentes necesarios para Windows x64.
 
 ## Arquitectura y áreas
 
 | Área | Rama inicial | Alcance |
 | --- | --- | --- |
 | Frontend | `frontend/desarrollo` | Sitio público. `index.html` y `src/main.js` inicializan Inicio. `src/auto-routes.js` conecta el catálogo y las fichas. Los datos están en `src/catalog-data.js`, los favoritos en `src/favorites.js` y los recursos en `public/`. |
-| Backend | `backend/desarrollo` | Espacio reservado en `backend/` para una futura API, persistencia y pruebas del servidor. El sitio actual funciona con datos locales. |
-| Panel administrativo | `admin/desarrollo` | Espacio reservado en `admin/` para la interfaz interna y sus pruebas. El panel y su autenticación están pendientes de implementación. |
+| Backend | `backend/desarrollo` | `backend/` contiene la API en Fastify y TypeScript, la persistencia en MariaDB y las pruebas de integración. |
+| Panel administrativo | `admin/desarrollo` | `admin/` contiene el panel en TypeScript y Vite para gestionar el inventario, las cuentas y las publicaciones del catálogo. |
 
-El frontend usa JavaScript con módulos ES, Vite, CSS, Inter local, GSAP con ScrollTrigger y Flip, y Swiper. El servidor portable en Go de `scripts/portable/` sirve la web estática. Los scripts Python reconstruyen y verifican la distribución. Consultá el README para ejecutar el proyecto.
+El frontend usa JavaScript con módulos ES, Vite, CSS, tipografías locales, GSAP con ScrollTrigger y Flip, y Swiper. El servidor portable en Go de `scripts/portable/` sirve la web estática. Los scripts Python reconstruyen y verifican la distribución. Consultá el README para ejecutar el proyecto.
 
 Conservá la identidad visual de Inicio, sus animaciones, navegación por teclado y movimiento reducido. En Autos, mantené el fondo claro, los vehículos completos, la jerarquía marca/modelo y la adaptación a celular. Usá fotos y datos con procedencia conocida. Publicá precios, disponibilidad o especificaciones únicamente cuando estén confirmados. El ZIP debe seguir funcionando con recursos locales.
 
