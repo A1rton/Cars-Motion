@@ -225,3 +225,28 @@ html:has(.cm-filter-dialog[open]) { overflow: hidden; }
 
 .cm-version { margin: 0 0 4px; font-size: 14px; color: var(--ink); }
 @media (max-width:620px) { .cm-filter-open { grid-column: 1 / -1; } }
+
+.inventory-status { margin: clamp(32px, 7vw, 100px) var(--catalog-inset, 6%); min-height: 28vh; }
+.inventory-status :is(button,a) { text-decoration: underline; cursor: pointer; }
+.cm-hero.cm-hero-empty { min-height: 0; background: var(--ink, #171817); }
+.cm-unit-price, .cm-offer { display: block; margin-top: .45rem; }
+.cm-offer, .vd-offer { font-size: .9rem; color: #384c47; }
+.vd-configuration { display: grid; gap: .5rem; width: 100%; }
+.vd-configuration select { max-width: 100%; padding: .7rem; font: inherit; }
+.cm-hero [hidden], .vd-maker img[hidden], .vd-offer[hidden] { display: none; }
+
+/* Admin photos have variable aspect ratios. Give the complete unit its own space. */
+.cm-hero-inventory { background: #f3f3f0; color: var(--ink); }
+.cm-hero-inventory .cm-scene { inset: 5% 4% 5% auto; width: 56%; height: 90%; }
+.cm-hero-inventory .cm-slide img { object-fit: contain; }
+.cm-hero-inventory .cm-scene::after { display: none; }
+.cm-hero-inventory .cm-hero-content { max-width: 42%; align-self: center; overflow-wrap: anywhere; }
+.cm-hero-inventory .cm-feature-model { color: inherit; }
+.cm-hero-inventory .cm-slide-controls { background: #222522; color: white; }
+.cm-hero-inventory :is(a,button):focus-visible { outline-color: currentColor; }
+@media (max-width: 700px) {
+  .cm-hero-inventory { display: flex; flex-direction: column; padding-bottom: 1.25rem; }
+  .cm-hero-inventory .cm-scene { position: relative; inset: auto; width: 100%; height: clamp(155px, 48vw, 260px); }
+  .cm-hero-inventory .cm-hero-content { align-self: stretch; max-width: none; padding: .5rem var(--catalog-inset); }
+  .cm-hero-inventory .cm-slide-controls { position: static; align-self: start; margin: .5rem var(--catalog-inset) 0; }
+}

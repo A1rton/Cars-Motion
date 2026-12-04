@@ -110,6 +110,29 @@ test('inventario, fotos, precios, publicación, WhatsApp, concurrencia y persist
     assert.equal((await app.inject('/api/public/vehicles/' + id)).statusCode,404);
     assert.equal((await app.inject(`/media/${second.id}/thumb`)).statusCode,401);
     assert.ok((await app.inject({url:'/api/admin/audit',headers})).json().some((entry: any) => entry.action === 'vehicle.update'));
+    await send('DELETE', 'vehicles/' + id, {revision:row.revision},409);
+    row = await detail();
+    await send('PUT','vehicles/' + id,{...updates,publication:'published',revision:row.revision});
+    row = await detail();
+    await send('DELETE', 'vehicles/' + id, {revision:row.revision});
+    assert.equal((await app.inject({url:'/api/admin/vehicles/' + id,headers})).statusCode,404);
+    assert.equal((await app.inject('/api/public/vehicles/' + id)).statusCode,404);
+    assert.equal((await app.inject(`/media/${second.id}/thumb`)).statusCode,404);
+    assert.ok((await app.inject({url:'/api/admin/audit',headers})).json().some((entry: any) => entry.action === 'vehicle.delete'));
+    const newUnit = {condition:'new',identity:{brand:'Márque nueva',model:'Modelo nuevo',version:'Versión nueva'}};
+    const [firstDraft, secondDraft] = await Promise.all([
+      send('POST','vehicles',newUnit),
+      send('POST','vehicles',{...newUnit,identity:{brand:'marque nueva',model:'MODELO NUEVO',version:'version nueva'}}),
+    ]);
+    assert.notEqual(firstDraft.id,secondDraft.id);
+    const drafts = (await app.inject({url:'/api/admin/vehicles',headers})).json().items
+      .filter((item: any) => [firstDraft.id,secondDraft.id].includes(item.id));
+    assert.equal(drafts.length,2);
+    assert.equal(drafts[0].model_id,drafts[1].model_id);
+    assert.equal(drafts[0].version_id,drafts[1].version_id);
+    assert.ok(drafts.every((item: any) => item.publication === 'draft'));
+    await send('POST','vehicles',{...newUnit,identity:{brand:'Alta inválida',model:'Prueba'},price:100},400);
+    assert.equal((await reopened.query('SELECT id FROM brands WHERE name=$1',['Alta inválida'])).rowCount,0);
     await app.close();
     await reopened.end();
   } finally { await app.close(); await context.close(); }

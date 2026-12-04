@@ -1,20 +1,38 @@
 import { randomUUID } from 'node:crypto';
 import { z } from 'zod';
-import type { FastifyInstance } from 'fastify';
-import { authorized, permit } from './auth.js';
+import type { FastifyInstance, FastifyRequest } from 'fastify';
+import { authorized, permit, requireWritePermission } from './auth.js';
 import { audit, type Database, type Transaction } from './db.js';
 import { HttpError, requireRevision } from './errors.js';
-import { inventoryQuery, slug, taxonomySchemas, vehicleCreate, vehicleUpdate } from './validation.js';
+import { editorIdentity, inventoryQuery, slug, taxonomySchemas, vehicleCreate, vehicleEditorCreate, vehicleEditorUpdate, vehicleUpdate } from './validation.js';
+
+const column = (key: string) => '`' + key + '`';
 
 export const publicCondition = `v.publication='published' AND b.active AND m.active AND (v.version_id IS NULL OR ver.active)`;
 export const vehicleFrom = `FROM vehicles v JOIN models m ON m.id=v.model_id JOIN brands b ON b.id=m.brand_id
   LEFT JOIN versions ver ON ver.id=v.version_id LEFT JOIN categories cat ON cat.id=v.category_id
   LEFT JOIN branches br ON br.id=v.branch_id`;
-export const vehicleSelect = `SELECT v.*,m.name,b.id AS brand,b.name AS brand_name,ver.name AS version,cat.name AS category,
-  br.name AS location, CASE WHEN br.active THEN br.whatsapp END AS branch_whatsapp,
-  COALESCE((SELECT jsonb_agg(jsonb_build_object('id',p.id,'alt',p.alt,'real_unit',p.real_unit,'cover',p.cover,
-  'width',p.width,'height',p.height,'src','/media/'||p.id||'/full','small','/media/'||p.id||'/thumb') ORDER BY p.cover DESC,p.position,p.id)
-  FROM photos p WHERE p.vehicle_id=v.id),'[]') AS images ${vehicleFrom}`;
+export const vehicleSelect = `SELECT v.*,m.name,b.id AS brand,b.name AS brand_name,ver.name AS version,CASE WHEN cat.active THEN cat.name END AS category,
+  CASE WHEN br.active THEN br.name END AS location, CASE WHEN br.active THEN br.whatsapp END AS branch_whatsapp
+  ${vehicleFrom}`;
+
+async function attachPhotos(db: Database, rows: Awaited<ReturnType<Database['query']>>['rows']) {
+  const vehicles = new Map(rows.map(row => [row.id, Object.assign(row, { images: [] as object[] })]));
+  if (!vehicles.size) return rows;
+  const placeholders = [...vehicles.keys()].map((_, index) => '$' + (index + 1)).join(',');
+  const { rows: photos } = await db.query(`SELECT vehicle_id,id,alt,real_unit,cover,width,height
+    FROM photos WHERE vehicle_id IN (${placeholders}) ORDER BY cover DESC,position,id`, [...vehicles.keys()]);
+  for (const { vehicle_id, ...photo } of photos) {
+    const path = '/media/' + photo.id;
+    vehicles.get(vehicle_id)!.images.push({ ...photo, src: path + '/full', small: path + '/thumb' });
+  }
+  return rows;
+}
+
+export async function findVehicle(db: Database, where: string, id: string) {
+  const { rows } = await db.query(vehicleSelect + ' WHERE ' + where, [id]);
+  return (await attachPhotos(db, rows))[0];
+}
 
 export async function lockedVehicle(client: Transaction, id: string, revision: number) {
   const row = (await client.query('SELECT * FROM vehicles WHERE id=$1 FOR UPDATE', [id])).rows[0];
@@ -23,10 +41,68 @@ export async function lockedVehicle(client: Transaction, id: string, revision: n
   return row;
 }
 
+function hasEditorIdentity(body: unknown) {
+  return typeof body === 'object' && body !== null && 'identity' in body;
+}
+
+async function resolveIdentity(
+  client: Transaction, request: FastifyRequest, identity: z.infer<typeof editorIdentity>,
+  current?: Awaited<ReturnType<typeof lockedVehicle>>,
+) {
+  const previous = current && (await client.query('SELECT brand_id FROM models WHERE id=$1', [current.model_id])).rows[0];
+  let catalogAuthorized = false;
+  async function findOrCreate(table: 'brands' | 'models' | 'versions', name: string, preferred?: string, parent?: string) {
+    const parentColumn = table === 'models' ? 'brand_id' : 'model_id';
+    const values = parent ? [name, preferred ?? null, parent] : [name, preferred ?? null];
+    const select = `SELECT id FROM ${table} WHERE name=$1${parent ? ' AND ' + parentColumn + '=$3' : ''}
+      ORDER BY id=$2 DESC,active DESC,id LIMIT 1`;
+    const existing = (await client.query(select, values)).rows[0];
+    if (existing) return String(existing.id);
+    if (!catalogAuthorized) {
+      if (!request.user?.permissions.includes('catalog:write')) {
+        throw new HttpError(403, 'Elegí una marca, un modelo y una versión existentes o pedile a un administrador que los cargue.');
+      }
+      await requireWritePermission(client, request, 'catalog:write');
+      catalogAuthorized = true;
+    }
+    // The brand key uses MariaDB's name collation so simultaneous saves reuse it.
+    const id = parent ? randomUUID() : String((await client.query(
+      "SELECT CONCAT('marca-',SHA2(WEIGHT_STRING(CAST($1 AS CHAR(120)) COLLATE utf8mb4_unicode_ci),256)) AS id", [name],
+    )).rows[0].id);
+    try {
+      await client.query(`INSERT INTO ${table} (id,name${parent ? ',' + parentColumn : ''}) VALUES ($1,$2${parent ? ',$3' : ''})`,
+        parent ? [id,name,parent] : [id,name]);
+    } catch (error) {
+      if ((error as { code?: string }).code !== 'ER_DUP_ENTRY') throw error;
+      const concurrent = (await client.query(select, values)).rows[0];
+      if (!concurrent) throw error;
+      return String(concurrent.id);
+    }
+    await audit(client, request.user!.id, table + '.create', id, parent ? {name,[parentColumn]:parent} : {name});
+    return id;
+  }
+  const brand = await findOrCreate('brands', identity.brand, previous?.brand_id);
+  const model_id = await findOrCreate('models', identity.model, current?.model_id, brand);
+  const version_id = identity.version ? await findOrCreate('versions', identity.version, current?.version_id, model_id) : null;
+  return { model_id, version_id };
+}
+
+function savedCommercialData(before: Awaited<ReturnType<typeof lockedVehicle>>, price: number | null, currency: string | null) {
+  const previousPrice = before.previous_price === null ? null : Number(before.previous_price);
+  const keepsPriceReference = price !== null && currency === before.currency && (previousPrice === null || previousPrice >= price);
+  return {
+    internal_code: before.internal_code, branch_id: before.branch_id, featured: before.featured,
+    previous_price: keepsPriceReference ? previousPrice : null, offer: keepsPriceReference && before.offer,
+    financing: before.financing, immediate: before.immediate, warranty: before.warranty,
+    description: before.description, observations: before.observations,
+  };
+}
+
 export async function validatePublication(client: Transaction, data: z.infer<typeof vehicleCreate>) {
   if ((data.price === null) !== (data.currency === null)) throw new HttpError(400, 'Completá precio y moneda juntos.');
   if (data.previous_price !== null && (data.price === null || data.previous_price < data.price)) throw new HttpError(400, 'El precio anterior debe ser mayor o igual al actual.');
   if (data.condition === 'new' && data.mileage !== null && data.mileage !== 0) throw new HttpError(400, 'Un vehículo nuevo solo admite kilometraje cero o sin informar.');
+  if (data.condition === 'used' && data.specifications.configurations.length) throw new HttpError(400, 'Las configuraciones son exclusivas de vehículos nuevos.');
   if (data.publication !== 'published') return;
   const model = await client.query(`SELECT m.id FROM models m JOIN brands b ON b.id=m.brand_id
     WHERE m.id=$1 AND m.active AND b.active`, [data.model_id]);
@@ -53,11 +129,12 @@ export async function listVehicles(db: Database, query: unknown, isPublic: boole
   if (filters.search) {
     values.push('%' + filters.search + '%');
     const columns = isPublic ? 'b.name,m.name,ver.name,v.id' : 'b.name,m.name,ver.name,v.internal_code,v.id';
-    where.push(`concat_ws(' ',${columns}) ILIKE $${values.length}`);
+    where.push(`concat_ws(' ',${columns}) LIKE $${values.length}`);
   }
+  filter('v.featured=', filters.featured === undefined ? undefined : filters.featured === 'true');
   filter('b.id=', filters.brand);
   filter('v.model_id=', filters.model);
-  filter('v.condition=', filters.condition);
+  filter('v.`condition`=', filters.condition);
   filter('v.availability=', filters.availability);
   if (!isPublic) filter('v.publication=', filters.publication);
   filter('v.currency=', filters.currency);
@@ -68,23 +145,23 @@ export async function listVehicles(db: Database, query: unknown, isPublic: boole
   filter('v.mileage>=', filters.mileageMin);
   filter('v.mileage<=', filters.mileageMax);
   const condition = ' WHERE ' + where.join(' AND ');
-  const count = (await db.query('SELECT count(*) ' + vehicleFrom + condition, values)).rows[0].count;
-  const sort = { recent: 'v.updated_at DESC', name: 'b.name,m.name', price_asc: 'v.price ASC NULLS LAST', price_desc: 'v.price DESC NULLS LAST' }[filters.sort];
+  const count = (await db.query('SELECT count(*) AS count ' + vehicleFrom + condition, values)).rows[0].count;
+  const sort = { recent: 'v.updated_at DESC', name: 'b.name,m.name', price_asc: 'v.price IS NULL,v.price ASC', price_desc: 'v.price IS NULL,v.price DESC' }[filters.sort];
   values.push(filters.limit, (filters.page - 1) * filters.limit);
   const rows = (await db.query(vehicleSelect + condition + ` ORDER BY ${sort},v.id LIMIT $${values.length - 1} OFFSET $${values.length}`, values)).rows;
-  return { items: rows, total: Number(count), page: filters.page, limit: filters.limit };
+  return { items: await attachPhotos(db, rows), total: Number(count), page: filters.page, limit: filters.limit };
 }
 
-export async function registerInventory(app: FastifyInstance, db: Database) {
+export async function registerInventory(app: FastifyInstance, db: Database, cleanPhotos: () => Promise<void>) {
   app.get('/api/admin/dashboard', async request => {
     permit(request, 'inventory:read');
-    const counts = (await db.query(`SELECT count(*)::int AS total,
-      count(*) FILTER (WHERE publication='published')::int AS published,
-      count(*) FILTER (WHERE condition='new')::int AS new,
-      count(*) FILTER (WHERE condition='used')::int AS used,
-      count(*) FILTER (WHERE availability='available')::int AS available,
-      count(*) FILTER (WHERE availability='out_of_stock')::int AS out_of_stock,
-      count(*) FILTER (WHERE featured)::int AS featured FROM vehicles`)).rows[0];
+    const counts = (await db.query(`SELECT count(*) AS total,
+      count(CASE WHEN publication='published' THEN 1 END) AS published,
+      count(CASE WHEN \`condition\`='new' THEN 1 END) AS \`new\`,
+      count(CASE WHEN \`condition\`='used' THEN 1 END) AS used,
+      count(CASE WHEN availability='available' THEN 1 END) AS available,
+      count(CASE WHEN availability='out_of_stock' THEN 1 END) AS out_of_stock,
+      count(CASE WHEN featured THEN 1 END) AS featured FROM vehicles`)).rows[0];
     const recent = (await db.query(`SELECT a.action,a.entity_id,a.created_at FROM audit_log a
       WHERE action LIKE 'vehicle.%' OR action LIKE 'photo.%' ORDER BY id DESC LIMIT 12`)).rows;
     return { counts, recent };
@@ -101,33 +178,48 @@ export async function registerInventory(app: FastifyInstance, db: Database) {
   app.get('/api/admin/vehicles/:id', async request => {
     permit(request, 'inventory:read');
     const { id } = z.object({ id: slug }).parse(request.params);
-    const row = (await db.query(vehicleSelect + ' WHERE v.id=$1', [id])).rows[0];
+    const row = await findVehicle(db, 'v.id=$1', id);
     if (!row) throw new HttpError(404, 'Vehículo inexistente.');
     return row;
   });
   app.post('/api/admin/vehicles', async request => {
-    const data = vehicleCreate.parse(request.body);
-    if (data.availability === 'out_of_stock') data.immediate = false;
+    const submitted = hasEditorIdentity(request.body) ? vehicleEditorCreate.parse(request.body) : vehicleCreate.parse(request.body);
     return authorized(db, request, 'inventory:write', async client => {
+      let data: z.infer<typeof vehicleCreate>;
+      if ('identity' in submitted) {
+        const { identity, ...fields } = submitted;
+        const unit = 'unidad-' + randomUUID();
+        data = vehicleCreate.parse({ ...fields, ...await resolveIdentity(client, request, identity), id: unit, internal_code: unit });
+      } else data = submitted;
+      if (data.availability === 'out_of_stock') data.immediate = false;
       await validatePublication(client, data);
       const keys = Object.keys(data);
       const values = Object.values(data).map(value => typeof value === 'object' && value !== null ? JSON.stringify(value) : value);
-      await client.query(`INSERT INTO vehicles (${keys.join(',')}) VALUES (${keys.map((_, i) => '$' + (i + 1)).join(',')})`, values);
+      await client.query(`INSERT INTO vehicles (${keys.map(column).join(',')}) VALUES (${keys.map((_, i) => '$' + (i + 1)).join(',')})`, values);
       await audit(client, request.user!.id, 'vehicle.create', data.id, data);
       return { id: data.id };
     });
   });
   app.put('/api/admin/vehicles/:id', async request => {
     const { id } = z.object({ id: slug }).parse(request.params);
-    const { revision, ...data } = vehicleUpdate.parse(request.body);
-    if (data.availability === 'out_of_stock') data.immediate = false;
+    const { revision, ...submitted } = hasEditorIdentity(request.body) ? vehicleEditorUpdate.parse(request.body) : vehicleUpdate.parse(request.body);
     return authorized(db, request, 'inventory:write', async client => {
       const before = await lockedVehicle(client, id, revision);
+      let data: Omit<z.infer<typeof vehicleCreate>, 'id'>;
+      if ('identity' in submitted) {
+        const { identity, publication, ...fields } = submitted;
+        data = {
+          ...savedCommercialData(before, fields.price, fields.currency), ...fields,
+          ...await resolveIdentity(client, request, identity, before), publication: publication ?? before.publication,
+          specifications: { ...fields.specifications, configurations: fields.condition === 'new' ? before.specifications.configurations ?? [] : [] },
+        };
+      } else data = submitted;
+      if (data.availability === 'out_of_stock') data.immediate = false;
       await validatePublication(client, { ...data, id });
       const keys = Object.keys(data);
       const values = Object.values(data).map(value => typeof value === 'object' && value !== null ? JSON.stringify(value) : value);
       values.push(id);
-      await client.query(`UPDATE vehicles SET ${keys.map((key, i) => key + '=$' + (i + 1)).join(',')},revision=revision+1,updated_at=now() WHERE id=$${values.length}`, values);
+      await client.query(`UPDATE vehicles SET ${keys.map((key, i) => column(key) + '=$' + (i + 1)).join(',')},revision=revision+1,updated_at=now() WHERE id=$${values.length}`, values);
       await audit(client, request.user!.id, 'vehicle.update', id, { before, after: data });
       return { id };
     });
@@ -142,17 +234,31 @@ export async function registerInventory(app: FastifyInstance, db: Database) {
       const data = Object.fromEntries(fields.map(key => [key, source[key]]));
       Object.assign(data, { internal_code: newId, publication: 'draft', featured: false, single_owner: null, mileage: null, maintenance: null, service_records: null, unit_state: null, observations: null, immediate: null });
       const values = fields.map(key => typeof data[key] === 'object' && data[key] !== null ? JSON.stringify(data[key]) : data[key]);
-      await client.query(`INSERT INTO vehicles (id,${fields.join(',')}) VALUES ($1,${fields.map((_, index) => '$' + (index + 2)).join(',')})`, [newId, ...values]);
+      await client.query(`INSERT INTO vehicles (id,${fields.map(column).join(',')}) VALUES ($1,${fields.map((_, index) => '$' + (index + 2)).join(',')})`, [newId, ...values]);
       await audit(client, request.user!.id, 'vehicle.duplicate', newId, { source: id });
       return { id: newId };
     });
+  });
+  app.delete('/api/admin/vehicles/:id', async request => {
+    const { id } = z.object({ id: slug }).parse(request.params);
+    const { revision } = z.object({ revision: z.number().int().positive() }).strict().parse(request.body);
+    await authorized(db, request, 'inventory:write', async client => {
+      const before = await lockedVehicle(client, id, revision);
+      await client.query(`INSERT INTO storage_garbage (storage_key,created_at)
+        SELECT storage_key,now() FROM photos WHERE vehicle_id=$1
+        ON DUPLICATE KEY UPDATE storage_key=storage_garbage.storage_key`, [id]);
+      await client.query('DELETE FROM vehicles WHERE id=$1', [id]);
+      await audit(client, request.user!.id, 'vehicle.delete', id, before);
+    });
+    await cleanPhotos();
+    return { ok: true };
   });
 
   for (const [table, schema] of Object.entries(taxonomySchemas)) {
     app.get('/api/admin/' + table, async request => {
       permit(request, 'inventory:read');
       if (table === 'brands') return (await db.query(`SELECT b.*,p.id AS photo_id,
-        CASE WHEN p.id IS NOT NULL THEN '/media/'||p.id||'/thumb' END AS logo
+        CASE WHEN p.id IS NOT NULL THEN CONCAT('/media/',p.id,'/thumb') END AS logo
         FROM brands b LEFT JOIN photos p ON p.brand_id=b.id ORDER BY b.sort_order,b.name`)).rows;
       const order = table === 'branches' ? 'name' : 'sort_order,name';
       return (await db.query(`SELECT * FROM ${table} ORDER BY ${order}`)).rows;
@@ -161,7 +267,7 @@ export async function registerInventory(app: FastifyInstance, db: Database) {
       const data = schema.extend({ id: slug }).strict().parse(request.body);
       return authorized(db, request, table === 'branches' ? 'contact:write' : 'catalog:write', async client => {
         const keys = Object.keys(data);
-        await client.query(`INSERT INTO ${table} (${keys.join(',')}) VALUES (${keys.map((_, i) => '$' + (i + 1)).join(',')})`, Object.values(data));
+        await client.query(`INSERT INTO ${table} (${keys.map(column).join(',')}) VALUES (${keys.map((_, i) => '$' + (i + 1)).join(',')})`, Object.values(data));
         await audit(client, request.user!.id, table + '.create', data.id, data);
         return { id: data.id };
       });
@@ -174,7 +280,7 @@ export async function registerInventory(app: FastifyInstance, db: Database) {
         if (!before) throw new HttpError(404, 'Registro inexistente.');
         requireRevision(before.revision, revision);
         const keys = Object.keys(data);
-        await client.query(`UPDATE ${table} SET ${keys.map((key, i) => key + '=$' + (i + 1)).join(',')},revision=revision+1 WHERE id=$${keys.length + 1}`, [...Object.values(data), id]);
+        await client.query(`UPDATE ${table} SET ${keys.map((key, i) => column(key) + '=$' + (i + 1)).join(',')},revision=revision+1 WHERE id=$${keys.length + 1}`, [...Object.values(data), id]);
         await audit(client, request.user!.id, table + '.update', id, { before, after: data });
         return { id };
       });

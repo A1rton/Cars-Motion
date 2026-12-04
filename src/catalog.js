@@ -1,13 +1,10 @@
 import { prepareButtonMotion } from './button-motion.js'
 import { fields, ranges, conditionNames, known, validPrice, matchesFilters, labelFor, normalize, collator } from './catalog-filters.js'
 import { Flip } from 'gsap/Flip'
-import { brands, vehicles } from './catalog-data.js'
+import { money, offerText } from './public-inventory.js'
 import { initCatalogShowcase } from './catalog-showcase.js'
 import { catalogIcon as icon } from './catalog-icons.js'
 import './catalog.css'
-
-const brandName = new Map(brands.map(brand => [brand.id, brand.name]))
-const fullName = vehicle => `${brandName.get(vehicle.brand)} ${vehicle.name}`
 
 function el(tag, className, text) {
   const node = document.createElement(tag)
@@ -16,13 +13,13 @@ function el(tag, className, text) {
   return node
 }
 
-function buildCard(vehicle) {
+function buildCard(vehicle, maker) {
   const photo = vehicle.images[0]
   const card = el('article', 'catalog-card')
   card.dataset.id = vehicle.id
   const link = el('a', 'cm-card-link')
   link.href = '#autos/ficha/' + vehicle.id
-  link.setAttribute('aria-label', 'Ver ficha de ' + fullName(vehicle))
+  link.setAttribute('aria-label', 'Ver ficha de ' + maker + ' ' + vehicle.name)
   const frame = el('div', 'cm-card-frame')
   const img = el('img', 'cm-photo')
   img.src = photo.small
@@ -34,18 +31,29 @@ function buildCard(vehicle) {
   img.style.objectPosition = photo.position || '50% 50%'
   frame.append(img)
   const info = el('div', 'cm-card-info')
-  info.append(el('p', 'cm-maker', brandName.get(vehicle.brand)), el('h3','cm-model',vehicle.name))
-  info.append(el('p', 'cm-version', vehicle.version || 'Versión a confirmar'))
-  const gearbox = vehicle.transmission || 'Transmisión a confirmar'
-  info.append(el('p', 'cm-category', [gearbox, vehicle.doors && vehicle.doors + ' puertas'].filter(Boolean).join(' · ')))
+  info.append(el('p', 'cm-maker', maker), el('h3','cm-model',vehicle.name))
+  if (vehicle.version) info.append(el('p', 'cm-version', vehicle.version))
+  const gearbox = vehicle.transmission || (vehicle.demo ? 'Transmisión a confirmar' : '')
+  const drivetrain = [gearbox, vehicle.doors && vehicle.doors + ' puertas'].filter(Boolean).join(' · ')
+  if (drivetrain) info.append(el('p', 'cm-category', drivetrain))
+  if (!vehicle.demo) {
+    const summary = [vehicle.year, vehicle.condition === 'used' && Number.isFinite(vehicle.mileage) && vehicle.mileage.toLocaleString('es-AR') + ' km',
+      vehicle.availability === 'out_of_stock' && vehicle.availabilityLabel].filter(Boolean)
+    if (summary.length) info.append(el('p', 'cm-category', summary.join(' · ')))
+    if (validPrice(vehicle)) info.append(el('strong', 'cm-unit-price', money(vehicle.price, vehicle.currency)))
+    if (vehicle.offer) info.append(el('span', 'cm-offer', offerText(vehicle)))
+  }
   link.append(frame, info)
   card.append(link)
   return card
 }
 
 
-export function initCatalog(container, { navigateBrand }) {
-  const filters = {}
+export function initCatalog(container, { navigateBrand, brands, vehicles, connected, initialState }) {
+  const brandName = new Map(brands.map(brand => [brand.id, brand.name]))
+  const maker = vehicle => vehicle.brandName || brandName.get(vehicle.brand) || vehicle.brand
+  const fullName = vehicle => maker(vehicle) + ' ' + vehicle.name
+  const filters = { ...initialState?.filters }
   let animation
   const smallViewport = matchMedia('(max-width: 900px)')
   container.innerHTML = `
@@ -74,14 +82,16 @@ export function initCatalog(container, { navigateBrand }) {
 
   const find = selector => container.querySelector(selector)
   const cards = new Map(vehicles.map(vehicle => {
-    const card = buildCard(vehicle)
+    const card = buildCard(vehicle, maker(vehicle))
     prepareButtonMotion(card)
     return [vehicle.id, card]
   }))
-  const showcase = initCatalogShowcase(container, cards)
+  const showcase = initCatalogShowcase(container, cards, connected ? vehicles.filter(v => v.featured).map(v => ({ ...v.images[0], id:v.id, name:fullName(v) })) : undefined)
   const grid = find('.cm-grid')
   const search = find('input[type=search]')
   const order = find('#catalog-order')
+  search.value = initialState?.search || ''
+  order.value = initialState?.order || 'featured'
   const active = find('.cm-active')
   const clear = find('.cm-clear')
   const dialog = find('.cm-filter-dialog')
@@ -128,6 +138,7 @@ export function initCatalog(container, { navigateBrand }) {
     const field = el('label', 'cm-field')
     const select = el('select', '')
     select.id = key === 'category' ? 'catalog-body' : 'catalog-' + key
+    select.setAttribute('aria-label', fields[key])
     select.onchange = () => change(key, select.value)
     field.append(el('span', '', fields[key]), select)
     parent.append(field)
@@ -156,9 +167,13 @@ export function initCatalog(container, { navigateBrand }) {
   }
 
   const condition = group('Condición', true)
-  choices(condition, 'condition', [{id:'all',name:'Todos'}, {id:'new',name:'0 km'}, {id:'used',name:'Usados'}])
-  if (!vehicles.some(vehicle => conditionNames[vehicle.condition])) {
+  choices(condition, 'condition', [{id:'all',name:'Todos'}, {id:'new',name:connected ? 'Nuevos' : '0 km'}, {id:'used',name:'Usados'}])
+  if (!connected && !vehicles.some(vehicle => conditionNames[vehicle.condition])) {
     condition.append(el('p', 'cm-filter-note', 'Los modelos de referencia todavía no tienen condición publicada.'))
+  }
+  if (connected) {
+    addSelect(condition, 'offer')
+    if (vehicles.some(v => v.condition === 'used' && known(v.singleOwner))) addSelect(condition, 'singleOwner')
   }
   const models = group('Marca y modelo', true)
   choices(models, 'brand', [{id:'all',name:'Todas'}, ...brands])
@@ -190,6 +205,7 @@ export function initCatalog(container, { navigateBrand }) {
         continue
       }
       let source = vehicles
+      if (key === 'singleOwner') source = vehicles.filter(v => v.condition === 'used')
       if (key === 'name') source = withinBrand
       if (key === 'version') source = withinBrand.filter(v => !filters.name || v.name === filters.name)
       const values = [...new Set(source.map(v => v[key]).filter(known).map(String))].sort(collator.compare)
@@ -253,6 +269,7 @@ export function initCatalog(container, { navigateBrand }) {
     const tokens = normalize(search.value).split(/\s+/).filter(Boolean)
     const selected = vehicles.filter(v => matchesFilters(v, filters, priceCurrency) &&
       tokens.every(token => normalize(fullName(v) + ' ' + v.category + ' ' + (v.version || '')).includes(token)))
+    if (connected && order.value === 'featured') selected.sort((a,b) => Number(b.featured) - Number(a.featured))
     if (order.value !== 'featured') {
       const direction = order.value === 'asc' ? 1 : -1
       selected.sort((a,b) => direction * collator.compare(fullName(a), fullName(b)))
@@ -269,7 +286,8 @@ export function initCatalog(container, { navigateBrand }) {
     const empty = find('.catalog-empty')
     empty.hidden = selected.length > 0
     if (!selected.length) {
-      empty.querySelector('h3').textContent = 'Sin resultados para esta selección.'
+      empty.querySelector('h3').textContent = vehicles.length ? 'Sin resultados para esta selección.' : 'Todavía no hay vehículos publicados.'
+      empty.querySelector('p').hidden = empty.querySelector('button').hidden = !vehicles.length
       empty.querySelector('p').textContent = 'Quitá un filtro o probá con otra búsqueda.'
     }
   }
@@ -301,6 +319,7 @@ export function initCatalog(container, { navigateBrand }) {
   clear.onclick = find('[data-catalog-reset]').onclick = reset
   prepareButtonMotion(container)
   return {
+    getState() { return { filters: { ...filters }, search: search.value, order: order.value } },
     show(brand, fresh) {
       if (fresh) clearAll()
       setBrand(brandName.has(brand) ? brand : '')

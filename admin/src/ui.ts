@@ -1,13 +1,14 @@
 export type Row = Record<string, any>;
-export type Field = { name: string; label: string; type?: string; required?: boolean; options?: [string, string][]; suggestions?: string[]; help?: string; min?: string; max?: string; step?: string };
+export type Field = { name: string; label: string; type?: string; required?: boolean; options?: [string, string][]; suggestions?: string[]; help?: string; min?: string; max?: string; step?: string; maxLength?: number };
 export const escape = (value: unknown) => String(value ?? '').replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]!));
 export const money = (value: unknown, currency: string) => value === null || value === undefined ? 'A consultar' : currency + ' ' + Number(value).toLocaleString('es-AR', { maximumFractionDigits: 2 });
 export const labels: Record<string, string> = { new: 'Nuevo', used: 'Usado', available: 'Disponible', out_of_stock: 'Fuera de stock', draft: 'Borrador', published: 'Publicado', archived: 'Archivado', superadmin: 'Superadministrador', admin: 'Administrador', seller: 'Vendedor' };
 export const options = (...values: string[]): [string, string][] => values.map(value => [value, labels[value] || value]);
+const inventoryUpdates = typeof BroadcastChannel === 'function' ? new BroadcastChannel('carsmotion-inventory') : null;
 
 export function field(spec: Field, value: unknown = '') {
   const name = escape(spec.name);
-  const attributes = `name="${name}" id="field-${name}" ${spec.required ? 'required' : ''}`;
+  const attributes = `name="${name}" id="field-${name}" ${spec.required ? 'required' : ''} ${spec.maxLength ? 'maxlength="' + spec.maxLength + '"' : ''}`;
   const list = spec.suggestions ? `<datalist id="suggestions-${name}">${spec.suggestions.map(item => `<option value="${escape(item)}"></option>`).join('')}</datalist>` : '';
   let input;
   if (spec.type === 'textarea') input = `<textarea ${attributes} rows="3">${escape(value)}</textarea>`;
@@ -38,6 +39,9 @@ export async function api(path: string, method = 'GET', body?: unknown) {
     if (response.status === 401 && !path.startsWith('auth/')) window.dispatchEvent(new Event('session-expired'));
     throw new Error(result.details?.length ? result.error + ' ' + result.details.map((item: Row) => item.field + ' · ' + item.message).join(' / ') : result.error || 'No se pudo completar la operación.');
   }
+  if (method !== 'GET' && /^admin\/(vehicles|photos|brands|models|versions|categories|branches|contact)(\/|$)/.test(path)) {
+    inventoryUpdates?.postMessage('updated');
+  }
   return result;
 }
 
@@ -51,14 +55,14 @@ export function notify(message: string, error = false) {
   timeout = setTimeout(() => { node.hidden = true; }, error ? 12000 : 5000);
 }
 
-export function bindForm(form: HTMLFormElement, action: () => Promise<void>) {
+export function bindForm(form: HTMLFormElement, action: (event: SubmitEvent) => Promise<void>) {
   form.onsubmit = async event => {
     event.preventDefault();
     const buttons = form.querySelectorAll<HTMLButtonElement>('button[type=submit]');
     buttons.forEach(button => { button.disabled = true; });
     const message = form.querySelector<HTMLElement>('.form-error');
     if (message) message.textContent = '';
-    try { await action(); }
+    try { await action(event); }
     catch (error) {
       const text = (error as Error).message;
       if (message) { message.textContent = text; message.focus(); }
@@ -67,7 +71,7 @@ export function bindForm(form: HTMLFormElement, action: () => Promise<void>) {
   };
 }
 
-export const formFooter = (label = 'Guardar cambios') => `<p class="form-error" role="alert" tabindex="-1"></p><div class="form-actions"><button class="primary" type="submit">${label}</button></div>`;
+export const formFooter = (label = 'Guardar cambios', extraAction = '') => `<p class="form-error" role="alert" tabindex="-1"></p><div class="form-actions"><button class="primary" type="submit">${label}</button>${extraAction}</div>`;
 export function table(headers: string[], rows: string[][]) {
   return rows.length ? `<div class="table-wrap"><table><thead><tr>${headers.map(label => '<th scope="col">' + label + '</th>').join('')}</tr></thead><tbody>${rows.map(row => '<tr>' + row.map(cell => '<td>' + cell + '</td>').join('') + '</tr>').join('')}</tbody></table></div>` : '<div class="empty"><h2>Todavía no hay registros</h2><p>Los datos aparecerán aquí cuando se agreguen.</p></div>';
 }

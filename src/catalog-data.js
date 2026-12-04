@@ -22,9 +22,7 @@ const specs = { ...europeSpecs, ...otherSpecs }
 
 // Demo prices, years and mileage represent example units. Real listings
 // identify their condition ('new' or 'used') and use unit-specific data.
-// For a used listing, images must belong to that particular unit. Optional
-// configuratorUrl and actions.{consult,reserve,finance,visit} identify real,
-// public destinations for this listing; omit any unpublished service.
+// Connected listings and their inquiry links are supplied by the public API.
 export const vehicles = [
   ["porsche-911", "porsche", "911", "Coupé", "Plateado", "Carrera", 2, 2022, 23800, 178500],
   ["audi-rs3", "audi", "RS 3", "Berlina", "Gris grafito", "Sedán quattro", 4, 2023, 19500, 94500],

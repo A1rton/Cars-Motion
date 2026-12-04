@@ -34,7 +34,7 @@ test('permisos de inventario, expiración, cookies seguras y valores desconocido
     assert.equal(row.mileage,null);
     assert.equal(row.immediate,null);
     assert.equal(row.specifications.power,null);
-    await context.db.query("UPDATE sessions SET last_seen_at=now()-interval '31 minutes' WHERE administrator_id=(SELECT id FROM administrators WHERE email=$1)",['seller@example.test']);
+    await context.db.query("UPDATE sessions SET last_seen_at=now()-INTERVAL 31 MINUTE WHERE administrator_id=(SELECT id FROM administrators WHERE email=$1)",['seller@example.test']);
     assert.equal((await app.inject({url:'/api/admin/vehicles',headers:seller})).statusCode,401);
     const production = await buildApp(context.db,{...context.config,NODE_ENV:'production',APP_ORIGIN:'https://admin.example.test'});
     try {
