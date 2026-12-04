@@ -40,15 +40,20 @@ export function permit(request: FastifyRequest, permission: string) {
 }
 
 // Recheck authorization inside the transaction that writes the protected data.
-export async function authorized<T>(db: Database, request: FastifyRequest, permission: string, work: (client: Transaction) => Promise<T>) {
+export async function requireWritePermission(client: Transaction, request: FastifyRequest, permission: string) {
   permit(request, permission);
-  return transaction(db, async client => {
-    const check = await client.query(`SELECT a.id FROM administrators a
+  const check = await client.query(`SELECT a.id FROM administrators a
       JOIN sessions s ON s.administrator_id=a.id
       JOIN role_permissions p ON p.role_id=a.role_id AND p.permission_id=$2
       WHERE s.token_hash=$1 AND a.active AND NOT a.must_change_password AND s.expires_at>now()
       AND s.last_seen_at>now()-INTERVAL 30 MINUTE LOCK IN SHARE MODE`, [request.user!.tokenHash, permission]);
-    if (!check.rowCount) throw new HttpError(403, 'La sesión o los permisos cambiaron. Volvé a ingresar.');
+  if (!check.rowCount) throw new HttpError(403, 'La sesión o los permisos cambiaron. Volvé a ingresar.');
+}
+
+export async function authorized<T>(db: Database, request: FastifyRequest, permission: string, work: (client: Transaction) => Promise<T>) {
+  permit(request, permission);
+  return transaction(db, async client => {
+    await requireWritePermission(client, request, permission);
     return work(client);
   });
 }

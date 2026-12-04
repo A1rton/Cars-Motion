@@ -1,10 +1,10 @@
 import { randomUUID } from 'node:crypto';
 import { z } from 'zod';
-import type { FastifyInstance } from 'fastify';
-import { authorized, permit } from './auth.js';
+import type { FastifyInstance, FastifyRequest } from 'fastify';
+import { authorized, permit, requireWritePermission } from './auth.js';
 import { audit, type Database, type Transaction } from './db.js';
 import { HttpError, requireRevision } from './errors.js';
-import { inventoryQuery, slug, taxonomySchemas, vehicleCreate, vehicleUpdate } from './validation.js';
+import { editorIdentity, inventoryQuery, slug, taxonomySchemas, vehicleCreate, vehicleEditorCreate, vehicleEditorUpdate, vehicleUpdate } from './validation.js';
 
 const column = (key: string) => '`' + key + '`';
 
@@ -39,6 +39,63 @@ export async function lockedVehicle(client: Transaction, id: string, revision: n
   if (!row) throw new HttpError(404, 'Vehículo inexistente.');
   requireRevision(row.revision, revision);
   return row;
+}
+
+function hasEditorIdentity(body: unknown) {
+  return typeof body === 'object' && body !== null && 'identity' in body;
+}
+
+async function resolveIdentity(
+  client: Transaction, request: FastifyRequest, identity: z.infer<typeof editorIdentity>,
+  current?: Awaited<ReturnType<typeof lockedVehicle>>,
+) {
+  const previous = current && (await client.query('SELECT brand_id FROM models WHERE id=$1', [current.model_id])).rows[0];
+  let catalogAuthorized = false;
+  async function findOrCreate(table: 'brands' | 'models' | 'versions', name: string, preferred?: string, parent?: string) {
+    const parentColumn = table === 'models' ? 'brand_id' : 'model_id';
+    const values = parent ? [name, preferred ?? null, parent] : [name, preferred ?? null];
+    const select = `SELECT id FROM ${table} WHERE name=$1${parent ? ' AND ' + parentColumn + '=$3' : ''}
+      ORDER BY id=$2 DESC,active DESC,id LIMIT 1`;
+    const existing = (await client.query(select, values)).rows[0];
+    if (existing) return String(existing.id);
+    if (!catalogAuthorized) {
+      if (!request.user?.permissions.includes('catalog:write')) {
+        throw new HttpError(403, 'Elegí una marca, un modelo y una versión existentes o pedile a un administrador que los cargue.');
+      }
+      await requireWritePermission(client, request, 'catalog:write');
+      catalogAuthorized = true;
+    }
+    // The brand key uses MariaDB's name collation so simultaneous saves reuse it.
+    const id = parent ? randomUUID() : String((await client.query(
+      "SELECT CONCAT('marca-',SHA2(WEIGHT_STRING(CAST($1 AS CHAR(120)) COLLATE utf8mb4_unicode_ci),256)) AS id", [name],
+    )).rows[0].id);
+    try {
+      await client.query(`INSERT INTO ${table} (id,name${parent ? ',' + parentColumn : ''}) VALUES ($1,$2${parent ? ',$3' : ''})`,
+        parent ? [id,name,parent] : [id,name]);
+    } catch (error) {
+      if ((error as { code?: string }).code !== 'ER_DUP_ENTRY') throw error;
+      const concurrent = (await client.query(select, values)).rows[0];
+      if (!concurrent) throw error;
+      return String(concurrent.id);
+    }
+    await audit(client, request.user!.id, table + '.create', id, parent ? {name,[parentColumn]:parent} : {name});
+    return id;
+  }
+  const brand = await findOrCreate('brands', identity.brand, previous?.brand_id);
+  const model_id = await findOrCreate('models', identity.model, current?.model_id, brand);
+  const version_id = identity.version ? await findOrCreate('versions', identity.version, current?.version_id, model_id) : null;
+  return { model_id, version_id };
+}
+
+function savedCommercialData(before: Awaited<ReturnType<typeof lockedVehicle>>, price: number | null, currency: string | null) {
+  const previousPrice = before.previous_price === null ? null : Number(before.previous_price);
+  const keepsPriceReference = price !== null && currency === before.currency && (previousPrice === null || previousPrice >= price);
+  return {
+    internal_code: before.internal_code, branch_id: before.branch_id, featured: before.featured,
+    previous_price: keepsPriceReference ? previousPrice : null, offer: keepsPriceReference && before.offer,
+    financing: before.financing, immediate: before.immediate, warranty: before.warranty,
+    description: before.description, observations: before.observations,
+  };
 }
 
 export async function validatePublication(client: Transaction, data: z.infer<typeof vehicleCreate>) {
@@ -95,7 +152,7 @@ export async function listVehicles(db: Database, query: unknown, isPublic: boole
   return { items: await attachPhotos(db, rows), total: Number(count), page: filters.page, limit: filters.limit };
 }
 
-export async function registerInventory(app: FastifyInstance, db: Database) {
+export async function registerInventory(app: FastifyInstance, db: Database, cleanPhotos: () => Promise<void>) {
   app.get('/api/admin/dashboard', async request => {
     permit(request, 'inventory:read');
     const counts = (await db.query(`SELECT count(*) AS total,
@@ -126,9 +183,15 @@ export async function registerInventory(app: FastifyInstance, db: Database) {
     return row;
   });
   app.post('/api/admin/vehicles', async request => {
-    const data = vehicleCreate.parse(request.body);
-    if (data.availability === 'out_of_stock') data.immediate = false;
+    const submitted = hasEditorIdentity(request.body) ? vehicleEditorCreate.parse(request.body) : vehicleCreate.parse(request.body);
     return authorized(db, request, 'inventory:write', async client => {
+      let data: z.infer<typeof vehicleCreate>;
+      if ('identity' in submitted) {
+        const { identity, ...fields } = submitted;
+        const unit = 'unidad-' + randomUUID();
+        data = vehicleCreate.parse({ ...fields, ...await resolveIdentity(client, request, identity), id: unit, internal_code: unit });
+      } else data = submitted;
+      if (data.availability === 'out_of_stock') data.immediate = false;
       await validatePublication(client, data);
       const keys = Object.keys(data);
       const values = Object.values(data).map(value => typeof value === 'object' && value !== null ? JSON.stringify(value) : value);
@@ -139,10 +202,19 @@ export async function registerInventory(app: FastifyInstance, db: Database) {
   });
   app.put('/api/admin/vehicles/:id', async request => {
     const { id } = z.object({ id: slug }).parse(request.params);
-    const { revision, ...data } = vehicleUpdate.parse(request.body);
-    if (data.availability === 'out_of_stock') data.immediate = false;
+    const { revision, ...submitted } = hasEditorIdentity(request.body) ? vehicleEditorUpdate.parse(request.body) : vehicleUpdate.parse(request.body);
     return authorized(db, request, 'inventory:write', async client => {
       const before = await lockedVehicle(client, id, revision);
+      let data: Omit<z.infer<typeof vehicleCreate>, 'id'>;
+      if ('identity' in submitted) {
+        const { identity, publication, ...fields } = submitted;
+        data = {
+          ...savedCommercialData(before, fields.price, fields.currency), ...fields,
+          ...await resolveIdentity(client, request, identity, before), publication: publication ?? before.publication,
+          specifications: { ...fields.specifications, configurations: fields.condition === 'new' ? before.specifications.configurations ?? [] : [] },
+        };
+      } else data = submitted;
+      if (data.availability === 'out_of_stock') data.immediate = false;
       await validatePublication(client, { ...data, id });
       const keys = Object.keys(data);
       const values = Object.values(data).map(value => typeof value === 'object' && value !== null ? JSON.stringify(value) : value);
@@ -166,6 +238,20 @@ export async function registerInventory(app: FastifyInstance, db: Database) {
       await audit(client, request.user!.id, 'vehicle.duplicate', newId, { source: id });
       return { id: newId };
     });
+  });
+  app.delete('/api/admin/vehicles/:id', async request => {
+    const { id } = z.object({ id: slug }).parse(request.params);
+    const { revision } = z.object({ revision: z.number().int().positive() }).strict().parse(request.body);
+    await authorized(db, request, 'inventory:write', async client => {
+      const before = await lockedVehicle(client, id, revision);
+      await client.query(`INSERT INTO storage_garbage (storage_key,created_at)
+        SELECT storage_key,now() FROM photos WHERE vehicle_id=$1
+        ON DUPLICATE KEY UPDATE storage_key=storage_garbage.storage_key`, [id]);
+      await client.query('DELETE FROM vehicles WHERE id=$1', [id]);
+      await audit(client, request.user!.id, 'vehicle.delete', id, before);
+    });
+    await cleanPhotos();
+    return { ok: true };
   });
 
   for (const [table, schema] of Object.entries(taxonomySchemas)) {

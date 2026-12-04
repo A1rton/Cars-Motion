@@ -13,7 +13,7 @@ export function mountAutoRoutes({ signal, closeOverlays, contact, reduced, refre
   const skip = document.querySelector('.skip-link')
   const navItems = document.querySelectorAll('.navigation a, .menu-primary a')
   let catalog, fiche, current = home, transition
-  let request, snapshot, pendingAuto = false
+  let request, snapshot, detailSnapshot, pendingAuto = false
   const status = document.createElement('section')
   status.className = 'inventory-status'
   status.setAttribute('role', 'status')
@@ -31,41 +31,57 @@ export function mountAutoRoutes({ signal, closeOverlays, contact, reduced, refre
     const hash = catalogHash(brand)
     if (location.hash !== hash) history.pushState({}, '', hash)
   }
-  async function render({ initial = false, restore = false } = {}) {
+  async function render({ initial = false, restore = false, update = false } = {}) {
     const [, key, slug] = location.hash.split('/')
     const isCatalog = /^#autos(?:\/|$)/.test(location.hash)
     request?.abort()
     request = new AbortController()
     const active = request.signal
-    let brands = demoBrands, vehicles = demoVehicles, model
+    let brands = demoBrands, vehicles = demoVehicles, model, catalogState
     pendingAuto = isCatalog
     const isDetail = isCatalog && key === 'ficha'
     const view = isDetail ? detail : isCatalog ? listing : home
-    status.hidden = true
+    const background = update && view === current && !view.hidden && status.hidden
+    if (!background) status.hidden = true
     if (initial && view === home) return
-    closeOverlays()
+    if (!background) closeOverlays()
     if (current === listing && view !== listing) catalog?.hide()
     if (current === detail && view !== detail) fiche?.hide?.()
-    transition?.revert()
+    if (!background) transition?.revert()
     if (connected && isCatalog) {
-      for (const element of views) element.hidden = true
-      status.hidden = false
-      status.textContent = 'Cargando ' + (isDetail ? 'la ficha…' : 'los vehículos…')
+      if (!background) {
+        for (const element of views) element.hidden = true
+        status.hidden = false
+        status.textContent = 'Cargando ' + (isDetail ? 'la ficha…' : 'los vehículos…')
+      }
       try {
         const [makers, data] = await Promise.all([loadBrands(active),
           isDetail ? publicData('vehicles/' + encodeURIComponent(slug || ''), active) : loadVehicles(active)])
         if (active.aborted) return
         brands = makers
-        if (isDetail) model = data
+        if (isDetail) {
+          model = data
+          const updated = JSON.stringify([brands, model])
+          if (background && updated === detailSnapshot) return
+          detailSnapshot = updated
+        }
         else {
           vehicles = data
           const updated = JSON.stringify([brands, vehicles])
-          if (updated !== snapshot) { catalog?.destroy(); catalog = undefined }
+          if (background && updated === snapshot) return
+          if (updated !== snapshot) {
+            catalogState = catalog?.getState()
+            catalog?.destroy()
+            catalog = undefined
+          }
           snapshot = updated
         }
       } catch (error) {
         if (active.aborted) return
         const missing = error.status === 404 && isDetail
+        if (background && !missing) return
+        for (const element of views) element.hidden = true
+        status.hidden = false
         status.textContent = missing ? 'Esta publicación ya no está disponible. ' : 'No se pudo conectar con el inventario. '
         const action = document.createElement(missing ? 'a' : 'button')
         action.textContent = missing ? 'Volver a Autos' : 'Reintentar'
@@ -87,7 +103,7 @@ export function mountAutoRoutes({ signal, closeOverlays, contact, reduced, refre
     }
     let title = homeTitle
     if (view === listing) {
-      catalog ??= initCatalog(listing, { navigateBrand: chooseBrand, brands, vehicles, connected })
+      catalog ??= initCatalog(listing, { navigateBrand: chooseBrand, brands, vehicles, connected, initialState: catalogState })
       catalog.show(brands.some(brand => brand.id === key) ? key : 'all', current === home && !restore)
       title = 'Autos | CarsMotion'
     } else if (view === detail) {
@@ -113,6 +129,7 @@ export function mountAutoRoutes({ signal, closeOverlays, contact, reduced, refre
       if (heading) transition = revealContent(heading, { clearProps: 'opacity,transform' })
     }
     current = view
+    if (background) return
     if (!initial) {
       const focusTarget = view.querySelector('h1[tabindex="-1"]') || view
       focusTarget.focus({ preventScroll: true })
@@ -143,6 +160,15 @@ export function mountAutoRoutes({ signal, closeOverlays, contact, reduced, refre
   window.addEventListener('hashchange', () => {
     if (pendingAuto || current !== home || location.hash.startsWith('#autos')) render({ restore: true })
   }, { signal })
+  if (connected && typeof BroadcastChannel === 'function') {
+    const updates = new BroadcastChannel('carsmotion-inventory')
+    updates.addEventListener('message', event => {
+      if (event.data !== 'updated') return
+      if (/^#autos(?:\/|$)/.test(location.hash)) render({ update: true })
+      else refreshHome()
+    }, { signal })
+    signal.addEventListener('abort', () => updates.close(), { once: true })
+  }
   signal.addEventListener('abort', () => {
     request?.abort()
     status.remove()

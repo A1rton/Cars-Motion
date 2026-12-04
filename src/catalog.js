@@ -49,11 +49,11 @@ function buildCard(vehicle, maker) {
 }
 
 
-export function initCatalog(container, { navigateBrand, brands, vehicles, connected }) {
+export function initCatalog(container, { navigateBrand, brands, vehicles, connected, initialState }) {
   const brandName = new Map(brands.map(brand => [brand.id, brand.name]))
   const maker = vehicle => vehicle.brandName || brandName.get(vehicle.brand) || vehicle.brand
   const fullName = vehicle => maker(vehicle) + ' ' + vehicle.name
-  const filters = {}
+  const filters = { ...initialState?.filters }
   let animation
   const smallViewport = matchMedia('(max-width: 900px)')
   container.innerHTML = `
@@ -90,6 +90,8 @@ export function initCatalog(container, { navigateBrand, brands, vehicles, connec
   const grid = find('.cm-grid')
   const search = find('input[type=search]')
   const order = find('#catalog-order')
+  search.value = initialState?.search || ''
+  order.value = initialState?.order || 'featured'
   const active = find('.cm-active')
   const clear = find('.cm-clear')
   const dialog = find('.cm-filter-dialog')
@@ -317,6 +319,7 @@ export function initCatalog(container, { navigateBrand, brands, vehicles, connec
   clear.onclick = find('[data-catalog-reset]').onclick = reset
   prepareButtonMotion(container)
   return {
+    getState() { return { filters: { ...filters }, search: search.value, order: order.value } },
     show(brand, fresh) {
       if (fresh) clearAll()
       setBrand(brandName.has(brand) ? brand : '')

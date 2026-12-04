@@ -9,7 +9,7 @@ import type { Config } from './config.js';
 import { registerAuth } from './auth.js';
 import { registerInventory } from './inventory.js';
 import { registerPublic } from './public.js';
-import { registerStorage } from './storage.js';
+import { cleanStorage, registerStorage } from './storage.js';
 
 export async function buildApp(db: Database, config: Config) {
   const app = Fastify({ bodyLimit: 1024 * 1024, trustProxy: false, logger: false, requestTimeout: 30000 });
@@ -31,7 +31,7 @@ export async function buildApp(db: Database, config: Config) {
     return reply.code(status).send({ error: status === 500 ? 'No se pudo completar la operación.' : error.message });
   });
   await registerAuth(app, db, config);
-  await registerInventory(app, db);
+  await registerInventory(app, db, () => cleanStorage(db, config.STORAGE_DIR));
   await registerStorage(app, db, config);
   await registerPublic(app, db, config);
   app.get('/api/health', async () => { await db.query('SELECT 1'); return { ok: true }; });
