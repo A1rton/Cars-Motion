@@ -2,13 +2,13 @@
 
 ## Abrir en Windows
 
-Para probar el sitio y el panel en **Windows de 64 bits**, bajá **CarsMotion-Windows-x64.zip** desde [Releases](https://github.com/A1rton/cars-motion/releases).
+En GitHub, elegí **Code → Download ZIP** y luego **Extraer todo** en el Explorador de Windows.
 
-1. Extraé el ZIP completo. Abrí **Abrir CarsMotion.cmd** para recorrer el sitio.
-2. Para administrar el catálogo, abrí **Abrir Panel de Administracion.cmd**.
-3. La primera vez, completá tu nombre, correo y contraseña en el navegador. Después podés volver a entrar con la misma cuenta.
+1. Entrá en la carpeta extraída y hacé doble clic en **Abrir Panel de Administracion.cmd** (Windows x64).
+2. En el navegador, creá tu primera cuenta con tu nombre, correo y contraseña. En los próximos accesos, iniciá sesión con esa cuenta.
+3. Elegí **Ver página** en el panel para ver los vehículos publicados. Dejá abierta la ventana del servidor mientras lo usás.
 
-La cuenta, los vehículos y las fotos se guardan en `%LOCALAPPDATA%\CarsMotion-Demo`. El ZIP incluye el servidor y la base de datos que se inician localmente. No hace falta instalar Node.js o XAMPP.
+El ZIP incluye el servidor y la base de datos. Funciona sin Internet y sin instalar Node.js ni XAMPP. La cuenta, los vehículos y las fotos se guardan en `%LOCALAPPDATA%\CarsMotion-Demo` para tu usuario de Windows.
 
 ### Solo sitio de referencia
 

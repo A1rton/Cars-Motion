@@ -1,18 +1,17 @@
 CarsMotion para Windows
-=======================
 
-1. En https://github.com/A1rton/cars-motion elegi Code - Download ZIP.
-2. Abri el ZIP y entra en la carpeta del proyecto.
-3. Hace doble clic en "Abrir CarsMotion.cmd". El sitio se abre en el navegador.
-   Si Windows copia solo el CMD, el lanzador usa su propia copia del sitio.
+1. En el Explorador, hace clic derecho sobre el ZIP y elegi Extraer todo.
+2. Entra en la carpeta Cars-Motion-main extraida.
+3. Para administrar los autos, hace doble clic en "Abrir Panel de Administracion.cmd".
+   En Windows x64, el panel abre el navegador y prepara la base de datos local.
+   La primera vez, crea tu cuenta con tu nombre, correo y una contrasena propia.
+   Volve a abrir el mismo archivo para iniciar sesion con esa cuenta.
+4. Desde el panel, elegi "Ver pagina" para ver el catalogo con los autos publicados.
+   Deja abierta la ventana del servidor mientras usas el panel o esa pagina.
 
-Tambien podes usar Extraer todo y abrir el mismo CMD desde la carpeta extraida.
-En ese caso, deja abierta la ventana del servidor mientras uses la pagina.
-Si el navegador no se abre, copia la direccion local que muestra esa ventana.
+La cuenta, los vehiculos y las fotos quedan en %LOCALAPPDATA%\CarsMotion-Demo
+para tu usuario de Windows. El paquete funciona sin Internet, XAMPP ni instalaciones.
 
-Compatible con Windows 10/11 x64 y ARM64, y Windows 10 x86 con SSE2.
-Windows 11 no tiene edicion de 32 bits. Usa un navegador moderno instalado, como Microsoft Edge.
-El ZIP incluye el sitio y su servidor local. Funciona sin Internet, sin
-instalar Node.js y sin permisos de administrador.
-
-Los avisos de terceros estan en la carpeta licencias.
+Para recorrer solo la muestra del sitio, abri "Abrir CarsMotion.cmd".
+La muestra tambien funciona en Windows ARM64 y x86 compatibles.
+Los avisos de terceros estan en la carpeta licencias y en el paquete del panel.
