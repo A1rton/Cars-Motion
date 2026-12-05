@@ -1,59 +1,93 @@
 import gsap from 'gsap'
-import { imageUrl } from './catalog-data.js'
+import { vehicles as references, brands } from './catalog-data.js'
 import { catalogIcon } from './catalog-icons.js'
 import { revealContent } from './content-motion.js'
+import './showroom.css'
 
-const examples = [
-  { file: 'porsche-sunset', name: 'Porsche 911', id: 'porsche-911', position: '68% 68%' },
-  { file: 'mercedes', name: 'Mercedes-Benz A 200', id: 'mercedes-a200', position: '69% 62%' },
-  { file: 'mustang', name: 'Ford Mustang', id: 'ford-mustang', position: '70% 62%' },
-]
+const selection = ['mercedes-a200', 'porsche-911', 'ford-mustang']
+const caption = {
+  'mercedes-a200': 'El carácter del Clase A, en formato compacto.',
+  'porsche-911': 'La silueta del Carrera. El carácter de un bóxer.',
+  'ford-mustang': 'La presencia de un gran turismo americano.',
+}
 
-export function initCatalogShowcase(container, cards, published) {
-  const slides = published ?? examples
+function showroomSlides(vehicles, maker, connected) {
+  const published = vehicles.filter(v => v.images?.[0]?.src)
+  const liveMercedes = connected && published.find(v => maker(v).toLowerCase().includes('mercedes') &&
+    /^a\s*200\b/i.test(v.name) && /progressive/i.test(v.version || ''))
+  const featured = connected ? published.filter(v => v.featured && v !== liveMercedes) : []
+  const reference = id => references.find(v => v.id === id)
+  const lead = liveMercedes || reference(selection[0])
+  const models = [lead, ...(featured.length ? featured : selection.slice(1).map(reference))]
+  return models.map(v => {
+    const example = references.includes(v)
+    const brand = example ? brands.find(b => b.id === v.brand).name : maker(v)
+    return {
+      photo: v.images[0], brand, model: [v.name, v.version].filter(Boolean).join(' '),
+      text: caption[v.id] || v.category || '',
+      href: '#autos/' + (connected && example ? 'referencia/' : 'ficha/') + encodeURIComponent(v.id),
+      specs: [['Potencia', v.power ? v.power + ' CV' : ''], ['Tracción', v.drive],
+        ['Transmisión', v.transmission?.includes('7G-DCT') ? '7G-DCT' : v.transmission], ['Carrocería', v.category], ['Puertas', v.doors]]
+        .filter(([,value]) => value).slice(0, 3),
+    }
+  })
+}
+
+export function initCatalogShowcase(container, cards, vehicles, maker, connected) {
+  const slides = showroomSlides(vehicles, maker, connected)
   const hero = container.querySelector('.cm-hero')
-  hero.classList.toggle('cm-hero-inventory', Boolean(published?.length))
   hero.innerHTML = `
-    <div class="cm-scene" aria-hidden="true"></div>
+    <h1 class="cm-title" tabindex="-1">MÁS VENDIDOS</h1>
+    <div class="cm-scene"></div>
     <div class="cm-hero-content">
-      <h1 class="cm-title" tabindex="-1">${published ? (slides.length ? 'Destacados' : 'Autos') : 'Más vendidos'}</h1>
-      <a class="cm-feature-model"><span></span>${catalogIcon('arrow-up-right')}</a>
-      ${published ? '' : '<small>Selección ilustrativa</small>'}
+      <div class="cm-identity"><p class="cm-show-brand"></p><h2 class="cm-show-model"></h2><p class="cm-show-caption"></p></div>
+      <div class="cm-hero-actions"><a class="pill-button button-dark cm-config">Configurar ${catalogIcon('arrow-right')}</a>
+        <a class="text-link cm-feature-model">Ver ficha técnica ${catalogIcon('arrow-up-right')}</a></div>
     </div>
-    <div class="cm-slide-controls" role="group" aria-label="Controles del carrusel">
-      <button type="button" data-back aria-label="Modelo anterior">${catalogIcon('chevron-left')}</button>
-      <span class="cm-counter" aria-hidden="true">01 / 03</span>
-      <button type="button" data-next aria-label="Modelo siguiente">${catalogIcon('chevron-right')}</button>
-      <button type="button" data-pause aria-label="Pausar presentación"><span aria-hidden="true">Ⅱ</span></button>
-    </div>
-    <span class="sr-only" role="status"></span>`
-  const scene = hero.querySelector('.cm-scene')
-  for (const [index, slide] of slides.entries()) {
+    <div class="cm-show-foot"><dl class="cm-show-specs"></dl>
+      <div class="cm-slide-controls" role="group" aria-label="Controles del carrusel">
+        <button type="button" data-back aria-label="Modelo anterior">${catalogIcon('chevron-left')}</button>
+        <span class="cm-counter" aria-hidden="true"></span>
+        <button type="button" data-next aria-label="Modelo siguiente">${catalogIcon('chevron-right')}</button>
+        <button type="button" data-pause aria-label="Pausar presentación"><span aria-hidden="true">Ⅱ</span></button>
+      </div>
+    </div><span class="sr-only" role="status"></span>`
+  const find = selector => hero.querySelector(selector)
+  const scene = find('.cm-scene')
+  const pictures = slides.map(({photo}, index) => {
     const picture = document.createElement('picture')
     picture.className = 'cm-slide'
-    picture.style.setProperty('--framing', slide.position || '50% 50%')
     picture.dataset.visible = String(index === 0)
     const source = document.createElement('source')
     source.media = '(max-width:600px)'
-    source.srcset = slide.small || imageUrl(slide.file + '-800.webp')
+    source.srcset = photo.small || photo.src
     const img = document.createElement('img')
-    img.alt = ''
-    img.decoding = 'async'
-    img.src = slide.src || imageUrl(slide.file + '-1600.webp')
+    img.alt = photo.alt || ''
+    img.src = photo.src
     picture.append(source, img)
     scene.append(picture)
+    return picture
+  })
+  const specs = find('.cm-show-specs')
+  function display(index) {
+    const slide = slides[index]
+    find('.cm-show-brand').textContent = slide.brand
+    find('.cm-show-model').textContent = slide.model
+    find('.cm-show-caption').textContent = slide.text
+    find('.cm-feature-model').href = slide.href
+    find('.cm-config').href = slide.href + '/configurar'
+    find('.cm-counter').textContent = [index + 1, slides.length].map(n => String(n).padStart(2, '0')).join(' / ')
+    specs.replaceChildren(...slide.specs.map(([label, value]) => {
+      const group = document.createElement('div')
+      const term = document.createElement('dt')
+      const detail = document.createElement('dd')
+      term.textContent = label
+      detail.textContent = value
+      group.append(term, detail)
+      return group
+    }))
   }
-  const pictures = [...hero.querySelectorAll('picture')]
-  const model = hero.querySelector('.cm-feature-model')
-  const total = String(slides.length).padStart(2, '0')
-  hero.querySelector('.cm-counter').textContent = '01 / ' + total
-  hero.querySelector('.cm-slide-controls').hidden = slides.length < 2
-  model.hidden = !slides.length
-  hero.classList.toggle('cm-hero-empty', !slides.length)
-  if (slides.length) {
-    model.href = '#autos/ficha/' + slides[0].id
-    model.querySelector('span').textContent = slides[0].name
-  }
+  display(0)
   const pause = hero.querySelector('[data-pause]')
   const media = matchMedia('(prefers-reduced-motion: reduce)')
   const reduced = () => media.matches || document.documentElement.classList.contains('motion-paused')
@@ -80,19 +114,18 @@ export function initCatalogShowcase(container, cards, published) {
     const next = pictures[index]
     const slide = slides[index]
     next.dataset.visible = 'true'
-    model.href = '#autos/ficha/' + slide.id
-    model.querySelector('span').textContent = slide.name
-    hero.querySelector('.cm-counter').textContent = String(index + 1).padStart(2, '0') + ' / ' + total
-    if (manual) hero.querySelector('[role=status]').textContent = slide.name
+    display(index)
+    if (manual) hero.querySelector('[role=status]').textContent = slide.brand + ' ' + slide.model
     if (reduced() || !animate) old.dataset.visible = 'false'
     else {
-      next.style.zIndex = '1'
       sequence = gsap.timeline({ onComplete: () => {
         old.dataset.visible = 'false'
-        gsap.set([old, next], { clearProps: 'transform,zIndex' })
+        gsap.set([old, next], { clearProps: 'transform,opacity' })
       } })
-      sequence.fromTo(next, { xPercent: -100 }, { xPercent: 0, duration: .8, ease: 'power3.inOut' }, 0)
-      sequence.to(old, { xPercent: 20, duration: .8, ease: 'power3.inOut' }, 0)
+      sequence.to(old, { xPercent: 9, opacity: 0, duration: .32, ease: 'power2.in' }, 0)
+      sequence.fromTo(next, { xPercent: -16, opacity: 0 }, { xPercent: 0, opacity: 1, duration: .68, ease: 'power3.out' }, .13)
+      sequence.fromTo([find('.cm-identity'), ...specs.children], { y: 8, opacity: 0 },
+        { y: 0, opacity: 1, stagger: .045, duration: .45, ease: 'power3.out', clearProps: 'opacity,transform' }, .04)
     }
     schedule()
   }
@@ -136,7 +169,7 @@ export function initCatalogShowcase(container, cards, published) {
       if (fresh && index !== 0) change(-index, false, false)
       if (pictures.length && fresh && !reduced()) {
         entrance = gsap.from(pictures[index].querySelector('img'), {
-          scale: 1.075, duration: 1.15, ease: 'power3.out', clearProps: 'transform',
+          xPercent: -9, opacity: 0, duration: .95, ease: 'power3.out', clearProps: 'opacity,transform',
         })
       }
       schedule()

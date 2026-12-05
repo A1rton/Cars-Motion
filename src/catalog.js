@@ -86,7 +86,7 @@ export function initCatalog(container, { navigateBrand, brands, vehicles, connec
     prepareButtonMotion(card)
     return [vehicle.id, card]
   }))
-  const showcase = initCatalogShowcase(container, cards, connected ? vehicles.filter(v => v.featured).map(v => ({ ...v.images[0], id:v.id, name:fullName(v) })) : undefined)
+  const showcase = initCatalogShowcase(container, cards, vehicles, maker, connected)
   const grid = find('.cm-grid')
   const search = find('input[type=search]')
   const order = find('#catalog-order')

@@ -32,14 +32,15 @@ export function mountAutoRoutes({ signal, closeOverlays, contact, reduced, refre
     if (location.hash !== hash) history.pushState({}, '', hash)
   }
   async function render({ initial = false, restore = false, update = false } = {}) {
-    const [, key, slug] = location.hash.split('/')
+    const [, key, slug, section] = location.hash.split('/')
     const isCatalog = /^#autos(?:\/|$)/.test(location.hash)
     request?.abort()
     request = new AbortController()
     const active = request.signal
     let brands = demoBrands, vehicles = demoVehicles, model, catalogState
     pendingAuto = isCatalog
-    const isDetail = isCatalog && key === 'ficha'
+    const reference = isCatalog && key === 'referencia'
+    const isDetail = isCatalog && (key === 'ficha' || reference)
     const view = isDetail ? detail : isCatalog ? listing : home
     const background = update && view === current && !view.hidden && status.hidden
     if (!background) status.hidden = true
@@ -48,7 +49,7 @@ export function mountAutoRoutes({ signal, closeOverlays, contact, reduced, refre
     if (current === listing && view !== listing) catalog?.hide()
     if (current === detail && view !== detail) fiche?.hide?.()
     if (!background) transition?.revert()
-    if (connected && isCatalog) {
+    if (connected && isCatalog && !reference) {
       if (!background) {
         for (const element of views) element.hidden = true
         status.hidden = false
@@ -96,6 +97,7 @@ export function mountAutoRoutes({ signal, closeOverlays, contact, reduced, refre
       status.hidden = true
     } else if (isDetail) {
       model = vehicles.find(item => item.id === slug)
+      if (reference && model) model = { ...model, demo: false, year: null, mileage: null, price: null }
       if (!model) { history.replaceState({}, '', '#autos'); return render() }
     }
     for (const element of views) {
@@ -111,7 +113,7 @@ export function mountAutoRoutes({ signal, closeOverlays, contact, reduced, refre
         back: () => history.state?.fromCatalog ? history.back() : go('#autos'),
         contact,
       })
-      fiche.show(model, brands)
+      fiche.show(model, brands, section === 'configurar')
       title = (model.brandName || brands.find(brand => brand.id === model.brand)?.name || model.brand) + ' ' + model.name + ' | CarsMotion'
     } else {
       refreshHome()
@@ -134,7 +136,11 @@ export function mountAutoRoutes({ signal, closeOverlays, contact, reduced, refre
       const focusTarget = view.querySelector('h1[tabindex="-1"]') || view
       focusTarget.focus({ preventScroll: true })
     }
-    window.scrollTo({ top: restore ? history.state?.viewScroll || 0 : 0, behavior: 'instant' })
+    if (isDetail && section === 'configurar' && !restore) {
+      const target = detail.querySelector('.vd-configuration select, .vd-configuration-note')
+      target?.focus({ preventScroll: true })
+      target?.scrollIntoView({ block: 'center', behavior: 'instant' })
+    } else window.scrollTo({ top: restore ? history.state?.viewScroll || 0 : 0, behavior: 'instant' })
   }
   // Keep native links for copying URLs, opening new tabs and keyboard activation.
   document.addEventListener('click', event => {

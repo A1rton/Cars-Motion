@@ -26,7 +26,7 @@ const specs = { ...europeSpecs, ...otherSpecs }
 export const vehicles = [
   ["porsche-911", "porsche", "911", "Coupé", "Plateado", "Carrera", 2, 2022, 23800, 178500],
   ["audi-rs3", "audi", "RS 3", "Berlina", "Gris grafito", "Sedán quattro", 4, 2023, 19500, 94500],
-  ["mercedes-a200", "mercedes-benz", "A 200", "Compacto", "Blanco", "Hatchback", 5, 2021, 38600, 36500],
+  ["mercedes-a200", "mercedes-benz", "A 200", "Compacto", "Blanco", "Progressive", 5, 2021, 38600, 36500],
   ["bmw-x2", "bmw", "X2", "SUV", "Azul", "sDrive20i M Sport", 5, 2020, 49700, 42000],
   ["lexus-ls300h", "lexus", "LS 300h", "Berlina", "Gris", null, 4, 2021, 34200, 59500],
   ["ford-mustang", "ford", "Mustang", "Coupé", "Azul", "GT Performance", 2, 2025, 7600, 89500],
