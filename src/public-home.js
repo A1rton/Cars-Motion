@@ -18,7 +18,7 @@ export function mountPublicHome(signal, refreshLayout) {
   function renderSelection(items) {
     const links = items.map(unit => {
       const link = document.createElement('a')
-      link.className = 'vehicle-tile'
+      link.className = 'vehicle-tile inventory-tile'
       link.href = '#autos/ficha/' + unit.id
       link.dataset.category = unit.category || ''
       link.innerHTML = '<span class="tile-media"><img loading="lazy"><span class="tile-expand" aria-hidden="true">↗</span></span><span class="tile-caption"><span></span><span></span></span>'

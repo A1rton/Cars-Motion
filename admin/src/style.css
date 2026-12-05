@@ -69,7 +69,7 @@ th, td { padding: 16px 14px; border-bottom: 1px solid #e5e7e4; vertical-align: m
 td pre { max-width: 380px; max-height: 300px; overflow: auto; white-space: pre-wrap; }
 td > small { margin-top: 5px; }
 .vehicle-cell { display: flex; align-items: center; gap: 14px; min-width: 240px; }
-.vehicle-cell img { width: 88px; height: 60px; object-fit: cover; border-radius: 5px; background: #eee; }
+.vehicle-cell img { width: 88px; height: 60px; object-fit: contain; border-radius: 5px; background: #eee; }
 .vehicle-cell strong { display: block; font-weight: 600; }
 .photo-empty { display: grid; place-items: center; background: #f1f2ef; width: 88px; height: 60px; flex-shrink: 0; color: var(--muted); font-size: 14px; }
 .status { display: inline-block; border-radius: 5px; padding: 5px 9px; font-size: 14px; background: #edf0ed; color: #4d5750; white-space: nowrap; }
