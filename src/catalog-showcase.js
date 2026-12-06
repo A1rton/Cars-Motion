@@ -1,8 +1,14 @@
 import gsap from 'gsap'
-import { vehicles as references, brands } from './catalog-data.js'
+import { vehicles as references, brands, imageUrl } from './catalog-data.js'
 import { catalogIcon } from './catalog-icons.js'
 import { revealContent } from './content-motion.js'
 import './showroom.css'
+
+const mercedesPhoto = {
+  src: imageUrl('catalog/showroom/mercedes-a200-1600.webp'),
+  small: imageUrl('catalog/showroom/mercedes-a200-800.webp'),
+  alt: 'Mercedes-Benz A 200 gris, visto de tres cuartos delanteros.',
+}
 
 const selection = ['mercedes-a200', 'porsche-911', 'ford-mustang']
 const caption = {
@@ -23,7 +29,8 @@ function showroomSlides(vehicles, maker, connected) {
     const example = references.includes(v)
     const brand = example ? brands.find(b => b.id === v.brand).name : maker(v)
     return {
-      photo: v.images[0], brand, model: [v.name, v.version].filter(Boolean).join(' '),
+      photo: example && v.id === selection[0] ? mercedesPhoto : v.images[0],
+      cutout: example, brand, model: [v.name, v.version].filter(Boolean).join(' '),
       text: caption[v.id] || v.category || '',
       href: '#autos/' + (connected && example ? 'referencia/' : 'ficha/') + encodeURIComponent(v.id),
       specs: [['Potencia', v.power ? v.power + ' CV' : ''], ['Tracción', v.drive],
@@ -44,19 +51,12 @@ export function initCatalogShowcase(container, cards, vehicles, maker, connected
       <div class="cm-hero-actions"><a class="pill-button button-dark cm-config">Configurar ${catalogIcon('arrow-right')}</a>
         <a class="text-link cm-feature-model">Ver ficha técnica ${catalogIcon('arrow-up-right')}</a></div>
     </div>
-    <div class="cm-show-foot"><dl class="cm-show-specs"></dl>
-      <div class="cm-slide-controls" role="group" aria-label="Controles del carrusel">
-        <button type="button" data-back aria-label="Modelo anterior">${catalogIcon('chevron-left')}</button>
-        <span class="cm-counter" aria-hidden="true"></span>
-        <button type="button" data-next aria-label="Modelo siguiente">${catalogIcon('chevron-right')}</button>
-        <button type="button" data-pause aria-label="Pausar presentación"><span aria-hidden="true">Ⅱ</span></button>
-      </div>
-    </div><span class="sr-only" role="status"></span>`
+    <dl class="cm-show-specs"></dl>`
   const find = selector => hero.querySelector(selector)
   const scene = find('.cm-scene')
-  const pictures = slides.map(({photo}, index) => {
+  const pictures = slides.map(({ photo, cutout }, index) => {
     const picture = document.createElement('picture')
-    picture.className = 'cm-slide'
+    picture.className = cutout ? 'cm-slide cm-slide-cutout' : 'cm-slide'
     picture.dataset.visible = String(index === 0)
     const source = document.createElement('source')
     source.media = '(max-width:600px)'
@@ -76,7 +76,6 @@ export function initCatalogShowcase(container, cards, vehicles, maker, connected
     find('.cm-show-caption').textContent = slide.text
     find('.cm-feature-model').href = slide.href
     find('.cm-config').href = slide.href + '/configurar'
-    find('.cm-counter').textContent = [index + 1, slides.length].map(n => String(n).padStart(2, '0')).join(' / ')
     specs.replaceChildren(...slide.specs.map(([label, value]) => {
       const group = document.createElement('div')
       const term = document.createElement('dt')
@@ -88,56 +87,44 @@ export function initCatalogShowcase(container, cards, vehicles, maker, connected
     }))
   }
   display(0)
-  const pause = hero.querySelector('[data-pause]')
   const media = matchMedia('(prefers-reduced-motion: reduce)')
   const reduced = () => media.matches || document.documentElement.classList.contains('motion-paused')
-  let index = 0, timer, sequence, entrance, inView = false, paused = false, hovered = false
+  let index = 0, timer, sequence, entrance, inView = false
   const cardTweens = new Set()
 
   function schedule() {
     clearTimeout(timer)
-    pause.hidden = reduced()
-    if (slides.length > 1 && !reduced() && !container.hidden && inView && !document.hidden && !paused && !hovered) {
-      timer = setTimeout(() => change(1, false), 6000)
+    if (slides.length > 1 && !reduced() && !container.hidden && inView && !document.hidden &&
+        !actions.matches(':focus-within, :hover')) {
+      timer = setTimeout(() => change(1), 3800)
     }
   }
-  function setPaused(value) {
-    paused = value
-    pause.setAttribute('aria-label', paused ? 'Reanudar presentación' : 'Pausar presentación')
-    pause.firstElementChild.textContent = paused ? '▶' : 'Ⅱ'
-    schedule()
-  }
-  function change(step, manual, animate = true) {
+
+  function change(step, animate = true) {
     sequence?.progress(1).kill()
     const old = pictures[index]
     index = (index + step + slides.length) % slides.length
     const next = pictures[index]
-    const slide = slides[index]
     next.dataset.visible = 'true'
     display(index)
-    if (manual) hero.querySelector('[role=status]').textContent = slide.brand + ' ' + slide.model
     if (reduced() || !animate) old.dataset.visible = 'false'
     else {
       sequence = gsap.timeline({ onComplete: () => {
         old.dataset.visible = 'false'
         gsap.set([old, next], { clearProps: 'transform,opacity' })
       } })
-      sequence.to(old, { xPercent: 9, opacity: 0, duration: .32, ease: 'power2.in' }, 0)
-      sequence.fromTo(next, { xPercent: -16, opacity: 0 }, { xPercent: 0, opacity: 1, duration: .68, ease: 'power3.out' }, .13)
+      sequence.to(old, { xPercent: 9, opacity: 0, duration: .20, ease: 'power2.in' }, 0)
+      sequence.fromTo(next, { xPercent: -16, opacity: 0 }, { xPercent: 0, opacity: 1, duration: .40, ease: 'power3.out' }, .05)
       sequence.fromTo([find('.cm-identity'), ...specs.children], { y: 8, opacity: 0 },
-        { y: 0, opacity: 1, stagger: .045, duration: .45, ease: 'power3.out', clearProps: 'opacity,transform' }, .04)
+        { y: 0, opacity: 1, stagger: .035, duration: .30, ease: 'power3.out', clearProps: 'opacity,transform' }, .04)
     }
     schedule()
   }
-  hero.querySelector('[data-next]').onclick = () => change(1, true)
-  hero.querySelector('[data-back]').onclick = () => change(-1, true)
-  // Keyboard users can read and activate the model link without it changing.
-  hero.addEventListener('focusin', event => {
-    if (event.target.matches('button:focus-visible, a:focus-visible')) setPaused(true)
-  })
-  pause.onclick = () => setPaused(!paused)
-  hero.onpointerenter = e => { if (e.pointerType === 'mouse') { hovered = true; schedule() } }
-  hero.onpointerleave = () => { hovered = false; schedule() }
+  const actions = find('.cm-hero-actions')
+  actions.addEventListener('pointerenter', schedule)
+  actions.addEventListener('pointerleave', schedule)
+  hero.addEventListener('focusin', schedule)
+  hero.addEventListener('focusout', () => queueMicrotask(schedule))
   const viewport = new IntersectionObserver(([entry]) => { inView = entry.isIntersecting; schedule() })
   viewport.observe(hero)
   const reveal = new IntersectionObserver(entries => {
@@ -166,10 +153,10 @@ export function initCatalogShowcase(container, cards, vehicles, maker, connected
   document.addEventListener('visibilitychange', schedule)
   return {
     show(fresh) {
-      if (fresh && index !== 0) change(-index, false, false)
+      if (fresh && index !== 0) change(-index, false)
       if (pictures.length && fresh && !reduced()) {
         entrance = gsap.from(pictures[index].querySelector('img'), {
-          xPercent: -9, opacity: 0, duration: .95, ease: 'power3.out', clearProps: 'opacity,transform',
+          xPercent: -9, opacity: 0, duration: .62, ease: 'power3.out', clearProps: 'opacity,transform',
         })
       }
       schedule()
@@ -178,7 +165,6 @@ export function initCatalogShowcase(container, cards, vehicles, maker, connected
       clearTimeout(timer)
       sequence?.progress(1).kill()
       entrance?.progress(1).kill()
-      hovered = false
     },
     destroy() {
       this.hide()
