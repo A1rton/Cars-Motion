@@ -9,7 +9,7 @@ if /i not "%arch%"=="AMD64" (
   exit /b 1
 )
 set "CM_ARCHIVE=%~dp0runtime\CarsMotion-Panel-windows-x64.zip"
-set "CM_HASH=5a644bb6d94bd81dcca80921e62adb4a2871e5171a87b99c8e45960eef1083f0"
+set "CM_HASH=7ee0d5fde974a4c8583fac7ce7b0ff928abfdf6c5cd7234347e5615999ee5a96"
 set "CM_CACHE=%LOCALAPPDATA%\CarsMotion\app-%CM_HASH:~0,12%"
 set "panel=%CM_CACHE%\CarsMotion\Abrir Panel de Administracion.cmd"
 if exist "%panel%" goto :open
