@@ -11,6 +11,7 @@ import { buildApp } from './dist/app.js';
 import { bootstrap, email, password } from './dist/auth.js';
 import { config } from './dist/config.js';
 import { database, migrate } from './dist/db.js';
+import { seedPortableCatalog } from './seed-catalog.mjs';
 import { HttpError } from './dist/errors.js';
 
 const root = resolve(import.meta.dirname, '..');
@@ -34,7 +35,7 @@ function setupToken(keys) {
 }
 
 function openPage(token, needsSetup) {
-  if (process.argv.includes('--sin-navegador')) return;
+  if (process.argv.includes('--sin-navegador') || process.env.CARSMOTION_NO_BROWSER === '1') return;
   const path = process.argv.includes('--admin')
     ? '/admin/' + (needsSetup ? '#configurar/' + token : '')
     : '/';
@@ -43,8 +44,8 @@ function openPage(token, needsSetup) {
 
 async function openExistingDemo() {
   if (!existsSync(secrets)) return false;
-  const token = setupToken(JSON.parse(readFileSync(secrets,'utf8')));
   try {
+    const token = setupToken(JSON.parse(readFileSync(secrets,'utf8')));
     const response = await fetch('http://' + loopback + ':43101/api/portable/status', {
       headers:{'x-carsmotion-setup':token}, signal:AbortSignal.timeout(1500),
     });
@@ -57,6 +58,26 @@ async function openExistingDemo() {
 }
 
 async function run() {
+  // Serialize the two shortcuts during first-time database initialization.
+  const startup = createServer().listen(43102, loopback);
+  try {
+    await once(startup, 'listening');
+  } catch (error) {
+    if (error.code !== 'EADDRINUSE') throw error;
+    for (let attempt = 0; attempt < 120; attempt++) {
+      if (await openExistingDemo()) return;
+      await delay(250);
+    }
+    throw new Error('No se pudo contactar con el servidor local de Cars Motion.');
+  }
+  try {
+    await startDemo();
+  } finally {
+    startup.close();
+  }
+}
+
+async function startDemo() {
   try {
     await portFree(43101);
     await portFree(options.port);
@@ -99,6 +120,7 @@ async function run() {
 
   db = database(process.env.DATABASE_URL);
   await migrate(db);
+  await seedPortableCatalog(db, root, process.env.STORAGE_DIR);
   app = await buildApp(db, config());
   const token = setupToken(keys);
   const form = z.object({token:z.string(),name:z.string(),email,password}).strict();
@@ -121,6 +143,7 @@ async function run() {
     return {ok:true};
   });
   await app.listen({port:43101,host:loopback});
+  console.log('Cars Motion: http://127.0.0.1:43101/');
   console.log('Cars Motion está abierto. Volvé a esta ventana y presioná Enter para cerrar.');
   openPage(token, await needsSetup());
   process.stdin.resume();

@@ -17,8 +17,9 @@ function showroomSlides(vehicles, maker, connected) {
     /^a\s*200\b/i.test(v.name) && /progressive/i.test(v.version || ''))
   const featured = connected ? published.filter(v => v.featured && v !== liveMercedes) : []
   const reference = id => references.find(v => v.id === id)
-  const lead = liveMercedes || reference(selection[0])
-  const models = [lead, ...(featured.length ? featured : selection.slice(1).map(reference))]
+  const models = connected
+    ? [...new Set([liveMercedes, ...featured, ...published].filter(Boolean))].slice(0, 3)
+    : selection.map(reference)
   return models.map(v => {
     const example = references.includes(v)
     const brand = example ? brands.find(b => b.id === v.brand).name : maker(v)
@@ -80,7 +81,11 @@ export function initCatalogShowcase(container, cards, vehicles, maker, connected
       return group
     }))
   }
-  display(0)
+  if (slides.length) display(0)
+  else {
+    hero.innerHTML = '<h1 class="cm-title" tabindex="-1">Autos</h1>'
+    return { show() {}, hide() {}, destroy() {} }
+  }
   const media = matchMedia('(prefers-reduced-motion: reduce)')
   const reduced = () => media.matches || document.documentElement.classList.contains('motion-paused')
   let index = 0, timer, sequence, entrance, inView = false

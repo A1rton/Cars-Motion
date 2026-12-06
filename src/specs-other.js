@@ -30,7 +30,7 @@ export const otherSpecs = {
     engine: '1.6 naftero de 1.598 cm³', fuel: 'Nafta', power: 215,
     transmission: 'Automática de 8 marchas', tractionControl: true, steering: 'Eléctrica variable',
     performance: [{ label: 'Par máximo', value: '300 Nm' }, { label: '0 a 100 km/h', value: '8,7 segundos' }],
-    safety: [{ label: 'Frenado automático', value: 'Active Safety Brake' }, { label: 'Airbags', value: 6 }],
+    safety: [{ label: 'Frenado automático', value: 'Active Safety Brake' }, { label: 'Airbags', value: '6' }],
   },
   'jeep-compass': {
     reference: 'Limited T270 AT6 4×2',
