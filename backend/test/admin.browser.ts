@@ -114,7 +114,7 @@ try {
   await page.getByRole('button',{name:'Cargar fotografías',exact:true}).click();
   await page.locator('#gallery .photo-card').waitFor();
   await saveForm(unitEndpoint,'published');
-  await shop.getByRole('heading',{name:'Destacados',exact:true}).waitFor();
+  await shop.getByRole('heading',{name:'MÁS VENDIDOS',exact:true}).waitFor();
   await shop.locator('.cm-unit-price').getByText('USD 21.000').waitFor();
   await shop.locator('.cm-card-link').click();
   await shop.locator('.vd-facts').getByText('Service de 10.000 km').waitFor();

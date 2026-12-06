@@ -236,7 +236,7 @@ export function initDetail(container, { back, contact }) {
     model = undefined
   }
 
-  function show(vehicle, brands) {
+  function show(vehicle, brands, configure) {
     hide()
     model = vehicle
     const brand = brands.find(brand => brand.id === model.brand)
@@ -314,6 +314,11 @@ export function initDetail(container, { back, contact }) {
         if (options.value) url.searchParams.set('text', (url.searchParams.get('text') || '') + '\nConfiguración: ' + options.value)
         actions.querySelector('a').href = url.href
       }
+    }
+    else if (configure) {
+      const note = element('p', 'vd-configuration-note', 'Configuración de ' + maker + ' ' + model.name + ' · Próximamente')
+      note.tabIndex = -1
+      actions.append(note)
     }
     if (consult) addAction('Consultar por WhatsApp', consult)
     else if (isListing) actions.append(element('p', 'vd-contact-status', 'WhatsApp sin configurar.'))

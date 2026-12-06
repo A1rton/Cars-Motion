@@ -20,7 +20,7 @@ export const europeSpecs = {
     technology: [{ label: 'Instrumental', value: 'Audi virtual cockpit plus de 12,3 pulgadas' }],
   },
   'mercedes-a200': {
-    reference: 'Hatchback 7G-DCT (W177)',
+    reference: 'Progressive Hatchback 7G-DCT (W177)',
     source: 'https://media.mercedes-benz.com/en/article/46d77873-b7d6-4e3f-b0ab-48d0c58f10c3',
     description: 'Este Clase A combina un motor turbo transversal y una caja de doble embrague. A carga parcial puede desactivar dos de sus cuatro cilindros para reducir el consumo.',
     engine: '1.33 M 282 turbo de cuatro cilindros', fuel: 'Nafta', power: 163,

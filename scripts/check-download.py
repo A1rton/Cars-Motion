@@ -32,11 +32,11 @@ def verify(root, refresh=False, git=False):
     files = payload(root)
     require('dist/index.html' in files, 'Falta dist/index.html')
     panel = 'runtime/CarsMotion-Panel-windows-x64.zip'
-    require(panel in files, 'Falta el paquete del panel de administración')
+    require(panel in files, 'Falta el paquete del panel de administraciÃ³n')
     digest = sha256((root / panel).read_bytes()).hexdigest()
     require(digest in (root / 'Abrir Panel de Administracion.cmd').read_text(encoding='ascii'),
             'El acceso al panel y su paquete deben tener el mismo SHA-256')
-    notices = ['STIX-Two-Text-OFL.txt', 'Source-Sans-3-OFL.txt', 'GSAP-README.md', 'GSAP-package.json',
+    notices = ['STIX-Two-Text-OFL.txt', 'Source-Sans-3-OFL.txt', 'Manrope-OFL.txt', 'Instrument-Sans-OFL.txt', 'Plus-Jakarta-Sans-OFL.txt', 'GSAP-README.md', 'GSAP-package.json',
                'Cardog-LICENSE.txt', 'Vite-LICENSE.md']
     notices += [f'Go{library}-{notice}.txt' for library in ('', '-x-crypto', '-x-net', '-x-sys', '-x-text')
                 for notice in ('LICENSE', 'PATENTS')]
