@@ -37,6 +37,7 @@
 .cm-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(15px, 1.7vw, 29px); row-gap: clamp(29px, 3.2vw, 54px); }
 .catalog-card { position: relative; min-width: 0; }
 .cm-card-link { display: block; }
+.cm-photo-empty { display: grid; height: 100%; place-items: center; background: #f5f5f2; color: #555956; font-size: .875rem; }
 .cm-card-frame { position: relative; overflow: hidden; aspect-ratio: 1.94; background: transparent; border-radius: 8px; }
 .cm-photo { position: absolute; inset: 0; margin: auto; width: 98%; height: 100%; object-fit: contain; }
 .cm-card-info { position: relative; padding: 17px 47px 17px 0; border-bottom: 1px solid var(--catalog-rule); }

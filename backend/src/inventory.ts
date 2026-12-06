@@ -111,9 +111,8 @@ export async function validatePublication(client: Transaction, data: z.infer<typ
     throw new HttpError(400, 'La versión debe estar activa y pertenecer al modelo.');
   }
   const photos = (await client.query('SELECT real_unit FROM photos WHERE vehicle_id=$1', [data.id])).rows;
-  if (!photos.length) throw new HttpError(400, 'Cargá al menos una fotografía antes de publicar.');
   if (data.condition === 'used' && (data.year === null || data.mileage === null || photos.some(photo => !photo.real_unit))) {
-    throw new HttpError(400, 'Para publicar un usado completá año, kilometraje y confirmá que todas las fotos son de esa unidad.');
+    throw new HttpError(400, 'Para publicar un usado completá el año y el kilometraje. Las fotos que cargues deben corresponder a esa unidad.');
   }
 }
 

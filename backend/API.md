@@ -110,7 +110,7 @@ El cuerpo de alta incluye `id`, `internal_code`, `model_id` y `condition`. El es
 | Unidad usada | `mileage`, `unit_state`, `maintenance`, `service_records`, `single_owner`, `observations` |
 | Especificaciones | `specifications` con `engine`, `power`, `torque`, `fuel`, `transmission`, `drive`, `doors`, `seats`, `consumption`, `steering`, `tractionControl` y los seis grupos de fichas |
 
-Una unidad nueva acepta kilometraje cero o desconocido. Publicar requiere al menos una fotografía y referencias activas. Publicar una unidad usada también requiere año, kilometraje y confirmación administrativa de que todas sus fotos corresponden a esa unidad. Al pasar a fuera de stock, el servidor desactiva entrega inmediata. Duplicar conserva los datos generales y crea un borrador que requiere cargar y verificar los datos de la nueva unidad.
+Una unidad nueva acepta kilometraje cero o desconocido. Publicar requiere referencias activas. Las imágenes son opcionales. Para publicar una unidad usada se requiere año y kilometraje. Las fotos que se adjunten deben corresponder a esa unidad. Al pasar a fuera de stock, el servidor desactiva entrega inmediata. Duplicar conserva los datos generales y crea un borrador que requiere cargar y verificar los datos de la nueva unidad.
 
 ```json
 {
@@ -134,7 +134,7 @@ Marcas y categorías reciben `{id,name,active,sort_order}`. Los modelos agregan 
 
 `POST /api/admin/vehicles/:id/photos?revision=1&alt=Descripción&real_unit=true` recibe `multipart/form-data` con un único campo `file`. El panel envía cada archivo de una selección múltiple en una petición y actualiza la revisión entre cargas. El máximo es de treinta fotos por unidad, diez MB por archivo y veinticuatro megapíxeles. Se decodifican JPEG, PNG y WebP estáticos, se elimina metadata y se generan WebP de hasta 2000×1600 y miniaturas de hasta 800×640.
 
-`PUT /api/admin/vehicles/:id/photos` recibe `{revision,photos:[{id,alt,real_unit,cover}]}`. La lista debe contener exactamente las fotos actuales, en el orden deseado, con una portada. `DELETE /api/admin/photos/:id` recibe `{revision}`. Eliminar la portada elige otra de forma transaccional. Eliminar la última foto requiere despublicar primero.
+`PUT /api/admin/vehicles/:id/photos` recibe `{revision,photos:[{id,alt,real_unit,cover}]}`. La lista debe contener exactamente las fotos actuales, en el orden deseado, con una portada. `DELETE /api/admin/photos/:id` recibe `{revision}`. Eliminar la portada elige otra de forma transaccional. Al eliminar la última foto, la publicación muestra «Sin imagen».
 
 `POST /api/admin/brands/:id/photos?revision=1&alt=Logotipo` carga o reemplaza el logotipo mediante el mismo procesamiento. Requiere `catalog:write`. El borrado usa el endpoint de fotos y la revisión de la marca. Los nombres originales de archivos nunca se usan como rutas de almacenamiento.
 
