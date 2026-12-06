@@ -327,7 +327,10 @@ def main():
             if args.architecture == 'x86':
                 env['PROCESSOR_ARCHITECTURE'] = 'x86'
                 env.pop('PROCESSOR_ARCHITEW6432', None)
-            command = f'"{cmd}" /d /s /v:off /c ""{package / "Abrir CarsMotion.cmd"}""'
+            if env.get('PROCESSOR_ARCHITEW6432', env.get('PROCESSOR_ARCHITECTURE', '')).upper() == 'AMD64':
+                from test_connected_shortcuts import verify_connected
+                verify_connected(package)
+            command = f'"{cmd}" /d /s /v:off /c ""{package / "Abrir CarsMotion.cmd"}" --referencia"'
             for name in ('node.exe', 'npm.cmd'):
                 assert subprocess.run([str(cmd.parent / 'where.exe'), name], env=env,
                                       cwd=outside, capture_output=True).returncode != 0

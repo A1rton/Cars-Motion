@@ -10,13 +10,11 @@ En GitHub, elegí **Code → Download ZIP** y luego **Extraer todo** en el Explo
 
 El ZIP incluye el servidor y la base de datos. Funciona sin Internet y sin instalar Node.js ni XAMPP. La cuenta, los vehículos y las fotos se guardan en `%LOCALAPPDATA%\CarsMotion-Demo` para tu usuario de Windows.
 
-### Solo sitio de referencia
+### Abrir el catálogo
 
-En [el repositorio](https://github.com/A1rton/cars-motion), **Code → Download ZIP** permite descargar el código fuente y abrir el catálogo de referencia con **Abrir CarsMotion.cmd**.
+En Windows x64, **Abrir CarsMotion.cmd** y **Abrir Panel de Administracion.cmd** abren el sitio y el panel del mismo servidor. El catálogo arranca con diez modelos de ejemplo editables, con fotos de estudio y precios ilustrativos. Podés eliminarlos definitivamente. Los borradores quedan en el panel hasta que los publiques.
 
-El lanzador abre el sitio en el navegador predeterminado. Si Windows abre el CMD por separado, usa la copia del sitio que lleva incorporada. Funciona sin conexión y sin instalar Node.js.
-
-Si elegís **Extraer todo**, el mismo CMD usa el servidor incluido. En ese caso, dejá su ventana abierta mientras uses la página. También podés copiar la dirección local que aparece en la ventana.
+En ARM64, x86 y cuando el Explorador extrae únicamente el CMD, se abre la muestra independiente. Para gestionar el inventario, extraé la carpeta completa en Windows x64.
 
 ### Compatibilidad
 
@@ -24,7 +22,7 @@ Se necesita Windows y un navegador moderno ya instalado, como Microsoft Edge.
 
 | Windows | Servidor incluido |
 | --- | --- |
-| Windows 10 u 11, Intel/AMD de 64 bits | `runtime/CarsMotion-x64.exe` |
+| Windows 10 u 11, Intel/AMD de 64 bits | Servidor y base del panel portable |
 | Windows 10 u 11, ARM64 | `runtime/CarsMotion-arm64.exe` |
 | Windows 10 de 32 bits, procesador con SSE2 | `runtime/CarsMotion-x86.exe` |
 
@@ -34,7 +32,7 @@ El lanzador elige la arquitectura automáticamente, incluso desde un proceso de 
 
 La franja de marcas permite recorrer nueve emblemas con las flechas laterales o deslizando en una pantalla táctil. Cada emblema abre la colección filtrada por marca. El inicio también incluye un menú adaptable, filtros, ampliación de fotografías y un control para pausar las animaciones. Imágenes, fuentes y JavaScript están incluidos localmente.
 
-En **Autos** podés buscar modelos, combinar filtros, cambiar el orden y abrir las fichas con imágenes y datos técnicos del fabricante. En el ZIP portable, el catálogo es de referencia. Los precios, años y kilometrajes de ejemplo son ilustrativos. En la demo offline, Contacto muestra un aviso. En la versión conectada, Inicio y Autos leen las publicaciones del panel y Contacto usa su WhatsApp. Para ejecutar el sitio conectado y el panel en el mismo servidor, seguí la [guía del backend](backend/README.md).
+En **Autos** podés buscar modelos, combinar filtros, cambiar el orden y abrir las fichas con imágenes y datos técnicos del fabricante. El catálogo inicial incluye modelos de referencia. Los precios, años y kilometrajes de ejemplo son ilustrativos. En la demo offline, Contacto muestra un aviso. En la versión conectada, Inicio y Autos leen las publicaciones del panel y Contacto usa su WhatsApp. Para ejecutar el sitio conectado y el panel en el mismo servidor, seguí la [guía del backend](backend/README.md).
 
 ## Editar el código (solo para desarrolladores)
 

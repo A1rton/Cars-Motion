@@ -12,6 +12,6 @@ CarsMotion para Windows
 La cuenta, los vehiculos y las fotos quedan en %LOCALAPPDATA%\CarsMotion-Demo
 para tu usuario de Windows. El paquete funciona sin Internet, XAMPP ni instalaciones.
 
-Para recorrer solo la muestra del sitio, abri "Abrir CarsMotion.cmd".
-La muestra tambien funciona en Windows ARM64 y x86 compatibles.
-Los avisos de terceros estan en la carpeta licencias y en el paquete del panel.
+En Windows x64, "Abrir CarsMotion.cmd" abre el mismo catalogo del panel.
+Los diez modelos de ejemplo se cargan una sola vez. Podes editarlos o eliminarlos.
+En ARM64 y x86 se abre una muestra independiente.

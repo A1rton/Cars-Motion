@@ -32,7 +32,7 @@ Invoke-WebRequest "https://raw.githubusercontent.com/nodejs/node/$version/LICENS
 Copy-Item "$MariaDB/bin/*.dll","$MariaDB/bin/mysql_install_db.exe","$MariaDB/bin/mysqld.exe" "$app/mariadb/bin"
 Copy-Item "$MariaDB/share/*" "$app/mariadb/share" -Recurse
 Copy-Item "$MariaDB/scripts","$MariaDB/COPYING","$MariaDB/THIRDPARTY","$MariaDB/CREDITS" "$app/mariadb" -Recurse
-Copy-Item "$PSScriptRoot/admin-demo.mjs" "$app/backend"
+Copy-Item "$PSScriptRoot/admin-demo.mjs","$PSScriptRoot/seed-catalog.mjs","$repo/src/reference-vehicles.js","$repo/src/specs-europe.js","$repo/src/specs-other.js" "$app/backend"
 Copy-Item "$PSScriptRoot/admin-demo.cmd" "$app/Abrir CarsMotion.cmd"
 Copy-Item "$PSScriptRoot/admin-demo.cmd" "$app/Abrir Panel de Administracion.cmd"
 Copy-Item "$PSScriptRoot/admin-demo.txt" "$app/LEEME.txt"
