@@ -100,7 +100,7 @@ def verify_catalog(page):
     showcase = catalog.locator(".cm-hero")
     expect(showcase.locator(".cm-feature-model")).to_have_attribute("href", "#autos/ficha/mercedes-a200")
     expect(showcase.get_by_role("link", name="Configurar")).to_have_attribute("href", "#autos/ficha/mercedes-a200/configurar")
-    expect(showcase.locator(".cm-slide img").first).to_have_attribute("src", re.compile(r"showroom/mercedes-a200-1600\.webp$"))
+    expect(showcase.locator(".cm-slide img").first).to_have_attribute("src", re.compile(r"studio/mercedes-a200-1600\.webp$"))
     expect(showcase.locator(".cm-slide-controls")).to_have_count(0)
     expect(showcase.locator(".cm-feature-model")).to_have_attribute("href", "#autos/ficha/porsche-911")
     expect(showcase.locator(".cm-slide[data-visible=true]")).to_have_count(1)

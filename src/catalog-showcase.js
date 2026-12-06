@@ -1,14 +1,8 @@
 import gsap from 'gsap'
-import { vehicles as references, brands, imageUrl } from './catalog-data.js'
+import { vehicles as references, brands } from './catalog-data.js'
 import { catalogIcon } from './catalog-icons.js'
 import { revealContent } from './content-motion.js'
 import './showroom.css'
-
-const mercedesPhoto = {
-  src: imageUrl('catalog/showroom/mercedes-a200-1600.webp'),
-  small: imageUrl('catalog/showroom/mercedes-a200-800.webp'),
-  alt: 'Mercedes-Benz A 200 gris, visto de tres cuartos delanteros.',
-}
 
 const selection = ['mercedes-a200', 'porsche-911', 'ford-mustang']
 const caption = {
@@ -29,7 +23,7 @@ function showroomSlides(vehicles, maker, connected) {
     const example = references.includes(v)
     const brand = example ? brands.find(b => b.id === v.brand).name : maker(v)
     return {
-      photo: example && v.id === selection[0] ? mercedesPhoto : v.images[0],
+      photo: v.images[0],
       cutout: example, brand, model: [v.name, v.version].filter(Boolean).join(' '),
       text: caption[v.id] || v.category || '',
       href: '#autos/' + (connected && example ? 'referencia/' : 'ficha/') + encodeURIComponent(v.id),

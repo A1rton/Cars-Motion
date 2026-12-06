@@ -1,11 +1,4 @@
 @font-face {
-  font-family: 'Inter Tight';
-  src: url('@fontsource-variable/inter-tight/files/inter-tight-latin-wght-normal.woff2') format('woff2');
-  font-weight: 100 900;
-  font-display: swap;
-}
-
-@font-face {
   font-family: Manrope;
   src: url('@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2') format('woff2');
   font-weight: 200 800;
@@ -34,9 +27,9 @@
 #autos-catalogo .cm-title {
   grid-area: title;
   margin: 0;
-  font: 570 clamp(30px, 13.6cqw, 211px)/.94 'Inter Tight', Manrope, sans-serif;
-  letter-spacing: -.045em;
-  word-spacing: .025em;
+  font: 525 clamp(30px, 13.4cqw, 208px)/.94 var(--font-vehicle-heading);
+  letter-spacing: -.042em;
+  word-spacing: .015em;
   white-space: nowrap;
 }
 .cm-title:focus { outline: none; }
@@ -45,8 +38,8 @@
   position: relative;
   z-index: 1;
   min-width: 0;
-  margin: -7.8cqw 0 0;
-  height: clamp(220px, 35cqw, 518px);
+  margin: -10.1cqw 0 0;
+  height: clamp(220px, 34cqw, 518px);
   pointer-events: none;
 }
 .cm-slide, .cm-slide img { position: absolute; inset: 0; width: 100%; height: 100%; }
@@ -72,7 +65,9 @@
 .cm-show-brand { text-transform: uppercase; font-weight: 650; }
 #autos-catalogo .cm-show-model {
   font-size: clamp(25px, 3.3cqw, 50px);
-  letter-spacing: -.04em;
+  font-family: var(--font-vehicle-heading);
+  font-weight: 570;
+  letter-spacing: -.032em;
   line-height: 1.12;
   margin: 7px 0 10px;
   overflow-wrap: anywhere;
@@ -96,8 +91,8 @@
 .vd-configuration-note { border-left: 2px solid currentColor; padding: .6em 1em; }
 @media (max-width: 740px) {
   .cm-hero { grid-template-columns: minmax(0,1fr); grid-template-areas: "title" "car" "specs" "copy"; }
-  #autos-catalogo .cm-title { font-size: clamp(29px, 13.5cqw, 94px); }
-  .cm-scene { height: clamp(145px, 53cqw, 355px); margin: -4.8cqw -1cqw 0; }
+  #autos-catalogo .cm-title { font-size: clamp(29px, 13.3cqw, 94px); }
+  .cm-scene { height: clamp(145px, 50cqw, 355px); margin: -9.8cqw -1cqw 0; }
   .cm-slide:not(.cm-slide-cutout) { top: 5cqw; height: calc(100% - 5cqw); }
   .cm-hero-content { padding: 20px 0 0; }
   .cm-hero-actions { margin-top: 12px; }

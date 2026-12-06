@@ -10,7 +10,14 @@
   font-weight: 200 900;
   font-display: swap;
 }
+@font-face {
+  font-family: 'Instrument Sans';
+  src: url('@fontsource-variable/instrument-sans/files/instrument-sans-latin-wght-normal.woff2') format('woff2');
+  font-weight: 400 700;
+  font-display: swap;
+}
 :root {
+  --font-vehicle-heading: 'Instrument Sans', Arial, sans-serif;
   --font-display: 'Corporate A', 'CorpoA', 'STIX Two Text', Georgia, serif;
   --font-text: 'Corporate S', 'CorpoS', 'Source Sans 3', Arial, sans-serif;
 }
@@ -19,4 +26,10 @@ button, input, select, textarea, .vd-maker { font-family: var(--font-text); }
   font-family: var(--font-display);
   font-weight: 400;
   letter-spacing: -.034em;
+}
+
+:where(#seleccion, #autos-catalogo, #auto-ficha) :is(#selection-title, .tile-caption > span:first-child, .cm-show-model, .cm-model, .cm-result-head h2, .vd-name) {
+  font-family: var(--font-vehicle-heading);
+  font-weight: 570;
+  letter-spacing: -.027em;
 }

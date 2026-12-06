@@ -36,7 +36,7 @@ def verify(root, refresh=False, git=False):
     digest = sha256((root / panel).read_bytes()).hexdigest()
     require(digest in (root / 'Abrir Panel de Administracion.cmd').read_text(encoding='ascii'),
             'El acceso al panel y su paquete deben tener el mismo SHA-256')
-    notices = ['STIX-Two-Text-OFL.txt', 'Source-Sans-3-OFL.txt', 'Manrope-OFL.txt', 'Inter-Tight-OFL.txt', 'Mercedes-A200-CC0.txt', 'GSAP-README.md', 'GSAP-package.json',
+    notices = ['STIX-Two-Text-OFL.txt', 'Source-Sans-3-OFL.txt', 'Manrope-OFL.txt', 'Instrument-Sans-OFL.txt', 'GSAP-README.md', 'GSAP-package.json',
                'Cardog-LICENSE.txt', 'Vite-LICENSE.md']
     notices += [f'Go{library}-{notice}.txt' for library in ('', '-x-crypto', '-x-net', '-x-sys', '-x-text')
                 for notice in ('LICENSE', 'PATENTS')]
