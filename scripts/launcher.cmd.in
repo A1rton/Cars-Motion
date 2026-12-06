@@ -1,11 +1,7 @@
 @echo off
 setlocal EnableExtensions DisableDelayedExpansion
 title CarsMotion - Vista local
-if not exist "%~dp0dist\index.html" goto :connected
-"%~dp0Abrir Panel de Administracion.cmd" --web
-exit /b %errorlevel%
-
-:offline
+if not exist "%~dp0dist\index.html" goto :offline
 set "arch=%PROCESSOR_ARCHITECTURE%"
 if defined PROCESSOR_ARCHITEW6432 set "arch=%PROCESSOR_ARCHITEW6432%"
 if /i "%arch%"=="AMD64" if exist "%~dp0Abrir Panel de Administracion.cmd" if /i not "%~1"=="--referencia" goto :connected
