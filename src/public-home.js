@@ -1,11 +1,10 @@
 import { loadBrands, publicData } from './public-inventory.js'
 
-export function mountPublicHome(signal, refreshLayout) {
+export function mountPublicHome(signal, refreshLayout, renderEmblems) {
   const selection = document.querySelector('#seleccion')
   const grid = selection.querySelector('.vehicle-grid')
   const filters = selection.querySelector('.filter-bar')
   const note = selection.querySelector('.selection-footer p')
-  const track = document.querySelector('#brand-track')
   const menu = document.querySelector('#menu-brands')
   const footer = document.querySelector('.footer [data-whatsapp]')
   selection.querySelector('.section-heading p').hidden = true
@@ -53,29 +52,17 @@ export function mountPublicHome(signal, refreshLayout) {
   }
 
   function renderBrands(brands) {
-    track.replaceChildren()
+    renderEmblems(brands)
     menu.replaceChildren()
     for (const brand of brands) {
-      const link = document.createElement('a')
-      link.href = '#autos/' + brand.id
-      link.className = 'brand-button brand-' + brand.id
-      link.setAttribute('aria-label', 'Ver autos ' + brand.name)
-      if (brand.logo) {
-        const img = document.createElement('img')
-        img.src = brand.logo
-        img.alt = ''
-        link.append(img)
-      } else link.textContent = brand.name
-      track.append(link)
       const item = document.createElement('a')
-      item.setAttribute('href', link.getAttribute('href'))
+      item.href = '#autos/' + brand.id
       const label = document.createElement('span')
       label.className = 'motion-underline'
       label.textContent = brand.name
       item.append(label)
       menu.append(item)
     }
-    track.dispatchEvent(new Event('scroll'))
   }
 
   function renderContact(data) {

@@ -27,7 +27,7 @@
   --visible-brands: 5;
   display: grid;
   grid-auto-flow: column;
-  grid-auto-columns: calc(100% / var(--visible-brands));
+  grid-auto-columns: calc(100% / min(var(--visible-brands), var(--brand-count, 5)));
   overflow-x: auto;
   overscroll-behavior-x: contain;
   scroll-snap-type: x mandatory;
@@ -67,34 +67,27 @@
 }
 
 .brand-button img {
-  width: auto;
-  max-width: min(100%, 72px);
-  height: 62px;
+  width: min(82%, 76px);
+  height: 58px;
   object-fit: contain;
-  transform: perspective(400px) rotateX(0deg) rotateY(0deg) scale(1);
-  transition: transform 480ms cubic-bezier(.2, .8, .2, 1.2), filter 180ms ease;
   pointer-events: none;
-  user-select: none;
+  transition: transform .25s cubic-bezier(.2,.75,.25,1);
 }
-
-.brand-lexus img { height: 47px; }
-.brand-wide img { width: 90px; max-width: 94%; height: auto; }
-.brand-button:focus-visible { outline: none; }
-.brand-button:focus-visible img {
-  transform: perspective(400px) scale(1.14);
-  filter: drop-shadow(0 0 1px #263441) drop-shadow(0 0 1px #263441);
-}
-
+.brand-button[data-emblem="jeep"] img,
+.brand-button[data-emblem="ford"] img,
+.brand-button[data-emblem="audi"] img { width: min(86%, 88px); height: 40px; }
+.brand-button:focus-visible { outline-offset: -4px; }
 @media (hover: hover) {
-  .brand-button:hover img {
-    transform: perspective(400px) rotateX(var(--logo-rotate-x, 0deg)) rotateY(var(--logo-rotate-y, 0deg)) scale(1.14);
-  }
+  .brand-button:hover img { transform: translateY(-2px); }
 }
-
-.brand-button:active img {
-  transform: perspective(400px) scale(.94);
-  transition-duration: 100ms;
+@keyframes brand-arrive {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
 }
+.brand-button.is-arriving {
+  animation: brand-arrive .45s cubic-bezier(.2,.75,.25,1) var(--arrival-delay, 0ms) backwards;
+}
+.brand-button:focus-visible { animation: none; }
 
 @media (max-width: 900px) {
   .brand-strip { margin-inline: 22px; }
@@ -108,8 +101,7 @@
   .brand-strip { gap: 4px; padding-block: 8px; }
   .brand-button { min-height: 68px; }
   .brand-button img { height: 43px; }
-  .brand-lexus img { height: 32px; }
-  .brand-wide img { width: 66px; height: auto; }
+  .brand-button[data-emblem] img { max-width: 66px; }
 }
 
 @media (max-width: 374px) {
