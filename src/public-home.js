@@ -20,10 +20,21 @@ export function mountPublicHome(signal, refreshLayout, renderEmblems) {
       link.className = 'vehicle-tile inventory-tile'
       link.href = '#autos/ficha/' + unit.id
       link.dataset.category = unit.category || ''
-      link.innerHTML = '<span class="tile-media"><img loading="lazy"><span class="tile-expand" aria-hidden="true">↗</span></span><span class="tile-caption"><span></span><span></span></span>'
-      const img = link.querySelector('img')
-      img.src = unit.images[0].small
-      img.alt = unit.images[0].alt
+      link.innerHTML = '<span class="tile-media"><span class="tile-expand" aria-hidden="true">↗</span></span><span class="tile-caption"><span></span><span></span></span>'
+      const media = link.querySelector('.tile-media')
+      const photo = unit.images[0]
+      if (photo) {
+        const img = document.createElement('img')
+        img.loading = 'lazy'
+        img.src = photo.small
+        img.alt = photo.alt
+        media.prepend(img)
+      } else {
+        const placeholder = document.createElement('span')
+        placeholder.className = 'cm-photo-empty'
+        placeholder.textContent = 'Sin imagen'
+        media.prepend(placeholder)
+      }
       link.querySelector('.tile-caption span').textContent = unit.brandName + ' ' + unit.name
       link.querySelector('.tile-caption span:last-child').textContent = unit.version || ''
       return link
