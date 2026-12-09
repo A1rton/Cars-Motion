@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { randomBytes } from 'node:crypto';
 import { bootstrap } from '../src/auth.js';
+import { calculateQuote, parseConfigurator } from '../src/configurator-model.js';
 import { buildApp } from '../src/app.js';
 import { fixture, login } from './helpers.js';
 
@@ -90,4 +91,30 @@ test('configurador publicado, revisión, precio efectivo, restricciones y contac
     await app.close();
     await context.close();
   }
+});
+
+test('paquetes anidados, derechos, encuadre y compatibilidad de la configuración de serie', () => {
+  const entry = (id: string, price: number, includes: string[] = []) => ({
+    id, label:id, description:'Ensayo', standard:false, price, includes, sources:['ficha'],
+  });
+  const raw = {model:'Modelo',version:'Versión',year:2023,market:'Argentina',currency:'USD',basePrice:10.35,estimated:true,
+    sources:[{id:'ficha',title:'Ficha de ensayo',url:'https://example.test/ficha',market:'Argentina',consulted:'2026-12-09'}],
+    visuals:{},stages:[{id:'extras',title:'Equipo',kind:'equipment',mode:'multiple',options:[
+      entry('completo',2.12,['audio']),entry('audio',0.25,['parlante']),entry('parlante',0.15)]}]};
+  const def = parseConfigurator(raw);
+  const bundled = calculateQuote(def,['parlante','completo']);
+  assert.equal(bundled.total,12.47);
+  assert.equal(bundled.lines.length,3);
+  assert.equal(bundled.lines.find(l => l.optionId === 'parlante')!.price,0);
+  assert.equal(calculateQuote(def,['parlante']).total,10.5);
+  const view = {src:'media/test/example.webp',alt:'Vista de prueba',match:['audio'],rights:'Autorización de prueba',sourceId:'ficha',focus:{x:10,y:90,scale:2}};
+  assert.ok(parseConfigurator({...raw,visuals:{interior:[view]}}));
+  for (const bad of [{rights:''},{sourceId:'missing'},{match:['desconocida']},{focus:{x:150,y:90,scale:2}}]) {
+    assert.throws(() => parseConfigurator({...raw,visuals:{interior:[{...view,...bad}]}}));
+  }
+  raw.stages[0].options[2].includes = ['completo'];
+  assert.throws(() => parseConfigurator(raw),/circular/);
+  raw.stages[0].options[2].includes = [];
+  const std = {...entry('serie',0),standard:true,requires:['audio']};
+  assert.throws(() => parseConfigurator({...raw,stages:[{...raw.stages[0],options:[std,...raw.stages[0].options]}]}),/incompatible/);
 });
