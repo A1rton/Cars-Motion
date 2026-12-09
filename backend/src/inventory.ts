@@ -9,10 +9,14 @@ import { editorIdentity, inventoryQuery, slug, taxonomySchemas, vehicleCreate, v
 const column = (key: string) => '`' + key + '`';
 
 export const publicCondition = `v.publication='published' AND b.active AND m.active AND (v.version_id IS NULL OR ver.active)`;
+export const visibleConfigurator = `c.vehicle_id=v.id AND v.\`condition\`='new' AND c.enabled
+  AND c.model_id=v.model_id AND c.version_id=v.version_id AND c.model_year=v.year
+  AND JSON_UNQUOTE(JSON_EXTRACT(c.definition,'$.version'))=ver.name
+  AND JSON_UNQUOTE(JSON_EXTRACT(c.definition,'$.model')) IN (m.name,CONCAT(b.name,' ',m.name))`;
 export const vehicleFrom = `FROM vehicles v JOIN models m ON m.id=v.model_id JOIN brands b ON b.id=m.brand_id
   LEFT JOIN versions ver ON ver.id=v.version_id LEFT JOIN categories cat ON cat.id=v.category_id
   LEFT JOIN branches br ON br.id=v.branch_id`;
-export const vehicleSelect = `SELECT v.*,m.name,b.id AS brand,b.name AS brand_name,ver.name AS version,CASE WHEN cat.active THEN cat.name END AS category,
+export const vehicleSelect = `SELECT v.*,EXISTS(SELECT 1 FROM vehicle_configurators c WHERE ${visibleConfigurator}) AS has_configurator,m.name,b.id AS brand,b.name AS brand_name,ver.name AS version,CASE WHEN cat.active THEN cat.name END AS category,
   CASE WHEN br.active THEN br.name END AS location, CASE WHEN br.active THEN br.whatsapp END AS branch_whatsapp
   ${vehicleFrom}`;
 

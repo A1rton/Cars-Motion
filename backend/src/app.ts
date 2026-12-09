@@ -8,6 +8,7 @@ import type { Database } from './db.js';
 import type { Config } from './config.js';
 import { registerAuth } from './auth.js';
 import { registerInventory } from './inventory.js';
+import { registerConfigurators } from './configurator.js';
 import { registerPublic } from './public.js';
 import { cleanStorage, registerStorage } from './storage.js';
 
@@ -34,11 +35,12 @@ export async function buildApp(db: Database, config: Config) {
   await registerInventory(app, db, () => cleanStorage(db, config.STORAGE_DIR));
   await registerStorage(app, db, config);
   await registerPublic(app, db, config);
+  registerConfigurators(app, db, config);
   app.get('/api/health', async () => { await db.query('SELECT 1'); return { ok: true }; });
 
   // Only exact paths discovered in the compiled admin directory are served.
   const assets = new Map<string, { path: string; type: string }>();
-  const types: Record<string, string> = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.woff2': 'font/woff2', '.webp': 'image/webp', '.png': 'image/png', '.svg': 'image/svg+xml' };
+  const types: Record<string, string> = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.woff2': 'font/woff2', '.webp': 'image/webp', '.png': 'image/png', '.jpg':'image/jpeg', '.jpeg':'image/jpeg', '.avif':'image/avif', '.svg': 'image/svg+xml' };
   async function scan(directory: string, prefix: string, target = assets) {
     for (const entry of await readdir(directory, { withFileTypes: true })) {
       if (entry.isDirectory()) await scan(join(directory, entry.name), prefix + entry.name + '/', target);
