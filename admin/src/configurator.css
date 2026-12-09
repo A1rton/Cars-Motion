@@ -1,0 +1,14 @@
+.config-editor .config-fields, .config-collection { margin: 14px 0 20px; }
+.config-item { border: 1px solid var(--line); border-radius: 8px; padding: 0 16px; margin: 10px 0; background: white; }
+.config-item > summary { cursor: pointer; padding: 14px 0; font-weight: 600; }
+.config-item > summary:focus-visible { outline-offset: 0; }
+.config-item[open] { padding-bottom: 16px; }
+.config-item .config-item { background: #fafbf9; }
+.config-part + .config-part { border-top: 1px solid var(--line); margin-top: 20px; padding-top: 20px; }
+.config-row-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.config-row-actions button { min-height: 36px; padding: 7px 12px; font-size: 14px; }
+.config-editor .field label { display: block; }
+.config-editor .field label > :is(input:not([type=checkbox]), select, textarea) { display: block; width: 100%; margin-top: 5px; }
+.config-editor .field.check label { display: inline-flex; flex-direction: row-reverse; align-items: center; gap: 8px; cursor: pointer; }
+.config-editor .field select[multiple] { min-height: 6em; }
+@media (max-width: 600px) { .config-item { padding-inline: 10px; } }
