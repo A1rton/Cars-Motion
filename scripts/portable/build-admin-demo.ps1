@@ -26,6 +26,8 @@ foreach ($dependency in ($dependencies | ConvertFrom-Json)) {
 }
 Copy-Item "$repo/admin/dist" "$app/admin" -Recurse
 Copy-Item "$repo/dist","$repo/licencias" $app -Recurse
+New-Item -ItemType Directory -Path "$app/shared/configurators" -Force | Out-Null
+Copy-Item -LiteralPath "$repo/shared/configurators/mercedes-a200-progressive.json" -Destination "$app/shared/configurators"
 Copy-Item (Get-Command node.exe).Source "$app/node.exe"
 $version = & "$app/node.exe" --version
 Invoke-WebRequest "https://raw.githubusercontent.com/nodejs/node/$version/LICENSE" -OutFile "$app/licencias/Node-LICENSE.txt"
