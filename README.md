@@ -12,7 +12,9 @@ El ZIP incluye el servidor y la base de datos. Funciona sin Internet y sin insta
 
 ### Abrir el catálogo
 
-En Windows x64, **Abrir CarsMotion.cmd** y **Abrir Panel de Administracion.cmd** abren el sitio y el panel del mismo servidor. El catálogo arranca con once publicaciones de ejemplo editables, con precios ilustrativos. El A 200 Progressive 2023 incluye el configurador argentino y señala qué vistas están pendientes. Podés eliminarlos definitivamente. Los borradores quedan en el panel hasta que los publiques.
+En Windows x64, **Abrir CarsMotion.cmd** y **Abrir Panel de Administracion.cmd** abren el sitio y el panel del mismo servidor. El catálogo arranca con once publicaciones de ejemplo editables, con precios ilustrativos. El A 200 Progressive 2023 incluye el configurador argentino y señala qué vistas están pendientes. Podés eliminar las publicaciones definitivamente. Los borradores quedan en el panel hasta que los publiques.
+
+Desde **Autos → Más vendidos → Configurar** se abre el A 200 Progressive 2023 de demostración. Consultá sus [fuentes, opciones, pruebas y recursos pendientes](docs/CONFIGURADOR-FUENTES.md).
 
 En ARM64, x86 y cuando el Explorador extrae únicamente el CMD, se abre la muestra independiente. Para gestionar el inventario, extraé la carpeta completa en Windows x64.
 

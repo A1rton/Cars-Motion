@@ -7,7 +7,7 @@ Consulta de las fuentes el 9 de diciembre de 2026. El ejemplo reproduce el **Cla
 | Componente | Configuración en la muestra | Fuente y alcance |
 | --- | --- | --- |
 | Pintura de serie | Blanco polar 149 | La ficha argentina 04.23 lo clasifica como estándar. |
-| Pinturas metalizadas | Blanco digital 144, azul denim 667, gris montaña 787, oro rosado 817, negro cosmos 191 y plata iridio 775 | La misma edición enumera estos seis códigos para el A 200 Progressive. Los círculos de color de la interfaz son orientativos. |
+| Pinturas metalizadas | Blanco digital 144, azul denim 667, gris montaña 787, oro rosado 817, negro cosmos 191 y plata iridio 775 | La misma edición enumera estos seis códigos para el A 200 Progressive. Las muestras de color de la interfaz son orientativas. |
 | Ruedas | Aleación de 17 pulgadas, cinco radios dobles, terminación negra con superficies pulidas | La página argentina identifica expresamente esta rueda con el A 200 Progressive. La ficha de 2023 incluye TIREFIT y la advertencia de pérdida de presión. La medida y el proveedor del neumático de serie de esta edición quedan pendientes de una identificación argentina de fábrica. |
 | Iluminación | Faros delanteros y luces traseras LED | La presentación argentina del Hatchback actualizado describe ambas tecnologías. Las alternativas de faros necesitan confirmación para esta versión. |
 | Interior | Asientos de confort con tapizado negro ARTICO/tela Bertrix. Volante de cuero, techo interior negro y molduras de efecto carbono oscuro | Descripción del interior Progressive en la página argentina. La ficha específica de 2023 indica apoyo lumbar delantero. |
@@ -38,3 +38,35 @@ El catálogo incluye fichas de referencia de distintas generaciones. Para el Mus
 ## Datos de demostración
 
 El paquete Windows de demostración lee `shared/configurators/mercedes-a200-progressive.json` al inicializar la muestra. Inserta una publicación nueva, la definición de configuración y su marca de instalación en la misma transacción. Las ejecuciones posteriores respetan las ediciones del panel y las bajas de la muestra. La inicialización de una base comercial se realiza desde el panel, con la unidad, fuentes, combinaciones y precios comerciales correspondientes.
+
+## Recorrido y verificación local del 10 de diciembre de 2026
+
+Desde **Autos → Más vendidos → Configurar** o desde la ficha del A 200 Progressive 2023 se llega a `#autos/ficha/mercedes-a200-progressive/configurar`. En la demostración, pintura es la etapa con alternativas. Las demás presentan el equipamiento documentado de serie. Las publicaciones usadas y las que carecen de una definición habilitada quedan fuera del recorrido. Para cambiar el número de consulta se usa Contacto en el mismo panel administrativo.
+
+### Referencia de interacción
+
+Los tiempos se midieron en el video de WhatsApp de 27,47 segundos. La grabación muestra un configurador dentro de un marco. La adaptación ocupa el área de Cars Motion, con la barra de etapas, el vehículo o la identificación de la vista, el precio y la selección inferior. El configurador de Polestar España fue una referencia de interacción y condiciones por paquete, consultada el 9 de diciembre de 2026. [Polestar 2, España](https://www.polestar.com/es/configure/polestar-2)
+
+| Tiempo aproximado | Referencia y adaptación |
+| --- | --- |
+| 0 a 4 s | Perfil completo, pintura con selección horizontal y precio a la vista. Cada combinación requiere su propio exterior. |
+| 4 a 9 s | La rueda delantera pasa al centro. La escena calcula el acercamiento desde el centro de rueda calibrado y puede pasar a una vista de detalle. |
+| 9 a 17 s | Entrada al habitáculo, asientos, tablero y detalle de la superficie. Se admiten imágenes específicas por etapa y opción, con punto de enfoque y escala. La continuidad fotográfica depende de disponer de vistas que coincidan. |
+| 17 a 22 s | Se excluyó la secuencia cinematográfica de circulación. Equipamiento da paso directo al resumen. |
+| 22 s al final | Resumen claro, importe y tarjetas que permiten editar las decisiones. La vista final se resuelve únicamente con la combinación exterior compatible. |
+
+### Resultados
+
+- El servidor pasó las seis pruebas de integración y reglas en MariaDB 10.4.32 con Node 22. Incluyen revisiones concurrentes, opciones incompatibles, paquetes anidados, actualización de precios y exclusión de usados.
+- En Chromium, a 1440, 768 y 390 px, se verificaron los dos accesos, el cambio de pintura, la vuelta a blanco polar, el resumen editable y el bloqueo del acceso directo en una ficha de referencia. Se comprobó el formulario de configuración y el teléfono desde el panel conectado con una base temporal.
+- La prueba conectada cambió el precio base a USD 53.000 y seleccionó azul denim. Se comprobó que el enlace de WhatsApp incluyera el número de prueba, la versión, las opciones, MBUX y el total de USD 53.850. El envío queda a cargo del comprador.
+- La entrada de Inicio pasó las verificaciones de giro, reposo, movimiento reducido, dispositivo móvil y respaldo ante un archivo faltante. En una escena de ensayo independiente, con las capas originales del Porsche, se midió el desplazamiento respecto del giro y se verificó el encuadre y el acercamiento. Los archivos de ensayo se utilizan exclusivamente en las pruebas.
+- El paquete conectado x64 se extrajo en un perfil temporal. Se validaron tres arranques, la persistencia del precio y el teléfono, el acceso al catálogo y al panel, y que una baja siguiera vigente después de reiniciar. Se verificaron dos compilaciones reproducibles y 105 archivos con sus huellas SHA-256.
+- Se ejecutó la prueba de extracción desde un archivo de Git de la revisión 75cae5c en Windows x64. Pasaron el acceso conectado desde ambos lanzadores, la copia autónoma del CMD, las solicitudes HTTP y la navegación con recursos externos bloqueados. En x86 sobre Windows x64 se comprobó el lanzador y el contenido HTTP. La prueba móvil distingue el emblema SVG del Mercedes de las fotografías adaptables en WebP.
+- Se compararon el cálculo local y el del servidor con datos de ensayo de paquetes y opciones. El adicional individual se recuperó al quitar el paquete y los importes coincidieron al centavo en cada cambio válido.
+
+Para repetir el recorrido visual, iniciá Vite en el puerto 43261 y ejecutá `node scripts/test-configurator.mjs http://127.0.0.1:43261/` tras instalar las dependencias web y backend. El script acepta la ruta de Chromium en `CM_BROWSER`. El contrato de medios, revisiones, precios y contacto se describe en [la API](../backend/API.md).
+
+### Verificación pendiente
+
+El registro del A 200 lleva `visuals: {}`. La interfaz muestra las especificaciones y una muestra de pintura orientativa. Para validar visualmente la entrada, los cambios de carrocería, el acercamiento a las ruedas, los faros, la transición al interior, las texturas y la imagen final, hacen falta los recursos autorizados de esta versión indicados arriba. La primera rueda del plano de entrada debe ser la delantera. Las vistas de exterior deben declarar en `match` los identificadores de las opciones visibles elegidas, incluida la pintura. La forma de la sombra debe conservarse en el archivo de carrocería. La validación en Windows ARM64 nativo y los trabajos remotos de GitHub Actions quedan pendientes.

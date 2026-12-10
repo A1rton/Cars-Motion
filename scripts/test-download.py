@@ -242,7 +242,9 @@ def verify_browser_context(context, url):
     page.set_viewport_size({"width": 390, "height": 844})
     # Let all responsive pictures finish switching sources before navigating.
     page.wait_for_function("""() => [...document.querySelectorAll('.cm-hero img')].every(img =>
-        img.currentSrc.endsWith('-800.webp') && img.complete && img.naturalWidth > 0)""")
+        img.complete && img.naturalWidth > 0 && (img.classList.contains('cm-brand-preview')
+            ? img.currentSrc.endsWith('/brands/mercedes-benz.svg')
+            : img.currentSrc.endsWith('-800.webp')))""")
     page.goto(url)
     verify_brand_navigation(page)
     menu = page.locator(".menu-toggle")
