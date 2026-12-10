@@ -23,8 +23,14 @@ export function mountPublicHome(signal, refreshLayout) {
       link.dataset.category = unit.category || ''
       link.innerHTML = '<span class="tile-media"><img loading="lazy"><span class="tile-expand" aria-hidden="true">↗</span></span><span class="tile-caption"><span></span><span></span></span>'
       const img = link.querySelector('img')
-      img.src = unit.images[0].small
-      img.alt = unit.images[0].alt
+      const photo = unit.images?.[0]
+      if (photo) {
+        img.src = photo.small
+        img.alt = photo.alt
+      } else {
+        img.replaceWith('Fotografía pendiente')
+        link.querySelector('.tile-media').classList.add('cm-no-photo')
+      }
       link.querySelector('.tile-caption span').textContent = unit.brandName + ' ' + unit.name
       link.querySelector('.tile-caption span:last-child').textContent = unit.version || ''
       return link

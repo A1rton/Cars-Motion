@@ -14,22 +14,27 @@ function el(tag, className, text) {
 }
 
 function buildCard(vehicle, maker) {
-  const photo = vehicle.images[0]
+  const photo = vehicle.images?.[0]
   const card = el('article', 'catalog-card')
   card.dataset.id = vehicle.id
   const link = el('a', 'cm-card-link')
   link.href = '#autos/ficha/' + vehicle.id
   link.setAttribute('aria-label', 'Ver ficha de ' + maker + ' ' + vehicle.name)
   const frame = el('div', 'cm-card-frame')
-  const img = el('img', 'cm-photo')
-  img.src = photo.small
-  img.srcset = `${photo.small} 800w, ${photo.src} 1600w`
-  img.sizes = '(min-width: 1450px) 22vw, (min-width: 901px) 32vw, (min-width: 620px) 45vw, 95vw'
-  img.alt = photo.alt
-  img.loading = 'lazy'
-  img.decoding = 'async'
-  img.style.objectPosition = photo.position || '50% 50%'
-  frame.append(img)
+  if (photo) {
+    const img = el('img', 'cm-photo')
+    img.src = photo.small || photo.src
+    img.srcset = (photo.small || photo.src) + ' 800w, ' + photo.src + ' 1600w'
+    img.sizes = '(min-width: 1450px) 22vw, (min-width: 901px) 32vw, (min-width: 620px) 45vw, 95vw'
+    img.alt = photo.alt
+    img.loading = 'lazy'
+    img.decoding = 'async'
+    img.style.objectPosition = photo.position || '50% 50%'
+    frame.append(img)
+  } else {
+    frame.classList.add('cm-no-photo')
+    frame.textContent = 'Fotografía pendiente'
+  }
   const info = el('div', 'cm-card-info')
   info.append(el('p', 'cm-maker', maker), el('h3','cm-model',vehicle.name))
   if (vehicle.version) info.append(el('p', 'cm-version', vehicle.version))
@@ -40,7 +45,7 @@ function buildCard(vehicle, maker) {
     const summary = [vehicle.year, vehicle.condition === 'used' && Number.isFinite(vehicle.mileage) && vehicle.mileage.toLocaleString('es-AR') + ' km',
       vehicle.availability === 'out_of_stock' && vehicle.availabilityLabel].filter(Boolean)
     if (summary.length) info.append(el('p', 'cm-category', summary.join(' · ')))
-    if (validPrice(vehicle)) info.append(el('strong', 'cm-unit-price', money(vehicle.price, vehicle.currency)))
+    if (validPrice(vehicle)) info.append(el('strong', 'cm-unit-price', money(vehicle.price, vehicle.currency) + (vehicle.priceIllustrative ? ' · Demo' : '')))
     if (vehicle.offer) info.append(el('span', 'cm-offer', offerText(vehicle)))
   }
   link.append(frame, info)

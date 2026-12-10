@@ -1,0 +1,103 @@
+import assert from 'node:assert/strict'
+import { createRequire } from 'node:module'
+const { chromium } = createRequire(new URL('../backend/package.json', import.meta.url))('playwright')
+const url = process.argv[2] || 'http://127.0.0.1:43261/'
+if (!['127.0.0.1', 'localhost'].includes(new URL(url).hostname)) throw Error('Usá una vista de desarrollo local.')
+const browser = await chromium.launch({executablePath:process.env.CM_BROWSER || undefined, headless:true})
+const failures = []
+try {
+  for (const width of [1440, 390, 768]) {
+    const page = await browser.newPage({viewport:{width, height:900}, reducedMotion:'reduce'})
+    page.setDefaultTimeout(10000)
+    page.on('pageerror', e => failures.push(e.message))
+    await page.goto(url + '#autos')
+    await page.locator('.cm-config:visible').click()
+    const studio = page.locator('#auto-configurador')
+    await studio.getByRole('button',{name:'Pintura exterior',exact:true}).click()
+    await studio.locator('[data-option=azul-denim]').click()
+    assert.match(await studio.locator('.cfg-price strong').innerText(), /52.850/)
+    await studio.locator('.cfg-next').click()
+    await studio.getByRole('button',{name:'Interior',exact:true}).click()
+    await studio.getByRole('button',{name:'Resumen',exact:true}).click()
+    assert.match(await studio.locator('.cfg-summary').innerText(), /Azul denim metalizado/)
+    assert.match(await studio.locator('.cfg-bill').innerText(), /52.850/)
+    await studio.getByRole('button',{name:'Editar Pintura exterior'}).click()
+    await studio.locator('[data-option=polar]').click()
+    assert.match(await studio.locator('.cfg-price strong').innerText(), /52.000/)
+    assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
+    await studio.locator('.cfg-back').click()
+    await page.locator('#auto-ficha').getByRole('link',{name:'Configurar vehículo'}).click()
+    await studio.locator('.cfg-options').waitFor()
+    await page.goto(url + '#autos/ficha/mercedes-a200/configurar')
+    await page.locator('#auto-ficha:visible').waitFor()
+    assert.equal(await page.locator('#auto-ficha .vd-actions a[href$="/configurar"]').count(),0)
+    console.log(width + ' px: entradas, cambio y retiro de pintura, total, resumen y acceso restringido correctos.')
+    await page.close()
+  }
+
+  // Exercise the artwork contract independently of the Mercedes demo. These
+  // are the existing Porsche layers, calibrated only for the Porsche fixture.
+  const page = await browser.newPage({viewport:{width:1200,height:900}})
+  await page.goto(url)
+  const result = await page.evaluate(async () => {
+    const { createScene } = await import('/src/configurator-scene.js')
+    const host = document.createElement('section')
+    host.className = 'cfg-art'
+    host.innerHTML = '<div class="cfg-viewport"></div><div class="cfg-plate"><span class="cfg-sample"></span><strong class="cfg-plate-title"></strong><p class="cfg-plate-meta"></p></div><p class="cfg-image-note"></p>'
+    document.body.prepend(host)
+    let reduced = false
+    const scene = createScene(host,() => reduced)
+    const photo = src => ({src:'/media/hero/' + src, alt:'Capas del Porsche de ensayo', rights:'Ensayo local', sourceId:'ensayo'})
+    const car = photo('porsche-911.webp'), wheel = photo('porsche-wheel.webp')
+    const option = {id:'base',label:'Serie',standard:true}
+    const model = {id:'modelo',kind:'model',options:[option]}
+    const wheels = {id:'llantas',kind:'wheels',options:[option]}
+    const cabin = {id:'cabina',kind:'interior',options:[option]}
+    const def = {model:'Porsche 911',version:'Ensayo',stages:[model,wheels,cabin],visuals:{
+      rig:{width:1935,height:813,body:car,wheels:[
+        {x:443,y:506,radius:150,radiusX:140,asset:wheel},{x:1474,y:506,radius:153,radiusX:145,asset:wheel},
+      ]},
+    }}
+    const q = {lines:[{optionId:'base'}]}
+    await scene.show(def,model,q)
+    const carrier = host.querySelector('.cfg-carrier')
+    const rotor = host.querySelector('.cfg-rotor')
+    const matrix = el => new DOMMatrixReadOnly(getComputedStyle(el).transform)
+    const samples = []
+    const start = performance.now()
+    while (performance.now()-start < 2350) {
+      await new Promise(requestAnimationFrame)
+      const m = matrix(rotor)
+      samples.push({x:matrix(carrier).m41, angle:Math.atan2(m.b,m.a), r:rotor.parentElement.getBoundingClientRect().height/2})
+    }
+    const frame = carrier.getBoundingClientRect(), bounds = host.getBoundingClientRect()
+    const complete = frame.left >= bounds.left-1 && frame.right <= bounds.right+1
+    await scene.show(def,wheels,q)
+    await new Promise(r => setTimeout(r,1000))
+    const zoom = matrix(host.querySelector('.cfg-layer')).a
+    await scene.show(def,cabin,q)
+    const honestFallback = !host.querySelector('.cfg-layer') && !host.querySelector('.cfg-plate').hidden
+    scene.destroy()
+    reduced = true
+    const stationary = createScene(host,() => reduced)
+    await stationary.show(def,model,q)
+    const reducedX = matrix(host.querySelector('.cfg-carrier')).m41
+    stationary.destroy()
+    host.remove()
+    return {samples,complete,zoom,honestFallback,reducedX}
+  })
+  const {samples,complete,zoom,honestFallback,reducedX} = result
+  assert(complete && honestFallback && zoom > 1.9 && reducedX === 0)
+  assert(Math.max(...samples.map(s=>s.x)) > 350 && Math.abs(samples.at(-1).x) < .01)
+  const wrap = angle => Math.atan2(Math.sin(angle),Math.cos(angle))
+  let count = 0
+  for (let i=1;i<samples.length;i++) {
+    const a=samples[i-1], b=samples[i], dx=b.x-a.x
+    if (dx >= -1 || dx < -60) continue
+    assert(Math.abs(wrap(b.angle-a.angle-dx/b.r)) < .04)
+    count++
+  }
+  assert(count >= 3)
+  assert.deepEqual(failures,[])
+  console.log('Banco de prueba Porsche: carrocería completa, ambas capas calibradas, rodadura sin deslizamiento, acercamiento, falta de interior y movimiento reducido.')
+} finally { await browser.close() }

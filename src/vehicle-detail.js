@@ -236,7 +236,7 @@ export function initDetail(container, { back, contact }) {
     model = undefined
   }
 
-  function show(vehicle, brands, configure) {
+  function show(vehicle, brands) {
     hide()
     model = vehicle
     const brand = brands.find(brand => brand.id === model.brand)
@@ -259,7 +259,7 @@ export function initDetail(container, { back, contact }) {
       const amount = price.querySelector('strong')
       const format = value => vehicle.currency + ' ' + numbers.format(value)
       const finalAmount = format(vehicle.price)
-      price.querySelector('.vd-price-label').textContent = model.demo ? 'Precio de ejemplo' : isNew ? 'Precio base' : 'Precio'
+      price.querySelector('.vd-price-label').textContent = model.demo || model.priceIllustrative ? 'Precio de ejemplo' : isNew ? 'Precio base' : 'Precio'
       price.querySelector('.sr-only').textContent = finalAmount
       amount.textContent = finalAmount
       if (!reduced()) {
@@ -301,7 +301,12 @@ export function initDetail(container, { back, contact }) {
       return true
     }
     const consult = destination(model.actions?.consult)
-    if (isNew && model.configurations?.length) {
+    if (isNew && model.configuratorUrl) {
+      const configure = element('a', 'pill-button button-dark', 'Configurar vehículo')
+      configure.href = '#autos/ficha/' + encodeURIComponent(model.id) + '/configurar'
+      configure.insertAdjacentHTML('beforeend', icon('arrow-right'))
+      actions.append(configure)
+    } else if (isNew && model.configurations?.length) {
       const options = document.createElement('select')
       const label = element('label', 'vd-configuration', 'Configurar vehículo')
       options.add(new Option('Elegí una combinación', ''))
@@ -314,11 +319,6 @@ export function initDetail(container, { back, contact }) {
         if (options.value) url.searchParams.set('text', (url.searchParams.get('text') || '') + '\nConfiguración: ' + options.value)
         actions.querySelector('a').href = url.href
       }
-    }
-    else if (configure) {
-      const note = element('p', 'vd-configuration-note', 'Configuración de ' + maker + ' ' + model.name + ' · Próximamente')
-      note.tabIndex = -1
-      actions.append(note)
     }
     if (consult) addAction('Consultar por WhatsApp', consult)
     else if (isListing) actions.append(element('p', 'vd-contact-status', 'WhatsApp sin configurar.'))

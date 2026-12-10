@@ -4,7 +4,7 @@ import { catalogIcon } from './catalog-icons.js'
 import { revealContent } from './content-motion.js'
 import './showroom.css'
 
-const selection = ['mercedes-a200', 'porsche-911', 'ford-mustang']
+const selection = ['mercedes-a200-progressive', 'porsche-911', 'ford-mustang']
 const caption = {
   'mercedes-a200': 'El carácter del Clase A, en formato compacto.',
   'porsche-911': 'La silueta del Carrera. El carácter de un bóxer.',
@@ -12,8 +12,8 @@ const caption = {
 }
 
 function showroomSlides(vehicles, maker, connected) {
-  const published = vehicles.filter(v => v.images?.[0]?.src)
-  const liveMercedes = connected && published.find(v => maker(v).toLowerCase().includes('mercedes') &&
+  const published = vehicles.filter(v => v.images?.[0]?.src || v.configuratorUrl)
+  const liveMercedes = connected && published.find(v => v.configuratorUrl && v.condition === 'new' && maker(v).toLowerCase().includes('mercedes') &&
     /^a\s*200\b/i.test(v.name) && /progressive/i.test(v.version || ''))
   const featured = connected ? published.filter(v => v.featured && v !== liveMercedes) : []
   const reference = id => references.find(v => v.id === id)
@@ -24,7 +24,7 @@ function showroomSlides(vehicles, maker, connected) {
     const example = references.includes(v)
     const brand = example ? brands.find(b => b.id === v.brand).name : maker(v)
     return {
-      photo: v.images[0],
+      photo: v.images?.[0], configurator: v.condition === 'new' && v.configuratorUrl,
       cutout: example, brand, model: [v.name, v.version].filter(Boolean).join(' '),
       text: caption[v.id] || v.category || '',
       href: '#autos/' + (connected && example ? 'referencia/' : 'ficha/') + encodeURIComponent(v.id),
@@ -53,6 +53,18 @@ export function initCatalogShowcase(container, cards, vehicles, maker, connected
     const picture = document.createElement('picture')
     picture.className = cutout ? 'cm-slide cm-slide-cutout' : 'cm-slide'
     picture.dataset.visible = String(index === 0)
+    if (!photo) {
+      const logo = brands.find(item => item.name === slides[index].brand)?.logo
+      if (logo) {
+        const mark = document.createElement('img')
+        mark.className = 'cm-brand-preview'
+        mark.src = logo
+        mark.alt = ''
+        picture.append(mark)
+      }
+      scene.append(picture)
+      return picture
+    }
     const source = document.createElement('source')
     source.media = '(max-width:600px)'
     source.srcset = photo.small || photo.src
@@ -70,7 +82,10 @@ export function initCatalogShowcase(container, cards, vehicles, maker, connected
     find('.cm-show-model').textContent = slide.model
     find('.cm-show-caption').textContent = slide.text
     find('.cm-feature-model').href = slide.href
-    find('.cm-config').href = slide.href + '/configurar'
+    const configure = find('.cm-config')
+    configure.hidden = !slide.configurator
+    if (slide.configurator) configure.href = slide.configurator
+    else configure.removeAttribute('href')
     specs.replaceChildren(...slide.specs.map(([label, value]) => {
       const group = document.createElement('div')
       const term = document.createElement('dt')
@@ -154,7 +169,7 @@ export function initCatalogShowcase(container, cards, vehicles, maker, connected
     show(fresh) {
       if (fresh && index !== 0) change(-index, false)
       if (pictures.length && fresh && !reduced()) {
-        entrance = gsap.from(pictures[index].querySelector('img'), {
+        entrance = gsap.from(pictures[index], {
           xPercent: -9, opacity: 0, duration: .62, ease: 'power3.out', clearProps: 'opacity,transform',
         })
       }

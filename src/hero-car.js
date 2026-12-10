@@ -1,3 +1,5 @@
+import { animateCarArrival } from './car-arrival.js'
+
 // A single horizontal arrival. The car rests afterwards and leaves the viewport
 // with normal page scrolling; the supplied reference does not show a full exit.
 export function createHeroCar({ gsap, reduced, signal }) {
@@ -60,30 +62,8 @@ export function createHeroCar({ gsap, reduced, signal }) {
       radius: rotor.closest('.hero-wheel').getBoundingClientRect().width / 2,
     }))
     context = gsap.context(() => {
-      const wheelSetters = wheels.map(({ rotor, radius }) => {
-        // Register the initial transform in this context for pause/HMR cleanup.
-        gsap.set(rotor, { rotation: distance / radius * 180 / Math.PI })
-        return { set: gsap.quickSetter(rotor, 'rotation', 'deg'), radius }
-      })
-      const updateWheels = () => {
-        const x = Number(gsap.getProperty(car, 'x'))
-        // x decreases as the car travels left, so the wheel rolls anticlockwise.
-        // Both use the same eased displacement; no independent looping tween.
-        wheelSetters.forEach(({ set, radius }) => set(x / radius * 180 / Math.PI))
-      }
-      arrival = gsap.fromTo(car, { x: distance }, {
-        x: 0,
-        delay: 0.2,
-        duration: window.innerWidth <= 900 ? 1.45 : 1.8,
-        ease: 'power2.inOut',
-        overwrite: 'auto',
-        onUpdate: updateWheels,
-        onComplete() {
-          arrival = null
-          wheelSetters.forEach(({ set }) => set(0))
-          // Both chassis and wheel angles rest at exactly zero, without a loop.
-        },
-      })
+      arrival = animateCarArrival(gsap, car, wheels, distance,
+        window.innerWidth <= 900 ? 1.45 : 1.8, () => { arrival = null })
     }, stage)
   }
 

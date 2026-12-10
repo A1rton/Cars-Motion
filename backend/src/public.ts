@@ -34,6 +34,7 @@ function publicVehicle(row: Record<string, any>, settings: Record<string, any>, 
     serviceRecords: used ? row.service_records : null, singleOwner: used ? row.single_owner : null, location: row.location,
     ...row.specifications,
     images: row.images.map((photo: Record<string, any>) => ({ src: photo.src, small: photo.small, alt: photo.alt, width: photo.width, height: photo.height })),
+    priceIllustrative: row.internal_code === 'DEMO-' + row.id,
     configuratorUrl: row.has_configurator ? '#autos/ficha/' + row.id + '/configurar' : null,
     actions: { consult: whatsappLink(row, settings, site) },
   };
