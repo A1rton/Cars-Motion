@@ -76,7 +76,6 @@
 .cfg-contact { text-align: right; }
 .cfg-unavailable { color: #505651; font-size: 12px; }
 .cm-slide img.cm-brand-preview { position: absolute; inset: 22% 0 auto; margin: auto; width: min(36%, 180px); height: 55%; object-fit: contain; }
-.cm-no-photo { display: grid; place-items: center; color: #5a605d; font-size: 12px; }
 @media (max-width: 640px) {
   .cfg-heading { flex-wrap: wrap; gap: 7px; }
   .cfg-art { height: clamp(216px, 62vw, 330px); margin-inline: 9px; }

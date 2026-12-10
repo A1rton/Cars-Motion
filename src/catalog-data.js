@@ -8,13 +8,14 @@ export const brands = [
   ['porsche', 'Porsche', 'porsche.svg'],
   ['lexus', 'Lexus', 'lexus.svg'],
   ['mercedes-benz', 'Mercedes-Benz', 'mercedes-benz.svg'],
-  ['alfa-romeo', 'Alfa Romeo', 'alfa-romeo.png'],
+  ['alfa-romeo', 'Alfa Romeo', 'alfa-romeo.svg'],
   ['bmw', 'BMW', 'bmw.svg'],
-  ['volvo', 'Volvo', 'volvo.png'],
-  ['ds', 'DS Automobiles', 'ds.png'],
+  ['volvo', 'Volvo', 'volvo.svg'],
+  ['ds', 'DS Automobiles', 'ds.svg'],
   ['audi', 'Audi', 'audi.svg'],
-  ['jeep', 'Jeep', 'jeep.png'],
+  ['jeep', 'Jeep', 'jeep.svg'],
   ['ford', 'Ford', 'ford.svg'],
+  ['toyota', 'Toyota', 'toyota.svg'],
   ['volkswagen', 'Volkswagen', 'volkswagen.svg'],
 ].map(([id, name, logo]) => ({ id, name, logo: logo && imageUrl('brands/' + logo) }))
 

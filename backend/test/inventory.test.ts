@@ -37,7 +37,10 @@ test('inventario, fotos, precios, publicación, WhatsApp, concurrencia y persist
     assert.equal((await app.inject('/api/public/vehicles')).json().total,0);
     let row = await detail();
     const {id,...updates} = data;
-    await send('PUT','vehicles/' + id,{...updates,publication:'published',revision:row.revision},400);
+    await send('PUT','vehicles/' + id,{...updates,publication:'published',revision:row.revision});
+    assert.deepEqual((await app.inject('/api/public/vehicles/' + id)).json().images, []);
+    row = await detail();
+    await send('PUT','vehicles/' + id,{...updates,publication:'draft',revision:row.revision});
     const buffer = await sharp({create:{width:160,height:100,channels:3,background:'#526458'}}).png().toBuffer();
     async function upload(real: boolean, body = buffer, type = 'image/png', status = 200) {
       row = await detail();
@@ -68,7 +71,6 @@ test('inventario, fotos, precios, publicación, WhatsApp, concurrencia y persist
     assert.equal(full.headers['content-type'],'image/webp');
     assert.equal((await sharp(full.rawPayload).metadata()).format,'webp');
     row = await detail();
-    await send('DELETE','photos/' + first.id,{revision:row.revision},400);
     const second = await upload(true);
     row = await detail();
     await send('PUT',`vehicles/${id}/photos`,{revision:row.revision,photos:[...row.images].reverse().map((photo: any) => ({id:photo.id,alt:'Texto actualizado',real_unit:true,cover:photo.id === second.id}))});
@@ -113,6 +115,9 @@ test('inventario, fotos, precios, publicación, WhatsApp, concurrencia y persist
     await send('DELETE', 'vehicles/' + id, {revision:row.revision},409);
     row = await detail();
     await send('PUT','vehicles/' + id,{...updates,publication:'published',revision:row.revision});
+    row = await detail();
+    await send('DELETE', 'photos/' + second.id, {revision:row.revision});
+    assert.deepEqual((await app.inject('/api/public/vehicles/' + id)).json().images, []);
     row = await detail();
     await send('DELETE', 'vehicles/' + id, {revision:row.revision});
     assert.equal((await app.inject({url:'/api/admin/vehicles/' + id,headers})).statusCode,404);

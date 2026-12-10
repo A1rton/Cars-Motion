@@ -135,7 +135,6 @@ export async function registerStorage(app: FastifyInstance, db: Database, config
       const parent = photo.vehicle_id || photo.brand_id;
       const row = (await client.query(`SELECT * FROM ${table} WHERE id=$1 FOR UPDATE`, [parent])).rows[0];
       requireRevision(row.revision, revision);
-      if (photo.vehicle_id && row.publication === 'published' && (await client.query('SELECT count(*) AS count FROM photos WHERE vehicle_id=$1', [parent])).rows[0].count === 1) throw new HttpError(400, 'Despublicá el vehículo antes de quitar su última foto.');
       if (photo.vehicle_id) {
         const {rows:[setup]} = await client.query('SELECT definition FROM vehicle_configurators WHERE vehicle_id=$1',[parent]);
         if (setup) {

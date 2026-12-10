@@ -36,7 +36,7 @@ export const editorIdentity = z.object({
 }).strict();
 export const vehicleEditorCreate = vehicle.pick({
   condition: true, year: true, category_id: true, color: true, price: true, currency: true,
-  availability: true, mileage: true, unit_state: true, maintenance: true, service_records: true,
+  availability: true, mileage: true, unit_state: true, maintenance: true, service_records: true, publication: true,
   single_owner: true, specifications: true,
 }).extend({ identity: editorIdentity });
 export const vehicleEditorUpdate = vehicleEditorCreate.extend({

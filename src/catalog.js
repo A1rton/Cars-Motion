@@ -31,10 +31,7 @@ function buildCard(vehicle, maker) {
     img.decoding = 'async'
     img.style.objectPosition = photo.position || '50% 50%'
     frame.append(img)
-  } else {
-    frame.classList.add('cm-no-photo')
-    frame.textContent = 'Fotografía pendiente'
-  }
+  } else frame.append(el('span', 'cm-photo-empty', 'Sin imagen'))
   const info = el('div', 'cm-card-info')
   info.append(el('p', 'cm-maker', maker), el('h3','cm-model',vehicle.name))
   if (vehicle.version) info.append(el('p', 'cm-version', vehicle.version))
