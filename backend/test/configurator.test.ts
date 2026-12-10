@@ -27,7 +27,7 @@ test('configurador publicado, revisión, precio efectivo, restricciones y contac
       sources:[{id:'manual',title:'Fuente de prueba',url:'https://example.test/manual',market:'Argentina',consulted:'2026-12-01'}],
       visuals:{}, stages:[
         {id:'paint',kind:'colors',title:'Color',mode:'single',options:[entry('base',true,0),entry('special',false,200.75)]},
-        {id:'parts',kind:'equipment',title:'Equipo',mode:'multiple',options:[entry('standard',true,0),entry('sound',false,100.12),
+        {id:'parts',kind:'equipment',title:'Equipo',mode:'multiple',options:[entry('standard',true,0),{...entry('sound',false,100.12),facts:['Parlantes de prueba']},
           {...entry('unavailable',false,50),available:false}]},
         {id:'kits',kind:'packages',title:'Paquetes',mode:'multiple',options:[{...entry('kit',false,400.42),includes:['sound'],requires:['special']},
           {...entry('other',false,90),excludes:['kit']}]},
@@ -46,6 +46,11 @@ test('configurador publicado, revisión, precio efectivo, restricciones y contac
     assert.deepEqual(results.map(r => r.statusCode).sort(),[200,409],results.map(r=>r.body).join('\n'));
     assert.equal((await app.inject(publicUrl)).json().revision,1);
     assert.equal(await advertised(),'#autos/ficha/unit/configurar');
+    const vehicle = {condition:'new',identity:{brand:'Porsche',model:'Modelo de ensayo',version:'Prueba'},year:2023};
+    for (const [publication,revision] of [['archived',1],['published',2]]) {
+      const response = await app.inject({method:'PUT',url:'/api/admin/vehicles/unit',headers,payload:{...vehicle,publication,revision}});
+      assert.equal(response.statusCode,200,response.body);
+    }
     const base = await quote(['base','standard']);
     assert.equal(base.statusCode,200,base.body);
     assert.equal(base.json().total,10000.13);
@@ -66,7 +71,7 @@ test('configurador publicado, revisión, precio efectivo, restricciones y contac
       const wa = new URL(q.whatsappUrl);
       assert.equal(wa.pathname,'/5491111111111');
       assert.match(wa.searchParams.get('text')!, /Total estimado de demostración/);
-      assert.match(wa.searchParams.get('text')!, /sound/);
+      assert.match(wa.searchParams.get('text')!, /Parlantes de prueba/);
     }
     const withoutKit = await quote(['special','standard','sound']);
     assert.equal(withoutKit.json().total,10301);
