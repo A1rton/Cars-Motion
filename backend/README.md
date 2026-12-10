@@ -51,7 +51,7 @@ Para verificar un cambio, configurá TEST_DATABASE_URL en la terminal apuntando 
 
 La Fase 1 incluye dashboard, cuentas y permisos, auditoría, inventario, precios, stock, marcas, modelos, versiones, fotografías y WhatsApp. Quedan pendientes la integración del catálogo público, el configurador, contenido comercial, estadísticas, recuperación por correo y despliegue de producción. Las capturas y el alcance de las pruebas están en [VERIFICATION.md](VERIFICATION.md).
 
-La base comienza sin unidades comerciales. Incluye los identificadores de las marcas existentes y categorías básicas. Creá un modelo y, si corresponde, una versión. Agregá la unidad, guardá el borrador, cargá fotografías con su descripción y confirmá su procedencia. Publicá cuando la información esté verificada. Una unidad usada requiere año, kilometraje y fotografías confirmadas de esa unidad para publicarse.
+La base comienza sin unidades comerciales. Incluye los identificadores de las marcas existentes y categorías básicas. Creá un modelo y, si corresponde, una versión. Agregá la unidad y publicala cuando la información esté verificada. Las fotos son opcionales y se suben al seleccionarlas. Para publicar un usado, completá el año y el kilometraje y usá fotos de esa unidad.
 
 El identificador público es permanente. Podés reutilizar un identificador de la demo al crear una publicación real que corresponda a él. Duplicar genera un borrador con un identificador y código propios, sin copiar fotografías de otra unidad.
 

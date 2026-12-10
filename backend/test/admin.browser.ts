@@ -80,9 +80,7 @@ try {
   await page.getByLabel('Precio',{exact:true}).fill('21000');
   await page.getByLabel('Moneda',{exact:true}).selectOption('USD');
   await page.getByText('Especificaciones y equipamiento',{exact:true}).click();
-  await page.getByLabel('Único dueño',{exact:true}).selectOption('true');
-  await page.getByLabel('Historial de mantenimiento',{exact:true}).fill('Mantenimiento registrado');
-  await page.getByLabel('Services registrados',{exact:true}).fill('Service de 10.000 km');
+  assert.equal(await page.getByText('Historial del usado',{exact:true}).count(),0);
   await page.getByLabel('Motor',{exact:true}).fill('2.0');
   await page.getByLabel('Aire acondicionado',{exact:true}).check();
   await page.getByLabel('Frenos ABS',{exact:true}).check();
@@ -93,7 +91,7 @@ try {
   await customFeature.getByLabel('Valor',{exact:true}).fill('2');
   const [created] = await Promise.all([
     page.waitForResponse(response => response.url().endsWith('/api/admin/vehicles') && response.request().method() === 'POST'),
-    page.getByRole('button',{name:'Guardar y agregar fotos',exact:true}).click(),
+    page.getByRole('button',{name:'Publicar vehículo',exact:true}).click(),
   ]);
   assert.equal(created.status(),200,await created.text());
   unitId = (await created.json()).id;
@@ -107,13 +105,14 @@ try {
   assert.ok(await page.getByLabel('Aire acondicionado',{exact:true}).isChecked());
   assert.equal(await customFeature.getByLabel('Valor',{exact:true}).inputValue(),'2');
   await page.screenshot({path:resolve(screenshots,'vehicle-editor-desktop.png'),fullPage:true});
-  await context.db.query('UPDATE vehicles SET featured=true,previous_price=25000,offer=true,observations=$1 WHERE id=$2',['Nota anterior',unitId]);
+  await context.db.query("UPDATE vehicles SET featured=true,previous_price=25000,offer=true,maintenance='Mantenimiento registrado',service_records='Service de 10.000 km',single_owner=true,observations=$1 WHERE id=$2",['Nota anterior',unitId]);
   await context.db.query('UPDATE contact_settings SET whatsapp=$1',['+5491100000000']);
+  await shop.locator('.cm-card-frame').getByText('Sin imagen',{exact:true}).waitFor();
+  await shop.locator('.cm-card-link').click();
+  await shop.locator('.vd-photo-empty').waitFor();
+  await shop.getByRole('link',{name:'Volver a Autos'}).click();
   await page.locator('#files').setInputFiles(resolve('../public/media/catalog/studio/ford-mustang-800.webp'));
-  await page.getByLabel('Confirmo que estas fotografías muestran esta unidad real').check();
-  await page.getByRole('button',{name:'Cargar fotografías',exact:true}).click();
   await page.locator('#gallery .photo-card').waitFor();
-  await saveForm(unitEndpoint,'published');
   await shop.getByRole('heading',{name:'MÁS VENDIDOS',exact:true}).waitFor();
   await shop.locator('.cm-unit-price').getByText('USD 21.000').waitFor();
   await shop.locator('.cm-card-link').click();
@@ -225,6 +224,18 @@ try {
   await shop.locator('.inventory-status a').click();
   await shop.getByText('Todavía no hay vehículos publicados.').waitFor();
   assert.equal((await visitor.request.get(publicVehiclePath)).status(),404);
+  await page.getByRole('link',{name:'Agregar vehículo',exact:true}).click();
+  await vehicleForm.getByLabel('Marca',{exact:true}).fill('BMW');
+  await vehicleForm.getByLabel('Modelo',{exact:true}).fill('Con fotos');
+  await page.locator('#files').setInputFiles([
+    resolve('../public/media/catalog/studio/bmw-x2-800.webp'),
+    resolve('../public/media/catalog/studio/bmw-x2-1600.webp'),
+  ]);
+  await page.waitForURL('**/#vehicles/unidad-*');
+  await page.locator('#gallery .photo-card').nth(1).waitFor();
+  assert.equal(await page.locator('#gallery .photo-card').count(),2);
+  await page.getByRole('button',{name:'Eliminar vehículo',exact:true}).click();
+  await page.waitForURL('**/#vehicles');
   await page.getByRole('button',{name:'Abrir menú',exact:true}).click();
   await page.getByRole('button',{name:'Cerrar sesión',exact:true}).click();
   await page.getByRole('heading',{name:'Bienvenido de nuevo'}).waitFor();

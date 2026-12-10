@@ -186,7 +186,7 @@ def verify_browser_context(context, url):
         .every(img => img.complete && img.naturalWidth > 0)""")
 
     brands = ("porsche", "lexus", "mercedes-benz", "alfa-romeo", "bmw",
-              "volvo", "ds", "audi", "jeep")
+              "volvo", "ds", "audi", "jeep", "ford", "toyota", "volkswagen")
     expect(page.locator(".brand-button")).to_have_count(len(brands))
     verify_brand_navigation(page)
     for brand in brands:

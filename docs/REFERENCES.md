@@ -73,8 +73,9 @@ La estructura y los estilos de este inicio se implementaron para el nuevo encarg
 - La compilación y la revisión visual son comprobaciones distintas. Los resultados reales de navegador deben consultarse en el informe de verificación de esta entrega.
 ## Emblemas de la franja de marcas
 
-- Porsche: emblema vectorial a color de [Cardog Icons Core 1.2.0](https://registry.npmjs.org/@cardog-icons/core/-/core-1.2.0.tgz), archivo `optimized/Porsche Icon.svg`. Se ajustó únicamente el viewBox para quitar espacio vacío. Licencia incluida en `licenses/Cardog-LICENSE.txt`.
-- Alfa Romeo: PNG transparente de 480 × 480 con el emblema moderno, tomado de la página oficial [The Badge](https://alfaromeo.co.nz/the-badge). [Archivo original](https://alfaromeo.co.nz/image_file/xlogopagespeedicy5m4s7uyif-ynou2.png).
+- Porsche: emblema vectorial a color de [Cardog Icons Core 1.2.0](https://registry.npmjs.org/@cardog-icons/core/-/core-1.2.0.tgz), archivo `optimized/Porsche Icon.svg`. Se ajustó únicamente el viewBox para quitar espacio vacío. Licencia incluida en `licencias/Cardog-LICENSE.txt`.
+- Alfa Romeo, Volvo, Jeep y Toyota usan los trazados SVG de la misma colección Cardog. Se ajustó el encuadre de cada emblema. La licencia se encuentra en `licencias/Cardog-LICENSE.txt`.
+- DS Automobiles usa el [emblema vectorial de Simple Icons 14.15.0](https://cdn.jsdelivr.net/npm/simple-icons@14.15.0/icons/dsautomobiles.svg), colección distribuida bajo CC0.
 - Mercedes-Benz y BMW: versiones plata y azul/blanco de [Car Logos SVG](https://github.com/diegojasso/car-logos-SVG/tree/main/logos), archivos `mercedes-benz.svg` y `bmw.svg`.
 - Lexus: se aisló el emblema ovalado del [SVG de Lexus en Car Logos SVG](https://github.com/diegojasso/car-logos-SVG/blob/main/logos/lexus.svg) sin alterar su trazado.
 

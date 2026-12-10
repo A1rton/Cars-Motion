@@ -5,6 +5,7 @@ import './style.css'
 import { connected } from './public-inventory.js'
 import { mountPublicHome } from './public-home.js'
 import { brands } from './catalog-data.js'
+import { mountBrandStrip } from './brand-strip.js'
 import { mountAutoRoutes } from './auto-routes.js'
 import { prepareButtonMotion } from './button-motion.js'
 import { revealContent } from './content-motion.js'
@@ -195,7 +196,7 @@ $$('dialog').forEach(dialog=>{
 const futureDialog=$('.future-dialog')
 
 const brandTrack = $('#brand-track')
-const brandButtons = () => $('.brand-button')
+const brandButtons = () => [...brandTrack.children]
 const previousBrands = $('.brand-prev')
 const nextBrands = $('.brand-next')
 
@@ -217,6 +218,9 @@ function advanceBrands(direction) {
   })
 }
 
+const renderEmblems = mountBrandStrip(brandTrack, events.signal, updateBrandArrows)
+if (!connected) renderEmblems(brands)
+
 on(previousBrands, 'click', () => advanceBrands(-1))
 on(nextBrands, 'click', () => advanceBrands(1))
 on(brandTrack, 'scroll', updateBrandArrows, { passive: true })
@@ -233,24 +237,6 @@ on(brandTrack, 'keydown', event => {
   const target = buttons[Math.max(0, Math.min(buttons.length - 1, destinations[event.key]))]
   target.focus({ preventScroll: true })
   target.scrollIntoView({ behavior: reduced() ? 'instant' : 'smooth', block: 'nearest', inline: 'nearest' })
-})
-
-// Keep the hit target still while the emblem follows the pointer's angle.
-on(brandTrack, 'pointermove', event => {
-    const button = event.target.closest('.brand-button')
-    if (!button) return
-    if (event.pointerType !== 'mouse' || reduced()) return
-    const bounds = button.getBoundingClientRect()
-    const horizontal = (event.clientX - bounds.left) / bounds.width - 0.5
-    const vertical = (event.clientY - bounds.top) / bounds.height - 0.5
-    button.style.setProperty('--logo-rotate-x', `${-vertical * 16}deg`)
-    button.style.setProperty('--logo-rotate-y', `${horizontal * 22}deg`)
-})
-for (const name of ['pointerout','pointercancel','focusout']) on(brandTrack, name, event => {
-    const button = event.target.closest('.brand-button')
-    if (!button || button.contains(event.relatedTarget)) return
-    button.style.removeProperty('--logo-rotate-x')
-    button.style.removeProperty('--logo-rotate-y')
 })
 
 async function showFuture(key, trigger, modelName) {
@@ -315,7 +301,7 @@ on($('#image-next'),'click',()=>setImage(currentImage+1))
 on(imageDialog,'keydown',event=>{if(event.key==='ArrowRight'){event.preventDefault();setImage(currentImage+1)}if(event.key==='ArrowLeft'){event.preventDefault();setImage(currentImage-1)}})
 $('#year').textContent=String(new Date().getFullYear())
 
-const commercialHome = connected ? mountPublicHome(events.signal, refreshLayout) : null
+const commercialHome = connected ? mountPublicHome(events.signal, refreshLayout, renderEmblems) : null
 commercialHome?.refresh()
 
 mountAutoRoutes({

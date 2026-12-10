@@ -21,7 +21,7 @@ export async function renderInventory(main: HTMLElement, writable: boolean) {
     new FormData(form).forEach((value,key) => { if (value) query.set(key,String(value)); });
     const data = await api('admin/vehicles?' + query);
     result.innerHTML = `<p class="result-count">${data.total === 1 ? '1 vehículo encontrado' : data.total + ' vehículos encontrados'}</p>` + table(['Vehículo','Unidad','Precio','Disponibilidad','Publicación',''],data.items.map((row: Row) => [
-      `<div class="vehicle-cell">${row.images[0] ? '<img src="' + escape(row.images[0].small) + '" alt="">' : '<span class="photo-empty">Sin foto</span>'}<div><strong>${escape(row.brand_name)} ${escape(row.name)}</strong><small>${escape(row.version)}</small></div></div>`,
+      `<div class="vehicle-cell">${row.images[0] ? '<img src="' + escape(row.images[0].small) + '" alt="">' : '<span class="photo-empty">Sin imagen</span>'}<div><strong>${escape(row.brand_name)} ${escape(row.name)}</strong><small>${escape(row.version)}</small></div></div>`,
       escape(row.internal_code) + '<small>' + labels[row.condition] + (row.year ? ' · ' + row.year : '') + '</small>',
       escape(money(row.price,row.currency)),
       `<span class="status ${row.availability}">${labels[row.availability]}</span>`,
@@ -71,16 +71,10 @@ export async function renderEditor(main: HTMLElement, id: string | null, writabl
     numberField('power','Potencia (CV)','5000'),{name:'torque',label:'Torque (con unidad)'},{name:'consumption',label:'Consumo (con unidad)'},
     {name:'steering',label:'Dirección'},{name:'tractionControl',label:'Control de tracción',type:'boolean',options:nullableBoolean},
   ];
-  const history: Field[] = [
-    {name:'unit_state',label:'Estado de la unidad',type:'textarea'},
-    {name:'single_owner',label:'Único dueño',type:'boolean',options:nullableBoolean},
-    {name:'maintenance',label:'Historial de mantenimiento',type:'textarea'},
-    {name:'service_records',label:'Services registrados',type:'textarea'},
-  ];
   const names = {brand:row.brand_name,model:row.name,version:row.version};
   const publicationAction = row.publication === 'published'
     ? '<button type="submit" value="archived">Quitar del catálogo</button>'
-    : row.images.length ? '<button type="submit" value="published">Publicar vehículo</button>' : '';
+    : '<button type="submit" value="published">Publicar vehículo</button>';
   const specInput = (spec: Field) => ({ ...spec, name:'spec_' + spec.name });
   const unitGrid = (fields: Field[]) => fields.map(spec => field(spec,row[spec.name])).join('');
   const specGrid = (fields: Field[]) => fields.map(spec => field(specInput(spec),row.specifications[spec.name])).join('');
@@ -106,21 +100,16 @@ export async function renderEditor(main: HTMLElement, id: string | null, writabl
       <details class="editor-more">
         <summary>Especificaciones y equipamiento</summary>
         <section class="panel editor-section"><h2>Datos técnicos</h2><div class="form-grid editor-details">${specGrid([...basicSpecs,...advancedSpecs])}</div></section>
-        <section data-used class="panel editor-section"><h2>Historial del usado</h2><div class="form-grid">${unitGrid(history)}</div></section>
         ${renderFeatures(row.specifications,writable)}
       </details>
-      ${writable ? `<div class="editor-save">${formFooter(creating ? 'Guardar y agregar fotos' : 'Guardar cambios', publicationAction)}</div>` : ''}
+      ${writable ? `<div class="editor-save">${formFooter(creating ? 'Guardar borrador' : 'Guardar cambios', publicationAction)}</div>` : ''}
     </fieldset></form>
-    ${creating ? '' : '<section class="panel editor-section" id="photos"></section>'}
+    <section class="panel editor-section" id="photos"></section>
   </div>`;
   const form = main.querySelector<HTMLFormElement>('#vehicle-form')!;
   const condition = form.querySelector<HTMLSelectElement>('[name=condition]')!;
-  function syncCondition() {
-    form.querySelector<HTMLElement>('[data-used]')!.hidden = condition.value !== 'used';
-  }
-  condition.addEventListener('change',syncCondition);
-  syncCondition();
   let dirty = false;
+  let busy = false;
   function markDirty() { dirty = true; }
   form.addEventListener('input', markDirty);
   bindFeatures(form, markDirty);
@@ -138,33 +127,41 @@ export async function renderEditor(main: HTMLElement, id: string | null, writabl
   }
   brandInput.oninput = modelInput.oninput = updateSuggestions;
   updateSuggestions();
-  bindForm(form, async event => {
+  function vehicleValues() {
     const features = readFeatures(form);
     if (!features) return;
     const values = readFields(form,details);
     values.identity = readFields(form,identity);
     const specs = readFields(form,[...basicSpecs,...advancedSpecs].map(specInput));
     values.specifications = { ...Object.fromEntries(Object.entries(specs).map(([key,value]) => [key.slice(5),value])), ...features };
-    Object.assign(values, condition.value === 'used' ? readFields(form,history)
-      : Object.fromEntries(history.map(spec => [spec.name, row[spec.name] ?? null])));
+    for (const key of ['unit_state','single_owner','maintenance','service_records']) values[key] = row[key] ?? null;
+    return values;
+  }
+  bindForm(form, async event => {
+    if (busy) return;
+    const values = vehicleValues();
+    if (!values) return;
     const publication = (event.submitter as HTMLButtonElement | null)?.value;
     if (publication && !confirm(publication === 'published' ? '¿Publicar este vehículo en el catálogo?' : '¿Quitar este vehículo del catálogo?')) return;
     if (!creating) values.revision = row.revision;
     if (publication) values.publication = publication;
-    const result = await api('admin/vehicles' + (creating ? '' : '/' + id),creating ? 'POST' : 'PUT',values);
-    dirty = false;
-    notify(publication === 'published' ? 'Vehículo publicado.' : publication === 'archived' ? 'Vehículo retirado del catálogo.' : 'Vehículo guardado.');
-    if (creating) location.hash = '#vehicles/' + result.id;
-    else await renderEditor(main,id,writable);
+    busy = true;
+    try {
+      const result = await api('admin/vehicles' + (creating ? '' : '/' + id),creating ? 'POST' : 'PUT',values);
+      dirty = false;
+      notify(publication === 'published' ? 'Vehículo publicado.' : publication === 'archived' ? 'Vehículo retirado del catálogo.' : 'Vehículo guardado.');
+      if (creating) location.hash = '#vehicles/' + result.id;
+      else await renderEditor(main,id,writable);
+    } finally { busy = false; }
   });
   main.querySelector<HTMLButtonElement>('#duplicate')?.addEventListener('click', () => action(async () => {
-    if (!confirm('¿Crear un borrador con un nuevo código y sus datos generales? Luego podés cargar las fotos de la nueva unidad.')) return;
+    if (busy || !confirm('¿Crear un borrador con un nuevo código y sus datos generales? Luego podés cargar las fotos de la nueva unidad.')) return;
     const result = await api('admin/vehicles/' + id + '/duplicate','POST',{revision:row.revision});
     location.hash = '#vehicles/' + result.id;
   }));
   const remove = main.querySelector<HTMLButtonElement>('#delete-vehicle');
   if (remove) remove.onclick = () => action(async () => {
-    if (!confirm('¿Eliminar definitivamente el vehículo y sus fotos? También desaparecerá del catálogo.')) return;
+    if (busy || !confirm('¿Eliminar definitivamente el vehículo y sus fotos? También desaparecerá del catálogo.')) return;
     remove.disabled = true;
     try {
       await api('admin/vehicles/' + id, 'DELETE', { revision: row.revision });
@@ -173,67 +170,103 @@ export async function renderEditor(main: HTMLElement, id: string | null, writabl
       notify('Vehículo eliminado.');
     } finally { remove.disabled = false; }
   });
-  if (creating) return;
   const photos = main.querySelector<HTMLElement>('#photos')!;
-  photos.innerHTML = `<div class="section-head"><h2>Fotografías</h2><span>${row.images.length} de 30</span></div>${writable ? '<p>JPEG, PNG o WebP. Hasta 10 MB por archivo. Se generan imágenes optimizadas y miniaturas.</p><form id="upload-form"><label class="drop-zone" id="drop-zone">Arrastrá tus fotografías o elegí archivos<input id="files" type="file" multiple accept="image/jpeg,image/png,image/webp"></label><div id="previews" class="photo-grid"></div>' + field({name:'real_unit',label:'Confirmo que estas fotografías muestran esta unidad real',type:'checkbox'}) + formFooter('Cargar fotografías') + '</form>' : ''}<div class="photo-grid" id="gallery">${row.images.map((photo: Row,index: number) => `<article class="photo-card"><img src="${escape(photo.small)}" alt="${escape(photo.alt)}"><span class="status">${photo.cover ? 'Portada' : 'Fotografía'}</span>${writable ? `<label>Texto alternativo<input data-alt="${photo.id}" value="${escape(photo.alt)}" maxlength="300" required></label><label class="inline-check"><input type="checkbox" data-real="${photo.id}" ${photo.real_unit ? 'checked' : ''}> Foto real de la unidad</label><div class="photo-actions"><button data-cover="${index}" ${photo.cover ? 'disabled' : ''}>Usar de portada</button><button data-move="${index}" ${index === 0 ? 'disabled' : ''}>Mover antes</button><button data-delete="${photo.id}" class="danger">Eliminar</button></div>` : '<p>' + escape(photo.alt) + '</p>'}</article>`).join('')}</div>${writable && row.images.length ? '<button id="save-photos">Guardar textos y procedencia</button>' : ''}`;
-  if (!writable) return;
-  function checkSaved() { if (dirty) throw new Error('Guardá los cambios del vehículo antes de modificar fotografías.'); }
-  async function savePhotos(images: Row[]) {
-    checkSaved();
-    const items = images.map(photo => ({ id:photo.id,cover:photo.cover,alt:photos.querySelector<HTMLInputElement>(`[data-alt="${photo.id}"]`)!.value,real_unit:photos.querySelector<HTMLInputElement>(`[data-real="${photo.id}"]`)!.checked }));
-    await api('admin/vehicles/' + id + '/photos','PUT',{revision:row.revision,photos:items});
-    notify('Galería actualizada.');
-    await renderEditor(main,id,writable);
-  }
-  photos.querySelector<HTMLButtonElement>('#save-photos')?.addEventListener('click', () => action(() => savePhotos(row.images)));
-  photos.querySelectorAll<HTMLButtonElement>('[data-cover]').forEach(button => { button.onclick = () => action(() => savePhotos(row.images.map((photo: Row,index: number) => ({...photo,cover:index === Number(button.dataset.cover)})))); });
-  photos.querySelectorAll<HTMLButtonElement>('[data-move]').forEach(button => { button.onclick = () => action(async () => {
-    const images = [...row.images];
-    const index = Number(button.dataset.move);
-    [images[index-1],images[index]] = [images[index],images[index-1]];
-    await savePhotos(images);
-  }); });
-  photos.querySelectorAll<HTMLButtonElement>('[data-delete]').forEach(button => { button.onclick = () => action(async () => {
-    checkSaved();
-    if (!confirm('¿Eliminar esta fotografía?')) return;
-    await api('admin/photos/' + button.dataset.delete,'DELETE',{revision:row.revision});
-    notify('Fotografía eliminada.');
-    await renderEditor(main,id,writable);
-  }); });
-  let files: File[] = [];
-  let urls: string[] = [];
-  const fileInput = photos.querySelector<HTMLInputElement>('#files')!;
-  function preview(selected: FileList | null) {
-    urls.forEach(URL.revokeObjectURL);
-    files = Array.from(selected || []);
-    urls = files.map(file => URL.createObjectURL(file));
-    photos.querySelector<HTMLElement>('#previews')!.innerHTML = files.map((file,index) => `<article class="photo-card"><img src="${urls[index]}" alt="Vista previa"><label>Descripción de la foto<input data-preview="${index}" value="${escape(row.brand_name + ' ' + row.name + ' · ' + file.name.replace(/\.[^.]+$/, ''))}" required maxlength="300"></label></article>`).join('');
-  }
-  fileInput.onchange = () => preview(fileInput.files);
-  const drop = photos.querySelector<HTMLElement>('#drop-zone')!;
-  drop.ondragover = event => { event.preventDefault(); };
-  drop.ondrop = event => { event.preventDefault(); preview(event.dataTransfer?.files || null); };
-  const upload = photos.querySelector<HTMLFormElement>('#upload-form')!;
-  bindForm(upload, async () => {
-    checkSaved();
-    if (!files.length) throw new Error('Elegí al menos una fotografía.');
-    let revision = row.revision;
-    let completed = 0;
-    try {
-      for (const [index,file] of files.entries()) {
-        const body = new FormData();
-        body.append('file',file);
-        const query = new URLSearchParams({revision:String(revision),alt:photos.querySelector<HTMLInputElement>(`[data-preview="${index}"]`)!.value,real_unit:String(new FormData(upload).has('real_unit'))});
-        await api('admin/vehicles/' + id + '/photos?' + query,'POST',body);
-        completed++;
-        revision++;
-      }
-      notify('Fotografías cargadas.');
-    } catch (error) {
-      notify(`${completed} fotografías cargadas. ${(error as Error).message}`,true);
-    } finally {
-      urls.forEach(URL.revokeObjectURL);
+  function renderPhotos() {
+    photos.innerHTML = `<div class="section-head"><h2>Fotografías</h2><span>${row.images.length} de 30</span></div>
+      ${writable ? `<p>${creating ? 'Completá los datos del auto antes de seleccionar fotos. Al elegirlas se guarda un borrador.' : 'Las fotos se suben al seleccionarlas.'} JPEG, PNG o WebP, hasta 10 MB por archivo.</p>
+        <p id="used-photo-note" hidden>Al seleccionar fotos de un usado, confirmás que corresponden a esa unidad.</p>
+        <label class="drop-zone" id="drop-zone">Elegí o arrastrá fotos<input id="files" type="file" multiple accept="image/jpeg,image/png,image/webp" aria-describedby="used-photo-note"></label>
+        <p id="photo-progress" role="status"></p>` : ''}
+      <div class="photo-grid" id="gallery">${row.images.map((photo: Row,index: number) => `<article class="photo-card"><img src="${escape(photo.small)}" alt="${escape(photo.alt)}"><span class="status">${photo.cover ? 'Portada' : 'Fotografía'}</span>${writable ? `<label>Texto alternativo<input data-alt="${photo.id}" value="${escape(photo.alt)}" maxlength="300" required></label><label class="inline-check"><input type="checkbox" data-real="${photo.id}" ${photo.real_unit ? 'checked' : ''}> Foto real de la unidad</label><div class="photo-actions"><button data-cover="${index}" ${photo.cover ? 'disabled' : ''}>Usar de portada</button><button data-move="${index}" ${index === 0 ? 'disabled' : ''}>Mover antes</button><button data-delete="${photo.id}" class="danger">Eliminar</button></div>` : '<p>' + escape(photo.alt) + '</p>'}</article>`).join('')}</div>${writable && row.images.length ? '<button id="save-photos">Guardar textos y procedencia</button>' : ''}`;
+    if (!writable) return;
+    function checkSaved() { if (busy) throw new Error('Esperá a que termine la operación.'); if (dirty) throw new Error('Guardá los cambios del vehículo antes de modificar fotografías.'); }
+    async function savePhotos(images: Row[]) {
+      checkSaved();
+      const items = images.map(photo => ({ id:photo.id,cover:photo.cover,alt:photos.querySelector<HTMLInputElement>(`[data-alt="${photo.id}"]`)!.value,real_unit:photos.querySelector<HTMLInputElement>(`[data-real="${photo.id}"]`)!.checked }));
+      await api('admin/vehicles/' + id + '/photos','PUT',{revision:row.revision,photos:items});
+      notify('Galería actualizada.');
       await renderEditor(main,id,writable);
     }
-  });
+    photos.querySelector<HTMLButtonElement>('#save-photos')?.addEventListener('click', () => action(() => savePhotos(row.images)));
+    photos.querySelectorAll<HTMLButtonElement>('[data-cover]').forEach(button => { button.onclick = () => action(() => savePhotos(row.images.map((photo: Row,index: number) => ({...photo,cover:index === Number(button.dataset.cover)})))); });
+    photos.querySelectorAll<HTMLButtonElement>('[data-move]').forEach(button => { button.onclick = () => action(async () => {
+      const images = [...row.images];
+      const index = Number(button.dataset.move);
+      [images[index-1],images[index]] = [images[index],images[index-1]];
+      await savePhotos(images);
+    }); });
+    photos.querySelectorAll<HTMLButtonElement>('[data-delete]').forEach(button => { button.onclick = () => action(async () => {
+      checkSaved();
+      if (!confirm('¿Eliminar esta fotografía?')) return;
+      await api('admin/photos/' + button.dataset.delete,'DELETE',{revision:row.revision});
+      notify('Fotografía eliminada.');
+      await renderEditor(main,id,writable);
+    }); });
+    const fileInput = photos.querySelector<HTMLInputElement>('#files')!;
+    const progress = photos.querySelector<HTMLElement>('#photo-progress')!;
+    const note = photos.querySelector<HTMLElement>('#used-photo-note')!;
+    const updatePhotoNote = () => { note.hidden = row.condition !== 'used' && condition.value !== 'used'; };
+    condition.onchange = updatePhotoNote;
+    updatePhotoNote();
+
+    async function uploadSelected(files: File[]) {
+      if (!files.length || busy) return;
+      if (creating && !form.reportValidity()) return;
+      if (files.length + row.images.length > 30) throw new Error('Podés cargar hasta 30 fotos por vehículo.');
+      if (files.some(file => file.size > 10 * 1024 * 1024)) throw new Error('Cada foto puede pesar hasta 10 MB.');
+      const values = creating ? vehicleValues() : null;
+      if (creating && !values) return;
+      const realUnit = row.condition === 'used' || condition.value === 'used';
+      const fieldset = form.querySelector<HTMLFieldSetElement>('fieldset')!;
+      busy = fileInput.disabled = fieldset.disabled = true;
+      let vehicleId = id;
+      let revision = row.revision;
+      let completed = 0;
+      try {
+        if (creating) {
+          const draft = await api('admin/vehicles','POST',values);
+          vehicleId = draft.id;
+          revision = 1;
+        }
+        for (const file of files) {
+          progress.textContent = `Subiendo foto ${completed + 1} de ${files.length}…`;
+          const body = new FormData();
+          body.append('file',file);
+          const alt = file.name.replace(/\.[^.]+$/, '').trim().slice(0,300) || 'Fotografía del vehículo';
+          const query = new URLSearchParams({revision:String(revision),alt,real_unit:String(realUnit)});
+          await api('admin/vehicles/' + vehicleId + '/photos?' + query,'POST',body);
+          revision++;
+          completed++;
+        }
+        notify(files.length === 1 ? 'Foto cargada.' : 'Fotografías cargadas.');
+      } catch (error) {
+        notify(`${completed} de ${files.length} fotos cargadas. ${(error as Error).message}`,true);
+      } finally {
+        busy = fileInput.disabled = fieldset.disabled = false;
+        progress.textContent = '';
+        if (form.isConnected && vehicleId) {
+          if (creating) location.hash = '#vehicles/' + vehicleId;
+          else if (completed) {
+            const updated = await api('admin/vehicles/' + vehicleId);
+            if (updated.revision !== revision) throw new Error('El vehículo cambió en otra sesión. Revisá los cambios antes de continuar.');
+            row.revision = revision;
+            row.images = updated.images;
+            renderPhotos();
+          }
+        }
+      }
+    }
+    fileInput.onchange = () => {
+      const files = Array.from(fileInput.files || []);
+      fileInput.value = '';
+      void action(() => uploadSelected(files));
+    };
+    const drop = photos.querySelector<HTMLElement>('#drop-zone')!;
+    drop.ondragover = event => event.preventDefault();
+    drop.ondrop = event => {
+      event.preventDefault();
+      void action(() => uploadSelected(Array.from(event.dataTransfer?.files || [])));
+    };
+  }
+  renderPhotos();
 }

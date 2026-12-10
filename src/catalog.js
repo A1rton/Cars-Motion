@@ -21,15 +21,17 @@ function buildCard(vehicle, maker) {
   link.href = '#autos/ficha/' + vehicle.id
   link.setAttribute('aria-label', 'Ver ficha de ' + maker + ' ' + vehicle.name)
   const frame = el('div', 'cm-card-frame')
-  const img = el('img', 'cm-photo')
-  img.src = photo.small
-  img.srcset = `${photo.small} 800w, ${photo.src} 1600w`
-  img.sizes = '(min-width: 1450px) 22vw, (min-width: 901px) 32vw, (min-width: 620px) 45vw, 95vw'
-  img.alt = photo.alt
-  img.loading = 'lazy'
-  img.decoding = 'async'
-  img.style.objectPosition = photo.position || '50% 50%'
-  frame.append(img)
+  if (photo) {
+    const img = el('img', 'cm-photo')
+    img.src = photo.small
+    img.srcset = `${photo.small} 800w, ${photo.src} 1600w`
+    img.sizes = '(min-width: 1450px) 22vw, (min-width: 901px) 32vw, (min-width: 620px) 45vw, 95vw'
+    img.alt = photo.alt
+    img.loading = 'lazy'
+    img.decoding = 'async'
+    img.style.objectPosition = photo.position || '50% 50%'
+    frame.append(img)
+  } else frame.append(el('span', 'cm-photo-empty', 'Sin imagen'))
   const info = el('div', 'cm-card-info')
   info.append(el('p', 'cm-maker', maker), el('h3','cm-model',vehicle.name))
   if (vehicle.version) info.append(el('p', 'cm-version', vehicle.version))

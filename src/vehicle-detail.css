@@ -32,7 +32,7 @@
   align-items: start;
 }
 .vd-heading { grid-area: heading; margin: 0; outline: 0; }
-.vd-layout.vd-text-only { grid-template-columns: minmax(0, 1fr); grid-template-areas: "heading" "info"; }
+.vd-layout.vd-text-only { grid-template-columns: minmax(0, 1fr); grid-template-areas: "heading" "gallery" "info"; }
 .vd-maker {
   display: flex;
   align-items: center;
@@ -58,6 +58,7 @@
   font-weight: 650;
   overflow-wrap: anywhere;
 }
+.vd-photo-empty { grid-area: gallery; margin: 0; padding: 2rem; text-align: center; background: #f5f5f2; color: #555956; }
 .vd-gallery { grid-area: gallery; min-width: 0; }
 .vd-frame { position: relative; background: white; overflow: hidden; border-radius: 12px; }
 .vd-slider { width: 100%; }

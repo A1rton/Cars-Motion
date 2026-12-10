@@ -132,6 +132,7 @@ export function initDetail(container, { back, contact }) {
       </div>
       <div class="vd-layout">
         <h1 class="vd-heading" tabindex="-1"><span class="vd-maker"><img alt=""><span></span></span><span class="vd-name"></span><span class="vd-version"></span></h1>
+        <p class="vd-photo-empty" hidden>Sin imagen</p>
         <section class="vd-gallery" aria-label="Fotografías del modelo" aria-roledescription="carrusel">
           <div class="vd-frame">
             <div class="swiper vd-slider" tabindex="0" aria-label="Galería del modelo">
@@ -335,6 +336,7 @@ export function initDetail(container, { back, contact }) {
     thumbs.replaceChildren()
     const hasImages = Boolean(model.images?.length)
     find('.vd-gallery').hidden = !hasImages
+    find('.vd-photo-empty').hidden = hasImages
     find('.vd-layout').classList.toggle('vd-text-only', !hasImages)
     if (!hasImages) return
     const multiple = model.images.length > 1
