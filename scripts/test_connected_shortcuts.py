@@ -79,15 +79,20 @@ def verify_connected(package):
             api('/api/auth/login','POST',login)
             public = api('/api/public/vehicles')['items']
             admin = api('/api/admin/vehicles')['items']
-            assert len(admin) == 10 and {v['id'] for v in admin} == {v['id'] for v in public}
+            assert len(admin) == 11 and {v['id'] for v in admin} == {v['id'] for v in public}
             with client.open(origin + '/') as page:
                 assert b'name="carsmotion-inventory" content="connected"' in page.read()
             for v in public:
+                if v['id'] == 'mercedes-a200-progressive':
+                    assert v['condition'] == 'new' and v['configuratorUrl']
+                    config = api('/api/public/vehicles/' + v['id'] + '/configurator')
+                    assert config['definition']['estimated'] and not v['images']
+                    continue
                 with client.open(origin + v['images'][0]['src']) as photo:
                     assert photo.read(4) == b'RIFF'
             unit = admin[0]
             api('/api/admin/vehicles/' + unit['id'], 'DELETE', {'revision':unit['revision']})
-            assert len(api('/api/public/vehicles')['items']) == 9
+            assert len(api('/api/public/vehicles')['items']) == 10
             form = {'identity': {'brand':'BMW','model':'Unidad de prueba','version':None},
                     'condition':'new','price':18000,'currency':'USD'}
             added = api('/api/admin/vehicles','POST',form)['id']
@@ -106,7 +111,7 @@ def verify_connected(package):
         with running(panel):
             subprocess.run(command(web), env=env, stdin=subprocess.DEVNULL, timeout=20, check=True)
             remaining = api('/api/public/vehicles')['items']
-            assert len(remaining) == 10 and all(v['id'] != unit['id'] for v in remaining)
+            assert len(remaining) == 11 and all(v['id'] != unit['id'] for v in remaining)
             assert next(v for v in remaining if v['id'] == added)['price'] == 17500
 
 

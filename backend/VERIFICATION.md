@@ -39,3 +39,9 @@ La comparación contra `origin/main` mantiene las fuentes públicas, los recurso
 ## Entrega y operación
 
 La PR acumulada contiene la Fase 1 para revisión del equipo. La integración del frontend público con la API, el configurador, las estadísticas y los módulos comerciales posteriores corresponden a las siguientes etapas. La recuperación por correo depende de incorporar infraestructura de envío. La puesta en producción requiere configurar la base y el volumen persistente de imágenes, HTTPS, respaldo y una primera cuenta propia mediante el asistente.
+
+## Configurador de unidades nuevas, 9 de diciembre de 2026
+
+La rama de integración usa MariaDB. La verificación del configurador se ejecutó en Windows con Node 22.23.5 y MariaDB 10.4.32 extraída del ZIP portable, en una instancia temporal independiente de los datos del panel. La compilación TypeScript y las pruebas de backend se aprobaron en ese entorno.
+
+La prueba integrada guarda una definición desde la API administrativa y comprueba que una actualización concurrente produzca un conflicto de revisión. Verifica la configuración base, precios en centavos, requisitos, exclusiones, disponibilidad por opción y componentes incluidos por un paquete. Retirar el paquete recupera el precio individual del equipamiento elegido. Rechaza importes proporcionados por el cliente. Comprueba también el cambio de año o condición, el retiro de la publicación y la desactivación desde el panel. La cotización genera el texto y enlace de WhatsApp con la sucursal o el contacto global y admite ausencia de teléfono.

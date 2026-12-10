@@ -3,7 +3,7 @@ import '@fontsource-variable/stix-two-text';
 import './style.css';
 import { api, escape, field, bindForm, formFooter, notify, table, labels, action, type Row } from './ui';
 import { renderInventory, renderEditor } from './vehicles';
-import { renderUsers } from './settings';
+import { renderUsers, renderWhatsApp } from './settings';
 
 const app = document.querySelector<HTMLDivElement>('#app')!;
 let user: Row | null = null;
@@ -11,7 +11,7 @@ let renderVersion = 0;
 const allowed = (permission: string) => user?.permissions.includes(permission);
 const navigation = [
   ['summary','Resumen','inventory:read'], ['vehicles','Vehículos','inventory:read'],
-  ['users','Usuarios y permisos','users:write'], ['settings','Configuración',''],
+  ['contact','WhatsApp comercial','contact:write'], ['users','Usuarios y permisos','users:write'], ['settings','Configuración',''],
 ];
 
 function showLogin() {
@@ -65,8 +65,8 @@ async function render() {
   if (!user) return;
   const version = ++renderVersion;
   app.classList.remove('menu-open');
-  const [page = 'summary', id] = location.hash.slice(1).split('/');
-  app.innerHTML = `<a class="skip" href="#workspace">Saltar al contenido</a><aside class="sidebar"><a class="wordmark" href="#summary">CARS MOTION</a><span class="sidebar-caption">Administración</span><nav aria-label="Menú administrativo">${navigation.filter(([, , permission]) => !permission || allowed(permission)).map(([key,title]) => `<a href="#${key}" ${page === key ? 'aria-current="page"' : ''}>${title}</a>`).join('')}</nav><details class="upcoming"><summary>Próximas etapas</summary><p>Configurador · Fase 2</p><p>Contenido web · Fase 3</p><p>Financiación informativa · Fase 3</p><p>Estadísticas de interacción · Fase 3</p></details><div class="account"><strong>${escape(user.name)}</strong><small>${labels[user.role_id]}</small><button id="logout" type="button">Cerrar sesión</button></div></aside><div class="workspace"><header class="topbar"><button id="menu-toggle" aria-expanded="false" aria-label="Abrir menú">Menú</button><span>Panel de la concesionaria</span><a class="secondary" href="/" target="_blank" rel="noopener">Ver página</a></header><main id="workspace" tabindex="-1"><p role="status">Cargando…</p></main></div>`;
+  const [page = 'summary', id, section] = location.hash.slice(1).split('/');
+  app.innerHTML = `<a class="skip" href="#workspace">Saltar al contenido</a><aside class="sidebar"><a class="wordmark" href="#summary">CARS MOTION</a><span class="sidebar-caption">Administración</span><nav aria-label="Menú administrativo">${navigation.filter(([, , permission]) => !permission || allowed(permission)).map(([key,title]) => `<a href="#${key}" ${page === key ? 'aria-current="page"' : ''}>${title}</a>`).join('')}</nav><details class="upcoming"><summary>Próximas etapas</summary><p>Contenido web · Fase 3</p><p>Financiación informativa · Fase 3</p><p>Estadísticas de interacción · Fase 3</p></details><div class="account"><strong>${escape(user.name)}</strong><small>${labels[user.role_id]}</small><button id="logout" type="button">Cerrar sesión</button></div></aside><div class="workspace"><header class="topbar"><button id="menu-toggle" aria-expanded="false" aria-label="Abrir menú">Menú</button><span>Panel de la concesionaria</span><a class="secondary" href="/" target="_blank" rel="noopener">Ver página</a></header><main id="workspace" tabindex="-1"><p role="status">Cargando…</p></main></div>`;
   app.querySelector<HTMLButtonElement>('#logout')!.onclick = () => action(async () => { await api('admin/logout','POST'); showLogin(); });
   app.querySelector<HTMLButtonElement>('#menu-toggle')!.onclick = event => {
     const open = app.classList.toggle('menu-open');
@@ -77,9 +77,13 @@ async function render() {
     if (user.must_change_password || page === 'settings') return passwordForm(main);
     if (page === 'new-vehicle') await renderEditor(main, null, !!allowed('inventory:write'));
     else if (page === 'vehicles') {
-      if (id) await renderEditor(main, id, !!allowed('inventory:write'));
+      if (id && section === 'configurador') {
+        const { renderConfigurator } = await import('./configurator');
+        await renderConfigurator(main, id, !!allowed('catalog:write'));
+      } else if (id) await renderEditor(main, id, !!allowed('inventory:write'));
       else await renderInventory(main, !!allowed('inventory:write'));
-    } else if (page === 'users') await renderUsers(main, user.id);
+    } else if (page === 'contact') await renderWhatsApp(main);
+    else if (page === 'users') await renderUsers(main, user.id);
     else {
       const { counts, recent } = await api('admin/dashboard');
       if (version !== renderVersion) return;

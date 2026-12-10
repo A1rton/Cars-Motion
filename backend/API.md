@@ -147,3 +147,26 @@ Las plantillas aceptan `{marca}`, `{modelo}`, `{version}`, `{anio}`, `{kilometra
 ### Inventario conectado
 
 `GET /api/public/vehicles?featured=true&limit=6` devuelve los destacados publicados de Inicio. Los elementos de la lista y la ficha incluyen `brandName`, precios con moneda, `offer`, `previousPrice`, disponibilidad comercial y campos de historial con valores nulos cuando corresponda. Los grupos técnicos y `configurations` se guardan en el objeto JSONB de especificaciones existente. Un nuevo admite hasta 40 combinaciones completas, distintas, de hasta 200 caracteres cada una. Un usado admite la lista vacía. El sitio agrega la combinación elegida al mensaje de WhatsApp antes de abrirlo.
+
+## Configuración individual de vehículos nuevos
+
+| Método y ruta | Resultado |
+| --- | --- |
+| `GET /api/admin/vehicles/:id/configurator` | Con `inventory:read`, devuelve `{revision,enabled,definition}`. Una unidad nueva sin definición devuelve revisión cero, deshabilitada y definición nula. |
+| `PUT /api/admin/vehicles/:id/configurator` | Con `catalog:write`, cookies, Origin y CSRF, guarda los tres campos y devuelve la revisión siguiente. |
+| `GET /api/public/vehicles/:id/configurator` | Devuelve `{revision,definition}` para una unidad nueva publicada cuyo modelo, versión y año coinciden con la definición habilitada. |
+| `POST /api/public/vehicles/:id/configurator/quote` | Recibe `{revision,selected:["id-de-opcion", ...]}` y el Origin de la web. Devuelve precio base, adicionales, total, moneda, tipo de precio, selección efectiva y enlace de WhatsApp. |
+
+Las publicaciones elegibles llevan `configuratorUrl` con el enlace `#autos/ficha/{id}/configurar`. Deshabilitar el configurador, despublicar la unidad o cambiar su identidad retira el acceso y la cotización. Cada consulta calcula los importes en centavos con la definición vigente en MariaDB. Una revisión vencida devuelve 409 y requiere recargar antes de cotizar. Una selección incompatible devuelve 400. La consulta carece de efectos sobre el inventario.
+
+La definición identifica `model`, `version`, `year`, `market`, `basePrice`, `currency` y `estimated`. Un valor `estimated:true` identifica importes de demostración. Cada fuente registra `id,title,url,market,consulted` y cada opción cita al menos una fuente por ID. La correspondencia de la fuente con la generación, motorización, mercado y equipamiento debe revisarse al cargar el catálogo.
+
+Cada etapa en `stages` agrupa opciones en modo `single` o `multiple`. En modo único debe haber exactamente una opción de serie. Las opciones de serie de un grupo múltiple participan siempre en la cotización. Cada opción tiene identificador único, nombre comercial, descripción, adicional y disponibilidad. `requires` exige que sus requisitos formen parte de la configuración efectiva. `excludes` prohíbe combinaciones. `includes` incorpora componentes transitivamente y cubre su importe aunque también se hayan elegido expresamente. Los importes de serie son cero.
+
+La respuesta contiene `revision,basePrice,extras,total,currency,estimated,lines,whatsappUrl`. Cada línea identifica `stageId,optionId,label,price,included`. Las líneas incluidas y de serie llevan importe cero. El enlace lleva todas las líneas y el desglose de importes, con el número de la sucursal activa o el contacto global vigente. Cuando ambos faltan, el enlace vale `null`.
+
+Los medios en `visuals.exterior,wheels,lighting,interior,equipment` son listas de imágenes locales. Cada entrada identifica `src,alt,sourceId,rights`. `match` referencia la combinación de opciones que ilustra y `focus` permite centrar el encuadre con coordenadas porcentuales y escala de 1 a 5. Se admiten recursos instalados bajo `media/` y fotos cargadas en la unidad en `/media/{uuid}/full` o `thumb`. El editor debe registrar el fundamento del uso comercial y asignar la vista a su configuración exacta. Un grupo vacío expresa que la vista está pendiente. El objeto opcional `rig` especifica ancho/alto del plano en píxeles, carrocería y dos ruedas del modelo con centro x/y y radio en el mismo plano. El esquema y las comprobaciones ejecutables se encuentran en `src/configurator-model.ts`.
+
+La publicación de una unidad sigue las reglas del inventario, con fotografías opcionales. Para quitar una foto referenciada por el configurador, primero reemplazala en su editor. La consulta de WhatsApp incluye la descripción y el detalle de equipamiento de cada opción elegida además de los importes.
+
+En el rig, `direction` acepta `left` o `right` e indica hacia dónde apunta el auto. El semieje horizontal opcional `radiusX` permite describir la perspectiva de una rueda. `radius` es el radio vertical que relaciona rodadura y distancia recorrida.

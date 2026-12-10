@@ -1,0 +1,230 @@
+{
+  "model": "A 200",
+  "version": "Progressive",
+  "year": 2023,
+  "market": "Argentina",
+  "currency": "USD",
+  "basePrice": 52000,
+  "estimated": true,
+  "sources": [
+    {
+      "id": "ficha-2023",
+      "title": "Mercedes-Benz Argentina · ficha del A 200 Progressive, edición 04.23",
+      "url": "https://cdn.motor1.com/pdf-files/a-200-progressive.pdf",
+      "market": "Argentina",
+      "consulted": "2026-12-09"
+    },
+    {
+      "id": "clase-a-ar",
+      "title": "Mercedes-Benz Argentina · Clase A Hatchback, línea Progressive",
+      "url": "https://www.mercedes-benz.com.ar/models/a-class-hatchback-fl-806-2/",
+      "market": "Argentina",
+      "consulted": "2026-12-09"
+    }
+  ],
+  "stages": [
+    {
+      "id": "version",
+      "title": "Modelo y versión",
+      "kind": "model",
+      "mode": "single",
+      "options": [
+        {
+          "id": "progressive",
+          "label": "A 200 Progressive",
+          "description": "Clase A Hatchback · W177 actualizado en 2023.",
+          "price": 0,
+          "standard": true,
+          "sources": [
+            "ficha-2023",
+            "clase-a-ar"
+          ],
+          "facts": [
+            "Motor naftero de cuatro cilindros y 1.332 cm³",
+            "163 CV a 5.500 rpm",
+            "270 Nm entre 2.000 y 3.500 rpm"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pintura",
+      "title": "Pintura exterior",
+      "kind": "colors",
+      "mode": "single",
+      "options": [
+        {
+          "id": "polar",
+          "label": "Blanco polar",
+          "description": "Pintura estándar de fábrica, código 149.",
+          "price": 0,
+          "standard": true,
+          "sources": [
+            "ficha-2023"
+          ],
+          "swatch": "#F2F3EF"
+        },
+        {
+          "id": "blanco-digital",
+          "label": "Blanco digital metalizado",
+          "description": "Pintura metalizada de fábrica, código 144.",
+          "price": 850,
+          "standard": false,
+          "sources": [
+            "ficha-2023"
+          ],
+          "swatch": "#DADBD7"
+        },
+        {
+          "id": "azul-denim",
+          "label": "Azul denim metalizado",
+          "description": "Pintura metalizada de fábrica, código 667.",
+          "price": 850,
+          "standard": false,
+          "sources": [
+            "ficha-2023"
+          ],
+          "swatch": "#415974"
+        },
+        {
+          "id": "gris-montana",
+          "label": "Gris montaña metalizado",
+          "description": "Pintura metalizada de fábrica, código 787.",
+          "price": 850,
+          "standard": false,
+          "sources": [
+            "ficha-2023"
+          ],
+          "swatch": "#666A6B"
+        },
+        {
+          "id": "oro-rosado",
+          "label": "Oro rosado metalizado",
+          "description": "Pintura metalizada de fábrica, código 817.",
+          "price": 850,
+          "standard": false,
+          "sources": [
+            "ficha-2023"
+          ],
+          "swatch": "#A9877C"
+        },
+        {
+          "id": "negro-cosmos",
+          "label": "Negro cosmos metalizado",
+          "description": "Pintura metalizada de fábrica, código 191.",
+          "price": 850,
+          "standard": false,
+          "sources": [
+            "ficha-2023"
+          ],
+          "swatch": "#26272A"
+        },
+        {
+          "id": "plata-iridio",
+          "label": "Plata iridio metalizado",
+          "description": "Pintura metalizada de fábrica, código 775.",
+          "price": 850,
+          "standard": false,
+          "sources": [
+            "ficha-2023"
+          ],
+          "swatch": "#B1B4B7"
+        }
+      ]
+    },
+    {
+      "id": "llantas",
+      "title": "Llantas y neumáticos",
+      "kind": "wheels",
+      "mode": "single",
+      "options": [
+        {
+          "id": "aleacion-17",
+          "label": "Aleación de 17 pulgadas",
+          "description": "Diseño de cinco radios dobles con acabado negro y superficies torneadas a alto brillo.",
+          "price": 0,
+          "standard": true,
+          "sources": [
+            "clase-a-ar",
+            "ficha-2023"
+          ],
+          "facts": [
+            "Sistema de aviso de pérdida de presión",
+            "Kit TIREFIT"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "faros",
+      "title": "Iluminación",
+      "kind": "lighting",
+      "mode": "single",
+      "options": [
+        {
+          "id": "luces-led",
+          "label": "Iluminación LED",
+          "description": "Faros delanteros y luces traseras LED.",
+          "price": 0,
+          "standard": true,
+          "sources": [
+            "clase-a-ar"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "habitaculo",
+      "title": "Interior",
+      "kind": "interior",
+      "mode": "single",
+      "options": [
+        {
+          "id": "artico-bertrix",
+          "label": "ARTICO y tela Bertrix",
+          "description": "Tapizado negro sobre asientos delanteros de confort.",
+          "price": 0,
+          "standard": true,
+          "sources": [
+            "clase-a-ar",
+            "ficha-2023"
+          ],
+          "facts": [
+            "Apoyo lumbar delantero",
+            "Volante multifunción en cuero",
+            "Techo interior de tela negra",
+            "Molduras con efecto carbono oscuro"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "equipamiento",
+      "title": "Equipamiento",
+      "kind": "equipment",
+      "mode": "single",
+      "options": [
+        {
+          "id": "equipamiento-progressive",
+          "label": "Equipamiento Progressive",
+          "description": "Funciones de confort y asistencia incluidas de fábrica.",
+          "price": 0,
+          "standard": true,
+          "sources": [
+            "ficha-2023"
+          ],
+          "facts": [
+            "MBUX y pantalla central de 10,25″",
+            "Climatización THERMATIC",
+            "KEYLESS-GO",
+            "Cámara de marcha atrás y ayuda de estacionamiento",
+            "Integración de smartphone y carga inalámbrica",
+            "DYNAMIC SELECT",
+            "Asistente de frenado activo"
+          ]
+        }
+      ]
+    }
+  ],
+  "visuals": {}
+}

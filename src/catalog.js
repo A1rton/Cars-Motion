@@ -14,7 +14,7 @@ function el(tag, className, text) {
 }
 
 function buildCard(vehicle, maker) {
-  const photo = vehicle.images[0]
+  const photo = vehicle.images?.[0]
   const card = el('article', 'catalog-card')
   card.dataset.id = vehicle.id
   const link = el('a', 'cm-card-link')
@@ -23,8 +23,8 @@ function buildCard(vehicle, maker) {
   const frame = el('div', 'cm-card-frame')
   if (photo) {
     const img = el('img', 'cm-photo')
-    img.src = photo.small
-    img.srcset = `${photo.small} 800w, ${photo.src} 1600w`
+    img.src = photo.small || photo.src
+    img.srcset = (photo.small || photo.src) + ' 800w, ' + photo.src + ' 1600w'
     img.sizes = '(min-width: 1450px) 22vw, (min-width: 901px) 32vw, (min-width: 620px) 45vw, 95vw'
     img.alt = photo.alt
     img.loading = 'lazy'
@@ -42,7 +42,7 @@ function buildCard(vehicle, maker) {
     const summary = [vehicle.year, vehicle.condition === 'used' && Number.isFinite(vehicle.mileage) && vehicle.mileage.toLocaleString('es-AR') + ' km',
       vehicle.availability === 'out_of_stock' && vehicle.availabilityLabel].filter(Boolean)
     if (summary.length) info.append(el('p', 'cm-category', summary.join(' · ')))
-    if (validPrice(vehicle)) info.append(el('strong', 'cm-unit-price', money(vehicle.price, vehicle.currency)))
+    if (validPrice(vehicle)) info.append(el('strong', 'cm-unit-price', money(vehicle.price, vehicle.currency) + (vehicle.priceIllustrative ? ' · Demo' : '')))
     if (vehicle.offer) info.append(el('span', 'cm-offer', offerText(vehicle)))
   }
   link.append(frame, info)

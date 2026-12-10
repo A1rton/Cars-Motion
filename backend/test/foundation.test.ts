@@ -7,7 +7,7 @@ test('migraciones repetibles, datos iniciales y restricciones reales de MariaDB'
   const context = await fixture();
   try {
     await migrate(context.db);
-    for (const [table, expected] of [['brands', 12], ['vehicles', 0], ['administrators', 0], ['schema_migrations', 2]] as const) {
+    for (const [table, expected] of [['brands', 12], ['vehicles', 0], ['administrators', 0], ['schema_migrations', 3]] as const) {
       assert.equal((await context.db.query('SELECT count(*) AS count FROM ' + table)).rows[0].count, expected);
     }
     await assert.rejects(context.db.query("INSERT INTO branches(id,name,whatsapp) VALUES ('bad','Bad','123')"));

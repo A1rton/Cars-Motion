@@ -85,6 +85,7 @@ export async function renderEditor(main: HTMLElement, id: string | null, writabl
         ${creating ? '' : `<p>${escape(row.internal_code)} <span class="status ${escape(row.publication)}">${escape(labels[row.publication])}</span></p>`}
       </div>
       ${!creating ? `<div class="editor-actions">
+        ${row.condition === 'new' ? `<a class="secondary" href="#vehicles/${encodeURIComponent(row.id)}/configurador">Configurar opciones de fábrica</a>` : ''}
         ${row.publication === 'published' ? `<a class="secondary" href="/#autos/ficha/${encodeURIComponent(row.id)}" target="_blank" rel="noopener">Ver ficha pública</a>` : ''}
         ${writable ? '<button id="duplicate" type="button">Duplicar como borrador</button><button id="delete-vehicle" type="button">Eliminar vehículo</button>' : ''}
       </div>` : ''}

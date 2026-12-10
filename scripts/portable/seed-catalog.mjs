@@ -1,9 +1,50 @@
 import { randomUUID } from 'node:crypto';
-import { copyFile, mkdir, rm } from 'node:fs/promises';
+import { copyFile, mkdir, readFile, rm } from 'node:fs/promises';
 import { join } from 'node:path';
 import { transaction } from './dist/db.js';
 import { specifications } from './dist/validation.js';
+import { parseConfigurator } from './dist/configurator-model.js';
 import { referenceVehicles } from './reference-vehicles.js';
+
+async function catalogIdentity(client, brand, name, version) {
+  const model = (await client.query('SELECT id FROM models WHERE brand_id=$1 AND name=$2', [brand,name])).rows[0];
+  const modelId = model?.id ?? randomUUID();
+  if (!model) await client.query('INSERT INTO models (id,brand_id,name) VALUES ($1,$2,$3)', [modelId,brand,name]);
+  let versionId = null;
+  if (version) {
+    const found = (await client.query('SELECT id FROM versions WHERE model_id=$1 AND name=$2', [modelId,version])).rows[0];
+    versionId = found?.id ?? randomUUID();
+    if (!found) await client.query('INSERT INTO versions (id,model_id,name) VALUES ($1,$2,$3)', [versionId,modelId,version]);
+  }
+  return { modelId, versionId };
+}
+
+async function seedDemoConfigurator(db, root) {
+  await transaction(db, async client => {
+    const marker = await client.query("INSERT IGNORE INTO portable_seeds VALUES ('a200-progressive-fl-example-v1')");
+    if (!marker.rowCount) return;
+    const id = 'mercedes-a200-progressive';
+    const code = 'DEMO-' + id;
+    const existing = await client.query('SELECT id FROM vehicles WHERE id=$1 OR internal_code=$2', [id,code]);
+    if (existing.rowCount) return;
+
+    const brand = 'mercedes-benz';
+    const activeBrand = await client.query('SELECT id FROM brands WHERE id=$1 AND active=true', [brand]);
+    if (!activeBrand.rowCount) return;
+    const source = join(root, 'shared', 'configurators', id + '.json');
+    const definition = parseConfigurator(JSON.parse(await readFile(source, 'utf8')));
+    const { model, version, year, currency, basePrice } = definition;
+    const { modelId, versionId } = await catalogIdentity(client, brand, model, version);
+    const category = (await client.query("SELECT id FROM categories WHERE name='Compacto' AND active=true")).rows[0];
+    const baseColor = definition.stages.find(stage => stage.kind === 'colors').options.find(option => option.standard);
+    const specs = specifications.parse({ engine: '1.332 cm³, cuatro cilindros', power: 163, torque: '270 Nm', fuel: 'Nafta', doors: 5 });
+    await client.query("INSERT INTO vehicles (id,internal_code,model_id,version_id,`condition`,year,category_id,color,price,currency,description,publication,featured,specifications) VALUES ($1,$2,$3,$4,'new',$5,$6,$7,$8,$9,$10,'published',true,$11)",
+      [id,code,modelId,versionId,year,category?.id ?? null,baseColor.label,basePrice,currency,
+        'Demostración del Clase A Hatchback W177 actualizado en 2023 para Argentina. Importes de ejemplo.', JSON.stringify(specs)]);
+    await client.query('INSERT INTO vehicle_configurators (vehicle_id,model_id,version_id,model_year,enabled,revision,definition) VALUES ($1,$2,$3,$4,true,1,$5)',
+      [id,modelId,versionId,year,JSON.stringify(definition)]);
+  });
+}
 
 // Only the Windows demo calls this initializer. The marker survives inventory deletions.
 export async function seedPortableCatalog(db, root, storage) {
@@ -19,15 +60,7 @@ export async function seedPortableCatalog(db, root, storage) {
         const code = 'DEMO-' + id;
         if ((await client.query('SELECT id FROM vehicles WHERE id=$1 OR internal_code=$2', [id, code])).rowCount) continue;
 
-        const model = (await client.query('SELECT id FROM models WHERE brand_id=$1 AND name=$2', [brand,name])).rows[0];
-        const modelId = model?.id ?? randomUUID();
-        if (!model) await client.query('INSERT INTO models (id,brand_id,name) VALUES ($1,$2,$3)', [modelId,brand,name]);
-        let versionId = null;
-        if (version) {
-          const found = (await client.query('SELECT id FROM versions WHERE model_id=$1 AND name=$2', [modelId,version])).rows[0];
-          versionId = found?.id ?? randomUUID();
-          if (!found) await client.query('INSERT INTO versions (id,model_id,name) VALUES ($1,$2,$3)', [versionId,modelId,version]);
-        }
+        const { modelId, versionId } = await catalogIdentity(client, brand, name, version);
         const specs = specifications.parse(Object.fromEntries(Object.keys(specifications.shape)
           .filter(key => vehicle[key] !== undefined).map(key => [key, vehicle[key]])));
         const categoryId = (await client.query('SELECT id FROM categories WHERE name=$1',[category])).rows[0]?.id ?? null;
@@ -49,4 +82,5 @@ export async function seedPortableCatalog(db, root, storage) {
     await Promise.all(copied.map(file => rm(file,{force:true})));
     throw error;
   }
+  await seedDemoConfigurator(db, root);
 }

@@ -10,6 +10,7 @@ import { audit, type Database } from './db.js';
 import type { Config } from './config.js';
 import { HttpError, requireRevision } from './errors.js';
 import { lockedVehicle, publicCondition, vehicleFrom } from './inventory.js';
+import { allAssets, parseConfigurator } from './configurator-model.js';
 import { slug } from './validation.js';
 
 // Storage keys are generated here and never come from filenames or URLs.
@@ -134,6 +135,15 @@ export async function registerStorage(app: FastifyInstance, db: Database, config
       const parent = photo.vehicle_id || photo.brand_id;
       const row = (await client.query(`SELECT * FROM ${table} WHERE id=$1 FOR UPDATE`, [parent])).rows[0];
       requireRevision(row.revision, revision);
+      if (photo.vehicle_id) {
+        const {rows:[setup]} = await client.query('SELECT definition FROM vehicle_configurators WHERE vehicle_id=$1',[parent]);
+        if (setup) {
+          const definition = parseConfigurator(typeof setup.definition === 'string' ? JSON.parse(setup.definition) : setup.definition);
+          if (allAssets(definition).some(asset => asset.src.replace(/^\//,'').startsWith('media/' + id + '/'))) {
+            throw new HttpError(409,'Reemplazá la imagen en el configurador antes de quitarla de la unidad.');
+          }
+        }
+      }
       await client.query('DELETE FROM photos WHERE id=$1', [id]);
       if (photo.cover) {
         const { rows: [next] } = await client.query('SELECT id FROM photos WHERE vehicle_id=$1 ORDER BY position,id LIMIT 1', [parent]);

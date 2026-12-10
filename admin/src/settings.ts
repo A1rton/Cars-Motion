@@ -27,7 +27,7 @@ export async function renderUsers(main: HTMLElement, currentId: string) {
   }
   main.querySelector<HTMLButtonElement>('#add-user')!.onclick = () => edit();
   main.querySelectorAll<HTMLButtonElement>('[data-user]').forEach(button => { button.onclick = () => edit(users.find((user: Row) => user.id === button.dataset.user)); });
-  const permissionNames: Row = { 'inventory:read':'Consultar inventario', 'inventory:write':'Modificar inventario y fotos', 'catalog:write':'Gestionar marcas y modelos', 'contact:write':'Modificar contacto y sucursales', 'audit:read':'Consultar auditoría' };
+  const permissionNames: Row = { 'inventory:read':'Consultar inventario', 'inventory:write':'Modificar inventario y fotos', 'catalog:write':'Gestionar marcas, modelos y configuradores', 'contact:write':'Modificar contacto y sucursales', 'audit:read':'Consultar auditoría' };
   const roleContainer = main.querySelector<HTMLElement>('#roles')!;
   for (const role of roles.filter((role: Row) => role.role_id !== 'superadmin')) {
     const form = document.createElement('form');
@@ -39,5 +39,33 @@ export async function renderUsers(main: HTMLElement, currentId: string) {
       await renderUsers(main,currentId);
     });
     roleContainer.append(form);
+  }
+}
+
+export async function renderWhatsApp(main: HTMLElement) {
+  const [contact, branches] = await Promise.all([api('admin/contact'), api('admin/branches')]);
+  main.innerHTML = '<header class="page-head"><div><h1>WhatsApp comercial</h1><p>Las consultas de una unidad se dirigen a su sucursal. Si la sucursal no tiene número, se usa el principal.</p></div></header>';
+  function numberForm(title: string, value: string | null, save: (phone: string | null) => Promise<void>) {
+    const section = document.createElement('section');
+    section.className = 'panel narrow';
+    section.innerHTML = `<h2>${escape(title)}</h2><form><label>Número de WhatsApp<input name="whatsapp" type="tel" autocomplete="tel" placeholder="+549…" pattern="\\+[1-9][0-9]{7,14}" value="${escape(value)}"></label><p class="hint">Incluí el signo +, el código del país y el número completo.</p>${formFooter('Guardar número')}</form>`;
+    const form = section.querySelector('form')!;
+    bindForm(form, async () => {
+      await save(String(new FormData(form).get('whatsapp') ?? '').trim() || null);
+      notify('Número de WhatsApp actualizado.');
+    });
+    main.append(section);
+  }
+  numberForm('Número principal', contact.whatsapp, async whatsapp => {
+    const {business_name, phone, email, address, hours, message_new, message_used, revision} = contact;
+    await api('admin/contact', 'PUT', {business_name, phone, email, address, hours, message_new, message_used, revision, whatsapp});
+    contact.revision++;
+  });
+  for (const branch of branches.filter((item: Row) => item.active)) {
+    numberForm(branch.name, branch.whatsapp, async whatsapp => {
+      const {name, active, address, hours, revision} = branch;
+      await api('admin/branches/' + encodeURIComponent(branch.id), 'PUT', {name, active, address, hours, revision, whatsapp});
+      branch.revision++;
+    });
   }
 }
