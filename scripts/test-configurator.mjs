@@ -41,7 +41,8 @@ try {
     await studio.locator('.cfg-options').waitFor()
     await page.goto(url + '#autos/ficha/mercedes-a200/configurar')
     await page.locator('#auto-ficha:visible').waitFor()
-    assert.equal(await page.locator('#auto-ficha .vd-actions a[href$="/configurar"]').count(),0)
+    await page.locator('#auto-ficha .vd-actions a[href$="mercedes-a200-progressive/configurar"]').click()
+    await expectArt('a200-profile.webp')
     console.log(width + ' px: entradas, cambio y retiro de pintura, total, resumen y acceso restringido correctos.')
     await page.close()
   }

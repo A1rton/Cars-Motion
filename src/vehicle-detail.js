@@ -302,9 +302,11 @@ export function initDetail(container, { back, contact }) {
       return true
     }
     const consult = destination(model.actions?.consult)
-    if (isNew && model.configuratorUrl) {
-      const configure = element('a', 'pill-button button-dark', 'Configurar vehículo')
-      configure.href = '#autos/ficha/' + encodeURIComponent(model.id) + '/configurar'
+    const target = isNew && model.configuratorUrl ? model : model.relatedConfigurator
+    if (target) {
+      const label = target === model ? 'Configurar vehículo' : 'Configurar ' + target.name + ' ' + target.year
+      const configure = element('a', 'pill-button button-dark', label)
+      configure.href = '#autos/ficha/' + encodeURIComponent(target.id) + '/configurar'
       configure.insertAdjacentHTML('beforeend', icon('arrow-right'))
       actions.append(configure)
     } else if (isNew && model.configurations?.length) {

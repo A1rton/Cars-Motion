@@ -3,7 +3,7 @@ import { initCatalog } from './catalog.js'
 import { mountConfigurator } from './configurator.js'
 import { initDetail } from './vehicle-detail.js'
 import { connected, loadBrands, loadVehicles, publicData } from './public-inventory.js'
-import { brands as demoBrands, vehicles as demoVehicles } from './catalog-data.js'
+import { brands as demoBrands, vehicles as demoVehicles, configuratorDemo } from './catalog-data.js'
 
 export function mountAutoRoutes({ signal, closeOverlays, contact, reduced, refreshHome }) {
   const home = document.querySelector('#home-content')
@@ -70,6 +70,13 @@ export function mountAutoRoutes({ signal, closeOverlays, contact, reduced, refre
         brands = makers
         if (isDetail) {
           model = data
+          if (model.id === 'mercedes-a200' && !model.configuratorUrl) {
+            const target = await publicData('vehicles/' + configuratorDemo.id, active).catch(() => null)
+            if (active.aborted) return
+            if (target?.condition === 'new' && target.configuratorUrl && target.brand === model.brand) {
+              model.relatedConfigurator = target
+            }
+          }
           const updated = JSON.stringify([brands, model])
           if (background && updated === detailSnapshot && !configuring) return
           detailSnapshot = updated
@@ -107,6 +114,9 @@ export function mountAutoRoutes({ signal, closeOverlays, contact, reduced, refre
       status.hidden = true
     } else if (isDetail) {
       model = vehicles.find(item => item.id === slug)
+      if (!connected && model?.id === 'mercedes-a200') {
+        model = { ...model, relatedConfigurator: vehicles.find(item => item.id === configuratorDemo.id) }
+      }
       if (reference && model) model = { ...model, demo: false, year: null, mileage: null, price: null }
       if (!model) { history.replaceState({}, '', '#autos'); return render() }
     }
