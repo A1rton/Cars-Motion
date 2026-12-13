@@ -57,7 +57,7 @@ def verify_connected(package):
                         if line is None:
                             raise RuntimeError(output)
                         output.append(line)
-                        if b'http://127.0.0.1:43101/' in line:
+                        if (origin + '/').encode() in line:
                             break
                     yield
                 finally:

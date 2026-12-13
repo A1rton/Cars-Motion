@@ -143,7 +143,7 @@ async function startDemo() {
     return {ok:true};
   });
   await app.listen({port:43101,host:loopback});
-  console.log('Cars Motion: http://127.0.0.1:43101/');
+  console.log('Cars Motion: ' + url + '/');
   console.log('Cars Motion está abierto. Volvé a esta ventana y presioná Enter para cerrar.');
   openPage(token, await needsSetup());
   process.stdin.resume();
