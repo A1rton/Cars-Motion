@@ -1,7 +1,7 @@
 import gsap from 'gsap'
 import { catalogIcon as icon } from './catalog-icons.js'
 import { prepareButtonMotion } from './button-motion.js'
-import { configuratorDemo } from './catalog-data.js'
+import { brands, configuratorDemo } from './catalog-data.js'
 import { publicData, money } from './public-inventory.js'
 import { standardSelection, changeSelection, previewQuote } from './configurator-selection.js'
 import { createScene, optionPreview } from './configurator-scene.js'
@@ -18,31 +18,38 @@ export function mountConfigurator(root, vehicle, { connected, reduced }) {
   const endpoint = 'vehicles/' + encodeURIComponent(vehicle.id) + '/configurator'
   let definition, revision, selected = [], index = 0, quote, quoteRequest, loadRequest, motion
   root.innerHTML = `<div class="cfg-shell">
-    <div class="cfg-top"><a class="text-link cfg-back">${icon('arrow-left')} Volver a la ficha</a>
-      <div class="cfg-price"><span></span><strong aria-live="polite">—</strong></div></div>
-    <header class="cfg-heading"><div><p class="eyebrow cfg-maker"></p><h1 tabindex="-1"></h1></div>
-      <p class="cfg-edition"></p></header>
+    <div class="cfg-top">
+      <a class="text-link cfg-back" aria-label="Volver a la ficha">${icon('arrow-left')} Ficha del vehículo</a>
+      <div class="cfg-identity"><span class="cfg-maker"></span><h1 tabindex="-1"></h1></div>
+      <div class="cfg-price"><span></span><strong aria-live="polite">—</strong></div>
+    </div>
     <p class="cfg-notice" role="status" hidden></p>
     <div class="cfg-work" hidden>
       <nav class="cfg-nav" aria-label="Etapas de configuración"></nav>
-      <section class="cfg-art" aria-label="Vista de la configuración">
-        <div class="cfg-viewport"></div><div class="cfg-plate"><span class="cfg-sample" hidden></span>
-          <strong class="cfg-plate-title"></strong><p class="cfg-plate-meta"></p></div>
-        <p class="cfg-image-note"></p>
-      </section>
+      <div class="cfg-studio">
+        <div class="cfg-shot-heading"><p class="cfg-index"></p><h2 id="cfg-stage-title" tabindex="-1"></h2></div>
+        <p class="cfg-edition"></p>
+        <section class="cfg-art" aria-label="Vista de la configuración">
+          <div class="cfg-viewport"></div><div class="cfg-plate"><span class="cfg-sample" hidden></span>
+            <strong class="cfg-plate-title"></strong><p class="cfg-plate-meta"></p></div>
+          <p class="cfg-image-note"></p>
+        </section>
+      </div>
       <section class="cfg-choices" aria-labelledby="cfg-stage-title">
-        <div class="cfg-section-head"><div><p class="cfg-index"></p><h2 id="cfg-stage-title" tabindex="-1"></h2></div>
+        <div class="cfg-dock">
+          <div class="cfg-options"></div>
           <div class="cfg-controls"><button class="cfg-prev" type="button" aria-label="Etapa anterior">${icon('arrow-left')}</button>
-            <button class="cfg-next pill-button button-dark" type="button"><span></span>${icon('arrow-right')}</button></div></div>
-        <div class="cfg-options"></div><div class="cfg-summary"></div>
-        <details class="cfg-sources"><summary>Fuentes de esta etapa</summary><ul></ul></details>
+            <button class="cfg-next pill-button button-dark" type="button"><span></span>${icon('arrow-right')}</button></div>
+        </div>
+        <div class="cfg-summary"></div>
+        <details class="cfg-sources"><summary>Datos y fuentes</summary><div class="cfg-specs"></div><ul></ul></details>
       </section>
     </div></div>`
   const find = sel => root.querySelector(sel)
   const scene = createScene(find('.cfg-art'), reduced)
   find('.cfg-back').href = '#autos/ficha/' + encodeURIComponent(vehicle.id)
   find('h1').textContent = [vehicle.name, vehicle.version].filter(Boolean).join(' ')
-  find('.cfg-maker').textContent = vehicle.brandName || vehicle.brand.replaceAll('-', ' ')
+  find('.cfg-maker').textContent = vehicle.brandName || brands.find(brand => brand.id === vehicle.brand)?.name || vehicle.brand
   const notice = find('.cfg-notice')
   const nav = find('.cfg-nav')
   const options = find('.cfg-options')
@@ -147,9 +154,7 @@ export function mountConfigurator(root, vehicle, { connected, reduced }) {
     nav.scrollTo({left:active.offsetLeft-nav.offsetLeft-(nav.clientWidth-active.offsetWidth)/2,
       behavior:reduced()?'instant':'smooth'})
     find('#cfg-stage-title').focus({preventScroll:true})
-    if (find('.cfg-art').getBoundingClientRect().top < 0) {
-      nav.scrollIntoView({block:'start', behavior:reduced()?'instant':'smooth'})
-    }
+    if (root.getBoundingClientRect().top < -40) root.scrollIntoView({block:'start', behavior:reduced()?'instant':'smooth'})
   }
   find('.cfg-prev').onclick = () => go(index - 1)
   find('.cfg-next').onclick = () => go(index + 1)
@@ -158,16 +163,22 @@ export function mountConfigurator(root, vehicle, { connected, reduced }) {
     const stage = definition.stages[index]
     const preview = quote || previewQuote(definition, selected)
     Array.from(nav.children).forEach((b,i) => i === index ? b.setAttribute('aria-current','step') : b.removeAttribute('aria-current'))
-    find('.cfg-index').textContent = 'Etapa ' + (index + 1) + ' de ' + (definition.stages.length + 1)
+    root.dataset.kind = stage?.kind || 'summary'
+    const paint = definition.stages.find(s => s.kind === 'colors')?.options.find(o => preview.lines.some(l => l.optionId === o.id))
+    root.style.setProperty('--cfg-paint', paint?.swatch || '#dde0db')
+    find('.cfg-index').textContent = 'Configuración   /   ' + String(index + 1).padStart(2,'0') + ' de ' + String(definition.stages.length + 1).padStart(2,'0')
     find('#cfg-stage-title').textContent = stage?.title || 'Tu configuración'
     find('.cfg-prev').disabled = index === 0
     find('.cfg-next').hidden = !stage
     find('.cfg-next span').textContent = index === definition.stages.length - 1 ? 'Ver resumen' : 'Continuar'
+    find('.cfg-controls').hidden = !stage
     summary.replaceChildren()
     options.replaceChildren()
     options.hidden = !stage
     summary.hidden = Boolean(stage)
     const sourceList = find('.cfg-sources ul')
+    const specs = find('.cfg-specs')
+    specs.replaceChildren()
     sourceList.replaceChildren()
     find('.cfg-sources').open = false
     find('.cfg-sources').hidden = !stage
@@ -203,8 +214,13 @@ export function mountConfigurator(root, vehicle, { connected, reduced }) {
         } catch (error) { card.disabled = true; hint = error.message }
         if (stage.mode === 'single' && stage.options.length === 1) card.disabled = true
         card.append(top, element('strong','',o.label), element('small','',hint))
-        if (o.description) card.append(element('span','cfg-desc',o.description))
-        if (o.facts?.length) card.append(element('span','cfg-facts',o.facts.join(' · ')))
+        if (chosen && (o.description || o.facts?.length)) {
+          const details = element('div', 'cfg-option-facts')
+          details.append(element('strong', '', o.label))
+          if (o.description) details.append(element('p', '', o.description))
+          for (const fact of o.facts || []) details.append(element('p', '', fact))
+          specs.append(details)
+        }
         card.onclick = () => {
           if (!next || (stage.mode === 'single' && chosen)) return
           selected = next
@@ -264,7 +280,9 @@ export function mountConfigurator(root, vehicle, { connected, reduced }) {
       find('.cfg-price span').textContent = definition.estimated ? 'Total estimado · Demo' : 'Precio configurado'
       find('.cfg-edition').textContent = [definition.market, definition.year, '0 km'].join(' · ')
       nav.replaceChildren(...[...definition.stages.map(s => s.title),'Resumen'].map((label,i) => {
-        const button = element('button','',label)
+        const short = { model:'Versión', colors:'Pintura', wheels:'Llantas', lighting:'Luces', interior:'Interior', equipment:'Equipo', packages:'Paquetes' }
+        const button = element('button','',short[definition.stages[i]?.kind] || label)
+        button.setAttribute('aria-label',label)
         button.type = 'button'
         button.onclick = () => go(i)
         return button

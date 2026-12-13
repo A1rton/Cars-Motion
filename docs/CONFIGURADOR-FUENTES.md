@@ -29,7 +29,8 @@ Se contrastaron los materiales disponibles para esta edición:
 
 - El recorte de estudio local del A 200 tiene una llanta de cinco radios de diseño deportivo distinta de la variante argentina de cinco radios dobles. Los otros dos archivos de catálogo están identificados como Mercedes-AMG A 45 S 4MATIC+. La fotografía de montaña del Inicio tiene procedencia de presentación y carece de identificación técnica de la unidad.
 - En Wikimedia Commons, el archivo de M 93 titulado A 200 Limousine Progressive corresponde al **sedán V177**. La categoría de hatchbacks W177 actualizados contiene, entre otros, los acabados Pure y AMG Line. Las imágenes consultadas con licencia libre no acreditaron el conjunto de carrocería, ruedas y equipamiento necesario para presentar nuestra configuración. [Sedán fotografiado por M 93](https://commons.wikimedia.org/wiki/File:Mercedes-Benz_A_200_Limousine_Progressive_(V_177,_Facelift)_%E2%80%93_f_10032024.jpg) · [Wikimedia Commons, W177 actualizado](https://commons.wikimedia.org/wiki/Category:Mercedes-Benz_W177_(2022%E2%80%93))
-- Para activar las vistas faltan fotografías propias, renders con licencia comercial o una sesión autorizada de la línea Progressive argentina. Se necesitan exterior completo por pintura, ruedas de serie separadas y calibradas en la misma perspectiva, vista de faros, ingreso al puesto de conducción y tapizado negro ARTICO/Bertrix. Cada recurso debe identificar el componente y la combinación visible. Hasta entonces el ejemplo informa la ausencia de una vista exacta.
+- El estudio del A 200 Progressive usa vistas ilustrativas locales de perfil, de las butacas y del auto visto desde arriba. La pintura se aplica sobre la carrocería del perfil y de la vista cenital. Las ruedas, las ópticas y los cristales conservan su acabado. El resumen mantiene el color que se eligió.
+- La fotografía de referencia del tablero corresponde a un A 200 W177 de 2018. Alexander Migl la publicó con licencia CC BY-SA 4.0. Cars Motion recortó y convirtió el archivo a WebP. [Fotografía original](https://commons.wikimedia.org/wiki/File:Mercedes-Benz_A_200_Monrepos_2018_IMG_0081.jpg) · [Créditos y licencia](../licencias/A200-interior-CC-BY-SA-4.0.txt)
 
 ## Incorporación de otras publicaciones
 
@@ -49,11 +50,11 @@ Los tiempos se midieron en el video de WhatsApp de 27,47 segundos. La grabación
 
 | Tiempo aproximado | Referencia y adaptación |
 | --- | --- |
-| 0 a 4 s | Perfil completo, pintura con selección horizontal y precio a la vista. Cada combinación requiere su propio exterior. |
+| 0 a 4 s | Perfil completo, pintura con selección horizontal y precio a la vista. La pintura elegida se refleja en la carrocería y en el total. |
 | 4 a 9 s | La rueda delantera pasa al centro. La escena calcula el acercamiento desde el centro de rueda calibrado y puede pasar a una vista de detalle. |
 | 9 a 17 s | Entrada al habitáculo, asientos, tablero y detalle de la superficie. Se admiten imágenes específicas por etapa y opción, con punto de enfoque y escala. La continuidad fotográfica depende de disponer de vistas que coincidan. |
 | 17 a 22 s | Se excluyó la secuencia cinematográfica de circulación. Equipamiento da paso directo al resumen. |
-| 22 s al final | Resumen claro, importe y tarjetas que permiten editar las decisiones. La vista final se resuelve únicamente con la combinación exterior compatible. |
+| 22 s al final | Resumen claro, importe y tarjetas que permiten editar las decisiones. La vista final acompaña el detalle de la configuración elegida. |
 
 ### Resultados
 
@@ -67,6 +68,6 @@ Los tiempos se midieron en el video de WhatsApp de 27,47 segundos. La grabación
 
 Para repetir el recorrido visual, iniciá Vite en el puerto 43261 y ejecutá `node scripts/test-configurator.mjs http://127.0.0.1:43261/` tras instalar las dependencias web y backend. El script acepta la ruta de Chromium en `CM_BROWSER`. El contrato de medios, revisiones, precios y contacto se describe en [la API](../backend/API.md).
 
-### Verificación pendiente
+### Fotografías de una unidad real
 
-El registro del A 200 lleva `visuals: {}`. La interfaz muestra las especificaciones y una muestra de pintura orientativa. Para validar visualmente la entrada, los cambios de carrocería, el acercamiento a las ruedas, los faros, la transición al interior, las texturas y la imagen final, hacen falta los recursos autorizados de esta versión indicados arriba. La primera rueda del plano de entrada debe ser la delantera. Las vistas de exterior deben declarar en `match` los identificadores de las opciones visibles elegidas, incluida la pintura. La forma de la sombra debe conservarse en el archivo de carrocería. La validación en Windows ARM64 nativo y los trabajos remotos de GitHub Actions quedan pendientes.
+La concesionaria puede cargar fotografías propias en la definición del configurador. Cada vista debe declarar en `match` las opciones visibles y los derechos del recurso. Las imágenes compatibles de la publicación tienen prioridad sobre las vistas ilustrativas. Para habilitar el giro con fotos propias, la primera rueda calibrada debe ser la delantera. La validación en Windows ARM64 nativo requiere ese equipo.

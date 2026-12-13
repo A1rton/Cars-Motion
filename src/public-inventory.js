@@ -1,9 +1,9 @@
 import { brands as demoBrands } from './catalog-data.js'
 
 // Fastify explicitly marks its index, including when it runs on localhost.
-// Standalone loopback previews and the portable Windows launcher use the demo.
+// Explicit demo builds can also be previewed on a phone through a public URL.
 export const connected = Boolean(document.querySelector('meta[name="carsmotion-inventory"][content="connected"]')) ||
-  !['localhost', '127.0.0.1', '[::1]', ''].includes(location.hostname)
+  (import.meta.env.MODE !== 'demo' && !['localhost', '127.0.0.1', '[::1]', ''].includes(location.hostname))
 
 export async function publicData(path, signal) {
   const response = await fetch('/api/public/' + path, { signal, cache: 'no-store', credentials: 'omit' })

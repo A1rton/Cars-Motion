@@ -1,4 +1,5 @@
 import gsap from 'gsap'
+import { cabinSrc, seatSrc, isDemoProfile, makeProfile, profileCamera } from './configurator-profile.js'
 import { animateCarArrival } from './car-arrival.js'
 
 const exteriorKinds = ['model', 'exterior', 'colors', 'wheels', 'lighting', 'packages']
@@ -42,6 +43,7 @@ export function createScene(host, reduced) {
   const chip = host.querySelector('.cfg-sample')
   const note = host.querySelector('.cfg-image-note')
   let layer, currentShot, lastStage, epoch = 0, transition, arrival, entered = false
+  let profile, cameraTarget
   // Only layer content moves. Local geometry stays independent of camera scale.
   function wheelCamera(carrier, rig) {
     const front = rig.wheels[0]
@@ -63,6 +65,10 @@ export function createScene(host, reduced) {
   observer.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] })
   const resize = new ResizeObserver(() => {
     if (arrival && arrival.progress() > 0 && arrival.progress() < 1) arrival.progress(1)
+    if (cameraTarget) {
+      transition?.progress(1).kill()
+      gsap.set(layer, cameraTarget())
+    }
   })
   resize.observe(viewport)
 
@@ -86,6 +92,14 @@ export function createScene(host, reduced) {
     // A calibrated wheel on the complete car permits a genuinely continuous close-up.
     const useRig = rigReady && (isExterior || (kind === 'wheels' && !shot))
     if (useRig) shot = rig.body
+    const illustrated = !shot && isDemoProfile(definition)
+    const profileView = illustrated && (isExterior || kind === 'wheels' || kind === 'lighting')
+    const cabinView = illustrated && (kind === 'interior' || view === 'equipment')
+    if (cabinView && kind === 'interior') shot = {src:seatSrc, alt:'Vista ilustrativa de los asientos delanteros con tapizado negro de tela y símil cuero',
+      rights:'Representación ilustrativa del habitáculo',focus:{x:65,y:50,scale:1}}
+    else if (cabinView) shot = {src:cabinSrc, alt:'Tablero y puesto de conducción del Mercedes-Benz A 200 W177',
+      rights:'Interior de referencia · A 200 W177 (2018) · Alexander Migl / CC BY-SA 4.0',
+      focus:{x:42,y:50,scale:1}}
     const nextStage = stage?.id || 'summary'
     const stageChanged = nextStage !== lastStage
     lastStage = nextStage
@@ -112,24 +126,79 @@ export function createScene(host, reduced) {
         : 'Fotografía de esta configuración pendiente.'
       if (!reduced() && stageChanged) transition = gsap.fromTo(plate, {y:14}, {y:0,duration:.42,ease:'power3.out'})
     }
+    host.classList.toggle('cfg-show-profile', profileView)
+    cameraTarget = null
+    if (profileView) {
+      const previous = layer
+      const overhead = kind === 'summary'
+      const shotKey = overhead ? 'a200-overhead' : 'a200-profile'
+      if (!profile || currentShot !== shotKey) {
+        const candidate = makeProfile(overhead)
+        const next = document.createElement('div')
+        next.className = 'cfg-layer'
+        next.append(candidate.plane)
+        try { await candidate.img.decode() } catch { if (run === epoch) fallback(); return }
+        if (run !== epoch) return
+        viewport.append(next)
+        profile = candidate
+        layer = next
+        currentShot = shotKey
+      }
+      profile.setPaint(paint?.swatch, reduced())
+      const plane = profile.plane
+      cameraTarget = () => profileCamera(viewport, plane, kind)
+      const target = cameraTarget()
+      if (previous !== layer) {
+        gsap.set(layer,target)
+        if (previous && !reduced()) {
+          transition = gsap.timeline({onComplete:() => previous.remove()})
+          transition.fromTo(layer,{opacity:0},{opacity:1,duration:.5},0)
+            .to(previous,{opacity:0,scale:1.12,duration:.5},0)
+        } else previous?.remove()
+        if (!overhead && !entered && !reduced() && plane.offsetWidth > 0) {
+          const wheels = profile.wheels.map(w => ({rotor:w.rotor, radius:w.radius*plane.offsetWidth/1774}))
+          arrival = animateCarArrival(gsap, plane, wheels, viewport.clientWidth+40, 1.45)
+        }
+      } else if (reduced()) gsap.set(layer,target)
+      else transition = gsap.to(layer,{...target,duration:.82,ease:'power3.inOut'})
+      note.textContent = 'Representación ilustrativa · A 200 Progressive'
+      entered = true
+      return
+    }
     if (!shot) { entered = true; fallback(); return }
     const key = (useRig ? 'rig:' : 'shot:') + shot.src
     const focus = !useRig && shot.focus || {x:50,y:50,scale:1}
     const position = {transformOrigin:focus.x + '% ' + focus.y + '%',scale:focus.scale,x:0,y:0}
     const credits = [...new Set((useRig ? rigParts : [shot]).map(a => a.rights))].join(' · ')
+    const showCredits = () => {
+      if (shot.src !== cabinSrc) { note.textContent = credits; return }
+      note.textContent = 'Tablero de referencia · A 200 W177 (2018) · '
+      for (const [label, url] of [
+        ['Alexander Migl', 'https://commons.wikimedia.org/wiki/File:Mercedes-Benz_A_200_Monrepos_2018_IMG_0081.jpg'],
+        ['CC BY-SA 4.0', 'https://creativecommons.org/licenses/by-sa/4.0/'],
+      ]) {
+        const link = document.createElement('a')
+        link.textContent = label
+        link.href = url
+        link.target = '_blank'
+        link.rel = 'noopener noreferrer'
+        note.append(link, ' · ')
+      }
+      note.append('Recorte')
+    }
     const zoomWheel = useRig && kind === 'wheels'
     if (layer && key === currentShot) {
       const target = zoomWheel ? wheelCamera(layer.firstElementChild, rig) : position
       if (reduced()) gsap.set(layer, target)
       else transition = gsap.to(layer, {...target,duration:.85,ease:'power3.inOut'})
-      note.textContent = credits
+      showCredits()
       return
     }
 
     const next = document.createElement('div')
     next.className = 'cfg-layer'
     const carrier = document.createElement('div')
-    carrier.className = 'cfg-carrier'
+    carrier.className = cabinView ? 'cfg-carrier cfg-cabin-plane cfg-cabin-' + kind : 'cfg-carrier'
     const img = makeImage(shot)
     carrier.append(img)
     const ready = [img]
@@ -170,7 +239,9 @@ export function createScene(host, reduced) {
       transition = gsap.timeline({onComplete:() => previous.remove()})
       const fromRig = previous.querySelector('.cfg-rig')
       const closeUp = kind === 'wheels' && fromRig && rig
-      const exit = closeUp ? wheelCamera(fromRig, rig) : {
+      const fromProfile = previous.querySelector('.cfg-profile-plane')
+      const exit = enteringCabin && fromProfile ? profileCamera(viewport,fromProfile,'window')
+        : closeUp ? wheelCamera(fromRig, rig) : {
         scale: enteringCabin ? 2.45 : 1.08, x: 0, y: 0,
         transformOrigin: enteringCabin ? '48% 39%' : '50% 50%',
       }
@@ -178,7 +249,8 @@ export function createScene(host, reduced) {
       const incomingScale = zoomWheel ? 2.3 : focus.scale
       transition.fromTo(next, {
         scale: enteringCabin ? .88 : incomingScale,
-        clipPath: stageChanged ? 'inset(0 0 0 100%)' : 'inset(0)', opacity: stageChanged ? 1 : 0,
+        clipPath: stageChanged && !cabinView ? 'inset(0 0 0 100%)' : 'inset(0)',
+        opacity: stageChanged && !cabinView ? 1 : 0,
       }, {
         scale: incomingScale, clipPath:'inset(0)', opacity:1, duration:.55, ease:'power3.inOut',
       }, enteringCabin || closeUp ? .29 : 0)
@@ -191,7 +263,7 @@ export function createScene(host, reduced) {
       }
     }
     entered = true
-    note.textContent = credits
+    showCredits()
   }
   return { show, destroy() { epoch++; settle(); observer.disconnect(); resize.disconnect(); viewport.replaceChildren() } }
 }
