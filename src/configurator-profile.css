@@ -1,0 +1,31 @@
+.cfg-layer > .cfg-profile-plane {
+  width: min(94cqw, 180cqh);
+  height: auto;
+  aspect-ratio: 2;
+  position: relative;
+  isolation: isolate;
+}
+.cfg-profile-plane::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 83% 5% 9%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(20,22,26,.32), transparent 71%);
+}
+.cfg-profile-plane > img:first-child { width: 100%; height: auto; display: block; }
+.cfg-profile-plane > svg.cfg-profile-finish {
+  position: absolute; inset: 0; width: 100%; height: 100%; display: block;
+  opacity: 0; overflow: visible; stroke: none; fill: none; pointer-events: none;
+}
+.cfg-profile-wheel { position: absolute; display: block; aspect-ratio: 1; border-radius: 50%; }
+.cfg-cabin-plane > img:first-child { width: 100%; height: 100%; object-fit: cover; object-position: 44% 55%; }
+@media (max-width:640px) {
+  .cfg-cabin-plane > img:first-child { object-position: 35% 50%; }
+  .cfg-cabin-interior > img:first-child { object-position: 68% 50%; }
+}
+
+.cfg-image-note a { text-decoration: underline; text-underline-offset: .15em; }
+
+.cfg-layer > .cfg-overhead-plane { width: min(88cqw, 196cqh); aspect-ratio: 1500 / 614; }
+.cfg-overhead-plane::before { display: none; }
