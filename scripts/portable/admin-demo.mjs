@@ -21,7 +21,7 @@ const data = join(state, 'base');
 const secrets = join(state, 'conexion.json');
 const url = 'http://localhost:43101';
 const loopback = '127.0.0.1';
-const options = { host: loopback, port: 43316, user: 'root', connectTimeout: 800 };
+const options = { host: loopback, port: 43316, user: 'root', connectTimeout: 5000 };
 let maria, admin, app, db;
 
 async function portFree(port) {
@@ -58,15 +58,18 @@ async function openExistingDemo() {
 }
 
 async function run() {
+  if (existsSync(secrets) && await openExistingDemo()) return;
   // Serialize the two shortcuts during first-time database initialization.
   const startup = createServer().listen(43102, loopback);
   try {
     await once(startup, 'listening');
   } catch (error) {
     if (error.code !== 'EADDRINUSE') throw error;
-    for (let attempt = 0; attempt < 120; attempt++) {
+    console.log('El otro acceso ya está iniciando Cars Motion. Esperando al servidor…');
+    const deadline = Date.now() + 180000;
+    while (Date.now() < deadline) {
       if (await openExistingDemo()) return;
-      await delay(250);
+      await delay(750);
     }
     throw new Error('No se pudo contactar con el servidor local de Cars Motion.');
   }
@@ -91,6 +94,7 @@ async function startDemo() {
   }), {flag:'wx'});
   const keys = JSON.parse(readFileSync(secrets,'utf8'));
   if (!existsSync(data)) {
+    console.log('Creando la base local por primera vez. Puede tardar unos minutos…');
     const fresh = join(state, 'inicial-' + randomBytes(6).toString('hex'));
     const init = spawnSync(join(mariaBin,'mysql_install_db.exe'),
       ['--datadir='+fresh,'--password='+keys.root,'--silent'], {windowsHide:true});
@@ -98,17 +102,35 @@ async function startDemo() {
     renameSync(fresh, data);
   }
 
+  console.log('Iniciando la base de datos de Cars Motion…');
   maria = spawn(join(mariaBin,'mysqld.exe'), [
     '--no-defaults','--basedir='+join(root,'mariadb'),'--datadir='+data,
     '--bind-address='+loopback,'--port='+options.port,'--console',
-  ], {stdio:['ignore','ignore','ignore'],windowsHide:true});
-  let mariaError;
+  ], {stdio:['ignore','ignore','pipe'],windowsHide:true});
+  let mariaError, connectionError, lastError;
+  maria.stderr.on('data', chunk => {
+    for (const line of chunk.toString().split(/\r?\n/)) {
+      if (line.includes('[ERROR]') && !line.includes('Aborting')) lastError = line;
+    }
+  });
   maria.on('error', error => { mariaError = error; });
-  for (let i=0; i<100 && maria.exitCode === null && !mariaError; i++) {
+  const started = Date.now();
+  let nextNotice = started + 10000;
+  while (Date.now() - started < 120000 && maria.exitCode === null && !mariaError) {
     try { admin = await mysql.createConnection({...options,password:keys.root}); break; }
-    catch { await delay(250); }
+    catch (error) {
+      connectionError = error.code;
+      if (error.code === 'ER_ACCESS_DENIED_ERROR') break;
+      if (Date.now() >= nextNotice) {
+        console.log('Esperando la base local (%d s). Mantené esta ventana abierta.', Math.floor((Date.now()-started)/1000));
+        nextNotice = Date.now() + 15000;
+      }
+      await delay(350);
+    }
   }
-  if (!admin) throw new Error('La base portable no pudo iniciarse.', {cause:mariaError});
+  if (!admin) throw new Error('La base portable no pudo iniciarse. ' +
+    (mariaError?.message || lastError || connectionError || 'Se agotó el tiempo de espera.'));
+  console.log('Comprobando el inventario y preparando el sitio…');
   await admin.query('CREATE DATABASE IF NOT EXISTS carsmotion CHARACTER SET utf8mb4');
   await admin.query("CREATE USER IF NOT EXISTS 'carsmotion'@'127.0.0.1' IDENTIFIED BY ?", [keys.app]);
   await admin.query("GRANT SELECT, INSERT, UPDATE, DELETE, CREATE, REFERENCES, INDEX ON carsmotion.* TO 'carsmotion'@'127.0.0.1'");
