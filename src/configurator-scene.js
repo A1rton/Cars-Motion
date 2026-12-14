@@ -1,5 +1,6 @@
 import gsap from 'gsap'
-import { profileGeometry, cabinSrc, seatSrc, isDemoProfile, makeProfile, profileCamera } from './configurator-profile.js'
+import { profileGeometry, overheadSrc, cabinSrc, seatSrc, isDemoProfile, makeProfile, profileCamera } from './configurator-profile.js'
+import { cabinCamera, throughWindow, traverse } from './configurator-camera.js'
 import { animateCarArrival } from './car-arrival.js'
 
 const exteriorKinds = ['model', 'exterior', 'colors', 'wheels', 'lighting', 'packages']
@@ -43,7 +44,16 @@ export function createScene(host, reduced) {
   const chip = host.querySelector('.cfg-sample')
   const note = host.querySelector('.cfg-image-note')
   let layer, currentShot, lastStage, epoch = 0, transition, arrival, entered = false
-  let profile, cameraTarget
+  let profile, cameraTarget, cameraPlane
+  const warmed = new Set()
+  function preload(src) {
+    if (warmed.has(src)) return
+    warmed.add(src)
+    const image = new Image()
+    image.fetchPriority = 'low'
+    image.src = src
+    image.decode().catch(() => {})
+  }
   // Only layer content moves. Local geometry stays independent of camera scale.
   function wheelCamera(carrier, rig) {
     const front = rig.wheels[0]
@@ -69,12 +79,12 @@ export function createScene(host, reduced) {
     if (arrival && arrival.progress() > 0 && arrival.progress() < 1) arrival.progress(1)
     if (cameraTarget) {
       transition?.progress(1).kill()
-      gsap.set(layer, cameraTarget())
+      gsap.set(cameraPlane || layer, cameraTarget())
     }
   })
   resize.observe(viewport)
 
-  async function show(definition, stage, quote) {
+  async function show(definition, stage, quote, focus) {
     const run = ++epoch
     const kind = stage?.kind || 'summary'
     const view = shotKind(kind)
@@ -97,6 +107,11 @@ export function createScene(host, reduced) {
     const illustrated = !shot && isDemoProfile(definition)
     const profileView = illustrated && (isExterior || kind === 'wheels' || kind === 'lighting')
     const cabinView = illustrated && (kind === 'interior' || view === 'equipment')
+    if (illustrated && kind === 'lighting') preload(seatSrc)
+    if (cabinView) {
+      focus ||= kind === 'interior' ? 'seats' : 'dashboard'
+      preload(kind === 'interior' ? cabinSrc : overheadSrc)
+    }
     if (cabinView && kind === 'interior') shot = {src:seatSrc, alt:'Vista ilustrativa de los asientos delanteros con tapizado negro de tela y símil cuero',
       rights:'Representación ilustrativa del habitáculo',focus:{x:65,y:50,scale:1}}
     else if (cabinView) shot = {src:cabinSrc, alt:'Tablero y puesto de conducción del Mercedes-Benz A 200 W177',
@@ -129,7 +144,7 @@ export function createScene(host, reduced) {
       if (!reduced() && stageChanged) transition = gsap.fromTo(plate, {y:14}, {y:0,duration:.42,ease:'power3.out'})
     }
     host.classList.toggle('cfg-show-profile', profileView)
-    cameraTarget = null
+    cameraTarget = cameraPlane = null
     if (profileView) {
       const previous = layer
       const overhead = kind === 'summary'
@@ -157,9 +172,19 @@ export function createScene(host, reduced) {
       if (previous !== layer) {
         gsap.set(layer,target)
         if (previous && !reduced()) {
-          transition = gsap.timeline({onComplete:() => previous.remove()})
-          transition.fromTo(layer,{opacity:0},{opacity:1,duration:.5},0)
-            .to(previous,{opacity:0,scale:1.12,duration:.5},0)
+          if (!overhead && previous.querySelector('.cfg-cabin-plane')) {
+            transition = throughWindow(viewport,layer,previous,profileGeometry,true)
+          } else {
+            layer.classList.add('cfg-lift')
+            transition = gsap.timeline({onComplete:() => {
+              layer.classList.remove('cfg-lift')
+              previous.remove()
+              gsap.set(layer,{clearProps:'clipPath'})
+            }})
+            transition.to(previous,{scale:1.15,yPercent:9,duration:.74,ease:'power2.inOut'},0)
+              .fromTo(layer,{clipPath:'inset(0 0 100% 0)',scale:target.scale*.84},
+                {clipPath:'inset(0 0 0% 0)',scale:target.scale,duration:.82,ease:'power3.inOut'},0)
+          }
         } else previous?.remove()
         if (!overhead && !entered && !reduced() && plane.offsetWidth > 0) {
           const wheels = profile.wheels.map(w => ({rotor:w.rotor, radius:w.radius*plane.offsetWidth/profileGeometry.width}))
@@ -174,8 +199,8 @@ export function createScene(host, reduced) {
     }
     if (!shot) { entered = true; fallback(); return }
     const key = (useRig ? 'rig:' : 'shot:') + shot.src
-    const focus = !useRig && shot.focus || {x:50,y:50,scale:1}
-    const position = {transformOrigin:focus.x + '% ' + focus.y + '%',scale:focus.scale,x:0,y:0}
+    const framing = !useRig && shot.focus || {x:50,y:50,scale:1}
+    const position = {transformOrigin:framing.x + '% ' + framing.y + '%',scale:framing.scale,x:0,y:0}
     const credits = [...new Set((useRig ? rigParts : [shot]).map(a => a.rights))].join(' · ')
     const showCredits = () => {
       if (shot.src !== cabinSrc) { note.textContent = credits; return }
@@ -195,9 +220,12 @@ export function createScene(host, reduced) {
     }
     const zoomWheel = useRig && kind === 'wheels'
     if (layer && key === currentShot) {
-      const target = zoomWheel ? wheelCamera(layer.firstElementChild, rig) : position
-      if (reduced()) gsap.set(layer, target)
-      else transition = gsap.to(layer, {...target,duration:.85,ease:'power3.inOut'})
+      cameraPlane = cabinView ? layer.querySelector('img') : layer
+      cameraTarget = () => cabinView ? cabinCamera(viewport,cameraPlane,focus)
+        : zoomWheel ? wheelCamera(layer.firstElementChild, rig) : position
+      const target = cameraTarget()
+      if (reduced()) gsap.set(cameraPlane,target)
+      else transition = gsap.to(cameraPlane,{...target,duration:.76,ease:'power3.inOut'})
       showCredits()
       return
     }
@@ -240,27 +268,15 @@ export function createScene(host, reduced) {
     layer = next
     currentShot = key
     viewport.append(next)
-    gsap.set(next, zoomWheel ? wheelCamera(carrier, rig) : position)
+    cameraPlane = cabinView ? img : next
+    cameraTarget = () => cabinView ? cabinCamera(viewport,img,focus) : zoomWheel ? wheelCamera(carrier,rig) : position
+    gsap.set(cameraPlane,cameraTarget())
     if (!reduced() && previous) {
-      const enteringCabin = view === 'interior' && stageChanged
-      transition = gsap.timeline({onComplete:() => previous.remove()})
-      const fromRig = previous.querySelector('.cfg-rig')
-      const closeUp = kind === 'wheels' && fromRig && rig
-      const fromProfile = previous.querySelector('.cfg-profile-plane')
-      const exit = enteringCabin && fromProfile ? profileCamera(viewport,fromProfile,'window')
-        : closeUp ? wheelCamera(fromRig, rig) : {
-        scale: enteringCabin ? 2.45 : 1.08, x: 0, y: 0,
-        transformOrigin: enteringCabin ? '48% 39%' : '50% 50%',
+      if (cabinView && previous.querySelector('.cfg-profile-plane:not(.cfg-overhead-plane)')) {
+        transition = throughWindow(viewport,previous,next,profileGeometry,false)
+      } else {
+        transition = traverse(previous,next,view === 'equipment' ? 1 : -1)
       }
-      if (stageChanged) transition.to(previous, {...exit, duration:.65, ease:'power2.inOut'}, 0)
-      const incomingScale = zoomWheel ? 2.3 : focus.scale
-      transition.fromTo(next, {
-        scale: enteringCabin ? .88 : incomingScale,
-        clipPath: stageChanged && !cabinView ? 'inset(0 0 0 100%)' : 'inset(0)',
-        opacity: stageChanged && !cabinView ? 1 : 0,
-      }, {
-        scale: incomingScale, clipPath:'inset(0)', opacity:1, duration:.55, ease:'power3.inOut',
-      }, enteringCabin || closeUp ? .29 : 0)
     } else previous?.remove()
     if (!entered && useRig && !reduced()) {
       const wheels = rotors.map(rotor => ({rotor, radius:rotor.parentElement.getBoundingClientRect().height / 2}))

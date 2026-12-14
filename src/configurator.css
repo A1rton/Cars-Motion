@@ -26,7 +26,7 @@
   transition:background-color .75s;
 }
 .cfg-art::after {
-  content:""; position:absolute; inset:0; pointer-events:none; opacity:0; transition:opacity .52s;
+  z-index:2; content:""; position:absolute; inset:0; pointer-events:none; opacity:0; transition:opacity .52s;
   background:linear-gradient(#090b10dc,transparent 27%,transparent 62%,#090b10e8 94%);
 }
 #auto-configurador[data-kind=summary] .cfg-art { background-color:#fafaf9; }
@@ -49,7 +49,7 @@
 .cfg-image-note, .cfg-info {
   position:absolute; bottom:var(--bottom); color:var(--ink-soft); font-size:11px; line-height:1.35;
 }
-.cfg-image-note { left:var(--gutter); max-width:calc(100% - 2 * var(--gutter) - 95px); }
+.cfg-image-note { z-index:3; left:var(--gutter); max-width:calc(100% - 2 * var(--gutter) - 95px); }
 .cfg-info { right:var(--gutter); padding:6px 0; margin-bottom:-7px; border:none; background:none; }
 .cfg-info .motion-underline { background-size:100% 1px; }
 .cfg-top, .cfg-dock, .cfg-summary { position:absolute; inset-inline:var(--gutter); }
