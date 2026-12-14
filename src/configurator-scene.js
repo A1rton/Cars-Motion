@@ -104,13 +104,15 @@ export function createScene(host, reduced) {
     // A calibrated wheel on the complete car permits a genuinely continuous close-up.
     const useRig = rigReady && (isExterior || (kind === 'wheels' && !shot))
     if (useRig) shot = rig.body
-    const illustrated = !shot && isDemoProfile(definition)
+    const illustrated = !shot && isDemoProfile(definition) && !rig &&
+      !definition.visuals[view]?.length && (stageOptions.length === 0 || kind === 'colors')
     const profileView = illustrated && (isExterior || kind === 'wheels' || kind === 'lighting')
     const cabinView = illustrated && (kind === 'interior' || view === 'equipment')
-    if (illustrated && kind === 'lighting') preload(seatSrc)
+    if (illustrated && kind === 'lighting' && !definition.visuals.interior?.length) preload(seatSrc)
     if (cabinView) {
       focus ||= kind === 'interior' ? 'seats' : 'dashboard'
-      preload(kind === 'interior' ? cabinSrc : overheadSrc)
+      if (kind !== 'interior') preload(overheadSrc)
+      else if (!definition.visuals.equipment?.length) preload(cabinSrc)
     }
     if (cabinView && kind === 'interior') shot = {src:seatSrc, alt:'Vista ilustrativa de los asientos delanteros con tapizado negro de tela y símil cuero',
       rights:'Representación ilustrativa del habitáculo',focus:{x:65,y:50,scale:1}}

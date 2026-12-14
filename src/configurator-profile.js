@@ -138,14 +138,24 @@ export function makeProfile(overhead = false) {
 
 export function profileCamera(viewport, plane, kind) {
   const w = viewport.clientWidth, h = viewport.clientHeight
-  const y = parseFloat(getComputedStyle(viewport).getPropertyValue('--cfg-focus-y')) || .46
+  const shell = viewport.closest('.cfg-shell')
+  const header = shell.querySelector('.cfg-top')
+  const controls = shell.querySelector(kind === 'summary' ? '.cfg-summary' : '.cfg-dock')
+  const top = header.offsetTop + header.offsetHeight
+  const available = Math.max(120, controls.offsetTop - top)
   const wheel = kind === 'wheels', lamp = kind === 'lighting'
   const point = wheel ? hubs[0] : lamp ? profileGeometry.headlight : {x:width/2,y:kind === 'summary' ? height/2 : 470}
-  const target = wheel ? Math.min(w*.68,h*.43,535) : Math.min(w*.44,h*.235,318)
+  const target = wheel ? Math.min(w*.68,available*.73,535) : Math.min(w*.44,available*.33,318)
+  const center = top + available * (lamp ? .39 : .5)
+  if (!wheel && !lamp) {
+    // Also fit tiny landscape phones and the two-row mobile recap. Keep the
+    // original frame ratio and account for transparent space around the tires.
+    plane.style.maxWidth = available * (kind === 'summary' ? 2.04 : 2.48) + 'px'
+  }
   const scale = wheel || lamp ? target / (wheel ? hubs[0].radius*2 : 180) * width/plane.offsetWidth : 1
   return {
     transformOrigin:'50% 50%',scale,
     x:(.5-point.x/width)*plane.offsetWidth*scale - (lamp ? w*.12 : 0),
-    y:(.5-point.y/height)*plane.offsetHeight*scale + h*(y-.5 - (lamp ? .035 : 0)),
+    y:(.5-point.y/height)*plane.offsetHeight*scale + center - h/2,
   }
 }
