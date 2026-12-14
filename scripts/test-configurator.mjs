@@ -73,7 +73,8 @@ try {
     await page.close()
   }
 
-  // Exercise the real entry and both directions across the glass, including a resize.
+  // Cabin changes reveal the incoming full-size scene, including when returning
+  // to a translated close-up. Never project a photograph into the side glass.
   {
     const page = await browser.newPage({viewport:{width:1280,height:800},reducedMotion:'no-preference'})
     page.on('pageerror', e => failures.push(e.message))
@@ -83,14 +84,33 @@ try {
     await studio.locator('.cfg-arriving').waitFor()
     await studio.locator('.cfg-arriving').waitFor({state:'detached'})
     assert.equal(await studio.locator('.cfg-viewport .cfg-profile-wheel').count(),2)
-    for (const name of ['Interior','Llantas y neumáticos']) {
-      await studio.getByRole('button',{name,exact:true}).click()
-      await page.waitForFunction(() => Array.from(document.querySelectorAll('.cfg-viewport .cfg-layer'))
-        .some(el => el.style.clipPath.startsWith('polygon(')))
-      await page.waitForFunction(() => document.querySelectorAll('.cfg-viewport .cfg-layer').length === 1)
-      assert.equal(await studio.locator('.cfg-arriving').count(),0)
+    const viewport = studio.locator('.cfg-viewport')
+    for (const step of ['Interior', 'Iluminación', 'Equipamiento', 'Interior', 'Llantas y neumáticos']) {
+      await studio.getByRole('button', { name: step, exact: true }).click()
+      const frame = viewport.locator('.cfg-reveal')
+      await frame.waitFor({ state: 'attached' })
+      assert(await frame.evaluate(el => {
+        const clip = getComputedStyle(el).clipPath
+        const rect = el.getBoundingClientRect()
+        return clip.startsWith('circle(') && rect.width === innerWidth && rect.height === innerHeight &&
+          !el.querySelector('.cfg-layer').style.clipPath
+      }))
+      await frame.waitFor({ state: 'detached' })
+      assert.equal(await viewport.locator('.cfg-layer').count(), 1)
+      assert.equal(await studio.locator('.cfg-arriving').count(), 0)
     }
+    // Interrupt a reveal by changing orientation, then navigate back immediately.
+    await studio.getByRole('button', { name: 'Equipamiento', exact: true }).click()
+    await viewport.locator('.cfg-reveal').waitFor({ state: 'attached' })
     await page.setViewportSize({width:390,height:844})
+    await viewport.locator('.cfg-reveal').waitFor({ state: 'detached' })
+    await studio.locator('.cfg-prev').click()
+    await viewport.locator('.cfg-reveal').waitFor({ state: 'attached' })
+    await studio.locator('.cfg-prev').click()
+    await viewport.locator('.cfg-reveal .cfg-profile-plane').waitFor({ state: 'attached' })
+    await viewport.locator('.cfg-reveal').waitFor({ state: 'detached' })
+    assert.equal(await viewport.locator('.cfg-layer').count(), 1)
+    assert.equal(await viewport.locator('.cfg-cabin-plane').count(), 0)
     await studio.getByRole('button',{name:'Resumen',exact:true}).click()
     await studio.getByRole('button',{name:'Pintura exterior',exact:true}).click()
     await page.waitForFunction(() => document.querySelectorAll('.cfg-viewport .cfg-layer').length === 1 &&

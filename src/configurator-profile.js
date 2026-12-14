@@ -1,4 +1,5 @@
 import gsap from 'gsap'
+import { revealTiming } from './configurator-camera.js'
 import './configurator-profile.css'
 
 export const profileSrc = import.meta.env.BASE_URL + 'media/configurator/a200-profile.webp'
@@ -12,11 +13,6 @@ export const profileGeometry = {
   width: 1774, height: 887,
   hubs: [{ x:361, y:640, radius:144.5 }, { x:1477, y:640, radius:144.5 }],
   headlight: { x:146, y:481 },
-  window: [
-    [710,310], [739,293], [780,272], [821,254], [863,241], [905,233], [952,228],
-    [965,228], [974,231], [978,238], [976,247], [949,341], [721,353], [717,329],
-  ],
-  windowFocus: { x:854, y:301 },
   overhead: { width:1500, height:614 },
 }
 const {width,height,hubs} = profileGeometry
@@ -131,7 +127,7 @@ export function makeProfile(overhead = false) {
     }
     finish(0,previous)
     finish(1,color)
-    reveal = gsap.fromTo(circle,{attr:{r:0}},{attr:{r:Math.ceil(Math.hypot(w,h)/2)},duration:.68,ease:'power2.inOut'})
+    reveal = gsap.fromTo(circle,{attr:{r:0}},{attr:{r:Math.ceil(Math.hypot(w,h)/2)},...revealTiming})
   }
   return { plane, img, wheels, setPaint, settle:() => reveal?.progress(1).kill() }
 }
