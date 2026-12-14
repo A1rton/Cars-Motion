@@ -99,7 +99,7 @@
 #auto-configurador .cfg-identity h1 { margin-top:3px; font:540 clamp(18px,1.55vw,34px)/1.13 var(--font-vehicle-heading); letter-spacing:-.04em; }
 #auto-configurador[data-kind=model] .cfg-identity { clip-path:inset(50%); }
 .cfg-dock { bottom:calc(var(--bottom) + clamp(40px,6.5vh,90px)); grid-template-columns:minmax(0,1fr) auto minmax(210px,1fr); }
-.cfg-controls { gap:10px; justify-self:end; }
+.cfg-controls { gap:10px; grid-column:-2/-1; justify-self:end; }
 .cfg-controls .cfg-next { justify-content:space-between; min-width:157px; }
 .cfg-controls .cfg-next, .cfg-contact a { font:550 14px var(--font-vehicle-heading); }
 #auto-configurador:is([data-kind=equipment],[data-kind=interior],[data-kind=packages]) .cfg-next {
@@ -149,12 +149,6 @@
 .cfg-stats, .cfg-bill { display:flex; align-items:center; margin:0; gap:clamp(14px,2.4vw,56px); }
 .cfg-stats dt, .cfg-bill dt { font-size:clamp(11px,.86vw,16px); color:var(--ink-soft); }
 .cfg-stats dd, .cfg-bill dd { margin:2px 0 0; letter-spacing:-.04em; font-size:clamp(18px,1.6vw,31px); font-weight:540; }
-.cfg-views { display:flex; gap:clamp(6px,1vw,18px); }
-.cfg-detail { padding:3px; display:grid; gap:6px; justify-items:center; font-size:12px; border:none; background:none; }
-.cfg-detail .cfg-picture { width:clamp(65px,5.3vw,98px); aspect-ratio:1.25; transition:transform .32s; }
-.cfg-detail:hover .cfg-picture { transform:translateY(-3px); }
-.cfg-detail[aria-pressed=true] .cfg-picture { outline:2px solid #fff; outline-offset:2px; }
-.cfg-detail:focus-visible { outline-color:#fff; }
 .cfg-many { flex-wrap:wrap; max-width:42vw; max-height:22vh; overflow-y:auto; justify-content:start; padding:6px; }
 .cfg-breakdown { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:clamp(6px,.85vw,20px); }
 .cfg-review {
@@ -243,7 +237,6 @@
 
 @media(max-width:1180px) {
   #auto-configurador:is([data-kind=interior],[data-kind=equipment]) .cfg-dock { grid-template-columns:minmax(0,1fr) auto auto; }
-  #auto-configurador .cfg-dock:has(.cfg-views) h2 { font-size:25px; }
 }
 @media(max-width:895px) and (min-height:501px) {
   #auto-configurador:is([data-kind=interior],[data-kind=equipment]) .cfg-dock { grid-template-columns:minmax(0,1fr) auto; }
@@ -259,10 +252,8 @@
   .cfg-unavailable { max-width:29ch; font-size:12px; }
 }
 @media(max-width:640px) and (min-height:501px) {
-  .cfg-stats,.cfg-views,.cfg-bill { justify-content:space-between; width:100%; }
+  .cfg-stats,.cfg-bill { justify-content:space-between; width:100%; }
   .cfg-stats { gap:4px; }
-  .cfg-detail .cfg-picture { width:clamp(54px,16vw,82px); }
-  .cfg-detail { gap:7px; font-size:11px; }
   .cfg-dock .cfg-options:has(.cfg-included) { justify-content:start; gap:14px; }
   .cfg-picture { width:55px; }
   .cfg-summary { bottom:calc(var(--bottom) + 25px); }
@@ -284,7 +275,6 @@
   .cfg-review-heading { font-size:10px; }
   .cfg-review-line { font-size:12px; }
   .cfg-dock .cfg-picture { width:50px; }
-  .cfg-detail { gap:4px; font-size:11px; }
 }
 @media(max-height:660px) and (max-width:895px) {
   .cfg-nav button { padding:8px 3px; }
@@ -313,7 +303,6 @@
   .cfg-stats dd,.cfg-bill dd { font-size:13px; }
   .cfg-stats dt,.cfg-bill dt { font-size:10px; }
   .cfg-dock .cfg-picture { width:42px; }
-  .cfg-detail { font-size:9px; }
   .cfg-included { font-size:10px; }
   .cfg-dock { gap:7px; }
 }
@@ -326,8 +315,6 @@
   .cfg-stats dd { font-size:11px; }
   .cfg-review-heading svg, .cfg-review-line small { display:none; }
   .cfg-dock .cfg-picture { width:32px; }
-  .cfg-detail { font-size:8px; padding:0; }
   .cfg-included { font-size:9px; }
-  #auto-configurador .cfg-dock:has(.cfg-views) h2 { font-size:16px; }
   .cfg-price span { font-size:8px; }
 }

@@ -53,19 +53,15 @@ try {
     await studio.getByRole('button',{name:'Interior',exact:true}).click()
     await expectArt('a200-cabin-seats.webp')
     await expectCabinOverview()
-    await studio.locator('[data-focus=fabric]').click()
-    assert.equal(await studio.locator('[data-focus=fabric]').getAttribute('aria-pressed'),'true')
-    assert(await studio.locator('.cfg-viewport .cfg-cabin-plane img').evaluate(el => {
-      const r = el.getBoundingClientRect()
-      return r.left <= 1 && r.top <= 1 && r.right >= innerWidth-1 && r.bottom >= innerHeight-1
-    }))
+    assert.equal(await studio.locator('.cfg-options button').count(), 0)
+    if (width >= 1366) {
+      const photo = await studio.locator('.cfg-cabin-plane img').boundingBox()
+      assert(photo.x <= 1 && photo.y <= 1 && photo.x + photo.width >= width - 1 && photo.y + photo.height >= height - 1)
+    }
     await studio.locator('.cfg-next').click()
     await expectArt('a200-w177-cockpit.webp')
     await expectCabinOverview()
-    await studio.locator('[data-focus=wheel]').click()
-    assert.equal(await studio.locator('[data-focus=wheel]').getAttribute('aria-pressed'),'true')
-    await studio.locator('[data-focus=dashboard]').click()
-    await expectCabinOverview()
+    assert.equal(await studio.locator('.cfg-options button').count(), 0)
     assert.match(await studio.locator('.cfg-image-note').innerText(), /2018/)
     await studio.getByRole('button',{name:'Ver resumen',exact:true}).click()
     await expectArt('a200-overhead.webp')
@@ -136,6 +132,36 @@ try {
     await studio.getByRole('button',{name:'Pintura exterior',exact:true}).click()
     await page.waitForFunction(() => document.querySelectorAll('.cfg-viewport .cfg-layer').length === 1 &&
       document.querySelector('.cfg-viewport .cfg-profile-plane:not(.cfg-overhead-plane)'))
+    await page.close()
+  }
+
+  // The absence of zoom buttons must not hide genuine configurable options.
+  {
+    const page = await browser.newPage({viewport:{width:390,height:844}, reducedMotion:'reduce'})
+    page.on('pageerror', error => failures.push(error.message))
+    await page.goto(url)
+    await page.evaluate(async () => {
+      const { configuratorDemo } = await import('/src/catalog-data.js')
+      const definition = configuratorDemo.definition
+      for (const [kind,id,label,price] of [
+        ['interior','asientos-prueba','Asientos de prueba',250],
+        ['equipment','pantalla-prueba','Pantalla de prueba',500],
+      ]) {
+        const stage = definition.stages.find(stage => stage.kind === kind)
+        stage.options.push({...stage.options[0],id,label,price,standard:false})
+      }
+    })
+    await page.evaluate(() => { location.hash = '#autos/ficha/mercedes-a200-progressive/configurar' })
+    const studio = page.locator('#auto-configurador')
+    await studio.getByRole('button',{name:'Interior',exact:true}).click()
+    await studio.getByRole('button',{name:/Asientos de prueba/}).click()
+    assert.match(await studio.locator('.cfg-price strong').innerText(), /52.250/)
+    await studio.getByRole('button',{name:'Equipamiento',exact:true}).click()
+    await studio.getByRole('button',{name:/Pantalla de prueba/}).click()
+    assert.match(await studio.locator('.cfg-price strong').innerText(), /52.750/)
+    await studio.getByRole('button',{name:'Resumen',exact:true}).click()
+    assert.match(await studio.locator('.cfg-summary').innerText(), /Asientos de prueba/)
+    assert.match(await studio.locator('.cfg-summary').innerText(), /Pantalla de prueba/)
     await page.close()
   }
 

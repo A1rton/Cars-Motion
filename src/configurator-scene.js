@@ -84,7 +84,7 @@ export function createScene(host, reduced) {
   })
   resize.observe(viewport)
 
-  async function show(definition, stage, quote, focus) {
+  async function show(definition, stage, quote) {
     const run = ++epoch
     const kind = stage?.kind || 'summary'
     const view = shotKind(kind)
@@ -110,15 +110,14 @@ export function createScene(host, reduced) {
     const cabinView = illustrated && (kind === 'interior' || view === 'equipment')
     if (illustrated && kind === 'lighting' && !definition.visuals.interior?.length) preload(seatSrc)
     if (cabinView) {
-      focus ||= kind === 'interior' ? 'seats' : 'dashboard'
       if (kind !== 'interior') preload(overheadSrc)
       else if (!definition.visuals.equipment?.length) preload(cabinSrc)
     }
     if (cabinView && kind === 'interior') shot = {src:seatSrc, alt:'Vista ilustrativa de los asientos delanteros con tapizado negro de tela y símil cuero',
-      rights:'Representación ilustrativa del habitáculo',focus:{x:65,y:50,scale:1}}
+      rights:'Representación ilustrativa del habitáculo',focus:{x:68,y:45,scale:1.02}}
     else if (cabinView) shot = {src:cabinSrc, alt:'Tablero y puesto de conducción del Mercedes-Benz A 200 W177',
       rights:'Interior de referencia · A 200 W177 (2018) · Alexander Migl / CC BY-SA 4.0',
-      focus:{x:42,y:50,scale:1}}
+      focus:{x:43,y:43,scale:1.01}}
     const nextStage = stage?.id || 'summary'
     const stageChanged = nextStage !== lastStage
     lastStage = nextStage
@@ -228,7 +227,7 @@ export function createScene(host, reduced) {
     const zoomWheel = useRig && kind === 'wheels'
     if (layer && key === currentShot) {
       cameraPlane = cabinView ? layer.querySelector('img') : layer
-      cameraTarget = () => cabinView ? cabinCamera(viewport,cameraPlane,focus)
+      cameraTarget = () => cabinView ? cabinCamera(viewport,cameraPlane,framing)
         : zoomWheel ? wheelCamera(layer.firstElementChild, rig) : position
       const target = cameraTarget()
       if (reduced()) gsap.set(cameraPlane,target)
@@ -276,7 +275,7 @@ export function createScene(host, reduced) {
     currentShot = key
     viewport.append(next)
     cameraPlane = cabinView ? img : next
-    cameraTarget = () => cabinView ? cabinCamera(viewport,img,focus) : zoomWheel ? wheelCamera(carrier,rig) : position
+    cameraTarget = () => cabinView ? cabinCamera(viewport,img,framing) : zoomWheel ? wheelCamera(carrier,rig) : position
     gsap.set(cameraPlane,cameraTarget())
     if (!reduced() && previous) {
       if (cabinView || previous.querySelector('.cfg-cabin-plane')) {

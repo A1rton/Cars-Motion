@@ -4,7 +4,8 @@ import { prepareButtonMotion } from './button-motion.js'
 import { brands, configuratorDemo } from './catalog-data.js'
 import { publicData, money } from './public-inventory.js'
 import { standardSelection, changeSelection, previewQuote } from './configurator-selection.js'
-import { componentPicture, inspectionViews, modelFigures } from './configurator-components.js'
+import { componentPicture, modelFigures } from './configurator-components.js'
+import { isDemoProfile } from './configurator-profile.js'
 import { createScene, optionPreview } from './configurator-scene.js'
 import './configurator.css'
 
@@ -18,7 +19,6 @@ function element(tag, className, value) {
 export function mountConfigurator(root, vehicle, { connected, reduced }) {
   const endpoint = 'vehicles/' + encodeURIComponent(vehicle.id) + '/configurator'
   let definition, revision, selected = [], index = 0, quote, quoteRequest, loadRequest, motion
-  let focus
   root.innerHTML = `<div class="cfg-shell">
     <section class="cfg-art" aria-label="Vista de la configuración">
       <div class="cfg-viewport"></div>
@@ -150,7 +150,7 @@ export function mountConfigurator(root, vehicle, { connected, reduced }) {
       card.append(heading)
       const items = totals.lines.filter(line => line.stageId === stage.id)
       const option = stage.options.find(o => o.id === items[0]?.optionId)
-      const picture = componentPicture(definition,stage,option,null,paint?.swatch)
+      const picture = componentPicture(definition,stage,option,paint?.swatch)
       if (picture) card.append(picture)
       for (const item of items) {
         const row = element('span', 'cfg-review-line', item.label)
@@ -182,7 +182,6 @@ export function mountConfigurator(root, vehicle, { connected, reduced }) {
   }
   function go(to) {
     if (info.open) info.close()
-    focus = undefined
     index = Math.max(0, Math.min(to, definition.stages.length))
     draw(true)
     const target = index === definition.stages.length ? nav.children[index] : find('#cfg-stage-title')
@@ -192,37 +191,10 @@ export function mountConfigurator(root, vehicle, { connected, reduced }) {
   find('.cfg-prev').onclick = () => index ? go(index - 1) : find('.cfg-back').click()
   find('.cfg-next').onclick = () => go(index + 1)
 
-  function showIncluded(stage, option, paint, preview) {
-    const views = inspectionViews(definition,stage)
+  function showIncluded(stage, option, paint) {
     const figures = stage.kind === 'model' && modelFigures(option.facts)
     if (figures) { options.append(figures); return }
-    if (views) {
-      find('.cfg-index').textContent = stage.title + ' · De serie'
-      if (stage.kind === 'equipment') {
-        find('.cfg-description').textContent = 'Vista de referencia del W177 de 2018. El tablero de 2023 es diferente.'
-      }
-      const group = element('div','cfg-views')
-      group.setAttribute('role','group')
-      group.setAttribute('aria-label','Acercamientos del habitáculo')
-      focus ||= views[0][0]
-      for (const [key,label] of views) {
-        const b = element('button','cfg-detail')
-        b.type = 'button'
-        b.dataset.focus = key
-        b.setAttribute('aria-pressed', String(focus === key))
-        b.append(componentPicture(definition,stage,option,key),element('span','',label))
-        b.onclick = () => {
-          if (focus === key) return
-          focus = key
-          for (const other of group.children) other.setAttribute('aria-pressed',String(other === b))
-          scene.show(definition,stage,preview,focus)
-        }
-        group.append(b)
-      }
-      options.append(group)
-      return
-    }
-    const picture = componentPicture(definition,stage,option,null,paint?.swatch)
+    const picture = componentPicture(definition,stage,option,paint?.swatch)
     if (picture) options.append(picture)
     const facts = element('div','cfg-included')
     facts.insertAdjacentHTML('beforeend',icon('check'))
@@ -242,10 +214,16 @@ export function mountConfigurator(root, vehicle, { connected, reduced }) {
     const current = stage?.options.find(o => preview.lines.some(line => line.optionId === o.id))
     const single = stage?.mode === 'single'
     const model = stage?.kind === 'model'
-    find('.cfg-index').textContent = stage ? (model ? find('.cfg-maker').textContent : stage.title) : 'Resumen'
+    const includedCabin = cabinStages.includes(stage?.kind) && stage.options.every(option => option.standard)
+    const heading = model ? find('.cfg-maker').textContent : stage?.title || 'Resumen'
+    find('.cfg-index').textContent = includedCabin ? heading + ' · De serie' : heading
     find('#cfg-stage-title').textContent = stage ? (single && current ? current.label : stage.title) : 'Tu configuración'
     find('.cfg-description').textContent = model ? [definition.market, definition.year, '0 km'].join(' · ')
       : single && current ? current.description : ''
+    if (stage?.kind === 'equipment' && includedCabin && isDemoProfile(definition) &&
+        !definition.visuals.equipment?.length && !definition.visuals.rig) {
+      find('.cfg-description').textContent = 'Tablero de referencia del W177 de 2018.'
+    }
     const prev = find('.cfg-prev')
     prev.setAttribute('aria-label', index ? 'Etapa anterior' : 'Volver a la ficha')
     prev.hidden = !index
@@ -257,7 +235,6 @@ export function mountConfigurator(root, vehicle, { connected, reduced }) {
     find('.cfg-info').hidden = !stage
     summary.replaceChildren()
     options.replaceChildren()
-    options.hidden = !stage
     options.classList.toggle('cfg-many',!!stage && stage.options.length > 1 && stage.kind !== 'colors')
     summary.hidden = Boolean(stage)
     const sourceList = find('.cfg-sources ul')
@@ -314,7 +291,8 @@ export function mountConfigurator(root, vehicle, { connected, reduced }) {
           Array.from(options.children).find(button => button.dataset.option === o.id)?.focus({preventScroll:true})
           validate()
         }
-        if (fixed) showIncluded(stage,o,paint,preview)
+        if (includedCabin) continue
+        if (fixed) showIncluded(stage,o,paint)
         else options.append(card)
       }
       for (const src of definition.sources.filter(s => usedSources.has(s.id))) {
@@ -327,7 +305,8 @@ export function mountConfigurator(root, vehicle, { connected, reduced }) {
         sourceList.append(li)
       }
     }
-    scene.show(definition, stage, preview, focus)
+    options.hidden = !options.childElementCount
+    scene.show(definition, stage, preview)
     renderContact()
     motion?.progress(1).kill()
     if (animate && !reduced()) {
