@@ -29,7 +29,7 @@
 .cfg-profile-wheel { position:absolute; display:block; aspect-ratio:1; border-radius:50%; }
 .cfg-layer .cfg-cabin-plane { overflow:clip; background:#111; }
 .cfg-layer .cfg-cabin-plane > img:first-child { max-width:none; position:absolute; inset:0 auto auto 0; }
-.cfg-lift { background:#f8f8f7; }
+.cfg-lift { position:absolute; inset:0; background:#f8f8f7; }
 .cfg-image-note a { text-decoration:underline; text-underline-offset:.15em; }
 .cfg-layer > .cfg-overhead-plane {
   width:min(57cqw,103cqh); aspect-ratio:1500 / 614;

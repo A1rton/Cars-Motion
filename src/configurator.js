@@ -330,7 +330,7 @@ export function mountConfigurator(root, vehicle, { connected, reduced }) {
     motion?.progress(1).kill()
     if (animate && !reduced()) {
       motion = gsap.fromTo(stage ? [find('.cfg-caption'),options] : summary,
-        {y:12,opacity:0}, {y:0,opacity:1,delay:stage?.kind === 'interior' ? .45 : .18,duration:.47,ease:'power3.out',clearProps:'transform,opacity'})
+        {y:12,opacity:0}, {y:0,opacity:1,delay:!stage || stage.kind === 'interior' ? .46 : .18,duration:.47,ease:'power3.out',clearProps:'transform,opacity'})
     }
   }
   async function refresh() {

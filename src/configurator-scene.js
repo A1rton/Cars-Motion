@@ -177,15 +177,20 @@ export function createScene(host, reduced) {
           if (!overhead && previous.querySelector('.cfg-cabin-plane')) {
             transition = throughWindow(viewport,layer,previous,profileGeometry,true)
           } else {
-            layer.classList.add('cfg-lift')
+            // Wipe the whole viewport independently of the car's off-centre pose.
+            // Otherwise the old cabin peeks out below a raised overhead view.
+            const wipe = document.createElement('div')
+            wipe.className = 'cfg-lift'
+            viewport.append(wipe)
+            wipe.append(layer)
             transition = gsap.timeline({onComplete:() => {
-              layer.classList.remove('cfg-lift')
+              wipe.replaceWith(layer)
               previous.remove()
-              gsap.set(layer,{clearProps:'clipPath'})
             }})
-            transition.to(previous,{scale:1.15,yPercent:9,duration:.74,ease:'power2.inOut'},0)
-              .fromTo(layer,{clipPath:'inset(0 0 100% 0)',scale:target.scale*.84},
-                {clipPath:'inset(0 0 0% 0)',scale:target.scale,duration:.82,ease:'power3.inOut'},0)
+            transition.to(previous,{scale:1.15,yPercent:6,duration:.7,ease:'power2.inOut'},0)
+              .fromTo(wipe,{clipPath:'inset(0 0 100% 0)'},
+                {clipPath:'inset(0 0 0% 0)',duration:.73,ease:'power3.inOut'},0)
+              .fromTo(layer,{scale:target.scale*.9},{scale:target.scale,duration:.82,ease:'power3.out'},0)
           }
         } else previous?.remove()
         if (!overhead && !entered && !reduced() && plane.offsetWidth > 0) {
