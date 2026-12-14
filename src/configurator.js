@@ -234,6 +234,8 @@ export function mountConfigurator(root, vehicle, { connected, reduced }) {
     const stage = definition.stages[index]
     const preview = quote || previewQuote(definition, selected)
     Array.from(nav.children).forEach((b,i) => i === index ? b.setAttribute('aria-current','step') : b.removeAttribute('aria-current'))
+    const cabinStages = ['interior', 'equipment', 'packages']
+    const changingCabin = cabinStages.includes(root.dataset.kind) || cabinStages.includes(stage?.kind)
     root.dataset.kind = stage?.kind || 'summary'
     const paint = definition.stages.find(s => s.kind === 'colors')?.options.find(o => preview.lines.some(l => l.optionId === o.id))
     root.style.setProperty('--cfg-paint', paint?.swatch || '#dde0db')
@@ -330,7 +332,7 @@ export function mountConfigurator(root, vehicle, { connected, reduced }) {
     motion?.progress(1).kill()
     if (animate && !reduced()) {
       motion = gsap.fromTo(stage ? [find('.cfg-caption'),options] : summary,
-        {y:12,opacity:0}, {y:0,opacity:1,delay:!stage || stage.kind === 'interior' ? .46 : .18,duration:.47,ease:'power3.out',clearProps:'transform,opacity'})
+        {y:12,opacity:0}, {y:0,opacity:1,delay:!stage || changingCabin ? .46 : .18,duration:.47,ease:'power3.out',clearProps:'transform,opacity'})
     }
   }
   async function refresh() {

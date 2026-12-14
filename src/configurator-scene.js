@@ -1,6 +1,6 @@
 import gsap from 'gsap'
 import { profileGeometry, overheadSrc, cabinSrc, seatSrc, isDemoProfile, makeProfile, profileCamera } from './configurator-profile.js'
-import { cabinCamera, throughWindow, traverse } from './configurator-camera.js'
+import { cabinCamera, revealScene, traverse } from './configurator-camera.js'
 import { animateCarArrival } from './car-arrival.js'
 
 const exteriorKinds = ['model', 'exterior', 'colors', 'wheels', 'lighting', 'packages']
@@ -174,8 +174,8 @@ export function createScene(host, reduced) {
       if (previous !== layer) {
         gsap.set(layer,target)
         if (previous && !reduced()) {
-          if (!overhead && previous.querySelector('.cfg-cabin-plane')) {
-            transition = throughWindow(viewport,layer,previous,profileGeometry,true)
+          if (previous.querySelector('.cfg-cabin-plane')) {
+            transition = revealScene(previous, layer)
           } else {
             // Wipe the whole viewport independently of the car's off-centre pose.
             // Otherwise the old cabin peeks out below a raised overhead view.
@@ -279,8 +279,8 @@ export function createScene(host, reduced) {
     cameraTarget = () => cabinView ? cabinCamera(viewport,img,focus) : zoomWheel ? wheelCamera(carrier,rig) : position
     gsap.set(cameraPlane,cameraTarget())
     if (!reduced() && previous) {
-      if (cabinView && previous.querySelector('.cfg-profile-plane:not(.cfg-overhead-plane)')) {
-        transition = throughWindow(viewport,previous,next,profileGeometry,false)
+      if (cabinView || previous.querySelector('.cfg-cabin-plane')) {
+        transition = revealScene(previous, next)
       } else {
         transition = traverse(previous,next,view === 'equipment' ? 1 : -1)
       }

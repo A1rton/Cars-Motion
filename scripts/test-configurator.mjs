@@ -6,7 +6,7 @@ if (!['127.0.0.1', 'localhost'].includes(new URL(url).hostname)) throw Error('Us
 const browser = await chromium.launch({executablePath:process.env.CM_BROWSER || undefined, headless:true})
 const failures = []
 try {
-  for (const [width,height] of [[1440,900],[1366,768],[390,844],[768,1024],[320,568],[844,390]]) {
+  for (const [width,height] of [[1440,900],[1366,768],[390,844],[768,1024],[320,568],[844,390],[667,375]]) {
     const page = await browser.newPage({viewport:{width,height}, reducedMotion:'reduce'})
     page.setDefaultTimeout(10000)
     page.on('pageerror', e => failures.push(e.message))
@@ -17,6 +17,22 @@ try {
       const image = studio.locator('.cfg-viewport img[src$="' + filename + '"]').first()
       await image.waitFor({state:'visible'})
       assert(await image.evaluate(img => img.complete && img.naturalWidth > 0))
+    }
+    async function expectCabinOverview() {
+      if (width > 895 || (width >= height && height > 500)) return
+      const fits = await studio.locator('.cfg-viewport .cfg-cabin-plane img').evaluate(img => {
+        const shell = img.closest('.cfg-shell')
+        const header = shell.querySelector('.cfg-top').getBoundingClientRect()
+        const identity = shell.querySelector('.cfg-identity').getBoundingClientRect()
+        const controls = shell.querySelector('.cfg-dock').getBoundingClientRect()
+        const frame = shell.getBoundingClientRect()
+        const photo = img.getBoundingClientRect()
+        const preservesRatio = Math.abs(photo.width - photo.height * img.naturalWidth / img.naturalHeight) < 1
+        return preservesRatio && photo.width >= frame.width * .5 &&
+          photo.left >= frame.left - 1 && photo.right <= frame.right + 1 &&
+          photo.top >= Math.max(header.bottom, identity.bottom) && photo.bottom <= controls.top
+      })
+      assert(fits, 'La foto completa debe quedar entre la navegación y los controles a ' + width + ' px')
     }
     await expectArt('a200-profile.webp')
     assert.equal(await page.locator('.header:visible,.footer:visible').count(),0)
@@ -36,6 +52,7 @@ try {
     await studio.locator('.cfg-next').click()
     await studio.getByRole('button',{name:'Interior',exact:true}).click()
     await expectArt('a200-cabin-seats.webp')
+    await expectCabinOverview()
     await studio.locator('[data-focus=fabric]').click()
     assert.equal(await studio.locator('[data-focus=fabric]').getAttribute('aria-pressed'),'true')
     assert(await studio.locator('.cfg-viewport .cfg-cabin-plane img').evaluate(el => {
@@ -44,7 +61,11 @@ try {
     }))
     await studio.locator('.cfg-next').click()
     await expectArt('a200-w177-cockpit.webp')
+    await expectCabinOverview()
     await studio.locator('[data-focus=wheel]').click()
+    assert.equal(await studio.locator('[data-focus=wheel]').getAttribute('aria-pressed'),'true')
+    await studio.locator('[data-focus=dashboard]').click()
+    await expectCabinOverview()
     assert.match(await studio.locator('.cfg-image-note').innerText(), /2018/)
     await studio.getByRole('button',{name:'Ver resumen',exact:true}).click()
     await expectArt('a200-overhead.webp')
@@ -73,7 +94,8 @@ try {
     await page.close()
   }
 
-  // Exercise the real entry and both directions across the glass, including a resize.
+  // Cabin changes reveal the incoming full-size scene, including when returning
+  // to a translated close-up. Never project a photograph into the side glass.
   {
     const page = await browser.newPage({viewport:{width:1280,height:800},reducedMotion:'no-preference'})
     page.on('pageerror', e => failures.push(e.message))
@@ -83,14 +105,33 @@ try {
     await studio.locator('.cfg-arriving').waitFor()
     await studio.locator('.cfg-arriving').waitFor({state:'detached'})
     assert.equal(await studio.locator('.cfg-viewport .cfg-profile-wheel').count(),2)
-    for (const name of ['Interior','Llantas y neumáticos']) {
-      await studio.getByRole('button',{name,exact:true}).click()
-      await page.waitForFunction(() => Array.from(document.querySelectorAll('.cfg-viewport .cfg-layer'))
-        .some(el => el.style.clipPath.startsWith('polygon(')))
-      await page.waitForFunction(() => document.querySelectorAll('.cfg-viewport .cfg-layer').length === 1)
-      assert.equal(await studio.locator('.cfg-arriving').count(),0)
+    const viewport = studio.locator('.cfg-viewport')
+    for (const step of ['Interior', 'Iluminación', 'Equipamiento', 'Interior', 'Llantas y neumáticos']) {
+      await studio.getByRole('button', { name: step, exact: true }).click()
+      const frame = viewport.locator('.cfg-reveal')
+      await frame.waitFor({ state: 'attached' })
+      assert(await frame.evaluate(el => {
+        const clip = getComputedStyle(el).clipPath
+        const rect = el.getBoundingClientRect()
+        return clip.startsWith('circle(') && rect.width === innerWidth && rect.height === innerHeight &&
+          !el.querySelector('.cfg-layer').style.clipPath
+      }))
+      await frame.waitFor({ state: 'detached' })
+      assert.equal(await viewport.locator('.cfg-layer').count(), 1)
+      assert.equal(await studio.locator('.cfg-arriving').count(), 0)
     }
+    // Interrupt a reveal by changing orientation, then navigate back immediately.
+    await studio.getByRole('button', { name: 'Equipamiento', exact: true }).click()
+    await viewport.locator('.cfg-reveal').waitFor({ state: 'attached' })
     await page.setViewportSize({width:390,height:844})
+    await viewport.locator('.cfg-reveal').waitFor({ state: 'detached' })
+    await studio.locator('.cfg-prev').click()
+    await viewport.locator('.cfg-reveal').waitFor({ state: 'attached' })
+    await studio.locator('.cfg-prev').click()
+    await viewport.locator('.cfg-reveal .cfg-profile-plane').waitFor({ state: 'attached' })
+    await viewport.locator('.cfg-reveal').waitFor({ state: 'detached' })
+    assert.equal(await viewport.locator('.cfg-layer').count(), 1)
+    assert.equal(await viewport.locator('.cfg-cabin-plane').count(), 0)
     await studio.getByRole('button',{name:'Resumen',exact:true}).click()
     await studio.getByRole('button',{name:'Pintura exterior',exact:true}).click()
     await page.waitForFunction(() => document.querySelectorAll('.cfg-viewport .cfg-layer').length === 1 &&

@@ -12,6 +12,10 @@ export const cabinViews = {
   trim:      { x:.76, y:.345, scale:1.83 },
 }
 
+const compactCabin = window.matchMedia(
+  '(max-width: 895px) and (orientation: portrait), (max-width: 960px) and (max-height: 500px)'
+)
+
 export function cabinCamera(viewport, img, focus) {
   const {x,y,scale} = cabinViews[focus]
   const w = viewport.clientWidth, h = viewport.clientHeight
@@ -20,53 +24,46 @@ export function cabinCamera(viewport, img, focus) {
   // Size the uncropped plane, then move within it instead of enlarging a
   // portrait crop that has already lost the driver's seat or steering wheel.
   Object.assign(img.style,{width:width+'px',height:height+'px'})
+  if (compactCabin.matches && (focus === 'seats' || focus === 'dashboard')) {
+    const shell = viewport.closest('.cfg-shell')
+    const header = shell.querySelector('.cfg-top')
+    const identity = shell.querySelector('.cfg-identity')
+    const controls = shell.querySelector('.cfg-dock')
+    const gap = 12
+    const top = Math.max(header.offsetTop + header.offsetHeight, identity.offsetTop + identity.offsetHeight) + gap
+    const available = Math.max(1, controls.offsetTop - gap - top)
+    const fit = Math.min(w / width, available / height)
+    return {
+      transformOrigin:'0 0',
+      scale:fit,
+      x:(w - width * fit) / 2,
+      y:top + (available - height * fit) / 2,
+    }
+  }
+
   const offset = (n,length,size) => gsap.utils.clamp(size-length,0,size/2-n*length)
   return {transformOrigin:'0 0',scale,x:offset(x,width*scale,w),y:offset(y,height*scale,h)}
 }
 
-export function throughWindow(viewport, outside, inside, geometry, reverse) {
-  const plane = outside.firstElementChild
-  const w = viewport.clientWidth, h = viewport.clientHeight
-  const unit = plane.offsetWidth/geometry.width
-  const {windowFocus:point} = geometry
-  const offsetX = plane.offsetLeft - w/2 + point.x*unit
-  const offsetY = plane.offsetTop - h/2 + point.y*unit
-  const start = {
-    x:Number(gsap.getProperty(outside,'x')),y:Number(gsap.getProperty(outside,'y')),
-    scale:Number(gsap.getProperty(outside,'scale')),
-  }
-  const atWindow = Math.min(5.5, Math.max(2.8, w/(unit*410)))
-  const approach = { x:-offsetX*atWindow, y:-offsetY*atWindow, scale:atWindow }
-  const state = { progress:reverse ? 1 : 0 }
-  const position = gsap.utils.interpolate(start,approach)
-  const move = gsap.quickSetter(outside,'css')
-  const depth = gsap.quickSetter(inside,'css')
-  const extent = Math.max(w/85,h/36)/(unit*atWindow)
-  const frame = () => {
-    const t = state.progress
-    const shot = position(gsap.parseEase('power2.inOut')(Math.min(1,t/.94)))
-    move(shot)
-    const centerX = w/2 + shot.x + offsetX*shot.scale
-    const centerY = h/2 + shot.y + offsetY*shot.scale
-    const cross = gsap.utils.clamp(0,1,(t-.57)/.43)
-    const size = unit*shot.scale*(1+cross**3*extent)
-    // The cabin is visible only through the painted A/B pillars until we
-    // cross the plane of the glass. Its slower scale creates depth.
-    const shape = geometry.window.map(([x,y]) =>
-      (centerX+(x-point.x)*size)+'px '+(centerY+(y-point.y)*size)+'px').join(',')
-    inside.style.clipPath = 'polygon('+shape+')'
-    inside.style.filter = 'brightness('+(.38+.62*t)+')'
-    depth({scale:1.19-.19*t,x:w*.038*(1-t),rotationY: -8*(1-t),transformPerspective:1150})
-  }
-  inside.style.zIndex = '1'
-  const end = () => {
-    gsap.set(inside,{clearProps:'transform,clipPath,filter,zIndex'})
-    if (reverse) gsap.set(outside,start)
-    const outgoing = reverse ? inside : outside
-    outgoing.remove()
-  }
-  frame()
-  return gsap.to(state,{progress:reverse ? 0 : 1,duration:1.42,ease:'none',onUpdate:frame,onComplete:end})
+// Paint and cabin changes expand at the same speed, from center to corner.
+export const revealTiming = { duration: .68, ease: 'power2.inOut' }
+
+export function revealScene(previous, next) {
+  // The car layer can be translated and scaled for headlights or wheels.
+  // Clip its stationary studio background, keeping both shots at their final size.
+  const frame = document.createElement('div')
+  frame.className = 'cfg-reveal'
+  next.replaceWith(frame)
+  frame.append(next)
+  const radius = Math.ceil(Math.hypot(frame.clientWidth, frame.clientHeight) / 2)
+  return gsap.fromTo(frame, { clipPath: 'circle(0px at 50% 50%)' }, {
+    clipPath: `circle(${radius}px at 50% 50%)`,
+    ...revealTiming,
+    onComplete() {
+      previous.remove()
+      frame.replaceWith(next)
+    },
+  })
 }
 
 // Both shots travel together. The incoming cabin occludes the trailing one
