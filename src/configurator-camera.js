@@ -12,6 +12,10 @@ export const cabinViews = {
   trim:      { x:.76, y:.345, scale:1.83 },
 }
 
+const compactCabin = window.matchMedia(
+  '(max-width: 895px) and (orientation: portrait), (max-width: 960px) and (max-height: 500px)'
+)
+
 export function cabinCamera(viewport, img, focus) {
   const {x,y,scale} = cabinViews[focus]
   const w = viewport.clientWidth, h = viewport.clientHeight
@@ -20,6 +24,23 @@ export function cabinCamera(viewport, img, focus) {
   // Size the uncropped plane, then move within it instead of enlarging a
   // portrait crop that has already lost the driver's seat or steering wheel.
   Object.assign(img.style,{width:width+'px',height:height+'px'})
+  if (compactCabin.matches && (focus === 'seats' || focus === 'dashboard')) {
+    const shell = viewport.closest('.cfg-shell')
+    const header = shell.querySelector('.cfg-top')
+    const identity = shell.querySelector('.cfg-identity')
+    const controls = shell.querySelector('.cfg-dock')
+    const gap = 12
+    const top = Math.max(header.offsetTop + header.offsetHeight, identity.offsetTop + identity.offsetHeight) + gap
+    const available = Math.max(1, controls.offsetTop - gap - top)
+    const fit = Math.min(w / width, available / height)
+    return {
+      transformOrigin:'0 0',
+      scale:fit,
+      x:(w - width * fit) / 2,
+      y:top + (available - height * fit) / 2,
+    }
+  }
+
   const offset = (n,length,size) => gsap.utils.clamp(size-length,0,size/2-n*length)
   return {transformOrigin:'0 0',scale,x:offset(x,width*scale,w),y:offset(y,height*scale,h)}
 }

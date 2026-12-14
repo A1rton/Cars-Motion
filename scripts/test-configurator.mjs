@@ -6,7 +6,7 @@ if (!['127.0.0.1', 'localhost'].includes(new URL(url).hostname)) throw Error('Us
 const browser = await chromium.launch({executablePath:process.env.CM_BROWSER || undefined, headless:true})
 const failures = []
 try {
-  for (const [width,height] of [[1440,900],[1366,768],[390,844],[768,1024],[320,568],[844,390]]) {
+  for (const [width,height] of [[1440,900],[1366,768],[390,844],[768,1024],[320,568],[844,390],[667,375]]) {
     const page = await browser.newPage({viewport:{width,height}, reducedMotion:'reduce'})
     page.setDefaultTimeout(10000)
     page.on('pageerror', e => failures.push(e.message))
@@ -17,6 +17,22 @@ try {
       const image = studio.locator('.cfg-viewport img[src$="' + filename + '"]').first()
       await image.waitFor({state:'visible'})
       assert(await image.evaluate(img => img.complete && img.naturalWidth > 0))
+    }
+    async function expectCabinOverview() {
+      if (width > 895 || (width >= height && height > 500)) return
+      const fits = await studio.locator('.cfg-viewport .cfg-cabin-plane img').evaluate(img => {
+        const shell = img.closest('.cfg-shell')
+        const header = shell.querySelector('.cfg-top').getBoundingClientRect()
+        const identity = shell.querySelector('.cfg-identity').getBoundingClientRect()
+        const controls = shell.querySelector('.cfg-dock').getBoundingClientRect()
+        const frame = shell.getBoundingClientRect()
+        const photo = img.getBoundingClientRect()
+        const preservesRatio = Math.abs(photo.width - photo.height * img.naturalWidth / img.naturalHeight) < 1
+        return preservesRatio && photo.width >= frame.width * .5 &&
+          photo.left >= frame.left - 1 && photo.right <= frame.right + 1 &&
+          photo.top >= Math.max(header.bottom, identity.bottom) && photo.bottom <= controls.top
+      })
+      assert(fits, 'La foto completa debe quedar entre la navegación y los controles a ' + width + ' px')
     }
     await expectArt('a200-profile.webp')
     assert.equal(await page.locator('.header:visible,.footer:visible').count(),0)
@@ -36,6 +52,7 @@ try {
     await studio.locator('.cfg-next').click()
     await studio.getByRole('button',{name:'Interior',exact:true}).click()
     await expectArt('a200-cabin-seats.webp')
+    await expectCabinOverview()
     await studio.locator('[data-focus=fabric]').click()
     assert.equal(await studio.locator('[data-focus=fabric]').getAttribute('aria-pressed'),'true')
     assert(await studio.locator('.cfg-viewport .cfg-cabin-plane img').evaluate(el => {
@@ -44,7 +61,11 @@ try {
     }))
     await studio.locator('.cfg-next').click()
     await expectArt('a200-w177-cockpit.webp')
+    await expectCabinOverview()
     await studio.locator('[data-focus=wheel]').click()
+    assert.equal(await studio.locator('[data-focus=wheel]').getAttribute('aria-pressed'),'true')
+    await studio.locator('[data-focus=dashboard]').click()
+    await expectCabinOverview()
     assert.match(await studio.locator('.cfg-image-note').innerText(), /2018/)
     await studio.getByRole('button',{name:'Ver resumen',exact:true}).click()
     await expectArt('a200-overhead.webp')
