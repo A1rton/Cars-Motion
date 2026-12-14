@@ -138,7 +138,7 @@ export function profileCamera(viewport, plane, kind) {
   const header = shell.querySelector('.cfg-top')
   const controls = shell.querySelector(kind === 'summary' ? '.cfg-summary' : '.cfg-dock')
   const top = header.offsetTop + header.offsetHeight
-  const available = Math.max(120, controls.offsetTop - top)
+  const available = Math.max(kind === 'summary' ? 32 : 120, controls.offsetTop - top)
   const wheel = kind === 'wheels', lamp = kind === 'lighting'
   const point = wheel ? hubs[0] : lamp ? profileGeometry.headlight : {x:width/2,y:kind === 'summary' ? height/2 : 470}
   const target = wheel ? Math.min(w*.68,available*.73,535) : Math.min(w*.44,available*.33,318)

@@ -18,7 +18,7 @@ function element(tag, className, value) {
 
 export function mountConfigurator(root, vehicle, { connected, reduced }) {
   const endpoint = 'vehicles/' + encodeURIComponent(vehicle.id) + '/configurator'
-  let definition, revision, selected = [], index = 0, quote, quoteRequest, loadRequest, motion
+  let definition, revision, stages = [], selected = [], index = 0, quote, quoteRequest, loadRequest, motion
   root.innerHTML = `<div class="cfg-shell">
     <section class="cfg-art" aria-label="Vista de la configuración">
       <div class="cfg-viewport"></div>
@@ -31,7 +31,7 @@ export function mountConfigurator(root, vehicle, { connected, reduced }) {
         <a href="#inicio" aria-label="CarsMotion, inicio"><img alt="CarsMotion" src="${import.meta.env.BASE_URL}media/logo.webp"></a>
       </div>
       <nav class="cfg-nav" aria-label="Etapas de configuración"></nav>
-      <div class="cfg-price"><span></span><strong aria-live="polite">—</strong><small></small></div>
+      <div class="cfg-price"><span></span><strong aria-live="polite">—</strong></div>
     </div>
     <p class="cfg-notice" role="status" hidden></p>
     <div class="cfg-work" hidden>
@@ -100,10 +100,8 @@ export function mountConfigurator(root, vehicle, { connected, reduced }) {
       link.href = url.href
       link.target = '_blank'
       link.rel = 'noopener noreferrer'
-      link.insertAdjacentHTML('beforeend', icon('arrow-up-right'))
     }
-    const reason = !quote ? 'Esperando la cotización.' : connected
-      ? 'El concesionario todavía no cargó su número de WhatsApp.' : 'La consulta por WhatsApp está disponible en el catálogo conectado al panel.'
+    const reason = !quote ? 'Calculando…' : 'WhatsApp no disponible'
     contact.replaceChildren(valid ? link : element('p', 'cfg-unavailable', reason))
     prepareButtonMotion(contact)
   }
@@ -132,7 +130,7 @@ export function mountConfigurator(root, vehicle, { connected, reduced }) {
         if (request.signal.aborted) return
         quote = result
       } else quote = previewQuote(definition, selected)
-      if (index === definition.stages.length) renderSummary(quote)
+      if (index === stages.length) renderSummary(quote)
       renderContact()
     } catch {
       if (!request.signal.aborted) status('No se pudo validar la cotización.', validate)
@@ -142,49 +140,47 @@ export function mountConfigurator(root, vehicle, { connected, reduced }) {
     summary.replaceChildren()
     const grid = element('div', 'cfg-breakdown')
     const paint = definition.stages.find(s => s.kind === 'colors')?.options.find(o => totals.lines.some(l => l.optionId === o.id))
-    for (const [i, stage] of definition.stages.entries()) {
-      const card = element('button', 'cfg-review')
-      card.type = 'button'
-      const heading = element('span','cfg-review-heading', ({model:'Versión',wheels:'Llantas',colors:'Pintura'}[stage.kind]) || stage.title)
-      heading.insertAdjacentHTML('beforeend', icon('arrow-up-right'))
-      card.append(heading)
+    for (const [i, stage] of stages.entries()) {
       const items = totals.lines.filter(line => line.stageId === stage.id)
+      if (!items.length) continue
+      const editable = stage.options.some(option => !option.standard && option.available !== false)
+      const card = element(editable ? 'button' : 'div', 'cfg-review')
+      const title = ({model:'Versión',wheels:'Llantas',colors:'Pintura'}[stage.kind]) || stage.title
+      card.append(element('span','cfg-review-heading',title))
       const option = stage.options.find(o => o.id === items[0]?.optionId)
       const picture = componentPicture(definition,stage,option,paint?.swatch)
       if (picture) card.append(picture)
       for (const item of items) {
         const row = element('span', 'cfg-review-line', item.label)
-        row.append(element('small','',item.price ? '+ ' + format(item.price) : 'Incluido'))
+        if (item.price) row.append(element('small','', '+ ' + format(item.price)))
         card.append(row)
       }
-      if (!items.length) card.append(element('span', 'cfg-review-line', 'Sin adicionales'))
-      card.setAttribute('aria-label', 'Editar ' + stage.title)
-      card.onclick = () => go(i)
+      if (editable) {
+        card.type = 'button'
+        card.setAttribute('aria-label', 'Editar ' + stage.title)
+        card.onclick = () => go(i)
+      }
       grid.append(card)
     }
     const bill = element('dl', 'cfg-bill')
-    for (const [label, amount] of [['Precio base', totals.basePrice], ['Adicionales', totals.extras], ['Total', totals.total]]) {
+    const rows = totals.extras ? [['Precio base', totals.basePrice], ['Adicionales', totals.extras]] : []
+    rows.push([totals.estimated ? 'Total estimado' : 'Total', totals.total])
+    for (const [label, amount] of rows) {
       const row = element('div')
       row.append(element('dt','',label), element('dd','',quote || !connected ? format(amount) : 'Calculando…'))
       bill.append(row)
     }
     const finish = element('div','cfg-finish')
-    const back = element('button','cfg-prev')
-    back.type = 'button'
-    back.dataset.motionIcon = ''
-    back.setAttribute('aria-label','Volver al equipamiento')
-    back.innerHTML = icon('arrow-left')
-    back.onclick = () => go(definition.stages.length-1)
-    finish.append(back,bill,element('div','cfg-contact'))
-    summary.append(grid,finish)
-    prepareButtonMotion(finish)
+    finish.append(bill,element('div','cfg-contact'))
+    if (grid.childElementCount) summary.append(grid)
+    summary.append(finish)
     renderContact()
   }
   function go(to) {
     if (info.open) info.close()
-    index = Math.max(0, Math.min(to, definition.stages.length))
+    index = Math.max(0, Math.min(to, stages.length))
     draw(true)
-    const target = index === definition.stages.length ? nav.children[index] : find('#cfg-stage-title')
+    const target = index === stages.length ? nav.children[index] : find('#cfg-stage-title')
     target.focus({preventScroll:true})
     if (root.getBoundingClientRect().top < -40) root.scrollIntoView({block:'start', behavior:reduced()?'instant':'smooth'})
   }
@@ -203,7 +199,7 @@ export function mountConfigurator(root, vehicle, { connected, reduced }) {
   }
 
   function draw(animate = false) {
-    const stage = definition.stages[index]
+    const stage = stages[index]
     const preview = quote || previewQuote(definition, selected)
     Array.from(nav.children).forEach((b,i) => i === index ? b.setAttribute('aria-current','step') : b.removeAttribute('aria-current'))
     const cabinStages = ['interior', 'equipment', 'packages']
@@ -228,7 +224,7 @@ export function mountConfigurator(root, vehicle, { connected, reduced }) {
     prev.setAttribute('aria-label', index ? 'Etapa anterior' : 'Volver a la ficha')
     prev.hidden = !index
     const nextButton = find('.cfg-next')
-    nextButton.replaceChildren(index === definition.stages.length - 1 ? 'Ver resumen' : 'Continuar')
+    nextButton.replaceChildren(index === stages.length - 1 ? 'Ver resumen' : 'Continuar')
     nextButton.insertAdjacentHTML('beforeend',icon('arrow-right'))
     prepareButtonMotion(find('.cfg-controls'))
     find('.cfg-dock').hidden = !stage
@@ -334,8 +330,10 @@ export function mountConfigurator(root, vehicle, { connected, reduced }) {
       }
       const previous = definition
       const oldSelection = new Set(selected)
-      const oldStage = previous?.stages[index]?.id
+      const oldStage = stages[index]?.id
       definition = payload.definition
+      stages = definition.stages.filter(stage =>
+        stage.kind !== 'model' || stage.options.some(option => !option.standard && option.available !== false))
       revision = payload.revision
       selected = standardSelection(definition)
       if (previous) {
@@ -343,14 +341,13 @@ export function mountConfigurator(root, vehicle, { connected, reduced }) {
           if (!oldSelection.has(o.id) || selected.includes(o.id)) continue
           try { selected = changeSelection(definition, selected, stage, o) } catch { /* Its prerequisite or availability changed. */ }
         }
-        index = oldStage ? Math.max(0,definition.stages.findIndex(s => s.id === oldStage)) : definition.stages.length
+        index = oldStage ? Math.max(0,stages.findIndex(s => s.id === oldStage)) : stages.length
       }
-      find('.cfg-price span').textContent = definition.estimated ? 'Total estimado · Demo' : 'Precio configurado'
-      find('.cfg-price small').textContent = 'Desde ' + format(definition.basePrice)
+      find('.cfg-price span').textContent = definition.estimated ? 'Total estimado' : 'Precio configurado'
       find('.cfg-edition').textContent = [definition.market, definition.year, '0 km'].join(' · ')
-      nav.replaceChildren(...[...definition.stages.map(s => s.title),'Resumen'].map((label,i) => {
+      nav.replaceChildren(...[...stages.map(s => s.title),'Resumen'].map((label,i) => {
         const short = { model:'Versión', colors:'Pintura', wheels:'Llantas', lighting:'Luces', interior:'Interior', equipment:'Equipo', packages:'Paquetes' }
-        const button = element('button','',short[definition.stages[i]?.kind] || label)
+        const button = element('button','',short[stages[i]?.kind] || label)
         button.setAttribute('aria-label',label)
         button.type = 'button'
         button.onclick = () => go(i)
