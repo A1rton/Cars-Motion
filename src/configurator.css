@@ -72,6 +72,14 @@
   border-radius:30px; font-size:clamp(12px,.92vw,16px); font-weight:550; line-height:1;
   transition:color .25s,background-color .25s;
 }
+.cfg-shell:has(.cfg-cabin-plane) .cfg-nav { background:#f3f4f4eb; }
+#auto-configurador:is([data-kind=wheels],[data-kind=lighting]) .cfg-art::after {
+  background:linear-gradient(#f0f1f2f5,transparent 27%,transparent 62%,#f6f7f8ee 93%);
+  opacity:1;
+}
+#auto-configurador:is([data-kind=wheels],[data-kind=lighting]) .cfg-price {
+  background:#f3f4f5ed; border-radius:13px; padding:9px 14px; margin:-9px -14px; justify-self:end;
+}
 .cfg-nav button:hover { background:#fff9; }
 .cfg-nav button[aria-current] { color:white; background:var(--ink); }
 .cfg-nav button:focus-visible { outline-offset:1px; }

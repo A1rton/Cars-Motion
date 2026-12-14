@@ -1,5 +1,5 @@
 import gsap from 'gsap'
-import { cabinSrc, seatSrc, isDemoProfile, makeProfile, profileCamera } from './configurator-profile.js'
+import { profileGeometry, cabinSrc, seatSrc, isDemoProfile, makeProfile, profileCamera } from './configurator-profile.js'
 import { animateCarArrival } from './car-arrival.js'
 
 const exteriorKinds = ['model', 'exterior', 'colors', 'wheels', 'lighting', 'packages']
@@ -60,6 +60,8 @@ export function createScene(host, reduced) {
   function settle() {
     transition?.progress(1).kill()
     arrival?.progress(1).kill()
+    profile?.settle()
+    host.classList.remove('cfg-arriving')
   }
   const observer = new MutationObserver(() => { if (reduced()) settle() })
   observer.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] })
@@ -137,7 +139,11 @@ export function createScene(host, reduced) {
         const next = document.createElement('div')
         next.className = 'cfg-layer'
         next.append(candidate.plane)
-        try { await candidate.img.decode() } catch { if (run === epoch) fallback(); return }
+        if (!entered && !reduced()) host.classList.add('cfg-arriving')
+        try { await candidate.img.decode() } catch {
+          if (run === epoch) { host.classList.remove('cfg-arriving'); fallback() }
+          return
+        }
         if (run !== epoch) return
         viewport.append(next)
         profile = candidate
@@ -156,9 +162,10 @@ export function createScene(host, reduced) {
             .to(previous,{opacity:0,scale:1.12,duration:.5},0)
         } else previous?.remove()
         if (!overhead && !entered && !reduced() && plane.offsetWidth > 0) {
-          const wheels = profile.wheels.map(w => ({rotor:w.rotor, radius:w.radius*plane.offsetWidth/1774}))
-          arrival = animateCarArrival(gsap, plane, wheels, viewport.clientWidth+40, 1.45)
-        }
+          const wheels = profile.wheels.map(w => ({rotor:w.rotor, radius:w.radius*plane.offsetWidth/profileGeometry.width}))
+          arrival = animateCarArrival(gsap, plane, wheels, (viewport.clientWidth + plane.offsetWidth)/2+40, 1.35,
+            () => host.classList.remove('cfg-arriving'))
+        } else host.classList.remove('cfg-arriving')
       } else if (reduced()) gsap.set(layer,target)
       else transition = gsap.to(layer,{...target,duration:.82,ease:'power3.inOut'})
       note.textContent = 'Representación ilustrativa · A 200 Progressive'
