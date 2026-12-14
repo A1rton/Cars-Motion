@@ -1,30 +1,16 @@
 import gsap from 'gsap'
 
-// Map a point in the source photograph into a cover-sized, edge-clamped view.
-// The same projection drives the thumbnails and the full cabin.
-export const cabinViews = {
-  seats:     { x:.68, y:.45, scale:1.02 },
-  fabric:    { x:.725, y:.64, scale:2.25 },
-  stitching: { x:.81, y:.6, scale:2.65 },
-  dashboard: { x:.43, y:.43, scale:1.01 },
-  wheel:     { x:.205, y:.38, scale:1.52 },
-  console:   { x:.49, y:.63, scale:1.48 },
-  trim:      { x:.76, y:.345, scale:1.83 },
-}
-
 const compactCabin = window.matchMedia(
   '(max-width: 895px) and (orientation: portrait), (max-width: 960px) and (max-height: 500px)'
 )
 
-export function cabinCamera(viewport, img, focus) {
-  const {x,y,scale} = cabinViews[focus]
+export function cabinCamera(viewport, img, {x,y,scale}) {
   const w = viewport.clientWidth, h = viewport.clientHeight
   const factor = Math.max(w/img.naturalWidth, h/img.naturalHeight)
   const width = img.naturalWidth*factor, height = img.naturalHeight*factor
-  // Size the uncropped plane, then move within it instead of enlarging a
-  // portrait crop that has already lost the driver's seat or steering wheel.
   Object.assign(img.style,{width:width+'px',height:height+'px'})
-  if (compactCabin.matches && (focus === 'seats' || focus === 'dashboard')) {
+  // A landscape photo cannot fill a portrait screen and preserve both sides.
+  if (compactCabin.matches) {
     const shell = viewport.closest('.cfg-shell')
     const header = shell.querySelector('.cfg-top')
     const identity = shell.querySelector('.cfg-identity')
@@ -42,7 +28,7 @@ export function cabinCamera(viewport, img, focus) {
   }
 
   const offset = (n,length,size) => gsap.utils.clamp(size-length,0,size/2-n*length)
-  return {transformOrigin:'0 0',scale,x:offset(x,width*scale,w),y:offset(y,height*scale,h)}
+  return {transformOrigin:'0 0',scale,x:offset(x/100,width*scale,w),y:offset(y/100,height*scale,h)}
 }
 
 // Paint and cabin changes expand at the same speed, from center to corner.
