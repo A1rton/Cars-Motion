@@ -17,32 +17,41 @@ function element(tag, className, value) {
 export function mountConfigurator(root, vehicle, { connected, reduced }) {
   const endpoint = 'vehicles/' + encodeURIComponent(vehicle.id) + '/configurator'
   let definition, revision, selected = [], index = 0, quote, quoteRequest, loadRequest, motion
+  let focus
   root.innerHTML = `<div class="cfg-shell">
+    <section class="cfg-art" aria-label="Vista de la configuración">
+      <div class="cfg-viewport"></div>
+      <div class="cfg-plate" hidden><span class="cfg-sample" hidden></span>
+        <strong class="cfg-plate-title"></strong><p class="cfg-plate-meta"></p></div>
+      <p class="cfg-image-note"></p>
+    </section>
     <div class="cfg-top">
-      <a class="text-link cfg-back" aria-label="Volver a la ficha">${icon('arrow-left')} Ficha del vehículo</a>
-      <div class="cfg-identity"><span class="cfg-maker"></span><h1 tabindex="-1"></h1></div>
-      <div class="cfg-price"><span></span><strong aria-live="polite">—</strong></div>
+      <div class="cfg-brand"><a class="cfg-back" data-motion-icon aria-label="Volver a la ficha" title="Volver a la ficha">${icon('arrow-left')}</a>
+        <a href="#inicio" aria-label="CarsMotion, inicio"><img alt="CarsMotion" src="${import.meta.env.BASE_URL}media/logo.webp"></a>
+      </div>
+      <nav class="cfg-nav" aria-label="Etapas de configuración"></nav>
+      <div class="cfg-price"><span></span><strong aria-live="polite">—</strong><small></small></div>
     </div>
     <p class="cfg-notice" role="status" hidden></p>
     <div class="cfg-work" hidden>
-      <nav class="cfg-nav" aria-label="Etapas de configuración"></nav>
-      <div class="cfg-studio">
-        <div class="cfg-shot-heading"><p class="cfg-index"></p><h2 id="cfg-stage-title" tabindex="-1"></h2></div>
-        <p class="cfg-edition"></p>
-        <section class="cfg-art" aria-label="Vista de la configuración">
-          <div class="cfg-viewport"></div><div class="cfg-plate"><span class="cfg-sample" hidden></span>
-            <strong class="cfg-plate-title"></strong><p class="cfg-plate-meta"></p></div>
-          <p class="cfg-image-note"></p>
-        </section>
-      </div>
+      <div class="cfg-identity"><span class="cfg-maker"></span><h1 tabindex="-1"></h1></div>
       <section class="cfg-choices" aria-labelledby="cfg-stage-title">
         <div class="cfg-dock">
+          <div class="cfg-caption">
+            <p class="cfg-index"></p><h2 id="cfg-stage-title" tabindex="-1"></h2>
+            <p class="cfg-description"></p>
+          </div>
           <div class="cfg-options"></div>
-          <div class="cfg-controls"><button class="cfg-prev" type="button" aria-label="Etapa anterior">${icon('arrow-left')}</button>
-            <button class="cfg-next pill-button button-dark" type="button"><span></span>${icon('arrow-right')}</button></div>
+          <div class="cfg-controls"><button class="cfg-prev" type="button" data-motion-icon aria-label="Etapa anterior">${icon('arrow-left')}</button>
+            <button class="cfg-next pill-button button-dark" type="button"></button></div>
         </div>
-        <div class="cfg-summary"></div>
-        <details class="cfg-sources"><summary>Datos y fuentes</summary><div class="cfg-specs"></div><ul></ul></details>
+        <div class="cfg-summary" hidden></div>
+        <button class="cfg-info" type="button" aria-haspopup="dialog" data-motion-plain>Datos y fuentes</button>
+        <dialog class="cfg-sources" aria-labelledby="cfg-info-title">
+          <form method="dialog"><h3 id="cfg-info-title">Datos y fuentes</h3>
+            <button type="submit" aria-label="Cerrar" data-motion-icon>${icon('x')}</button></form>
+          <p class="cfg-edition"></p><div class="cfg-specs"></div><ul></ul>
+        </dialog>
       </section>
     </div></div>`
   const find = sel => root.querySelector(sel)
@@ -54,6 +63,8 @@ export function mountConfigurator(root, vehicle, { connected, reduced }) {
   const nav = find('.cfg-nav')
   const options = find('.cfg-options')
   const summary = find('.cfg-summary')
+  const info = find('.cfg-sources')
+  find('.cfg-info').onclick = () => info.showModal()
   const format = amount => money(amount, definition.currency)
   function status(message, retry, label = 'Reintentar') {
     notice.replaceChildren()
@@ -69,13 +80,23 @@ export function mountConfigurator(root, vehicle, { connected, reduced }) {
   }
   function renderContact() {
     const amount = find('.cfg-price strong')
-    amount.textContent = quote ? format(quote.total) : 'Calculando…'
+    const label = quote ? format(quote.total) : 'Calculando…'
+    if (amount.textContent !== label) {
+      amount.textContent = label
+      if (quote && !reduced()) gsap.fromTo(amount, {y:4}, {y:0,duration:.32,overwrite:true,ease:'power2.out'})
+    }
     const contact = summary.querySelector('.cfg-contact')
     if (!contact) return
     const valid = quote?.whatsappUrl && /^https:\/\/wa\.me\/\d+\?text=/.test(quote.whatsappUrl)
     const link = element('a', 'pill-button button-dark', 'Consultar por WhatsApp')
     if (valid) {
-      link.href = quote.whatsappUrl
+      const url = new URL(quote.whatsappUrl)
+      // An address on the portable server only works on the buyer's computer.
+      if (location.protocol === 'https:' && !/^(localhost|127\.|\[::1\]|192\.168\.|10\.|172\.(1[6-9]|2\d|3[01])\.)/.test(location.hostname)) {
+        const page = new URL(find('.cfg-back').hash, location.origin + location.pathname)
+        url.searchParams.set('text', url.searchParams.get('text') + '\n' + page.href)
+      }
+      link.href = url.href
       link.target = '_blank'
       link.rel = 'noopener noreferrer'
       link.insertAdjacentHTML('beforeend', icon('arrow-up-right'))
@@ -148,15 +169,13 @@ export function mountConfigurator(root, vehicle, { connected, reduced }) {
     renderContact()
   }
   function go(to) {
+    focus = undefined
     index = Math.max(0, Math.min(to, definition.stages.length))
     draw(true)
-    const active = nav.children[index]
-    nav.scrollTo({left:active.offsetLeft-nav.offsetLeft-(nav.clientWidth-active.offsetWidth)/2,
-      behavior:reduced()?'instant':'smooth'})
     find('#cfg-stage-title').focus({preventScroll:true})
     if (root.getBoundingClientRect().top < -40) root.scrollIntoView({block:'start', behavior:reduced()?'instant':'smooth'})
   }
-  find('.cfg-prev').onclick = () => go(index - 1)
+  find('.cfg-prev').onclick = () => index ? go(index - 1) : find('.cfg-back').click()
   find('.cfg-next').onclick = () => go(index + 1)
 
   function draw(animate = false) {
@@ -166,12 +185,22 @@ export function mountConfigurator(root, vehicle, { connected, reduced }) {
     root.dataset.kind = stage?.kind || 'summary'
     const paint = definition.stages.find(s => s.kind === 'colors')?.options.find(o => preview.lines.some(l => l.optionId === o.id))
     root.style.setProperty('--cfg-paint', paint?.swatch || '#dde0db')
-    find('.cfg-index').textContent = 'Configuración   /   ' + String(index + 1).padStart(2,'0') + ' de ' + String(definition.stages.length + 1).padStart(2,'0')
-    find('#cfg-stage-title').textContent = stage?.title || 'Tu configuración'
-    find('.cfg-prev').disabled = index === 0
-    find('.cfg-next').hidden = !stage
-    find('.cfg-next span').textContent = index === definition.stages.length - 1 ? 'Ver resumen' : 'Continuar'
-    find('.cfg-controls').hidden = !stage
+    const current = stage?.options.find(o => preview.lines.some(line => line.optionId === o.id))
+    const single = stage?.mode === 'single'
+    const model = stage?.kind === 'model'
+    find('.cfg-index').textContent = stage ? (model ? find('.cfg-maker').textContent : stage.title) : 'Resumen'
+    find('#cfg-stage-title').textContent = stage ? (single && current ? current.label : stage.title) : 'Tu configuración'
+    find('.cfg-description').textContent = model ? [definition.market, definition.year, '0 km'].join(' · ')
+      : single && current ? current.description : ''
+    const prev = find('.cfg-prev')
+    prev.setAttribute('aria-label', index ? 'Etapa anterior' : 'Volver a la ficha')
+    prev.hidden = !index
+    const nextButton = find('.cfg-next')
+    nextButton.replaceChildren(index === definition.stages.length - 1 ? 'Ver resumen' : 'Continuar')
+    nextButton.insertAdjacentHTML('beforeend',icon('arrow-right'))
+    prepareButtonMotion(find('.cfg-controls'))
+    find('.cfg-dock').hidden = !stage
+    find('.cfg-info').hidden = !stage
     summary.replaceChildren()
     options.replaceChildren()
     options.hidden = !stage
@@ -180,8 +209,7 @@ export function mountConfigurator(root, vehicle, { connected, reduced }) {
     const specs = find('.cfg-specs')
     specs.replaceChildren()
     sourceList.replaceChildren()
-    find('.cfg-sources').open = false
-    find('.cfg-sources').hidden = !stage
+    if (info.open) info.close()
     if (!stage) renderSummary(preview)
     else {
       const usedSources = new Set()
@@ -192,17 +220,6 @@ export function mountConfigurator(root, vehicle, { connected, reduced }) {
         card.type = 'button'
         card.dataset.option = o.id
         card.setAttribute('aria-pressed', String(chosen))
-        const top = element('span', 'cfg-option-top')
-        if (o.swatch) {
-          const swatch = element('span','cfg-swatch')
-          swatch.style.backgroundColor = o.swatch
-          top.append(swatch)
-        }
-        const previewImage = optionPreview(definition, stage, o)
-        if (previewImage) top.append(previewImage)
-        const check = element('span','cfg-check')
-        if (chosen) check.innerHTML = icon('check')
-        top.append(check)
         const line = preview.lines.find(item => item.optionId === o.id)
         const includedByPackage = line?.included && !o.standard
         let hint = o.standard ? 'De serie' : includedByPackage ? 'Incluido en el paquete' : o.price ? '+ ' + format(o.price) : 'Sin adicional'
@@ -212,8 +229,20 @@ export function mountConfigurator(root, vehicle, { connected, reduced }) {
           if (includedByPackage && !selected.includes(o.id)) throw Error('Incluido en el paquete')
           next = changeSelection(definition, selected, stage, o)
         } catch (error) { card.disabled = true; hint = error.message }
-        if (stage.mode === 'single' && stage.options.length === 1) card.disabled = true
-        card.append(top, element('strong','',o.label), element('small','',hint))
+        const fixed = single && stage.options.length === 1
+        if (fixed) card.disabled = true
+        card.setAttribute('aria-label', o.label + ' · ' + hint)
+        if (o.swatch) {
+          card.classList.add('cfg-color')
+          card.style.setProperty('--swatch',o.swatch)
+          card.title = o.label + ' · ' + hint
+          card.innerHTML = '<span class="cfg-swatch"></span>'
+          if (chosen) find('.cfg-description').textContent = hint + ' · ' + o.description
+        } else {
+          const previewImage = optionPreview(definition,stage,o)
+          if (previewImage) card.append(previewImage)
+          card.append(element('strong','',o.label), element('small','',hint))
+        }
         if (chosen && (o.description || o.facts?.length)) {
           const details = element('div', 'cfg-option-facts')
           details.append(element('strong', '', o.label))
@@ -231,7 +260,12 @@ export function mountConfigurator(root, vehicle, { connected, reduced }) {
           Array.from(options.children).find(button => button.dataset.option === o.id)?.focus({preventScroll:true})
           validate()
         }
-        options.append(card)
+        if (fixed) {
+          const facts = element('div','cfg-included')
+          facts.insertAdjacentHTML('beforeend',icon('check'))
+          facts.append('Incluido de serie')
+          options.append(facts)
+        } else options.append(card)
       }
       for (const src of definition.sources.filter(s => usedSources.has(s.id))) {
         const link = element('a','',src.title)
@@ -243,11 +277,12 @@ export function mountConfigurator(root, vehicle, { connected, reduced }) {
         sourceList.append(li)
       }
     }
-    scene.show(definition, stage, preview)
+    scene.show(definition, stage, preview, focus)
     renderContact()
     if (animate && !reduced()) {
       motion?.kill()
-      motion = gsap.fromTo(stage ? options : summary, {y:12,opacity:.48}, {y:0,opacity:1,duration:.4,ease:'power2.out',clearProps:'transform,opacity'})
+      motion = gsap.fromTo(stage ? [find('.cfg-caption'),options] : summary,
+        {y:12,opacity:0}, {y:0,opacity:1,delay:.14,duration:.47,ease:'power3.out',clearProps:'transform,opacity'})
     }
   }
   async function refresh() {
@@ -278,6 +313,7 @@ export function mountConfigurator(root, vehicle, { connected, reduced }) {
         index = oldStage ? Math.max(0,definition.stages.findIndex(s => s.id === oldStage)) : definition.stages.length
       }
       find('.cfg-price span').textContent = definition.estimated ? 'Total estimado · Demo' : 'Precio configurado'
+      find('.cfg-price small').textContent = 'Desde ' + format(definition.basePrice)
       find('.cfg-edition').textContent = [definition.market, definition.year, '0 km'].join(' · ')
       nav.replaceChildren(...[...definition.stages.map(s => s.title),'Resumen'].map((label,i) => {
         const short = { model:'Versión', colors:'Pintura', wheels:'Llantas', lighting:'Luces', interior:'Interior', equipment:'Equipo', packages:'Paquetes' }
@@ -301,6 +337,8 @@ export function mountConfigurator(root, vehicle, { connected, reduced }) {
     quoteRequest?.abort()
     loadRequest?.abort()
     motion?.kill()
+    gsap.killTweensOf(find('.cfg-price strong'))
+    if (info.open) info.close()
     scene.destroy()
     root.replaceChildren()
   }}
