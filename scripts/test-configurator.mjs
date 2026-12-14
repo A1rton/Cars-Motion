@@ -6,8 +6,8 @@ if (!['127.0.0.1', 'localhost'].includes(new URL(url).hostname)) throw Error('Us
 const browser = await chromium.launch({executablePath:process.env.CM_BROWSER || undefined, headless:true})
 const failures = []
 try {
-  for (const width of [1440, 390, 768]) {
-    const page = await browser.newPage({viewport:{width, height:900}, reducedMotion:'reduce'})
+  for (const [width,height] of [[1440,900],[1366,768],[390,844],[768,1024],[320,568],[844,390]]) {
+    const page = await browser.newPage({viewport:{width,height}, reducedMotion:'reduce'})
     page.setDefaultTimeout(10000)
     page.on('pageerror', e => failures.push(e.message))
     await page.goto(url + '#autos')
@@ -19,17 +19,42 @@ try {
       assert(await image.evaluate(img => img.complete && img.naturalWidth > 0))
     }
     await expectArt('a200-profile.webp')
+    assert.equal(await page.locator('.header:visible,.footer:visible').count(),0)
+    const fillsViewport = () => studio.locator('.cfg-art').evaluate(el => {
+      const rect = el.getBoundingClientRect()
+      return rect.top === 0 && rect.left === 0 && rect.width === innerWidth && rect.height === innerHeight
+    })
+    assert(await fillsViewport())
+    await studio.locator('.cfg-info').focus()
+    await page.keyboard.press('Enter')
+    await studio.locator('.cfg-sources[open]').waitFor()
+    await page.keyboard.press('Escape')
+    assert.equal(await studio.locator('.cfg-sources[open]').count(),0)
     await studio.getByRole('button',{name:'Pintura exterior',exact:true}).click()
     await studio.locator('[data-option=azul-denim]').click()
     assert.match(await studio.locator('.cfg-price strong').innerText(), /52.850/)
     await studio.locator('.cfg-next').click()
     await studio.getByRole('button',{name:'Interior',exact:true}).click()
     await expectArt('a200-cabin-seats.webp')
+    await studio.locator('[data-focus=fabric]').click()
+    assert.equal(await studio.locator('[data-focus=fabric]').getAttribute('aria-pressed'),'true')
+    assert(await studio.locator('.cfg-viewport .cfg-cabin-plane img').evaluate(el => {
+      const r = el.getBoundingClientRect()
+      return r.left <= 1 && r.top <= 1 && r.right >= innerWidth-1 && r.bottom >= innerHeight-1
+    }))
     await studio.locator('.cfg-next').click()
     await expectArt('a200-w177-cockpit.webp')
+    await studio.locator('[data-focus=wheel]').click()
+    assert.match(await studio.locator('.cfg-image-note').innerText(), /2018/)
     await studio.getByRole('button',{name:'Ver resumen',exact:true}).click()
     await expectArt('a200-overhead.webp')
     assert.equal(await studio.locator('video').count(), 0)
+    assert.equal(await studio.locator('.cfg-review .cfg-picture').count(),6)
+    assert(await fillsViewport())
+    const car = await studio.locator('.cfg-overhead-plane').boundingBox()
+    const grid = await studio.locator('.cfg-breakdown').boundingBox()
+    const nav = await studio.locator('.cfg-top').boundingBox()
+    assert(car.y + car.height <= grid.y + 1 && car.y >= nav.y + nav.height - 1,'El resumen debe dejar libre la vista cenital a ' + width + ' px')
     assert.match(await studio.locator('.cfg-summary').innerText(), /Azul denim metalizado/)
     assert.match(await studio.locator('.cfg-bill').innerText(), /52.850/)
     await studio.getByRole('button',{name:'Editar Pintura exterior'}).click()
@@ -37,6 +62,7 @@ try {
     assert.match(await studio.locator('.cfg-price strong').innerText(), /52.000/)
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
     await studio.locator('.cfg-back').click()
+    await page.locator('.header:visible').waitFor()
     await page.locator('#auto-ficha').getByRole('link',{name:'Configurar vehículo'}).click()
     await studio.locator('.cfg-options').waitFor()
     await page.goto(url + '#autos/ficha/mercedes-a200/configurar')
@@ -44,6 +70,31 @@ try {
     await page.locator('#auto-ficha .vd-actions a[href$="mercedes-a200-progressive/configurar"]').click()
     await expectArt('a200-profile.webp')
     console.log(width + ' px: entradas, cambio y retiro de pintura, total, resumen y acceso restringido correctos.')
+    await page.close()
+  }
+
+  // Exercise the real entry and both directions across the glass, including a resize.
+  {
+    const page = await browser.newPage({viewport:{width:1280,height:800},reducedMotion:'no-preference'})
+    page.on('pageerror', e => failures.push(e.message))
+    page.setDefaultTimeout(7000)
+    await page.goto(url+'#autos/ficha/mercedes-a200-progressive/configurar')
+    const studio = page.locator('#auto-configurador')
+    await studio.locator('.cfg-arriving').waitFor()
+    await studio.locator('.cfg-arriving').waitFor({state:'detached'})
+    assert.equal(await studio.locator('.cfg-viewport .cfg-profile-wheel').count(),2)
+    for (const name of ['Interior','Llantas y neumáticos']) {
+      await studio.getByRole('button',{name,exact:true}).click()
+      await page.waitForFunction(() => Array.from(document.querySelectorAll('.cfg-viewport .cfg-layer'))
+        .some(el => el.style.clipPath.startsWith('polygon(')))
+      await page.waitForFunction(() => document.querySelectorAll('.cfg-viewport .cfg-layer').length === 1)
+      assert.equal(await studio.locator('.cfg-arriving').count(),0)
+    }
+    await page.setViewportSize({width:390,height:844})
+    await studio.getByRole('button',{name:'Resumen',exact:true}).click()
+    await studio.getByRole('button',{name:'Pintura exterior',exact:true}).click()
+    await page.waitForFunction(() => document.querySelectorAll('.cfg-viewport .cfg-layer').length === 1 &&
+      document.querySelector('.cfg-viewport .cfg-profile-plane:not(.cfg-overhead-plane)'))
     await page.close()
   }
 
