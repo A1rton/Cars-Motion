@@ -33,7 +33,10 @@ export function mountConfigurator(root, vehicle, { connected, reduced }) {
       </div>
       <nav class="cfg-nav" aria-label="Etapas de configuración"></nav>
       <div class="cfg-price" aria-busy="true">
-        <span class="cfg-price-label" aria-hidden="true">Calculando…</span>
+        <span class="cfg-price-caption" aria-hidden="true">
+          <span class="cfg-price-label">Calculando…</span>
+          <span class="cfg-price-delta"></span>
+        </span>
         <strong aria-hidden="true">—</strong>
         <span class="sr-only" role="status"></span>
       </div>

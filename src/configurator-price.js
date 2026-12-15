@@ -3,6 +3,7 @@ import { money } from './public-inventory.js'
 
 export function createPriceDisplay(root, reduced) {
   const label = root.querySelector('.cfg-price-label')
+  const delta = root.querySelector('.cfg-price-delta')
   const amount = root.querySelector('strong')
   const announcement = root.querySelector('[role="status"]')
   let confirmed, displayed, motion
@@ -13,11 +14,12 @@ export function createPriceDisplay(root, reduced) {
   }
 
   function stopMotion() {
-    motion?.kill()
+    if (!motion) return
+    motion.kill()
     motion = null
-    root.classList.remove('cfg-price-gain')
-    root.style.removeProperty('--price-glow')
-    root.style.removeProperty('--price-sweep')
+    root.classList.remove('cfg-price-gain', 'cfg-price-loss')
+    gsap.set([label, delta], {clearProps:'transform,opacity,visibility'})
+    delta.textContent = ''
   }
 
   function settle() {
@@ -46,29 +48,43 @@ export function createPriceDisplay(root, reduced) {
     const {currency, total, estimated} = quote
     const cents = Math.round(total * 100)
     const title = estimated ? 'Total estimado' : 'Precio configurado'
-    const increase = previous?.currency === currency ? cents - previous.cents : 0
+    const change = previous?.currency === currency ? cents - previous.cents : 0
     const start = displayed ?? cents
     confirmed = {cents, currency, title}
     root.setAttribute('aria-busy', 'false')
     // Announce the confirmed total once. The intermediate digits are visual only.
     announcement.textContent = title + ' ' + money(total, currency)
-    if (!fromSelection || increase <= 0 || start >= cents || reduced()) {
+    if (!fromSelection || !change || reduced()) {
       settle()
       return
     }
 
-    label.textContent = '+ ' + money(increase / 100, currency)
-    root.classList.add('cfg-price-gain')
+    const direction = Math.sign(change)
+    const rising = direction > 0
+    const offset = direction * 6
+    label.textContent = title
+    delta.textContent = (rising ? '+ ' : '− ') + money(Math.abs(change) / 100, currency)
+    root.classList.add(rising ? 'cfg-price-gain' : 'cfg-price-loss')
+
+    motion = gsap.timeline({defaults:{ease:'power2.out'}, onComplete:settle})
+    motion.to(label, {y:-offset, autoAlpha:0, duration:.16}, 0)
+    motion.fromTo(delta, {y:offset, autoAlpha:0}, {y:0, autoAlpha:1, duration:.24}, .07)
+    motion.to(delta, {y:-offset, autoAlpha:0, duration:.22}, .78)
+    motion.fromTo(label, {y:offset, autoAlpha:0}, {
+      y:0, autoAlpha:1, duration:.24, immediateRender:false,
+    }, .9)
+
+    if (direction * (cents - start) <= 0) {
+      // An interrupted counter may still be on the other side of the new total.
+      paint(cents, currency)
+      return
+    }
     const displayUnit = start % 100 || cents % 100 ? 1 : 100
+    const round = rising ? Math.floor : Math.ceil
     const counter = {cents:start}
-    motion = gsap.timeline({onComplete:settle})
-    motion.fromTo(root, {'--price-glow':0, '--price-sweep':'100%'}, {
-      '--price-glow':1, '--price-sweep':'52%', duration:.26, ease:'power2.out',
-    }, 0)
-    motion.to(root, {'--price-glow':0, '--price-sweep':'0%', duration:.65, ease:'power2.out'}, .39)
     motion.to(counter, {
-      cents, duration:.8, ease:'power2.out',
-      onUpdate:() => paint(Math.floor(counter.cents / displayUnit) * displayUnit, currency),
+      cents, duration:.8,
+      onUpdate:() => paint(round(counter.cents / displayUnit) * displayUnit, currency),
     }, 0)
   }
 

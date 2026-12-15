@@ -193,7 +193,7 @@ try {
     await page.close()
   }
 
-  // Only a confirmed increase animates, and rapid selection keeps the latest total.
+  // A confirmed change uses a signed amount, then restores the total label.
   {
     const page = await browser.newPage({viewport:{width:390,height:844},reducedMotion:'no-preference'})
     page.on('pageerror', error => failures.push(error.message))
@@ -201,21 +201,33 @@ try {
     const studio = page.locator('#auto-configurador')
     const price = studio.locator('.cfg-price')
     const total = price.locator('strong')
+    const delta = price.locator('.cfg-price-delta')
+    const label = price.locator('.cfg-price-label')
     const choose = id => studio.locator('[data-option="' + id + '"]').click()
+    const isAnimating = el => el.matches('.cfg-price-gain,.cfg-price-loss')
     const waitForPrice = async value => {
       await page.waitForFunction(expected => {
         const price = document.querySelector('.cfg-price')
-        return price.querySelector('strong').textContent === expected && !price.classList.contains('cfg-price-gain')
+        return price.querySelector('strong').textContent === expected &&
+          !price.matches('.cfg-price-gain,.cfg-price-loss')
       }, value)
+      assert.equal(await label.textContent(), 'Total estimado')
+      assert.equal(await label.evaluate(el => getComputedStyle(el).opacity), '1')
+      assert.equal(await delta.textContent(), '')
     }
+    const waitForCounter = async (direction, signedAmount) => {
+      await page.waitForFunction(direction => {
+        const price = document.querySelector('.cfg-price')
+        const number = Number(price.querySelector('strong').textContent.replace(/[^0-9]/g,''))
+        return price.classList.contains('cfg-price-' + direction) && number > 52000 && number < 52850
+      }, direction)
+      assert.equal(await delta.textContent(), signedAmount)
+      assert.equal(await price.evaluate(el => getComputedStyle(el, '::before').content), 'none')
+    }
+
     await waitForPrice('USD 52.000')
     await choose('azul-denim')
-    await page.waitForFunction(() => {
-      const price = document.querySelector('.cfg-price')
-      const number = Number(price.querySelector('strong').textContent.replace(/[^0-9]/g,''))
-      return price.classList.contains('cfg-price-gain') && number > 52000 && number < 52850
-    })
-    assert.equal(await price.locator('.cfg-price-label').textContent(), '+ USD 850')
+    await waitForCounter('gain', '+ USD 850')
     assert.equal(await price.locator('[role=status]').textContent(), 'Total estimado USD 52.850')
     await choose('polar')
     await waitForPrice('USD 52.000')
@@ -223,18 +235,22 @@ try {
     await choose('azul-denim')
     await waitForPrice('USD 52.850')
     await choose('oro-rosado')
-    assert.equal(await price.evaluate(el => el.classList.contains('cfg-price-gain')), false)
+    assert.equal(await price.evaluate(isAnimating), false)
     assert.equal(await total.textContent(), 'USD 52.850')
 
     await choose('polar')
+    await waitForCounter('loss', '− USD 850')
+    assert.equal(await price.locator('[role=status]').textContent(), 'Total estimado USD 52.000')
+    await waitForPrice('USD 52.000')
+
     await choose('azul-denim')
     await page.emulateMedia({reducedMotion:'reduce'})
     await waitForPrice('USD 52.850')
     await choose('polar')
     await choose('azul-denim')
-    assert.equal(await price.evaluate(el => el.classList.contains('cfg-price-gain')), false)
+    assert.equal(await price.evaluate(isAnimating), false)
     assert.equal(await total.textContent(), 'USD 52.850')
-    console.log('Precio: incremento progresivo, selección interrumpida, importe igual y movimiento reducido.')
+    console.log('Precio: suma y resta progresivas, rótulo restaurado, selección interrumpida y movimiento reducido.')
     await page.close()
   }
 
