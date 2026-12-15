@@ -5,7 +5,7 @@ import { brands, configuratorDemo } from './catalog-data.js'
 import { publicData, money } from './public-inventory.js'
 import { standardSelection, changeSelection, previewQuote } from './configurator-selection.js'
 import { componentPicture, modelFigures } from './configurator-components.js'
-import { isDemoProfile } from './configurator-profile.js'
+import { findProfile } from './configurator-profile.js'
 import { createScene, optionPreview } from './configurator-scene.js'
 import { createPriceDisplay } from './configurator-price.js'
 import './configurator.css'
@@ -19,7 +19,7 @@ function element(tag, className, value) {
 
 export function mountConfigurator(root, vehicle, { connected, reduced }) {
   const endpoint = 'vehicles/' + encodeURIComponent(vehicle.id) + '/configurator'
-  let definition, revision, stages = [], selected = [], index = 0, quote, quoteRequest, loadRequest, motion
+  let definition, art, revision, stages = [], selected = [], index = 0, quote, quoteRequest, loadRequest, motion
   root.innerHTML = `<div class="cfg-shell">
     <section class="cfg-art" aria-label="Vista de la configuración">
       <div class="cfg-viewport"></div>
@@ -64,7 +64,7 @@ export function mountConfigurator(root, vehicle, { connected, reduced }) {
       </section>
     </div></div>`
   const find = sel => root.querySelector(sel)
-  const scene = createScene(find('.cfg-art'), reduced)
+  const scene = createScene(find('.cfg-art'), reduced, () => art)
   const price = createPriceDisplay(find('.cfg-price'), reduced)
   find('.cfg-back').href = '#autos/ficha/' + encodeURIComponent(vehicle.id)
   find('h1').textContent = [vehicle.name, vehicle.version].filter(Boolean).join(' ')
@@ -157,7 +157,7 @@ export function mountConfigurator(root, vehicle, { connected, reduced }) {
       const title = ({model:'Versión',wheels:'Llantas',colors:'Pintura'}[stage.kind]) || stage.title
       card.append(element('span','cfg-review-heading',title))
       const option = stage.options.find(o => o.id === items[0]?.optionId)
-      const picture = componentPicture(definition,stage,option,paint?.swatch)
+      const picture = componentPicture(definition,stage,option,paint?.swatch,art)
       if (picture) card.append(picture)
       for (const item of items) {
         const row = element('span', 'cfg-review-line', item.label)
@@ -199,7 +199,7 @@ export function mountConfigurator(root, vehicle, { connected, reduced }) {
   function showIncluded(stage, option, paint) {
     const figures = stage.kind === 'model' && modelFigures(option.facts)
     if (figures) { options.append(figures); return }
-    const picture = componentPicture(definition,stage,option,paint?.swatch)
+    const picture = componentPicture(definition,stage,option,paint?.swatch,art)
     if (picture) options.append(picture)
     const facts = element('div','cfg-included')
     facts.insertAdjacentHTML('beforeend',icon('check'))
@@ -225,9 +225,9 @@ export function mountConfigurator(root, vehicle, { connected, reduced }) {
     find('#cfg-stage-title').textContent = stage ? (single && current ? current.label : stage.title) : 'Tu configuración'
     find('.cfg-description').textContent = model ? [definition.market, definition.year, '0 km'].join(' · ')
       : single && current ? current.description : ''
-    if (stage?.kind === 'equipment' && includedCabin && isDemoProfile(definition) &&
+    if (stage?.kind === 'equipment' && includedCabin && art?.equipment?.caption &&
         !definition.visuals.equipment?.length && !definition.visuals.rig) {
-      find('.cfg-description').textContent = 'Tablero de referencia del W177 de 2018.'
+      find('.cfg-description').textContent = art.equipment.caption
     }
     const prev = find('.cfg-prev')
     prev.setAttribute('aria-label', index ? 'Etapa anterior' : 'Volver a la ficha')
@@ -342,6 +342,7 @@ export function mountConfigurator(root, vehicle, { connected, reduced }) {
       const oldSelection = new Set(selected)
       const oldStage = stages[index]?.id
       definition = payload.definition
+      art = findProfile(vehicle, definition)
       stages = definition.stages.filter(stage =>
         stage.kind !== 'model' || stage.options.some(option => !option.standard && option.available !== false))
       revision = payload.revision

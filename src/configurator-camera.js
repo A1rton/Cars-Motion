@@ -30,7 +30,7 @@ export function cabinCamera(viewport, img, {x,y,scale,tabletX}) {
   // A 4:3 screen needs a different center to keep both seats or the wheel
   // and center console in view. Fit the viewport without extra magnification.
   const narrowLandscape = w / h <= 1.5
-  const center = narrowLandscape ? tabletX : x
+  const center = narrowLandscape ? tabletX ?? x : x
   const zoom = narrowLandscape ? 1 : scale
   const offset = (n,length,size) => gsap.utils.clamp(size-length,0,size/2-n*length)
   return {transformOrigin:'0 0',scale:zoom,x:offset(center/100,width*zoom,w),y:offset(y/100,height*zoom,h)}
@@ -75,8 +75,6 @@ export function slideIntoSummary(previous, next, summary, car) {
   }, 0)
   timeline.to(previous, {xPercent:-7, duration:1.04, ease:'power3.inOut'}, 0)
   if (car) {
-    // The A 200 faces left in its overhead shot. Start beyond the right edge
-    // and drive forward, keeping the paint mask and shadow with the body.
     const distance = (frame.clientWidth + car.offsetWidth) / 2 + 16
     timeline.fromTo(car, {x:distance}, {x:0, duration:1.36, ease:'power2.out'}, .18)
   }

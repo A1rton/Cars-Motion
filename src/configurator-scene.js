@@ -1,5 +1,5 @@
 import gsap from 'gsap'
-import { profileGeometry, overheadSrc, overheadMask, cabinSrc, seatSrc, isDemoProfile, makeProfile, profileCamera } from './configurator-profile.js'
+import { makeProfile, profileCamera } from './configurator-profile.js'
 import { cabinCamera, revealScene, slideIntoSummary, traverse } from './configurator-camera.js'
 import { animateCarArrival } from './car-arrival.js'
 
@@ -38,7 +38,7 @@ export function optionPreview(definition, stage, option) {
   return img
 }
 
-export function createScene(host, reduced) {
+export function createScene(host, reduced, getProfile = () => null) {
   const viewport = host.querySelector('.cfg-viewport')
   const plate = host.querySelector('.cfg-plate')
   const chip = host.querySelector('.cfg-sample')
@@ -95,6 +95,7 @@ export function createScene(host, reduced) {
     const isExterior = view === 'exterior'
     const exteriorOptions = relevantOptions(definition, choices, exteriorKinds)
     const stageOptions = relevantOptions(definition, choices, [kind])
+    const art = getProfile()
     const rig = definition.visuals.rig
     const rigParts = rig ? [rig.body, ...rig.wheels.map(w => w.asset)] : []
     const rigMatch = rigParts.flatMap(asset => asset.match || [])
@@ -105,22 +106,19 @@ export function createScene(host, reduced) {
     // A calibrated wheel on the complete car permits a genuinely continuous close-up.
     const useRig = rigReady && (isExterior || (kind === 'wheels' && !shot))
     if (useRig) shot = rig.body
-    const illustrated = !shot && isDemoProfile(definition) && !rig &&
-      !definition.visuals[view]?.length && (stageOptions.length === 0 || kind === 'colors')
+    const illustrated = !shot && art && !rig && !definition.visuals[view]?.length
     const profileView = illustrated && (isExterior || kind === 'wheels' || kind === 'lighting')
-    const cabinView = illustrated && (kind === 'interior' || view === 'equipment')
-    if (illustrated && kind === 'lighting' && !definition.visuals.interior?.length) preload(seatSrc)
-    if (cabinView) {
-      if (kind !== 'interior') {
-        preload(overheadSrc)
-        preload(overheadMask)
-      } else if (!definition.visuals.equipment?.length) preload(cabinSrc)
+    const cabin = illustrated && art[view]
+    if (illustrated && kind === 'lighting' && art.interior && !definition.visuals.interior?.length) preload(art.interior.src)
+    if (cabin && stageOptions.length === 0) {
+      shot = cabin
+      if (kind === 'interior' && art.equipment && !definition.visuals.equipment?.length) preload(art.equipment.src)
+      if (kind !== 'interior' && art.overhead) {
+        preload(art.overhead.src)
+        preload(art.overhead.mask)
+      }
     }
-    if (cabinView && kind === 'interior') shot = {src:seatSrc, alt:'Vista ilustrativa de los asientos delanteros con tapizado negro de tela y símil cuero',
-      rights:'Representación ilustrativa del habitáculo',focus:{x:68,y:45,scale:1.02,tabletX:57}}
-    else if (cabinView) shot = {src:cabinSrc, alt:'Tablero y puesto de conducción del Mercedes-Benz A 200 W177',
-      rights:'Interior de referencia · A 200 W177 (2018) · Alexander Migl / CC BY-SA 4.0',
-      focus:{x:43,y:43,scale:1.01,tabletX:35}}
+    const cabinView = !!shot && (view === 'interior' || view === 'equipment')
     const nextStage = stage?.id || 'summary'
     const stageChanged = nextStage !== lastStage
     lastStage = nextStage
@@ -153,10 +151,10 @@ export function createScene(host, reduced) {
     cameraTarget = cameraPlane = null
     if (profileView) {
       const previous = layer
-      const overhead = kind === 'summary'
-      const shotKey = overhead ? 'a200-overhead' : 'a200-profile'
+      const overhead = kind === 'summary' && !!art.overhead
+      const shotKey = overhead ? art.overhead.src : art.src
       if (!profile || currentShot !== shotKey) {
-        const candidate = makeProfile(overhead)
+        const candidate = makeProfile(art, overhead, choices)
         const next = document.createElement('div')
         next.className = 'cfg-layer'
         next.append(candidate.plane)
@@ -173,7 +171,7 @@ export function createScene(host, reduced) {
       }
       profile.setPaint(paint?.swatch, reduced())
       const plane = profile.plane
-      cameraTarget = () => profileCamera(viewport, plane, kind)
+      cameraTarget = () => profileCamera(viewport, plane, kind, art)
       const target = cameraTarget()
       if (previous !== layer) {
         gsap.set(layer,target)
@@ -201,13 +199,13 @@ export function createScene(host, reduced) {
         } else previous?.remove()
         host.classList.remove('cfg-summary-pending')
         if (!overhead && !entered && !reduced() && plane.offsetWidth > 0) {
-          const wheels = profile.wheels.map(w => ({rotor:w.rotor, radius:w.radius*plane.offsetWidth/profileGeometry.width}))
-          arrival = animateCarArrival(gsap, plane, wheels, (viewport.clientWidth + plane.offsetWidth)/2+40, 1.35,
+          const wheels = profile.wheels.map(w => ({rotor:w.rotor, radius:w.radius*plane.offsetWidth/art.geometry.width}))
+          arrival = animateCarArrival(gsap, plane, wheels, ((viewport.clientWidth + plane.offsetWidth)/2+40) * (art.direction === 'right' ? -1 : 1), 1.35,
             () => host.classList.remove('cfg-arriving'))
         } else host.classList.remove('cfg-arriving')
       } else if (reduced()) gsap.set(layer,target)
       else transition = gsap.to(layer,{...target,duration:.82,ease:'power3.inOut'})
-      note.textContent = 'Representación ilustrativa · A 200 Progressive'
+      note.textContent = art.note || 'Representación ilustrativa · ' + art.label
       entered = true
       return
     }
@@ -217,20 +215,16 @@ export function createScene(host, reduced) {
     const position = {transformOrigin:framing.x + '% ' + framing.y + '%',scale:framing.scale,x:0,y:0}
     const credits = [...new Set((useRig ? rigParts : [shot]).map(a => a.rights))].join(' · ')
     const showCredits = () => {
-      if (shot.src !== cabinSrc) { note.textContent = credits; return }
-      note.textContent = 'Tablero de referencia · A 200 W177 (2018) · '
-      for (const [label, url] of [
-        ['Alexander Migl', 'https://commons.wikimedia.org/wiki/File:Mercedes-Benz_A_200_Monrepos_2018_IMG_0081.jpg'],
-        ['CC BY-SA 4.0', 'https://creativecommons.org/licenses/by-sa/4.0/'],
-      ]) {
+      note.textContent = credits
+      for (const [label, url] of shot.credits || []) {
         const link = document.createElement('a')
         link.textContent = label
         link.href = url
         link.target = '_blank'
         link.rel = 'noopener noreferrer'
-        note.append(link, ' · ')
+        note.append(' · ',link)
       }
-      note.append('Recorte')
+      if (shot.adaptation) note.append(' · ',shot.adaptation)
     }
     const zoomWheel = useRig && kind === 'wheels'
     if (layer && key === currentShot) {
