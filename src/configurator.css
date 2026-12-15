@@ -212,10 +212,9 @@ button.cfg-review:is(:hover,:focus-visible) { background:#e5e8e4; border-color:#
   #auto-configurador { --edge:18px; }
 
   .cfg-top { top:max(12px,env(safe-area-inset-top)); row-gap:12px; }
-  .cfg-nav { width:100%; display:grid; grid-template-columns:repeat(4,1fr); border-radius:17px; padding:3px; }
+  .cfg-nav { width:100%; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); border-radius:17px; padding:3px; }
+  .cfg-nav:has(> button:nth-child(7)) { grid-template-columns:repeat(4,minmax(0,1fr)); }
   .cfg-nav button { padding:10px 3px; font-size:12px; }
-  .cfg-nav button:last-child:nth-child(6) { grid-column:span 3; }
-  .cfg-nav button:last-child:nth-child(7) { grid-column:span 2; }
   .cfg-dock { display:flex; align-items:stretch; flex-direction:column; gap:14px; bottom:calc(var(--bottom) + 52px); }
   .cfg-controls { justify-content:space-between; }
   .cfg-next { flex:1; max-width:100%; }
