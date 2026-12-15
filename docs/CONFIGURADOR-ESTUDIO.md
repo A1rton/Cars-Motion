@@ -14,8 +14,8 @@ Se analizaron los 824 fotogramas del video de 27,47 s a 30 fps, con muestreo de 
 | 4,3 a 9 s · llanta | Ampliación con escala fija. | La cámara sigue la rueda delantera. El radio en pantalla determina la escala. Se puede pasar al faro manteniendo el mismo perfil. El detalle de serie no agrega un cargo. |
 | 9 a 11 s · ingreso | Cambio de escala y opacidad entre dos fotos. | Al entrar en Interior o Equipo y al volver, un círculo se expande desde el centro de la pantalla con la misma duración y curva que el cambio de pintura. Ambas vistas conservan su encuadre. |
 | 11 a 17 s · habitáculo | Dos imágenes fijas sin zonas de detalle. | Las etapas muestran las butacas y el tablero de referencia. En vertical y en celulares apaisados, ambas fotos se ajustan al espacio entre la navegación y los controles. En tablet horizontal ocupan toda la pantalla con un encuadre que prioriza las dos butacas o el volante y la consola central. Los selectores se muestran cuando la configuración del vehículo permite elegir equipamiento. |
-| 17 a 22,4 s · circulación | El video final estaba excluido. | Se pasa de equipamiento al resumen sin reproducir video ni agregar pasos. |
-| Desde 22,4 s · vista cenital | Listado de texto y total. | Se conserva la pintura y se muestran los elementos elegidos. El precio base, los adicionales y el total se leen de arriba abajo. Si no hay adicionales, solo se muestra el total. Las opciones configurables se pueden editar desde sus tarjetas. |
+| 17 a 22 s · circulación | El video final estaba excluido. | La secuencia pasa de la etapa actual al resumen dentro del configurador. |
+| Desde 22 s · vista cenital | La vista cenital aparecía con un revelado circular o vertical. | El estudio claro entra desde la derecha. El A 200 avanza con el frente hacia el centro, desacelera y se detiene sobre la selección. Conserva la pintura elegida. El precio base, los adicionales y el total se leen de arriba abajo. Si no hay adicionales, solo se muestra el total. Las opciones configurables se pueden editar desde sus tarjetas. |
 
 ## Implementación y límites
 

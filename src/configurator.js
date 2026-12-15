@@ -305,9 +305,9 @@ export function mountConfigurator(root, vehicle, { connected, reduced }) {
     scene.show(definition, stage, preview)
     renderContact()
     motion?.progress(1).kill()
-    if (animate && !reduced()) {
-      motion = gsap.fromTo(stage ? [find('.cfg-caption'),options] : summary,
-        {y:12,opacity:0}, {y:0,opacity:1,delay:!stage || changingCabin ? .46 : .18,duration:.47,ease:'power3.out',clearProps:'transform,opacity'})
+    if (animate && stage && !reduced()) {
+      motion = gsap.fromTo([find('.cfg-caption'),options],
+        {y:12,opacity:0}, {y:0,opacity:1,delay:changingCabin ? .46 : .18,duration:.47,ease:'power3.out',clearProps:'transform,opacity'})
     }
   }
   async function refresh() {

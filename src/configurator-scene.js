@@ -1,6 +1,6 @@
 import gsap from 'gsap'
-import { profileGeometry, overheadSrc, cabinSrc, seatSrc, isDemoProfile, makeProfile, profileCamera } from './configurator-profile.js'
-import { cabinCamera, revealScene, traverse } from './configurator-camera.js'
+import { profileGeometry, overheadSrc, overheadMask, cabinSrc, seatSrc, isDemoProfile, makeProfile, profileCamera } from './configurator-profile.js'
+import { cabinCamera, revealScene, slideIntoSummary, traverse } from './configurator-camera.js'
 import { animateCarArrival } from './car-arrival.js'
 
 const exteriorKinds = ['model', 'exterior', 'colors', 'wheels', 'lighting', 'packages']
@@ -43,6 +43,7 @@ export function createScene(host, reduced) {
   const plate = host.querySelector('.cfg-plate')
   const chip = host.querySelector('.cfg-sample')
   const note = host.querySelector('.cfg-image-note')
+  const summary = host.closest('.cfg-shell')?.querySelector('.cfg-summary')
   let layer, currentShot, lastStage, epoch = 0, transition, arrival, entered = false
   let profile, cameraTarget, cameraPlane
   const warmed = new Set()
@@ -71,7 +72,7 @@ export function createScene(host, reduced) {
     transition?.progress(1).kill()
     arrival?.progress(1).kill()
     profile?.settle()
-    host.classList.remove('cfg-arriving')
+    host.classList.remove('cfg-arriving','cfg-summary-pending')
   }
   const observer = new MutationObserver(() => { if (reduced()) settle() })
   observer.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] })
@@ -110,8 +111,10 @@ export function createScene(host, reduced) {
     const cabinView = illustrated && (kind === 'interior' || view === 'equipment')
     if (illustrated && kind === 'lighting' && !definition.visuals.interior?.length) preload(seatSrc)
     if (cabinView) {
-      if (kind !== 'interior') preload(overheadSrc)
-      else if (!definition.visuals.equipment?.length) preload(cabinSrc)
+      if (kind !== 'interior') {
+        preload(overheadSrc)
+        preload(overheadMask)
+      } else if (!definition.visuals.equipment?.length) preload(cabinSrc)
     }
     if (cabinView && kind === 'interior') shot = {src:seatSrc, alt:'Vista ilustrativa de los asientos delanteros con tapizado negro de tela y símil cuero',
       rights:'Representación ilustrativa del habitáculo',focus:{x:68,y:45,scale:1.02,tabletX:57}}
@@ -122,6 +125,7 @@ export function createScene(host, reduced) {
     const stageChanged = nextStage !== lastStage
     lastStage = nextStage
     settle()
+    if (kind === 'summary' && layer && stageChanged && !reduced()) host.classList.add('cfg-summary-pending')
     host.dataset.scene = view
     host.classList.remove('cfg-art-missing')
     note.textContent = ''
@@ -130,6 +134,7 @@ export function createScene(host, reduced) {
     const title = stage ? (active?.label || stage.title) : definition.model
     const details = active?.facts?.slice(0, 3) || []
     function fallback() {
+      host.classList.remove('cfg-summary-pending')
       layer?.remove()
       layer = currentShot = undefined
       plate.hidden = false
@@ -173,7 +178,9 @@ export function createScene(host, reduced) {
       if (previous !== layer) {
         gsap.set(layer,target)
         if (previous && !reduced()) {
-          if (previous.querySelector('.cfg-cabin-plane')) {
+          if (overhead) {
+            transition = slideIntoSummary(previous, layer, summary, plane)
+          } else if (previous.querySelector('.cfg-cabin-plane')) {
             transition = revealScene(previous, layer)
           } else {
             // Wipe the whole viewport independently of the car's off-centre pose.
@@ -192,6 +199,7 @@ export function createScene(host, reduced) {
               .fromTo(layer,{scale:target.scale*.9},{scale:target.scale,duration:.82,ease:'power3.out'},0)
           }
         } else previous?.remove()
+        host.classList.remove('cfg-summary-pending')
         if (!overhead && !entered && !reduced() && plane.offsetWidth > 0) {
           const wheels = profile.wheels.map(w => ({rotor:w.rotor, radius:w.radius*plane.offsetWidth/profileGeometry.width}))
           arrival = animateCarArrival(gsap, plane, wheels, (viewport.clientWidth + plane.offsetWidth)/2+40, 1.35,
@@ -204,7 +212,7 @@ export function createScene(host, reduced) {
       return
     }
     if (!shot) { entered = true; fallback(); return }
-    const key = (useRig ? 'rig:' : 'shot:') + shot.src
+    const key = (kind === 'summary' ? 'summary:' : '') + (useRig ? 'rig:' : 'shot:') + shot.src
     const framing = !useRig && shot.focus || {x:50,y:50,scale:1}
     const position = {transformOrigin:framing.x + '% ' + framing.y + '%',scale:framing.scale,x:0,y:0}
     const credits = [...new Set((useRig ? rigParts : [shot]).map(a => a.rights))].join(' · ')
@@ -278,12 +286,15 @@ export function createScene(host, reduced) {
     cameraTarget = () => cabinView ? cabinCamera(viewport,img,framing) : zoomWheel ? wheelCamera(carrier,rig) : position
     gsap.set(cameraPlane,cameraTarget())
     if (!reduced() && previous) {
-      if (cabinView || previous.querySelector('.cfg-cabin-plane')) {
+      if (kind === 'summary' && summary) {
+        transition = slideIntoSummary(previous, next, summary)
+      } else if (cabinView || previous.querySelector('.cfg-cabin-plane')) {
         transition = revealScene(previous, next)
       } else {
         transition = traverse(previous,next,view === 'equipment' ? 1 : -1)
       }
     } else previous?.remove()
+    host.classList.remove('cfg-summary-pending')
     if (!entered && useRig && !reduced()) {
       const wheels = rotors.map(rotor => ({rotor, radius:rotor.parentElement.getBoundingClientRect().height / 2}))
       if (wheels.every(w => w.radius > 0)) {
