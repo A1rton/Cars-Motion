@@ -7,6 +7,7 @@ import { standardSelection, changeSelection, previewQuote } from './configurator
 import { componentPicture, modelFigures } from './configurator-components.js'
 import { isDemoProfile } from './configurator-profile.js'
 import { createScene, optionPreview } from './configurator-scene.js'
+import { createPriceDisplay } from './configurator-price.js'
 import './configurator.css'
 
 function element(tag, className, value) {
@@ -31,7 +32,11 @@ export function mountConfigurator(root, vehicle, { connected, reduced }) {
         <a href="#inicio" aria-label="CarsMotion, inicio"><img alt="CarsMotion" src="${import.meta.env.BASE_URL}media/logo.webp"></a>
       </div>
       <nav class="cfg-nav" aria-label="Etapas de configuración"></nav>
-      <div class="cfg-price"><span></span><strong aria-live="polite">—</strong></div>
+      <div class="cfg-price" aria-busy="true">
+        <span class="cfg-price-label" aria-hidden="true">Calculando…</span>
+        <strong aria-hidden="true">—</strong>
+        <span class="sr-only" role="status"></span>
+      </div>
     </div>
     <p class="cfg-notice" role="status" hidden></p>
     <div class="cfg-work" hidden>
@@ -57,6 +62,7 @@ export function mountConfigurator(root, vehicle, { connected, reduced }) {
     </div></div>`
   const find = sel => root.querySelector(sel)
   const scene = createScene(find('.cfg-art'), reduced)
+  const price = createPriceDisplay(find('.cfg-price'), reduced)
   find('.cfg-back').href = '#autos/ficha/' + encodeURIComponent(vehicle.id)
   find('h1').textContent = [vehicle.name, vehicle.version].filter(Boolean).join(' ')
   find('.cfg-maker').textContent = vehicle.brandName || brands.find(brand => brand.id === vehicle.brand)?.name || vehicle.brand
@@ -80,12 +86,6 @@ export function mountConfigurator(root, vehicle, { connected, reduced }) {
     }
   }
   function renderContact() {
-    const amount = find('.cfg-price strong')
-    const label = quote ? format(quote.total) : 'Calculando…'
-    if (amount.textContent !== label) {
-      amount.textContent = label
-      if (quote && !reduced()) gsap.fromTo(amount, {y:4}, {y:0,duration:.32,overwrite:true,ease:'power2.out'})
-    }
     const contact = summary.querySelector('.cfg-contact')
     if (!contact) return
     const valid = quote?.whatsappUrl && /^https:\/\/wa\.me\/\d+\?text=/.test(quote.whatsappUrl)
@@ -105,12 +105,13 @@ export function mountConfigurator(root, vehicle, { connected, reduced }) {
     contact.replaceChildren(valid ? link : element('p', 'cfg-unavailable', reason))
     prepareButtonMotion(contact)
   }
-  async function validate() {
+  async function validate(fromSelection = false) {
     quoteRequest?.abort()
     const request = new AbortController()
     quoteRequest = request
     quote = null
     status('')
+    price.pending()
     renderContact()
     try {
       if (connected) {
@@ -121,6 +122,7 @@ export function mountConfigurator(root, vehicle, { connected, reduced }) {
         if (request.signal.aborted) return
         if (!response.ok) {
           if (response.status === 409 || response.status === 404) {
+            price.unavailable()
             status('La publicación cambió. Actualizá sus opciones para continuar.', refresh, 'Actualizar')
             return
           }
@@ -130,10 +132,14 @@ export function mountConfigurator(root, vehicle, { connected, reduced }) {
         if (request.signal.aborted) return
         quote = result
       } else quote = previewQuote(definition, selected)
+      price.confirm(quote, fromSelection)
       if (index === stages.length) renderSummary(quote)
       renderContact()
     } catch {
-      if (!request.signal.aborted) status('No se pudo validar la cotización.', validate)
+      if (!request.signal.aborted) {
+        price.unavailable()
+        status('No se pudo validar la cotización.', validate)
+      }
     }
   }
   function renderSummary(totals) {
@@ -285,7 +291,7 @@ export function mountConfigurator(root, vehicle, { connected, reduced }) {
           if (!reduced()) gsap.fromTo(find('.cfg-caption'),{opacity:.4,y:4},{opacity:1,y:0,duration:.32,overwrite:true})
           options.scrollLeft = scroll
           Array.from(options.children).find(button => button.dataset.option === o.id)?.focus({preventScroll:true})
-          validate()
+          validate(true)
         }
         if (includedCabin) continue
         if (fixed) showIncluded(stage,o,paint)
@@ -316,6 +322,7 @@ export function mountConfigurator(root, vehicle, { connected, reduced }) {
     const request = new AbortController()
     loadRequest = request
     quote = null
+    price.pending()
     renderContact()
     if (!definition) find('.cfg-work').hidden = true
     if (!definition) status('Cargando configuración…')
@@ -343,7 +350,6 @@ export function mountConfigurator(root, vehicle, { connected, reduced }) {
         }
         index = oldStage ? Math.max(0,stages.findIndex(s => s.id === oldStage)) : stages.length
       }
-      find('.cfg-price span').textContent = definition.estimated ? 'Total estimado' : 'Precio configurado'
       find('.cfg-edition').textContent = [definition.market, definition.year, '0 km'].join(' · ')
       nav.replaceChildren(...[...stages.map(s => s.title),'Resumen'].map((label,i) => {
         const short = { model:'Versión', colors:'Pintura', wheels:'Llantas', lighting:'Luces', interior:'Interior', equipment:'Equipo', packages:'Paquetes' }
@@ -358,6 +364,7 @@ export function mountConfigurator(root, vehicle, { connected, reduced }) {
       validate()
     } catch (error) {
       if (request.signal.aborted) return
+      price.unavailable()
       status(error.status === 404 ? 'Esta configuración dejó de estar disponible.' : 'No se pudo cargar la configuración.', refresh)
     }
   }
@@ -367,7 +374,7 @@ export function mountConfigurator(root, vehicle, { connected, reduced }) {
     quoteRequest?.abort()
     loadRequest?.abort()
     motion?.kill()
-    gsap.killTweensOf(find('.cfg-price strong'))
+    price.destroy()
     if (info.open) info.close()
     scene.destroy()
     root.replaceChildren()

@@ -89,9 +89,23 @@
 .cfg-nav button:hover { background:#fff9; }
 .cfg-nav button[aria-current] { color:white; background:var(--ink); }
 .cfg-nav button:focus-visible { outline-offset:1px; }
-.cfg-price { text-align:right; display:grid; justify-items:end; font-variant-numeric:tabular-nums; line-height:1.2; }
-.cfg-price span { color:var(--ink-soft); font-size:clamp(11px,.8vw,14px); }
+.cfg-price {
+  position:relative; isolation:isolate; text-align:right; display:grid; justify-items:end;
+  font-variant-numeric:tabular-nums; line-height:1.2;
+  --price-accent:#16643d; --price-halo:#b6e9c5b8;
+}
+#auto-configurador:is([data-kind=interior],[data-kind=equipment],[data-kind=packages]):has(.cfg-art:not(.cfg-art-missing)) .cfg-price {
+  --price-accent:#a6efbb; --price-halo:#25754b60;
+}
+.cfg-price::before {
+  content:''; position:absolute; inset:-5px -8px; z-index:-1; pointer-events:none; border-radius:12px;
+  background:linear-gradient(110deg,transparent 10%,var(--price-halo) 53%,transparent 90%);
+  background-size:190% 100%; background-position:var(--price-sweep,0%) 50%;
+  opacity:var(--price-glow,0);
+}
+.cfg-price-label { color:var(--ink-soft); font-size:clamp(11px,.8vw,14px); }
 .cfg-price strong { font-size:clamp(21px,1.67vw,34px); font-weight:610; letter-spacing:-.05em; margin-block:2px; }
+.cfg-price-gain :is(.cfg-price-label,strong) { color:var(--price-accent); }
 .cfg-notice { position:absolute; top:22%; left:50%; translate:-50%; background:white; padding:16px 24px; color:var(--ink); border-radius:10px; z-index:3; }
 .cfg-notice button { border:0; background:none; text-decoration:underline; }
 .cfg-identity { position:absolute; left:var(--gutter); top:clamp(98px,15vh,176px); }
@@ -239,7 +253,7 @@ button.cfg-review:is(:hover,:focus-visible) { background:#e5e8e4; border-color:#
   .cfg-brand img { width:65px; }
   .cfg-nav button { padding:10px 6px; font-size:10px; }
   .cfg-price strong { font-size:15px; }
-  .cfg-price span, .cfg-image-note, .cfg-info { font-size:9px; }
+  .cfg-price-label, .cfg-image-note, .cfg-info { font-size:9px; }
   .cfg-dock { bottom:30px; }
   .cfg-description { font-size:11px; }
   #auto-configurador .cfg-caption h2 { font-size:18px; margin:2px 0; }
@@ -311,5 +325,5 @@ button.cfg-review:is(:hover,:focus-visible) { background:#e5e8e4; border-color:#
   .cfg-stats dd { font-size:11px; }
   .cfg-dock .cfg-picture { width:32px; }
   .cfg-included { font-size:9px; }
-  .cfg-price span { font-size:8px; }
+  .cfg-price-label { font-size:8px; }
 }

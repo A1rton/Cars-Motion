@@ -193,6 +193,51 @@ try {
     await page.close()
   }
 
+  // Only a confirmed increase animates, and rapid selection keeps the latest total.
+  {
+    const page = await browser.newPage({viewport:{width:390,height:844},reducedMotion:'no-preference'})
+    page.on('pageerror', error => failures.push(error.message))
+    await page.goto(url + '#autos/ficha/mercedes-a200-progressive/configurar')
+    const studio = page.locator('#auto-configurador')
+    const price = studio.locator('.cfg-price')
+    const total = price.locator('strong')
+    const choose = id => studio.locator('[data-option="' + id + '"]').click()
+    const waitForPrice = async value => {
+      await page.waitForFunction(expected => {
+        const price = document.querySelector('.cfg-price')
+        return price.querySelector('strong').textContent === expected && !price.classList.contains('cfg-price-gain')
+      }, value)
+    }
+    await waitForPrice('USD 52.000')
+    await choose('azul-denim')
+    await page.waitForFunction(() => {
+      const price = document.querySelector('.cfg-price')
+      const number = Number(price.querySelector('strong').textContent.replace(/[^0-9]/g,''))
+      return price.classList.contains('cfg-price-gain') && number > 52000 && number < 52850
+    })
+    assert.equal(await price.locator('.cfg-price-label').textContent(), '+ USD 850')
+    assert.equal(await price.locator('[role=status]').textContent(), 'Total estimado USD 52.850')
+    await choose('polar')
+    await waitForPrice('USD 52.000')
+
+    await choose('azul-denim')
+    await waitForPrice('USD 52.850')
+    await choose('oro-rosado')
+    assert.equal(await price.evaluate(el => el.classList.contains('cfg-price-gain')), false)
+    assert.equal(await total.textContent(), 'USD 52.850')
+
+    await choose('polar')
+    await choose('azul-denim')
+    await page.emulateMedia({reducedMotion:'reduce'})
+    await waitForPrice('USD 52.850')
+    await choose('polar')
+    await choose('azul-denim')
+    assert.equal(await price.evaluate(el => el.classList.contains('cfg-price-gain')), false)
+    assert.equal(await total.textContent(), 'USD 52.850')
+    console.log('Precio: incremento progresivo, selección interrumpida, importe igual y movimiento reducido.')
+    await page.close()
+  }
+
   // The absence of zoom buttons must not hide genuine configurable options.
   {
     const page = await browser.newPage({viewport:{width:390,height:844}, reducedMotion:'reduce'})
