@@ -83,6 +83,7 @@ try {
     await studio.getByRole('button',{name:'Ver resumen',exact:true}).click()
     await expectArt('a200-overhead.webp')
     assert.equal(await studio.locator('video').count(), 0)
+    assert.equal(await studio.locator('.cfg-summary-slide').count(), 0)
     assert.equal(await studio.locator('.cfg-review .cfg-picture').count(),5)
     assert.equal(await studio.locator('.cfg-review-heading svg').count(),0)
     assert.equal(await studio.locator('button.cfg-review').count(),1)
@@ -158,6 +159,37 @@ try {
     await studio.getByRole('button',{name:'Pintura exterior',exact:true}).click()
     await page.waitForFunction(() => document.querySelectorAll('.cfg-viewport .cfg-layer').length === 1 &&
       document.querySelector('.cfg-viewport .cfg-profile-plane:not(.cfg-overhead-plane)'))
+    await page.close()
+  }
+
+  // The summary enters sideways and the overhead car brakes at the center.
+  for (const [width,height] of [[1280,800],[390,844]]) {
+    const page = await browser.newPage({viewport:{width,height},reducedMotion:'no-preference'})
+    page.on('pageerror', error => failures.push(error.message))
+    await page.goto(url + '#autos/ficha/mercedes-a200-progressive/configurar')
+    const studio = page.locator('#auto-configurador')
+    await studio.getByRole('button',{name:'Equipamiento',exact:true}).click()
+    await studio.locator('.cfg-cabin-equipment img').waitFor()
+    if (width < 500) await studio.locator('.cfg-next').click()
+    else await studio.getByRole('button',{name:'Resumen',exact:true}).click()
+    const slide = studio.locator('.cfg-summary-slide')
+    await slide.waitFor({state:'attached'})
+    const car = studio.locator('.cfg-overhead-plane')
+    const start = await car.boundingBox()
+    assert(start.x + start.width / 2 > width / 2 + 20)
+    assert.match(await slide.evaluate(el => getComputedStyle(el).clipPath), /^inset\(/)
+    assert.equal(await studio.locator('.cfg-reveal').count(), 0)
+    await page.waitForFunction(() => {
+      const car = document.querySelector('.cfg-overhead-plane')
+      const rect = car.getBoundingClientRect()
+      const remaining = rect.x + rect.width / 2 - innerWidth / 2
+      return remaining > 1 && remaining < innerWidth / 4
+    })
+    await slide.waitFor({state:'detached'})
+    const stopped = await car.boundingBox()
+    assert(Math.abs(stopped.x + stopped.width / 2 - width / 2) < 1)
+    await studio.locator('.cfg-bill').waitFor()
+    assert.equal(await studio.locator('.cfg-viewport .cfg-layer').count(),1)
     await page.close()
   }
 

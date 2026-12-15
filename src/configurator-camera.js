@@ -57,6 +57,35 @@ export function revealScene(previous, next) {
   })
 }
 
+// Reveal a stationary studio from the right while the car brakes independently.
+export function slideIntoSummary(previous, next, summary, car) {
+  const frame = document.createElement('div')
+  frame.className = 'cfg-summary-slide'
+  next.replaceWith(frame)
+  frame.append(next)
+
+  const timeline = gsap.timeline({onComplete() {
+    previous.remove()
+    frame.replaceWith(next)
+    gsap.set(summary, {clearProps:'transform,opacity,visibility,clipPath'})
+    if (car) gsap.set(car, {clearProps:'transform'})
+  }})
+  timeline.fromTo([frame,summary], {clipPath:'inset(0% 0% 0% 100%)'}, {
+    clipPath:'inset(0% 0% 0% 0%)', duration:1.04, ease:'power3.inOut',
+  }, 0)
+  timeline.to(previous, {xPercent:-7, duration:1.04, ease:'power3.inOut'}, 0)
+  if (car) {
+    // The A 200 faces left in its overhead shot. Start beyond the right edge
+    // and drive forward, keeping the paint mask and shadow with the body.
+    const distance = (frame.clientWidth + car.offsetWidth) / 2 + 16
+    timeline.fromTo(car, {x:distance}, {x:0, duration:1.36, ease:'power2.out'}, .18)
+  }
+  timeline.fromTo(summary, {x:22,autoAlpha:0}, {
+    x:0, autoAlpha:1, duration:.52, ease:'power2.out',
+  }, .62)
+  return timeline
+}
+
 // Both shots travel together. The incoming cabin occludes the trailing one
 // along the same horizontal pan, without leaving a gap between photographs.
 export function traverse(previous, next, direction) {

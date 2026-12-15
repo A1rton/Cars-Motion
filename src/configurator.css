@@ -17,8 +17,8 @@
   position:relative; isolation:isolate; height:100vh; height:100dvh; min-height:530px; overflow:clip;
   background:#e7e8e7;
 }
-.cfg-art, .cfg-viewport, .cfg-layer, .cfg-reveal { position:absolute; inset:0; }
-.cfg-viewport, .cfg-reveal { background:inherit; }
+.cfg-art, .cfg-viewport, .cfg-layer, .cfg-reveal, .cfg-summary-slide { position:absolute; inset:0; }
+.cfg-viewport, .cfg-reveal, .cfg-summary-slide { background:inherit; }
 .cfg-art {
   overflow:hidden; isolation:isolate;
   background-color:color-mix(in srgb, var(--cfg-paint,#eee) 13%,#d7dadb);
@@ -185,7 +185,8 @@ button.cfg-review:is(:hover,:focus-visible) { background:#e5e8e4; border-color:#
 .cfg-bill > div:last-child dd { font-size:clamp(20px,2vw,32px); font-weight:690; letter-spacing:-.055em; }
 .cfg-contact a { width:100%; justify-content:center; text-align:center; }
 .cfg-unavailable { color:#505651; font-size:11px; }
-#auto-configurador[data-kind=summary] .cfg-price { visibility:hidden; }
+#auto-configurador[data-kind=summary] .cfg-price,
+.cfg-shell:has(.cfg-summary-pending) .cfg-summary { visibility:hidden; }
 .cm-slide img.cm-brand-preview { position: absolute; inset: 22% 0 auto; margin: auto; width: min(36%, 180px); height: 55%; object-fit: contain; }
 
 @media(max-width:1050px) {
