@@ -6,7 +6,7 @@ if (!['127.0.0.1', 'localhost'].includes(new URL(url).hostname)) throw Error('Us
 const browser = await chromium.launch({executablePath:process.env.CM_BROWSER || undefined, headless:true})
 const failures = []
 try {
-  for (const [width,height] of [[1440,900],[1366,768],[390,844],[768,1024],[320,568],[844,390],[667,375]]) {
+  for (const [width,height] of [[1440,900],[1366,768],[390,844],[768,1024],[1024,768],[1024,1366],[320,568],[844,390],[667,375]]) {
     const page = await browser.newPage({viewport:{width,height}, reducedMotion:'reduce'})
     page.setDefaultTimeout(10000)
     page.on('pageerror', e => failures.push(e.message))
@@ -19,8 +19,20 @@ try {
       assert(await image.evaluate(img => img.complete && img.naturalWidth > 0))
     }
     async function expectCabinOverview() {
-      if (width > 895 || (width >= height && height > 500)) return
-      const fits = await studio.locator('.cfg-viewport .cfg-cabin-plane img').evaluate(img => {
+      const compact = width <= height || (width <= 960 && height <= 500)
+      const image = studio.locator('.cfg-viewport .cfg-cabin-plane img')
+      if (!compact) {
+        const photo = await image.boundingBox()
+        assert(photo.x <= 1 && photo.y <= 1 && photo.x + photo.width >= width - 1 && photo.y + photo.height >= height - 1)
+        if (width / height <= 1.5) {
+          const seats = (await image.getAttribute('src')).endsWith('a200-cabin-seats.webp')
+          const [left, right] = seats ? [.30,.83] : [.06,.65]
+          assert(photo.x + left * photo.width >= 0 && photo.x + right * photo.width <= width,
+            'La vista horizontal debe conservar las dos butacas o el volante y la consola')
+        }
+        return
+      }
+      const fits = await image.evaluate(img => {
         const shell = img.closest('.cfg-shell')
         const header = shell.querySelector('.cfg-top').getBoundingClientRect()
         const identity = shell.querySelector('.cfg-identity').getBoundingClientRect()
@@ -36,6 +48,14 @@ try {
     }
     await expectArt('a200-profile.webp')
     assert.equal(await studio.getByRole('button',{name:'Modelo y versión',exact:true}).count(),0)
+    if (width <= 640 && height >= 501) {
+      const tabs = await studio.locator('.cfg-nav button').evaluateAll(buttons =>
+        buttons.map(button => ({ width: button.offsetWidth, row: button.offsetTop })))
+      assert.equal(tabs.length, 6)
+      assert(tabs.every(tab => Math.abs(tab.width - tabs[0].width) <= 1))
+      assert.deepEqual(tabs.map(tab => tab.row), [tabs[0].row,tabs[0].row,tabs[0].row,tabs[3].row,tabs[3].row,tabs[3].row])
+      assert(tabs[0].row < tabs[3].row)
+    }
     assert.equal(await page.locator('.header:visible,.footer:visible').count(),0)
     const fillsViewport = () => studio.locator('.cfg-art').evaluate(el => {
       const rect = el.getBoundingClientRect()
@@ -55,10 +75,6 @@ try {
     await expectArt('a200-cabin-seats.webp')
     await expectCabinOverview()
     assert.equal(await studio.locator('.cfg-options button').count(), 0)
-    if (width >= 1366) {
-      const photo = await studio.locator('.cfg-cabin-plane img').boundingBox()
-      assert(photo.x <= 1 && photo.y <= 1 && photo.x + photo.width >= width - 1 && photo.y + photo.height >= height - 1)
-    }
     await studio.locator('.cfg-next').click()
     await expectArt('a200-w177-cockpit.webp')
     await expectCabinOverview()

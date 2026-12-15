@@ -1,10 +1,10 @@
 import gsap from 'gsap'
 
 const compactCabin = window.matchMedia(
-  '(max-width: 895px) and (orientation: portrait), (max-width: 960px) and (max-height: 500px)'
+  '(orientation: portrait), (max-width: 960px) and (max-height: 500px)'
 )
 
-export function cabinCamera(viewport, img, {x,y,scale}) {
+export function cabinCamera(viewport, img, {x,y,scale,tabletX}) {
   const w = viewport.clientWidth, h = viewport.clientHeight
   const factor = Math.max(w/img.naturalWidth, h/img.naturalHeight)
   const width = img.naturalWidth*factor, height = img.naturalHeight*factor
@@ -27,8 +27,13 @@ export function cabinCamera(viewport, img, {x,y,scale}) {
     }
   }
 
+  // A 4:3 screen needs a different center to keep both seats or the wheel
+  // and center console in view. Fit the viewport without extra magnification.
+  const narrowLandscape = w / h <= 1.5
+  const center = narrowLandscape ? tabletX : x
+  const zoom = narrowLandscape ? 1 : scale
   const offset = (n,length,size) => gsap.utils.clamp(size-length,0,size/2-n*length)
-  return {transformOrigin:'0 0',scale,x:offset(x/100,width*scale,w),y:offset(y/100,height*scale,h)}
+  return {transformOrigin:'0 0',scale:zoom,x:offset(center/100,width*zoom,w),y:offset(y/100,height*zoom,h)}
 }
 
 // Paint and cabin changes expand at the same speed, from center to corner.
