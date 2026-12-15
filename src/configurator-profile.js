@@ -1,3 +1,4 @@
+import { drawVehicle } from './configurator-drawing.js'
 import gsap from 'gsap'
 import { revealTiming } from './configurator-camera.js'
 import './configurator-profile.css'
@@ -14,6 +15,7 @@ export function findProfile(vehicle, definition) {
 let serial = 0
 
 export function makeProfile(profile, overhead = false, choices = new Set()) {
+  if (profile.technical) return drawVehicle(profile, overhead, choices)
   const {geometry, src:profileSrc, outline, exclusions = [], inclusions = ''} = profile
   const {width,height,hubs} = geometry
   const {src:overheadSrc, mask:overheadMask} = profile.overhead || {}
@@ -98,7 +100,7 @@ export function makeProfile(profile, overhead = false, choices = new Set()) {
     finish(1,color)
     reveal = gsap.fromTo(circle,{attr:{r:0}},{attr:{r:Math.ceil(Math.hypot(w,h)/2)},...revealTiming})
   }
-  return { plane, img, wheels, setPaint, settle:() => reveal?.progress(1).kill() }
+  return { plane, ready:img.decode(), wheels, setPaint, settle:() => reveal?.progress(1).kill() }
 }
 
 export function profileCamera(viewport, plane, kind, profile) {
@@ -108,7 +110,7 @@ export function profileCamera(viewport, plane, kind, profile) {
   const header = shell.querySelector('.cfg-top')
   const controls = shell.querySelector(kind === 'summary' ? '.cfg-summary' : '.cfg-dock')
   const top = header.offsetTop + header.offsetHeight
-  const available = Math.max(kind === 'summary' ? 32 : 120, controls.offsetTop - top)
+  const available = Math.max(32, controls.offsetTop - top)
   const wheel = kind === 'wheels', lamp = kind === 'lighting'
   const point = wheel ? hubs[0] : lamp ? headlight : {x:width/2,y:kind === 'summary' ? height/2 : profile.centerY ?? height/2}
   const target = wheel ? Math.min(w*.68,available*.73,535) : Math.min(w*.44,available*.33,318)

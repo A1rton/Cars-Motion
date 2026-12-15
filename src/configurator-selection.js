@@ -16,12 +16,16 @@ function packageContents(options, selected) {
 
 export function previewQuote(definition, selected) {
   const options = new Map(definition.stages.flatMap(s => s.options.map(o => [o.id, o])))
+  if (new Set(selected).size !== selected.length || selected.some(id => !options.has(id))) throw Error('Revisá las opciones seleccionadas.')
   const { effective, included } = packageContents(options, selected)
   const lines = []
   let cents = 0
   for (const stage of definition.stages) {
     const choices = stage.options.filter(o => effective.has(o.id))
     if (stage.mode === 'single' && choices.length !== 1) throw Error('Revisá ' + stage.title + '.')
+    if (stage.mode === 'multiple' && stage.options.some(o => o.standard && !effective.has(o.id))) {
+      throw Error('Conservá el equipamiento de serie de ' + stage.title + '.')
+    }
     for (const o of choices) {
       if (o.available === false) throw Error(o.label + ' está fuera de disponibilidad.')
       const missing = o.requires?.find(id => !effective.has(id))

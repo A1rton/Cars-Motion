@@ -44,3 +44,12 @@
   .cfg-layer > .cfg-profile-plane { width:min(78cqw,137cqh); }
   .cfg-layer > .cfg-overhead-plane { width:75cqh; }
 }
+.cfg-technical > svg { width:100%; height:auto; display:block; }
+.cfg-technical::after {
+  inset:78% 0 6%;
+  background:radial-gradient(ellipse 10% 19% at var(--hub0) 50%,#101318ba,transparent),
+    radial-gradient(ellipse 10% 19% at var(--hub1) 50%,#101318ba,transparent),
+    radial-gradient(ellipse 48% 35% at 50% 38%,#171b207d,transparent);
+}
+.cfg-technical::before { inset:72% -2% 3%; }
+.cfg-technical .cfg-drawn-wheel { display:inline; position:static; transform-box:fill-box; transform-origin:center; }

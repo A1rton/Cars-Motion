@@ -27,7 +27,7 @@ const rig = z.object({
   wheels:z.tuple([wheel,wheel]),
 }).strict().refine(r => r.wheels.every(w => w.x - (w.radiusX ?? w.radius) >= 0 && w.x + (w.radiusX ?? w.radius) <= r.width && w.y - w.radius >= 0 && w.y + w.radius <= r.height), 'Ambas ruedas deben quedar dentro del plano.');
 const shots = z.array(asset).max(100).optional();
-const visuals = z.object({exterior:shots, wheels:shots, lighting:shots, interior:shots, equipment:shots, rig:rig.optional()}).strict();
+const visuals = z.object({overhead:shots, exterior:shots, wheels:shots, lighting:shots, interior:shots, equipment:shots, rig:rig.optional()}).strict();
 const option = z.object({
   id: slug, label: label(180), description: z.string().trim().max(2000), price:money,
   standard:z.boolean(), available:z.boolean().default(true), sources:ids.refine(s => s.length > 0, 'Indicá la fuente de la opción.'),

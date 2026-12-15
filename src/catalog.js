@@ -47,6 +47,13 @@ function buildCard(vehicle, maker) {
   }
   link.append(frame, info)
   card.append(link)
+  if (vehicle.condition === 'new' && vehicle.configuratorUrl) {
+    const configure = el('a', 'cm-card-config text-link', 'Configurar')
+    configure.href = '#autos/ficha/' + encodeURIComponent(vehicle.id) + '/configurar'
+    configure.setAttribute('aria-label', 'Configurar ' + [maker,vehicle.name,vehicle.version,vehicle.year].filter(Boolean).join(' '))
+    configure.insertAdjacentHTML('beforeend', icon('arrow-right'))
+    card.append(configure)
+  }
   return card
 }
 

@@ -102,12 +102,14 @@ export function createScene(host, reduced, getProfile = () => null) {
     const rigReady = rig && matches({match:rigMatch}, choices, exteriorOptions)
     const best = (assets, required) => (assets || []).filter(asset => matches(asset, choices, required))
       .sort((a, b) => (b.match?.length || 0) - (a.match?.length || 0))[0]
-    let shot = best(definition.visuals[view], isExterior ? exteriorOptions : stageOptions)
+    const overheadShot = kind === 'summary' && best(definition.visuals.overhead, exteriorOptions)
+    let shot = overheadShot || best(definition.visuals[view], isExterior ? exteriorOptions : stageOptions)
     // A calibrated wheel on the complete car permits a genuinely continuous close-up.
-    const useRig = rigReady && (isExterior || (kind === 'wheels' && !shot))
+    const useRig = !overheadShot && rigReady && (isExterior || (kind === 'wheels' && !shot))
     if (useRig) shot = rig.body
     const illustrated = !shot && art && !rig && !definition.visuals[view]?.length
-    const profileView = illustrated && (isExterior || kind === 'wheels' || kind === 'lighting')
+    const profileView = illustrated && (art.technical || ((isExterior || kind === 'wheels' || kind === 'lighting') &&
+      (kind === 'colors' || !stageOptions.length || kind === 'summary')))
     const cabin = illustrated && art[view]
     if (illustrated && kind === 'lighting' && art.interior && !definition.visuals.interior?.length) preload(art.interior.src)
     if (cabin && stageOptions.length === 0) {
@@ -152,14 +154,16 @@ export function createScene(host, reduced, getProfile = () => null) {
     if (profileView) {
       const previous = layer
       const overhead = kind === 'summary' && !!art.overhead
-      const shotKey = overhead ? art.overhead.src : art.src
+      const variant = art.technical ? [...choices].filter(id => Object.hasOwn(art.rims,id) || Object.hasOwn(art.brakes || {},id) ||
+        ['techo-cristal','cristales-privacy'].includes(id)).join('/') : ''
+      const shotKey = (overhead ? art.overhead.src : art.src) + variant
       if (!profile || currentShot !== shotKey) {
         const candidate = makeProfile(art, overhead, choices)
         const next = document.createElement('div')
         next.className = 'cfg-layer'
         next.append(candidate.plane)
         if (!entered && !reduced()) host.classList.add('cfg-arriving')
-        try { await candidate.img.decode() } catch {
+        try { await candidate.ready } catch {
           if (run === epoch) { host.classList.remove('cfg-arriving'); fallback() }
           return
         }
@@ -205,7 +209,11 @@ export function createScene(host, reduced, getProfile = () => null) {
         } else host.classList.remove('cfg-arriving')
       } else if (reduced()) gsap.set(layer,target)
       else transition = gsap.to(layer,{...target,duration:.82,ease:'power3.inOut'})
-      note.textContent = art.note || 'Representación ilustrativa · ' + art.label
+      if (art.technical) {
+        const unavailable = kind !== 'colors' && !(kind === 'wheels' && lines.some(o => Object.hasOwn(art.rims,o.id)))
+        note.textContent = unavailable ? 'Esquema orientativo · Sin imagen exacta de la selección.' : 'Ilustración técnica · Colores y detalles orientativos.'
+        if (!paint?.swatch && kind === 'colors') note.textContent = 'Tono ilustrativo · Pintura exacta pendiente.'
+      } else note.textContent = 'Representación ilustrativa · ' + art.label
       entered = true
       return
     }
@@ -242,6 +250,7 @@ export function createScene(host, reduced, getProfile = () => null) {
     next.className = 'cfg-layer'
     const carrier = document.createElement('div')
     carrier.className = cabinView ? 'cfg-carrier cfg-cabin-plane cfg-cabin-' + kind : 'cfg-carrier'
+    if (overheadShot) carrier.classList.add('cfg-overhead-photo')
     const img = makeImage(shot)
     carrier.append(img)
     const ready = [img]
@@ -281,7 +290,7 @@ export function createScene(host, reduced, getProfile = () => null) {
     gsap.set(cameraPlane,cameraTarget())
     if (!reduced() && previous) {
       if (kind === 'summary' && summary) {
-        transition = slideIntoSummary(previous, next, summary)
+        transition = slideIntoSummary(previous, next, summary, overheadShot ? carrier : null)
       } else if (cabinView || previous.querySelector('.cfg-cabin-plane')) {
         transition = revealScene(previous, next)
       } else {

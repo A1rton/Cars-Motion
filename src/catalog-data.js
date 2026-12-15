@@ -1,4 +1,3 @@
-import a200 from '../shared/configurators/mercedes-a200-progressive.json'
 import { referenceVehicles } from './reference-vehicles.js'
 
 // Paths remain relative in both the HTTP preview and the portable offline copy.
@@ -19,20 +18,34 @@ export const brands = [
   ['volkswagen', 'Volkswagen', 'volkswagen.svg'],
 ].map(([id, name, logo]) => ({ id, name, logo: logo && imageUrl('brands/' + logo) }))
 
+// The Windows launcher cannot import modules from file://. Delay parsing each
+// order sheet and loading its media until the buyer visits that model.
+const sheets = import.meta.glob('../shared/configurators/*.json', {eager:true,query:'?raw',import:'default'})
+const byId = new Map(Object.entries(sheets).map(([file,raw]) => [file.split('/').pop().slice(0,-5),raw]))
+export function demoDefinition(id) {
+  const raw = byId.get(id)
+  if (typeof raw !== 'string') return raw
+  const sheet = JSON.parse(raw)
+  byId.set(id, sheet)
+  return sheet
+}
+const configure = id => '#autos/ficha/' + encodeURIComponent(id) + '/configurar'
+
 export const vehicles = referenceVehicles.map(vehicle => {
   const { id, brand, name } = vehicle
   return { ...vehicle,
+  condition:'new', mileage:0, configuratorUrl:byId.has(id) ? configure(id) : null,
   images: [{ src: imageUrl('catalog/studio/' + id + '-1600.webp'), small: imageUrl('catalog/studio/' + id + '-800.webp'),
     width: 1600, height: 800, alt: brands.find(item => item.id === brand).name + ' ' + name + ', vista de tres cuartos.' }],
   }
 })
 
 const demoId = 'mercedes-a200-progressive'
-export const configuratorDemo = { id: demoId, definition: a200 }
+const a200 = demoDefinition(demoId)
 vehicles.push({
   id: demoId, brand: 'mercedes-benz', name: 'A 200', version: a200.version,
   condition: 'new', year: a200.year, mileage: 0, category: 'Compacto', demo: true,
   currency: a200.currency, price: a200.basePrice, doors: 5, images: [],
   description: 'Configuración de demostración del hatchback argentino.',
-  configuratorUrl: '#autos/ficha/' + demoId + '/configurar',
+  configuratorUrl: configure(demoId),
 })

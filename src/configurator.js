@@ -1,7 +1,7 @@
 import gsap from 'gsap'
 import { catalogIcon as icon } from './catalog-icons.js'
 import { prepareButtonMotion } from './button-motion.js'
-import { brands, configuratorDemo } from './catalog-data.js'
+import { brands, demoDefinition } from './catalog-data.js'
 import { publicData, money } from './public-inventory.js'
 import { standardSelection, changeSelection, previewQuote } from './configurator-selection.js'
 import { componentPicture, modelFigures } from './configurator-components.js'
@@ -72,6 +72,12 @@ export function mountConfigurator(root, vehicle, { connected, reduced }) {
   const notice = find('.cfg-notice')
   const nav = find('.cfg-nav')
   const options = find('.cfg-options')
+  // A mouse wheel can pan long option lists and the stage selector.
+  for (const strip of [nav, options]) strip.addEventListener('wheel', event => {
+    if (event.ctrlKey || event.shiftKey || event.deltaX || strip.scrollWidth <= strip.clientWidth) return
+    event.preventDefault()
+    strip.scrollLeft += event.deltaY
+  }, {passive:false})
   const summary = find('.cfg-summary')
   const info = find('.cfg-sources')
   find('.cfg-info').onclick = () => info.showModal()
@@ -154,7 +160,7 @@ export function mountConfigurator(root, vehicle, { connected, reduced }) {
       if (!items.length) continue
       const editable = stage.options.some(option => !option.standard && option.available !== false)
       const card = element(editable ? 'button' : 'div', 'cfg-review')
-      const title = ({model:'Versión',wheels:'Llantas',colors:'Pintura'}[stage.kind]) || stage.title
+      const title = root.classList.contains('cfg-extended') ? stage.title : ({model:'Versión',wheels:'Llantas',colors:'Pintura'}[stage.kind]) || stage.title
       card.append(element('span','cfg-review-heading',title))
       const option = stage.options.find(o => o.id === items[0]?.optionId)
       const picture = componentPicture(definition,stage,option,paint?.swatch,art)
@@ -171,6 +177,7 @@ export function mountConfigurator(root, vehicle, { connected, reduced }) {
       }
       grid.append(card)
     }
+    grid.classList.toggle('cfg-scroll',grid.childElementCount > 5 || !!grid.querySelector('.cfg-review-line + .cfg-review-line'))
     const bill = element('dl', 'cfg-bill')
     const rows = totals.extras ? [['Precio base', totals.basePrice], ['Adicionales', totals.extras]] : []
     rows.push([totals.estimated ? 'Total estimado' : 'Total', totals.total])
@@ -211,6 +218,10 @@ export function mountConfigurator(root, vehicle, { connected, reduced }) {
     const stage = stages[index]
     const preview = quote || previewQuote(definition, selected)
     Array.from(nav.children).forEach((b,i) => i === index ? b.setAttribute('aria-current','step') : b.removeAttribute('aria-current'))
+    const tab = nav.children[index]
+    if (tab && nav.scrollWidth > nav.clientWidth) {
+      nav.scrollTo({left:tab.offsetLeft - nav.offsetLeft - (nav.clientWidth-tab.offsetWidth)/2,behavior:reduced() ? 'instant' : 'smooth'})
+    }
     const cabinStages = ['interior', 'equipment', 'packages']
     const changingCabin = cabinStages.includes(root.dataset.kind) || cabinStages.includes(stage?.kind)
     root.dataset.kind = stage?.kind || 'summary'
@@ -240,6 +251,7 @@ export function mountConfigurator(root, vehicle, { connected, reduced }) {
     find('.cfg-info').hidden = !stage
     summary.replaceChildren()
     options.replaceChildren()
+    options.classList.toggle('cfg-strip', !!stage && (stage.options.length > 7 || (stage.options.length > 1 && stage.kind !== 'colors')))
     options.classList.toggle('cfg-many',!!stage && stage.options.length > 1 && stage.kind !== 'colors')
     summary.hidden = Boolean(stage)
     const sourceList = find('.cfg-sources ul')
@@ -249,6 +261,16 @@ export function mountConfigurator(root, vehicle, { connected, reduced }) {
     if (!stage) renderSummary(preview)
     else {
       const usedSources = new Set()
+      // Fixed model data remains accessible without adding a navigation step.
+      for (const hidden of definition.stages.filter(section => !stages.includes(section))) {
+        for (const item of hidden.options.filter(option => option.standard)) {
+          item.sources.forEach(source => usedSources.add(source))
+          const group = element('div','cfg-option-facts')
+          group.append(element('strong','',item.label))
+          for (const fact of [item.description,...(item.facts || [])].filter(Boolean)) group.append(element('p','',fact))
+          specs.append(group)
+        }
+      }
       for (const o of stage.options) {
         o.sources.forEach(id => usedSources.add(id))
         const chosen = preview.lines.some(line => line.optionId === o.id)
@@ -267,7 +289,7 @@ export function mountConfigurator(root, vehicle, { connected, reduced }) {
         } catch (error) { card.disabled = true; hint = error.message }
         const fixed = single && stage.options.length === 1
         card.setAttribute('aria-label', o.label + ' · ' + hint)
-        if (o.swatch) {
+        if (o.swatch && stage.kind === 'colors') {
           card.classList.add('cfg-color')
           card.style.setProperty('--swatch',o.swatch)
           card.title = o.label + ' · ' + hint
@@ -276,8 +298,10 @@ export function mountConfigurator(root, vehicle, { connected, reduced }) {
         } else {
           const previewImage = optionPreview(definition,stage,o)
           if (previewImage) card.append(previewImage)
+          else if (o.swatch) card.append(componentPicture(definition,stage,o))
           card.append(element('strong','',o.label), element('small','',hint))
         }
+        if (card.disabled && !chosen) card.title = hint
         if (chosen && (o.description || o.facts?.length)) {
           const details = element('div', 'cfg-option-facts')
           details.append(element('strong', '', o.label))
@@ -311,6 +335,7 @@ export function mountConfigurator(root, vehicle, { connected, reduced }) {
       }
     }
     options.hidden = !options.childElementCount
+    if (animate) options.scrollLeft = 0
     scene.show(definition, stage, preview)
     renderContact()
     motion?.progress(1).kill()
@@ -331,8 +356,8 @@ export function mountConfigurator(root, vehicle, { connected, reduced }) {
     if (!definition) status('Cargando configuración…')
     try {
       const payload = connected ? await publicData(endpoint, request.signal)
-        : vehicle.id === configuratorDemo.id ? {revision:1,definition:configuratorDemo.definition} : null
-      if (!payload) throw Error('Configuración inexistente.')
+        : {revision:1,definition:demoDefinition(vehicle.id)}
+      if (!payload?.definition) throw Error('Configuración inexistente.')
       if (request.signal.aborted) return
       if (definition && revision === payload.revision) {
         validate()
@@ -355,9 +380,13 @@ export function mountConfigurator(root, vehicle, { connected, reduced }) {
         index = oldStage ? Math.max(0,stages.findIndex(s => s.id === oldStage)) : stages.length
       }
       find('.cfg-edition').textContent = [definition.market, definition.year, '0 km'].join(' · ')
+      const multi = stages.length > 6 || stages.some((s,i) => stages.findIndex(other => s.kind === other.kind) !== i)
+      root.classList.toggle('cfg-extended',multi)
+      find('.cfg-maker').textContent = [vehicle.brandName || brands.find(b => b.id === vehicle.brand)?.name || vehicle.brand,
+        definition.market, definition.year].join(' · ')
       nav.replaceChildren(...[...stages.map(s => s.title),'Resumen'].map((label,i) => {
         const short = { model:'Versión', colors:'Pintura', wheels:'Llantas', lighting:'Luces', interior:'Interior', equipment:'Equipo', packages:'Paquetes' }
-        const button = element('button','',short[stages[i]?.kind] || label)
+        const button = element('button','',multi ? label : short[stages[i]?.kind] || label)
         button.setAttribute('aria-label',label)
         button.type = 'button'
         button.onclick = () => go(i)

@@ -109,9 +109,10 @@ try {
     await page.locator('.header:visible').waitFor()
     await page.locator('#auto-ficha').getByRole('link',{name:'Configurar vehículo'}).click()
     await studio.locator('.cfg-options').waitFor()
-    await page.goto(url + '#autos/ficha/mercedes-a200/configurar')
+    await page.goto(url + '#autos/ficha/lexus-ls300h/configurar')
     await page.locator('#auto-ficha:visible').waitFor()
-    await page.locator('#auto-ficha .vd-actions a[href$="mercedes-a200-progressive/configurar"]').click()
+    assert.equal(await page.locator('#auto-ficha .vd-actions a[href$="/configurar"]').count(),0)
+    await page.goto(url + '#autos/ficha/mercedes-a200-progressive/configurar')
     await expectArt('a200-profile.webp')
     console.log(width + ' px: entradas, cambio y retiro de pintura, total, resumen y acceso restringido correctos.')
     await page.close()
@@ -260,8 +261,8 @@ try {
     page.on('pageerror', error => failures.push(error.message))
     await page.goto(url)
     await page.evaluate(async () => {
-      const { configuratorDemo } = await import('/src/catalog-data.js')
-      const definition = configuratorDemo.definition
+      const { demoDefinition } = await import('/src/catalog-data.js')
+      const definition = demoDefinition('mercedes-a200-progressive')
       for (const [kind,id,label,price] of [
         ['interior','asientos-prueba','Asientos de prueba',250],
         ['equipment','pantalla-prueba','Pantalla de prueba',500],

@@ -39,10 +39,10 @@
   background:linear-gradient(#090b10dc,transparent 27%,transparent 62%,#090b10e8 94%);
 }
 #auto-configurador[data-kind=summary] .cfg-art { background-color:#fafaf9; }
-#auto-configurador:is([data-kind=interior],[data-kind=equipment],[data-kind=packages]):has(.cfg-art:not(.cfg-art-missing)) {
+#auto-configurador:is([data-kind=interior],[data-kind=equipment],[data-kind=packages]):has(.cfg-art:not(.cfg-art-missing,.cfg-show-profile)) {
   color:white; --ink-soft:#e2e4e5;
 }
-#auto-configurador:is([data-kind=interior],[data-kind=equipment],[data-kind=packages]) .cfg-art:not(.cfg-art-missing)::after { opacity:1; }
+#auto-configurador:is([data-kind=interior],[data-kind=equipment],[data-kind=packages]) .cfg-art:not(.cfg-art-missing,.cfg-show-profile)::after { opacity:1; }
 .cfg-layer, .cfg-plate { display:grid; place-items:center; }
 .cfg-layer { container-type:size; }
 .cfg-carrier { width: 100%; height: 100%; position: relative; }
@@ -67,7 +67,7 @@
 .cfg-brand, .cfg-nav, .cfg-controls, .cfg-options, .cfg-included { display:flex; align-items:center; }
 .cfg-brand { gap:10px; }
 .cfg-brand img { width:clamp(106px,10vw,168px); }
-#auto-configurador:is([data-kind=interior],[data-kind=equipment],[data-kind=packages]):has(.cfg-art:not(.cfg-art-missing)) .cfg-brand img { filter:invert(1); }
+#auto-configurador:is([data-kind=interior],[data-kind=equipment],[data-kind=packages]):has(.cfg-art:not(.cfg-art-missing,.cfg-show-profile)) .cfg-brand img { filter:invert(1); }
 .cfg-brand .cfg-back, .cfg-controls .cfg-prev, .cfg-sources button {
   display:grid; place-items:center; border-radius:50%; background:#fff; color:var(--ink);
   border:1px solid #16191826; width:44px; height:44px; flex-shrink:0;
@@ -94,7 +94,7 @@
   font-variant-numeric:tabular-nums; line-height:1.2;
   --price-up:#16643d; --price-down:#a22136;
 }
-#auto-configurador:is([data-kind=interior],[data-kind=equipment],[data-kind=packages]):has(.cfg-art:not(.cfg-art-missing)) .cfg-price {
+#auto-configurador:is([data-kind=interior],[data-kind=equipment],[data-kind=packages]):has(.cfg-art:not(.cfg-art-missing,.cfg-show-profile)) .cfg-price {
   --price-up:#a6efbb; --price-down:#ffadb6;
 }
 .cfg-price-caption {
@@ -119,7 +119,7 @@
 .cfg-controls { gap:10px; grid-column:-2/-1; justify-self:end; }
 .cfg-controls .cfg-next { justify-content:space-between; min-width:157px; }
 .cfg-controls .cfg-next, .cfg-contact a { font:550 14px var(--font-vehicle-heading); }
-#auto-configurador:is([data-kind=equipment],[data-kind=interior],[data-kind=packages]) .cfg-next {
+#auto-configurador:is([data-kind=equipment],[data-kind=interior],[data-kind=packages]):has(.cfg-cabin-plane) .cfg-next {
   border-color:#fff; background:#fff; color:var(--ink); --roll-paper:var(--ink); --roll-ink:white;
 }
 .cfg-caption { min-width:0; }
@@ -157,7 +157,7 @@
 }
 .cfg-picture > :is(img,.cfg-profile-plane) { position:absolute; max-width:none; }
 .cfg-picture > .cfg-profile-plane { aspect-ratio:2; height:auto; }
-.cfg-picture .cfg-profile-wheel { display:none; }
+.cfg-picture .cfg-profile-wheel:not(.cfg-drawn-wheel) { display:none; }
 .cfg-picture > .cfg-thumbnail { width:100%; height:100%; object-fit:contain; }
 .cfg-picture[data-part=wheels] { border-radius:50%; clip-path:circle(48%); }
 .cfg-picture[data-part=lighting] { max-width:16vh; justify-self:center; }
@@ -330,3 +330,52 @@ button.cfg-review:is(:hover,:focus-visible) { background:#e5e8e4; border-color:#
   .cfg-included { font-size:9px; }
   .cfg-price-caption { font-size:8px; }
 }
+
+/* Long lists share the same space as the six-step studio. */
+.cfg-extended .cfg-top { grid-template-columns:auto minmax(0,1fr) auto; }
+.cfg-extended .cfg-nav, .cfg-strip {
+  display:flex; min-width:0; width:100%; flex-wrap:nowrap; justify-content:flex-start;
+  overflow-x:auto; overflow-y:hidden; overscroll-behavior-inline:contain; scrollbar-width:thin;
+  scrollbar-color:#60666466 transparent; scroll-padding-inline:8px;
+}
+.cfg-extended .cfg-nav { max-width:65vw; padding:5px 8px; border-radius:24px; }
+.cfg-extended .cfg-nav button { white-space:nowrap; flex:none; padding-inline:14px; }
+.cfg-strip { max-width:min(42vw,780px); padding:7px; gap:10px; }
+.cfg-strip .cfg-option { flex:0 0 auto; }
+.cfg-strip .cfg-option:not(.cfg-color) { width:clamp(138px,13vw,210px); font-size:13px; align-self:stretch; }
+.cfg-strip .cfg-option small { color:#494e4d; line-height:1.25; }
+.cfg-strip .cfg-picture { width:100%; height:20px; border-radius:4px; }
+.cfg-dock:has(.cfg-strip) { grid-template-columns:minmax(0,1fr) minmax(0,42%) auto; }
+.cfg-dock:has(.cfg-strip) .cfg-description { max-height:4.2em; overflow:auto; }
+.cfg-scroll { display:flex; overflow:auto; padding-bottom:5px; scroll-snap-type:x proximity; max-height:29vh; scrollbar-width:thin; }
+.cfg-scroll .cfg-review { flex:0 0 clamp(145px,14vw,230px); scroll-snap-align:start; }
+.cfg-scroll .cfg-review:focus-visible { outline-offset:-3px; }
+.cfg-extended .cfg-caption h2 { overflow-wrap:anywhere; }
+@media(max-width:895px) and (min-height:501px) {
+  .cfg-extended .cfg-top { grid-template-columns:minmax(0,1fr) auto; }
+  .cfg-extended .cfg-nav { max-width:100%; }
+  .cfg-extended .cfg-nav button { padding-inline:12px; }
+  .cfg-dock:has(.cfg-strip) { grid-template-columns:minmax(0,1fr) auto; }
+  .cfg-strip { max-width:100%; }
+  .cfg-extended .cfg-identity { top:138px; }
+}
+@media(max-width:640px) and (min-height:501px) {
+  .cfg-extended .cfg-maker { display:block; }
+  .cfg-extended .cfg-identity { top:126px; }
+  .cfg-extended .cfg-dock { gap:9px; }
+  .cfg-scroll .cfg-review { flex-basis:42%; }
+  .cfg-strip .cfg-option:not(.cfg-color) { font-size:12px; }
+}
+@media(max-height:670px) {
+  .cfg-strip { max-height:20vh; overflow-y:auto; }
+  .cfg-dock:has(.cfg-strip) .cfg-description { max-height:2.8em; }
+  .cfg-scroll { max-height:24vh; }
+}
+@media(max-height:500px) {
+  .cfg-strip .cfg-option:not(.cfg-color) { font-size:10px; width:110px; padding:5px; }
+  .cfg-extended .cfg-nav button { padding:8px; }
+  .cfg-strip { max-width:100%; max-height:25vh; }
+  .cfg-scroll .cfg-review { flex-basis:110px; }
+}
+
+.cfg-overhead-photo { width:85%; height:52%; margin-bottom:17vh; }
