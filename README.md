@@ -1,5 +1,7 @@
 # CarsMotion
 
+Para colaborar en el proyecto, consultá [AGENTS.md](AGENTS.md) y la [memoria compartida](docs/memoria/README.md).
+
 ## Abrir en Windows
 
 En GitHub, elegí **Code → Download ZIP** y luego **Extraer todo** en el Explorador de Windows.
