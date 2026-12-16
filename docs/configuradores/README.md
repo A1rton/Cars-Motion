@@ -20,7 +20,7 @@ El mercado y el período de referencia están en cada ficha. Para Porsche, Audi,
 
 ## Vistas y recursos para publicación
 
-El motor conserva el recorrido del A 200 en pantalla completa. Las otras nueve fichas usan ilustraciones técnicas propias de perfil y cenital, dimensiones documentadas y ruedas calibradas. Cambian la pintura, los diseños de rueda documentados, ciertas terminaciones exteriores y muestras de tapizados o molduras. Las vistas indican cuando muestran una ilustración o cuando falta el recurso exacto. Las ruedas de diseño pendiente se muestran esquemáticamente. Las fichas por vehículo detallan las imágenes de carrocería, faros, ruedas, asientos y tablero que faltan. Se necesitan tomas fieles con permiso de adaptación, uso comercial y distribución offline.
+El motor compartido conserva el recorrido del A 200 en pantalla completa y permite asociar fotos con calibración propia a cada edición. Consultá la [auditoría fotográfica](AUDITORIA-FOTOGRAFICA.md) para ver qué muestra cada auto, las fuentes, la licencia y las tomas pendientes. Cuando falta una vista se presenta la información de la opción y se conserva la cotización.
 
 Para incorporar una unidad comercial se carga su definición desde el panel. Se comprueba modelo, versión, año y mercado antes de asignar fuentes y precios. Los medios de una combinación exacta tienen prioridad. El [contrato de la API](../../backend/API.md#configuración-individual-de-vehículos-nuevos) especifica cómo cargar las tomas, la vista cenital y los ejes de giro. Una unidad usada queda fuera del configurador.
 
@@ -34,7 +34,7 @@ node scripts/test-configurator.mjs
 node scripts/test-configurator-catalog.mjs
 ```
 
-El segundo comando recorre el Mercedes de 2023, sus precios, ajustes para pantallas compactas, transiciones interrumpidas y encuadres de fotografías. El tercero visita las diez unidades en escritorio, notebook, tablet y celular, incluido el celular en horizontal. Durante la entrada mide el centro de cada llanta ilustrada respecto de su neumático. También comprueba el giro, las dependencias, los materiales, la selección de llantas y la vista cenital.
+El segundo comando recorre el Mercedes de 2023, sus precios, ajustes para pantallas compactas, transiciones interrumpidas y encuadres de fotografías. El tercero visita las diez unidades en escritorio, notebook, tablet y celular, incluido el celular en horizontal. Durante la entrada mide el centro de cada llanta visible respecto de su neumático. También comprueba el giro, las máscaras, las dependencias, los detalles de las piezas, el estado sin foto y el resumen.
 
 Con una MariaDB de pruebas y `TEST_DATABASE_URL` se ejecuta `npm test` en `backend/`. Las pruebas comprueban 421 registros disponibles, precios del servidor, compatibilidad, actualización de la demo y sus bajas. Para el recorrido del editor, compilá el frontend y el panel y ejecutá `npm run test:browser` en `backend/`. Se prueba el cambio de precio, el WhatsApp generado y la baja de un configurador con el resumen abierto. El navegador inspecciona el enlace sin enviar la consulta.
 

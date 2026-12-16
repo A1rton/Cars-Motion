@@ -50,9 +50,26 @@
 .cfg-rig { width: min(92cqw, calc(89cqh * var(--rig-ratio))); height: auto; }
 .cfg-wheel-plane { position: absolute; aspect-ratio: 1; transform-origin: center; }
 .cfg-rig .cfg-rotor { width: 100%; height: 100%; transform-origin: center; display: block; }
-.cfg-plate { position: absolute; inset: 0; padding: 32px clamp(22px,5vw,90px) 54px; text-align: center; align-content: center; gap: 13px; background: linear-gradient(155deg,#f3f3ef,#e2e4df 68%,#f5f5f1); }
-.cfg-plate-title { max-width: 19ch; text-wrap: balance; font: 520 clamp(28px,4vw,72px)/1.06 'Plus Jakarta Sans',Arial,sans-serif; letter-spacing: -.055em; }
-.cfg-plate-meta { max-width: 70ch; font-size: clamp(12px,1.1vw,16px); color: #48504c; line-height: 1.55; text-wrap: balance; }
+.cfg-plate {
+  position:absolute; inset-inline:var(--gutter); text-align:center; align-content:safe center;
+  overflow-wrap:anywhere; gap:clamp(6px,1.6vh,18px); overflow:auto; padding:8px 0;
+}
+.cfg-plate-title {
+  max-width:28ch; text-wrap:balance; font:550 clamp(23px,min(4vw,6vh),60px)/1.1 var(--font-vehicle-heading);
+  letter-spacing:-.05em;
+}
+.cfg-plate-meta { max-width:60ch; font-size:clamp(13px,1.2vw,18px); color:#424746; line-height:1.5; text-wrap:balance; }
+.cfg-plate-meta:empty { display:none; }
+.cfg-layer.cfg-details { background:inherit; }
+.cfg-shell:has(.cfg-art-missing) .cfg-description { display:none; }
+#auto-configurador:has(.cfg-art-missing) .cfg-caption h2 { font-size:clamp(16px,1.5vw,24px); }
+@media (max-height:610px) {
+  .cfg-plate { gap:5px; }
+  .cfg-plate-title { font-size:clamp(15px,3.7vh,21px); }
+  .cfg-plate-meta { font-size:11px; }
+}
+.cfg-layer .cfg-detail-photo { position:absolute; width:86%; padding:clamp(8px,3vh,36px) 0; display:grid; place-items:center; }
+.cfg-detail-photo > img:first-child { width:auto; max-width:100%; height:100%; min-height:0; border-radius:6px; }
 .cfg-sample { width: clamp(95px,16vw,245px); height: clamp(38px,4vw,74px); border-radius: 5px; border: 1px solid #0003; }
 
 .cfg-image-note, .cfg-info {
@@ -157,7 +174,7 @@
 }
 .cfg-picture > :is(img,.cfg-profile-plane) { position:absolute; max-width:none; }
 .cfg-picture > .cfg-profile-plane { aspect-ratio:2; height:auto; }
-.cfg-picture .cfg-profile-wheel:not(.cfg-drawn-wheel) { display:none; }
+.cfg-picture .cfg-profile-wheel { display:none; }
 .cfg-picture > .cfg-thumbnail { width:100%; height:100%; object-fit:contain; }
 .cfg-picture[data-part=wheels] { border-radius:50%; clip-path:circle(48%); }
 .cfg-picture[data-part=lighting] { max-width:16vh; justify-self:center; }

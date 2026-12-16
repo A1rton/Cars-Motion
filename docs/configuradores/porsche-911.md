@@ -35,7 +35,7 @@ Hay 118 registros en 19 grupos, contando el modelo fijo, la dotación de serie, 
 
 ## Recursos y límites
 
-El repositorio ya contiene imágenes ilustrativas del Porsche en `public/media/hero/` y `public/media/catalog/studio/`. La ficha técnica no certifica que esas imágenes muestren cada selección. No se copiaron renders, miniaturas ni fotos de Porsche. El aviso final del catálogo exige autorización escrita de Porsche AG. Antes de publicar fotografías o renders comerciales debe verificarse que los derechos cubran exhibición, edición y redistribución dentro del ZIP.
+La [prueba fotográfica](AUDITORIA-FOTOGRAFICA.md) incorpora el perfil de un Carrera y tres detalles fotografiados. El repositorio ya contiene imágenes ilustrativas del Porsche en `public/media/hero/` y `public/media/catalog/studio/`. La ficha técnica no certifica que esas imágenes muestren cada selección. El material de prensa del fabricante queda fuera de la distribución. El aviso final del catálogo exige autorización escrita de Porsche AG. Antes de publicar fotografías o renders comerciales debe verificarse que los derechos cubran exhibición, edición y redistribución dentro del ZIP.
 
 Pendientes para una correspondencia fotográfica completa del mismo 992.1 alemán:
 

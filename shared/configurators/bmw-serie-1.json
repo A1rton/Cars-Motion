@@ -13,6 +13,13 @@
       "url": "https://autocatalogarchive.com/wp-content/uploads/2020/05/BMW-Serie-1-2020-UK.pdf",
       "market": "Reino Unido",
       "consulted": "2026-12-15"
+    },
+    {
+      "id": "foto-118i",
+      "title": "Calreyn88 · 2020 BMW 118i M Sport · Recorte, nivelación, matrícula tapada y simulación de pintura · CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:2020_BMW_118i_M_Sport.jpg",
+      "market": "Reino Unido",
+      "consulted": "2026-12-16"
     }
   ],
   "stages": [
@@ -562,5 +569,17 @@
       ]
     }
   ],
-  "visuals": {}
+  "visuals": {
+    "exterior": [
+      {
+        "src": "media/configurator/bmw-118i.webp",
+        "alt": "Vista trasera de referencia de un BMW 118i M Sport F40 de 2020",
+        "sourceId": "foto-118i",
+        "rights": "Calreyn88 · Recorte y color · CC BY-SA 4.0",
+        "match": [
+          "serie"
+        ]
+      }
+    ]
+  }
 }

@@ -83,6 +83,20 @@
       "url": "https://files.porsche.com/filestore/download/germany/none/tequipment-katalog/default/bbb0d676-354e-11eb-80d0-005056bbdc38/Download-Zubeh%C3%B6rkatalog.pdf",
       "market": "Alemania",
       "consulted": "2026-12-15"
+    },
+    {
+      "id": "foto-carrera",
+      "title": "Kidfly182 · Porsche 911 Carrera, mayo de 2022 · Recorte y simulación de pintura · CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Porsche_911_Carrera_May_2022.jpg",
+      "market": "Estados Unidos",
+      "consulted": "2026-12-16"
+    },
+    {
+      "id": "foto-rueda",
+      "title": "Charles · Porsche 911 Carrera (992, 2022) · Recortes de la rueda, la óptica y la insignia · CC0",
+      "url": "https://commons.wikimedia.org/wiki/File:Porsche_911_Carrera_(992,_2022)_(54871262887).jpg",
+      "market": "Estados Unidos",
+      "consulted": "2026-12-16"
     }
   ],
   "stages": [
@@ -1556,5 +1570,48 @@
       ]
     }
   ],
-  "visuals": {}
+  "visuals": {
+    "exterior": [
+      {
+        "src": "media/configurator/992-carrera-profile.webp",
+        "alt": "Carrera 992.1 de referencia, perfil derecho. Las piezas de la foto pueden diferir de las elegidas.",
+        "sourceId": "foto-carrera",
+        "rights": "Kidfly182 · Recorte y color · CC BY-SA 4.0",
+        "match": [
+          "carrera-992"
+        ]
+      },
+      {
+        "src": "media/configurator/992-carrera-911.webp",
+        "alt": "Inscripción 911 bajo la franja de luz trasera del Carrera",
+        "sourceId": "foto-rueda",
+        "rights": "Inscripción de referencia · Charles · CC0",
+        "match": [
+          "insignia-911"
+        ]
+      }
+    ],
+    "wheels": [
+      {
+        "src": "media/configurator/992-carrera-wheel.webp",
+        "alt": "Llanta de cinco radios dobles del Carrera 992 de referencia",
+        "sourceId": "foto-rueda",
+        "rights": "Detalle de referencia · Charles · CC0",
+        "match": [
+          "carrera-19-20"
+        ]
+      }
+    ],
+    "lighting": [
+      {
+        "src": "media/configurator/992-carrera-rear-light.webp",
+        "alt": "Detalle de la luz trasera LED del 911 Carrera 992.1",
+        "sourceId": "foto-rueda",
+        "rights": "Óptica trasera de referencia · Charles · CC0",
+        "match": [
+          "led"
+        ]
+      }
+    ]
+  }
 }

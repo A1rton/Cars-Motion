@@ -1,4 +1,3 @@
-import { drawVehicle } from './configurator-drawing.js'
 import gsap from 'gsap'
 import { revealTiming } from './configurator-camera.js'
 import './configurator-profile.css'
@@ -14,8 +13,7 @@ export function findProfile(vehicle, definition) {
 
 let serial = 0
 
-export function makeProfile(profile, overhead = false, choices = new Set()) {
-  if (profile.technical) return drawVehicle(profile, overhead, choices)
+export function makeProfile(profile, overhead = false) {
   const {geometry, src:profileSrc, outline, exclusions = [], inclusions = ''} = profile
   const {width,height,hubs} = geometry
   const {src:overheadSrc, mask:overheadMask} = profile.overhead || {}
@@ -23,9 +21,16 @@ export function makeProfile(profile, overhead = false, choices = new Set()) {
   const {width:w,height:h} = overhead ? geometry.overhead : geometry
   const plane = document.createElement('div')
   plane.className = 'cfg-carrier cfg-profile-plane' + (overhead ? ' cfg-overhead-plane' : '')
+  if (profile.reference && !overhead) {
+    plane.classList.add('cfg-photo')
+    if (profile.shadow) plane.dataset.angle = profile.shadow
+    hubs.forEach(({x,y,radius},i) => {
+      plane.style.setProperty('--contact-'+i, x/w*100+'% '+(y+radius)/h*100+'%')
+    })
+  }
   plane.style.aspectRatio = w + ' / ' + h
   const img = new Image()
-  img.alt = (overhead ? 'Vista cenital' : 'Vista lateral') + ' ilustrativa · ' + profile.label
+  img.alt = (overhead ? 'Vista cenital' : profile.angle || 'Vista lateral') + ' ilustrativa · ' + profile.label
   img.src = source
   img.decoding = 'async'
   plane.append(img)
@@ -69,7 +74,22 @@ export function makeProfile(profile, overhead = false, choices = new Set()) {
       backgroundPosition:(hub.x-face)/(width-d)*100+'% '+(hub.y-face)/(height-d)*100+'%',
     })
     plane.append(rotor)
-    return {rotor, radius:hub.radius}
+    if (!hub.ratio) return {rotor, radius:hub.radius}
+    // Conjugate the rotation by the perspective of each wheel face. The
+    // unmodified pixels line up with the original photograph when stopped.
+    const {ratio, tilt = 0} = hub
+    const transform = angle => `rotate(${tilt}deg) scaleX(${ratio}) rotate(${angle}deg) scaleX(${1/ratio}) rotate(${-tilt}deg)`
+    const setRotation = angle => { rotor.style.transform = angle ? transform(angle) : '' }
+    // Clip in the very same axes as the spinning photo, including camber.
+    const a = tilt * Math.PI / 180
+    const points = Array.from({length:80}, (_,i) => {
+      const t = i * Math.PI / 40
+      const x = 50 * ratio * Math.cos(t), y = 50 * Math.sin(t)
+      return (50 + x*Math.cos(a) - y*Math.sin(a))+'% '+(50 + x*Math.sin(a) + y*Math.cos(a))+'%'
+    })
+    rotor.style.clipPath = 'polygon(' + points.join(',') + ')'
+    rotor.style.borderRadius = '0'
+    return {rotor, radius:hub.radius, setRotation}
   })
   let color, reveal
   function finish(n, swatch) {
@@ -81,7 +101,12 @@ export function makeProfile(profile, overhead = false, choices = new Set()) {
     for (const [i, start] of [1,3,5].entries()) {
       const tone = parseInt(swatch.slice(start,start+2),16)/255
       // Keep the specular end of the luminance curve bright, even on black.
-      const values = [0,tone*.22,tone*.5,tone*.85,tone*1.08+.055,1]
+      const values = profile.tones
+        ? profile.tones.map((v,j) => {
+          const highlight = (j / (profile.tones.length - 1)) ** 3
+          return v * tone * (1 - highlight) + highlight
+        })
+        : [0,tone*.22,tone*.5,tone*.85,tone*1.08+.055,1]
       channels[n].children[i].setAttribute('tableValues',values.map(v => Math.min(1,v).toFixed(3)).join(' '))
     }
     image.setAttribute('filter','url(#' + id + '-tone-' + n + ')')
@@ -100,7 +125,7 @@ export function makeProfile(profile, overhead = false, choices = new Set()) {
     finish(1,color)
     reveal = gsap.fromTo(circle,{attr:{r:0}},{attr:{r:Math.ceil(Math.hypot(w,h)/2)},...revealTiming})
   }
-  return { plane, ready:img.decode(), wheels, setPaint, settle:() => reveal?.progress(1).kill() }
+  return { plane, width, direction:profile.direction, ready:img.decode(), wheels, setPaint, settle:() => reveal?.progress(1).kill() }
 }
 
 export function profileCamera(viewport, plane, kind, profile) {
@@ -109,7 +134,9 @@ export function profileCamera(viewport, plane, kind, profile) {
   const shell = viewport.closest('.cfg-shell')
   const header = shell.querySelector('.cfg-top')
   const controls = shell.querySelector(kind === 'summary' ? '.cfg-summary' : '.cfg-dock')
-  const top = header.offsetTop + header.offsetHeight
+  const identity = shell.querySelector('.cfg-identity')
+  const top = Math.max(header.offsetTop + header.offsetHeight,
+    profile.reference && !['wheels','lighting'].includes(kind) ? identity.offsetTop + identity.offsetHeight : 0)
   const available = Math.max(32, controls.offsetTop - top)
   const wheel = kind === 'wheels', lamp = kind === 'lighting'
   const point = wheel ? hubs[0] : lamp ? headlight : {x:width/2,y:kind === 'summary' ? height/2 : profile.centerY ?? height/2}
@@ -118,12 +145,14 @@ export function profileCamera(viewport, plane, kind, profile) {
   if (!wheel && !lamp) {
     // Also fit tiny landscape phones and the two-row mobile recap. Keep the
     // original frame ratio and account for transparent space around the tires.
-    plane.style.maxWidth = available * (kind === 'summary' ? .84*profile.geometry.overhead.width/profile.geometry.overhead.height : profile.fit ?? 2.48) + 'px'
+    const roof = kind === 'summary' && profile.geometry.overhead
+    const fit = profile.reference ? Math.min(profile.fit ?? width/height, .98 * width / height) : profile.fit ?? 2.48
+    plane.style.maxWidth = available * (roof ? .84*roof.width/roof.height : fit) + 'px'
   }
   const scale = wheel || lamp ? target / (wheel ? hubs[0].radius*2 : headlight.span ?? 180) * width/plane.offsetWidth : 1
   return {
     transformOrigin:'50% 50%',scale,
-    x:(.5-point.x/width)*plane.offsetWidth*scale - (lamp ? w*.12 : 0),
+    x:(.5-point.x/width)*plane.offsetWidth*scale - (lamp ? w*.12*(profile.direction === 'right' ? -1 : 1) : 0),
     y:(.5-point.y/height)*plane.offsetHeight*scale + center - h/2,
   }
 }

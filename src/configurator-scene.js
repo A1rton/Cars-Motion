@@ -1,4 +1,3 @@
-import { materialView } from './configurator-materials.js'
 import gsap from 'gsap'
 import { makeProfile, profileCamera } from './configurator-profile.js'
 import { cabinCamera, revealScene, slideIntoSummary, traverse } from './configurator-camera.js'
@@ -41,10 +40,20 @@ export function optionPreview(definition, stage, option) {
 
 export function createScene(host, reduced, getProfile = () => null) {
   const viewport = host.querySelector('.cfg-viewport')
-  const plate = host.querySelector('.cfg-plate')
-  const chip = host.querySelector('.cfg-sample')
+  const plateTemplate = host.querySelector('.cfg-plate')
   const note = host.querySelector('.cfg-image-note')
   const summary = host.closest('.cfg-shell')?.querySelector('.cfg-summary')
+  const shell = host.closest('.cfg-shell')
+  // Leave the same space between the fixed controls for photography and facts.
+  function fitDetail(el, kind) {
+    const controls = shell?.querySelector(kind === 'summary' ? '.cfg-summary' : '.cfg-dock')
+    const bottom = node => node ? node.offsetTop + node.offsetHeight : 0
+    const top = Math.max(bottom(shell?.querySelector('.cfg-top')),bottom(shell?.querySelector('.cfg-identity')))
+    const height = Math.max(1, (controls?.offsetTop ?? viewport.clientHeight) - top)
+    el.style.top = top + 'px'
+    el.style.height = height + 'px'
+    return {x:0,y:0,scale:1}
+  }
   let layer, currentShot, lastStage, epoch = 0, transition, arrival, entered = false
   let profile, cameraTarget, cameraPlane
   const warmed = new Set()
@@ -111,14 +120,25 @@ export function createScene(host, reduced, getProfile = () => null) {
     const best = (assets, required) => (assets || []).filter(asset => matches(asset, choices, required))
       .sort((a, b) => (b.match?.length || 0) - (a.match?.length || 0))[0]
     const overheadShot = kind === 'summary' && best(definition.visuals.overhead, exteriorOptions)
-    let shot = overheadShot || best(definition.visuals[view], isExterior ? exteriorOptions : stageOptions)
+    // A detail represents its own part only. Never use a badge crop as a full exterior.
+    const parts = definition.visuals.exterior?.filter(a => art?.closeUps?.includes(a.src)) || []
+    const shots = isExterior ? definition.visuals.exterior?.filter(a => !parts.includes(a)) : definition.visuals[view]
+    const part = kind === 'exterior' && lines.length && best(parts, lines.map(o => o.id))
+    let shot = overheadShot || part || best(shots, isExterior ? exteriorOptions : stageOptions)
     // A calibrated wheel on the complete car permits a genuinely continuous close-up.
-    const useRig = !overheadShot && rigReady && (isExterior || (kind === 'wheels' && !shot))
+    const useRig = !overheadShot && !part && rigReady && (isExterior || (kind === 'wheels' && !shot))
     if (useRig) shot = rig.body
-    const illustrated = !shot && art && !rig && !definition.visuals[view]?.length
-    const material = illustrated && art.technical && materialView(art,stage,definition,choices)
-    const profileView = !material && illustrated && (art.technical || ((isExterior || kind === 'wheels' || kind === 'lighting') &&
-      (kind === 'colors' || !stageOptions.length || kind === 'summary')))
+    // Complete admin photos and rigs take priority. A base reference can
+    // illustrate a paint study but cannot stand in for a selected component.
+    const hasReference = art?.reference && definition.visuals.exterior?.some(a =>
+      art.src.endsWith('/' + a.src.replace(/^\//,'')) && a.match?.every(id => choices.has(id)))
+    const illustrated = !shot && art && !rig && (art.reference ? hasReference : !definition.visuals[view]?.length)
+    const profileView = illustrated && (kind === 'colors' || kind === 'summary' ||
+      (kind === 'model' && !stageOptions.length) ||
+      (kind === 'exterior' && !stageOptions.length && !art.reference) ||
+      (['wheels','lighting'].includes(kind) && (art.reference
+        ? lines.length === 1 && art.details?.includes(lines[0].id)
+        : !stageOptions.length)))
     const cabin = illustrated && art[view]
     if (illustrated && kind === 'lighting' && art.interior && !definition.visuals.interior?.length) preload(art.interior.src)
     if (cabin && stageOptions.length === 0) {
@@ -138,54 +158,49 @@ export function createScene(host, reduced, getProfile = () => null) {
     host.dataset.scene = view
     host.classList.remove('cfg-art-missing')
     note.textContent = ''
-    plate.hidden = true
-    const active = lines[0]
-    const title = stage ? (active?.label || stage.title) : definition.model
-    const details = active?.facts?.slice(0, 3) || []
+    plateTemplate.hidden = true
     function fallback() {
-      host.classList.remove('cfg-summary-pending')
-      layer?.remove()
-      layer = currentShot = undefined
+      const previous = layer
+      const plate = plateTemplate.cloneNode(true)
+      const chip = plate.querySelector('.cfg-sample')
       plate.hidden = false
       host.classList.add('cfg-art-missing')
+      host.classList.remove('cfg-show-profile','cfg-summary-pending')
       chip.hidden = !['colors', 'summary'].includes(kind) || !paint?.swatch
       if (!chip.hidden) chip.style.backgroundColor = paint.swatch
-      plate.querySelector('.cfg-plate-title').textContent = title
-      plate.querySelector('.cfg-plate-meta').textContent = details.length
-        ? details.join('   ·   ') : (stage ? active?.description || '' : [definition.version, paint?.label].filter(Boolean).join(' · '))
-      note.textContent = !chip.hidden
-        ? 'Muestra de color orientativa. Fotografía de esta combinación pendiente.'
-        : 'Fotografía de esta configuración pendiente.'
-      if (!reduced() && stageChanged) transition = gsap.fromTo(plate, {y:14}, {y:0,duration:.42,ease:'power3.out'})
-    }
-    host.classList.toggle('cfg-show-profile', profileView)
-    cameraTarget = cameraPlane = null
-    if (material) {
-      const key = 'material:' + material.key
-      if (key !== currentShot) {
-        const previous = layer
-        layer = document.createElement('div')
-        layer.className = 'cfg-layer'
-        layer.append(material.plane)
-        viewport.append(layer)
-        if (previous && !reduced()) transition = revealScene(previous,layer)
-        else previous?.remove()
-        currentShot = key
+      const active = lines[0]
+      const details = lines.length > 1 ? lines.map(o => o.label) : active?.facts?.slice(0, 3)
+      plate.querySelector('.cfg-plate-title').textContent = !stage
+        ? [definition.model,definition.version].join(' ') : lines.length > 1 ? stage.title : active?.label || stage.title
+      plate.querySelector('.cfg-plate-meta').textContent = !stage
+        ? [paint?.label,definition.year,definition.market].filter(Boolean).join(' · ')
+        : details?.length ? [lines.length === 1 && active.description,...details].filter(Boolean).join(' · ')
+        : active?.description || (active ? '' : stage.options.map(o => o.label).join(' · '))
+      note.textContent = !chip.hidden ? 'Color orientativo · Foto pendiente' : 'Sin foto de esta selección'
+      const next = document.createElement('div')
+      next.className = 'cfg-layer cfg-details'
+      next.append(plate)
+      viewport.append(next)
+      layer = next
+      currentShot = undefined
+      cameraTarget = () => fitDetail(plate,kind)
+      cameraTarget()
+      if (!reduced() && previous) {
+        transition = kind === 'summary' && summary ? slideIntoSummary(previous,next,summary)
+          : stageChanged ? revealScene(previous,next) : gsap.fromTo(next,{autoAlpha:0},{autoAlpha:1,duration:.28,onComplete:() => previous.remove()})
+      } else {
+        previous?.remove()
+        if (!reduced()) transition = gsap.fromTo(plate,{y:16,autoAlpha:0},{y:0,autoAlpha:1,duration:.54,ease:'power3.out'})
       }
-      note.textContent = material.note
-      entered = true
-      return
     }
+    host.classList.toggle('cfg-show-profile', !!profileView)
+    cameraTarget = cameraPlane = null
     if (profileView) {
       const previous = layer
-      const roof = art.technical && (stage?.id === 'bandas' || stage?.id === 'techo' ||
-        lines.some(o=>[art.glassRoofId,art.blackRoofId].includes(o.id)))
-      const overhead = (kind === 'summary' || roof) && !!art.overhead
-      const variant = art.technical ? [...choices].filter(id => Object.hasOwn(art.rims,id) || Object.hasOwn(art.brakes || {},id) ||
-        [art.glassRoofId,art.blackRoofId,art.shadeId,'cristales-privacy','espejos-negros','espejos-carbono','6fc','6fq','pdls-negro','matrix-negro'].includes(id) || Object.hasOwn(art.stripes || {},id)).join('/') : ''
-      const shotKey = (kind === 'summary' ? 'summary:' : '') + (overhead ? art.overhead.src : art.src) + variant
+      const overhead = kind === 'summary' && !!art.overhead
+      const shotKey = (kind === 'summary' ? 'summary:' : '') + (overhead ? art.overhead.src : art.src)
       if (!profile || currentShot !== shotKey) {
-        const candidate = makeProfile(art, overhead, choices)
+        const candidate = makeProfile(art, overhead)
         const next = document.createElement('div')
         next.className = 'cfg-layer'
         next.append(candidate.plane)
@@ -207,8 +222,8 @@ export function createScene(host, reduced, getProfile = () => null) {
       if (previous !== layer) {
         gsap.set(layer,target)
         if (previous && !reduced()) {
-          if (overhead) {
-            transition = kind === 'summary' ? slideIntoSummary(previous, layer, summary, plane) : revealScene(previous,layer)
+          if (kind === 'summary') {
+            transition = slideIntoSummary(previous, layer, summary, plane, overhead ? null : profile)
           } else if (previous.querySelector('.cfg-cabin-plane')) {
             transition = revealScene(previous, layer)
           } else {
@@ -229,7 +244,10 @@ export function createScene(host, reduced, getProfile = () => null) {
           }
         } else previous?.remove()
         host.classList.remove('cfg-summary-pending')
-        if (!overhead && !entered && !reduced() && plane.offsetWidth > 0) {
+        if (!overhead && !entered && !reduced() && !profile.wheels.length) {
+          arrival = gsap.fromTo(plane,{autoAlpha:0,scale:.88},{autoAlpha:1,scale:1,duration:1.1,ease:'power3.out',
+            onComplete:() => host.classList.remove('cfg-arriving')})
+        } else if (!overhead && !entered && !reduced() && plane.offsetWidth > 0) {
           const scale = plane.offsetWidth / art.geometry.width
           const wheels = profile.wheels.map(wheel => ({ ...wheel, radius: wheel.radius * scale }))
           arrival = animateCarArrival(gsap, plane, wheels, ((viewport.clientWidth + plane.offsetWidth)/2+40) * (art.direction === 'right' ? -1 : 1), 1.35,
@@ -237,16 +255,14 @@ export function createScene(host, reduced, getProfile = () => null) {
         } else host.classList.remove('cfg-arriving')
       } else if (reduced()) gsap.set(layer,target)
       else transition = gsap.to(layer,{...target,duration:.82,ease:'power3.inOut'})
-      if (art.technical) {
-        const unavailable = kind !== 'colors' && !(kind === 'wheels' && lines.some(o => art.rims[o.id]?.[1] || art.brakes?.[o.id]))
-        note.textContent = unavailable ? 'Esquema orientativo · Sin imagen exacta de la selección.' : 'Ilustración técnica · Colores y detalles orientativos.'
-        if (!paint?.swatch && kind === 'colors') note.textContent = 'Tono ilustrativo · Pintura exacta pendiente.'
-      } else note.textContent = 'Representación ilustrativa · ' + art.label
+      note.textContent = art.reference || 'Representación ilustrativa · ' + art.label
+      if (art.reference && kind === 'wheels') note.textContent = 'Diseño de referencia · ' + lines[0].label
       entered = true
       return
     }
     if (!shot) { entered = true; fallback(); return }
-    const layout = useRig ? 'rig' : overheadShot ? 'overhead' : cabinView ? 'cabin' : 'shot'
+    const detail = !useRig && !shot.focus && (part || ['wheels','lighting'].includes(kind))
+    const layout = useRig ? 'rig' : overheadShot ? 'overhead' : cabinView ? 'cabin' : detail ? 'detail' : 'shot'
     const key = (kind === 'summary' ? 'summary:' : '') + layout + ':' + (useRig ? JSON.stringify(rig) : shot.src)
     const framing = !useRig && shot.focus || {x:50,y:50,scale:1}
     const position = {transformOrigin:framing.x + '% ' + framing.y + '%',scale:framing.scale,x:0,y:0}
@@ -267,7 +283,7 @@ export function createScene(host, reduced, getProfile = () => null) {
     if (layer && key === currentShot) {
       cameraPlane = cabinView ? layer.querySelector('img') : layer
       cameraTarget = () => cabinView ? cabinCamera(viewport,cameraPlane,framing)
-        : zoomWheel ? wheelCamera(layer.firstElementChild, rig) : position
+        : detail ? fitDetail(layer.firstElementChild,kind) : zoomWheel ? wheelCamera(layer.firstElementChild, rig) : position
       const target = cameraTarget()
       if (reduced()) gsap.set(cameraPlane,target)
       else transition = gsap.to(cameraPlane,{...target,duration:.76,ease:'power3.inOut'})
@@ -280,6 +296,7 @@ export function createScene(host, reduced, getProfile = () => null) {
     const carrier = document.createElement('div')
     carrier.className = cabinView ? 'cfg-carrier cfg-cabin-plane cfg-cabin-' + kind : 'cfg-carrier'
     if (overheadShot) carrier.classList.add('cfg-overhead-photo')
+    if (detail) carrier.classList.add('cfg-detail-photo')
     const img = makeImage(shot)
     carrier.append(img)
     const ready = [img]
@@ -315,11 +332,14 @@ export function createScene(host, reduced, getProfile = () => null) {
     currentShot = key
     viewport.append(next)
     cameraPlane = cabinView ? img : next
-    cameraTarget = () => cabinView ? cabinCamera(viewport,img,framing) : zoomWheel ? wheelCamera(carrier,rig) : position
+    cameraTarget = () => cabinView ? cabinCamera(viewport,img,framing) : detail ? fitDetail(carrier,kind) : zoomWheel ? wheelCamera(carrier,rig) : position
     gsap.set(cameraPlane,cameraTarget())
     if (!reduced() && previous) {
       if (kind === 'summary' && summary) {
         transition = slideIntoSummary(previous, next, summary, overheadShot ? carrier : null)
+      } else if (detail) {
+        transition = gsap.timeline().add(revealScene(previous,next),0)
+          .fromTo(carrier,{scale:.78},{scale:1,duration:.8,ease:'power3.out'},0)
       } else if (cabinView || previous.querySelector('.cfg-cabin-plane')) {
         transition = revealScene(previous, next)
       } else {

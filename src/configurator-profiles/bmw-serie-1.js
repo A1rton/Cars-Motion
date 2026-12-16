@@ -1,24 +1,33 @@
-import { technicalProfile } from '../configurator-drawing.js'
-
-export default technicalProfile({
-  identity: ['bmw','Serie 1','118i M Sport',2020,'Reino Unido'],
-  label: '118i F40',
-  dimensions: [4319,1799,1434,2670],
-  front: 857,
-  diameters: [637.2,637.2],
-  plan: [365,568,1030,1162,96,54],
-  light: {'x':119,'y':303,'span':125},
-  body: 'M41 314Q42 278 178 252L372 230Q515 120 660 116Q860 109 1116 142L1100 154L1189 243Q1223 259 1216 323L1240 375L1234 442L1132 465L282 480Q99 485 40 457L54 431L43 415Z',
-  glass: 'M417 254Q499 165 630 146Q815 123 998 176L1060 213L1021 220L1032 234L531 254Z',
-  pillars: 'M751 142L780 143L772 248L738 248Z M980 175L991 177L1015 232L1003 232Z',
-  lamp: 'M58 299 Q113 272 186 281L157 309L69 320Z',
-  tail: 'M1094 260L1210 247L1219 289L1145 302Z',
-  trim: 'M34 375L139 354L112 439L170 464L45 453Z M367 460L938 437L913 465L366 479Z M1093 442L1252 393L1245 455L1115 479Z',
-  doors: 'M412 256Q375 386 411 461L900 441Q922 359 1004 305L1008 235M754 250L730 447',
-  flank: 'M133 333L1090 252Q865 296 715 295Z M347 448L926 358L856 400Z',
-  mirror: [469,262],
-  handles: [[660,283],[912,279]],
-  glassRoofId:'techo', shadeId:'solar',
-  rims: {'819m':[18,5,'twin','#93969a'],'552m':[19,5,'twin'],'554m':[18,5,'y','#555e69']},
-  stitches: {'negro-gris':'#acafb3','negro-azul':'#28599b'},
-})
+// Calreyn88, 2020 BMW 118i M Sport.jpg, CC BY-SA 4.0.
+// https://commons.wikimedia.org/wiki/File:2020_BMW_118i_M_Sport.jpg
+// https://creativecommons.org/licenses/by-sa/4.0/
+// Recorte, nivelación, matrícula cubierta, conversión a WebP y simulación de pintura.
+export default {
+  identity: ['bmw', 'Serie 1', '118i M Sport', 2020, 'Reino Unido'],
+  label: 'BMW 118i M Sport F40',
+  reference: 'Referencia · BMW 118i M Sport F40 · Equipamiento ilustrativo',
+  src: import.meta.env.BASE_URL + 'media/configurator/bmw-118i.webp',
+  shadow:'rear',
+  angle: 'Vista trasera',
+  geometry: {
+    width: 1340,
+    height: 1060,
+    hubs: [],
+  },
+  centerY: 530,
+  fit: 1.14,
+  tones: [0, .14, .29, .42, .57, .69, .77, .83, .875, .915, .95, .97, .98, .99, .995, 1, 1],
+  exclusions: [
+    'M92 233 L233 211 L205 301 L105 324 Z',
+    'M221 351 C221 325 259 217 289 173 Q328 145 393 145 C510 133 824 129 1034 144 Q1103 147 1126 161 C1141 170 1167 226 1213 346 Q1216 356 1194 360 C1023 389 459 397 229 363 Q222 361 221 351 Z',
+    'M121 421 Q135 416 163 430 L223 457 Q244 477 310 484 L497 513 Q455 549 401 578 C327 579 186 574 112 560 Q96 556 98 508 Q103 454 121 421Z',
+    'M934 513 Q1020 505 1170 480 Q1210 472 1222 453 L1283 417 C1300 437 1322 532 1310 553 Q1305 566 1027 576 Q998 563 934 513Z',
+    'M686 475 C683 429 751 423 753 469 C756 512 688 519 686 475Z',
+    'M1025 452 L1113 449 L1104 474 L1024 476Z',
+    'M494 513 L938 512 L934 536 L917 634 L903 632 L896 639 L545 645 L543 636 L501 635 L498 547 L465 538Z',
+    'M97 715 Q108 705 115 715 L114 847 Q112 861 90 863 Q84 854 88 793 Q88 743 97 715Z',
+    'M1288 720 Q1296 704 1311 721 Q1316 775 1287 864 Q1263 861 1267 848Z',
+    'M10 756 L63 793 C68 899 81 946 101 952 L184 962 Q182 898 202 866 Q260 779 306 789 L419 788 Q451 795 458 814 Q504 836 884 823 Q941 824 965 801 Q977 787 996 787 L1101 786 Q1138 786 1168 822 Q1213 864 1197 965 L1279 954 L1304 877 L1346 1054 L1 1103Z',
+  ],
+  inclusions: '',
+}

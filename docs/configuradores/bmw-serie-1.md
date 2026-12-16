@@ -13,7 +13,7 @@ Consulta del 15 de diciembre de 2026. La [ficha argentina de enero de 2020](http
 
 ## Estado y recursos
 
-El [plano de BMW, página 16](https://www.press.bmwgroup.com/slovenia/article/attachment/T0301401SL/439206#page=16) informa 4319 × 1799 × 1434 mm con 857 mm delanteros, 2670 de batalla y 792 traseros. La imagen local de tres cuartos es de referencia. Quedan pendientes vistas autorizadas de perfil y cenital, máscaras, ruedas 819 M, 552 M y 554 M, techo, ambos faros, interior derecho con los cuatro Dakota, molduras, equipo y accesorios. No se incluyen imágenes de los catálogos. La reproducción y adaptación comercial requieren permisos.
+El [plano de BMW, página 16](https://www.press.bmwgroup.com/slovenia/article/attachment/T0301401SL/439206#page=16) informa 4319 × 1799 × 1434 mm con 857 mm delanteros, 2670 de batalla y 792 traseros. La imagen de catálogo es de referencia. El [prototipo](AUDITORIA-FOTOGRAFICA.md) incorpora una foto trasera del 118i M Sport. Quedan pendientes vistas autorizadas de perfil y cenital, máscaras, ruedas 819 M, 552 M y 554 M, techo, ambos faros, interior derecho con los cuatro Dakota, molduras, equipo y accesorios. No se incluyen imágenes de los catálogos. La reproducción y adaptación comercial requieren permisos.
 
 Se revisaron las columnas y las notas de exclusión del tarifario contra la selección inicial y las reglas de los paquetes. Las pruebas de integración de esta plantilla se registran en el seguimiento común.
 

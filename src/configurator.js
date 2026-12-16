@@ -260,7 +260,8 @@ export function mountConfigurator(root, vehicle, { connected, reduced }) {
     sourceList.replaceChildren()
     if (!stage) renderSummary(preview)
     else {
-      const usedSources = new Set()
+      const usedSources = new Set(Object.values(definition.visuals).filter(Array.isArray)
+        .flat().map(asset => asset.sourceId))
       // Fixed model data remains accessible without adding a navigation step.
       for (const hidden of definition.stages.filter(section => !stages.includes(section))) {
         for (const item of hidden.options.filter(option => option.standard)) {
@@ -324,6 +325,15 @@ export function mountConfigurator(root, vehicle, { connected, reduced }) {
         if (fixed) showIncluded(stage,o,paint)
         else options.append(card)
       }
+      if (art?.reference) {
+        const attribution = element('a','','Créditos, cambios y licencias de las fotografías')
+        attribution.href = import.meta.env.BASE_URL + 'media/configurator/creditos.txt'
+        attribution.target = '_blank'
+        attribution.rel = 'noopener noreferrer'
+        const li = element('li')
+        li.append(attribution)
+        sourceList.append(li)
+      }
       for (const src of definition.sources.filter(s => usedSources.has(s.id))) {
         const link = element('a','',src.title)
         link.href = src.url
@@ -368,6 +378,18 @@ export function mountConfigurator(root, vehicle, { connected, reduced }) {
       const oldStage = stages[index]?.id
       definition = payload.definition
       art = findProfile(vehicle, definition)
+      // Existing demo databases retain their prices and selections. Supplement
+      // only empty media lists of the same edition, without writing to the API.
+      if (connected && art?.reference && !Object.values(definition.visuals).some(v => Array.isArray(v) ? v.length : v)) {
+        const bundled = demoDefinition(vehicle.id)
+        if (bundled && findProfile(vehicle,bundled) === art) {
+          const ids = new Set(definition.stages.flatMap(s => s.options.map(o => o.id)))
+          const visuals = Object.fromEntries(Object.entries(bundled.visuals).filter(([,list]) => Array.isArray(list))
+            .map(([key,list]) => [key,list.filter(asset => asset.match.every(id => ids.has(id)))]))
+          const photos = bundled.sources.filter(src => Object.values(visuals).flat().some(asset => asset.sourceId === src.id))
+          definition = {...definition,visuals,sources:[...definition.sources,...photos.filter(src => !definition.sources.some(s => s.id === src.id))]}
+        }
+      }
       stages = definition.stages.filter(stage =>
         stage.kind !== 'model' || stage.options.some(option => !option.standard && option.available !== false))
       revision = payload.revision

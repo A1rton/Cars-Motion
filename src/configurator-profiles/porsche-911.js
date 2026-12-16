@@ -1,28 +1,34 @@
-import { technicalProfile } from '../configurator-drawing.js'
-
-export default technicalProfile({
-  identity:['porsche','911','Carrera',2022,'Alemania'], label:'911 Carrera 992.1',
-  dimensions:[4519,1852,1298,2450], front:1000, diameters:[670.6,714.5],
-  plan:[398,599,843,1063,115,59], light:{x:170,y:321,span:95},
-  body:`M41 396 Q49 379 113 349 Q158 315 214 294 Q268 274 411 273
-    Q465 270 512 243 C650 161 710 157 869 183 C953 196 1055 243 1176 273
-    L1209 283 L1206 300 Q1244 314 1238 350 L1226 417 Q1237 439 1190 450
-    Q1117 465 1004 464 L373 482 Q185 485 51 468 L60 455 L49 412Z`,
-  glass:`M441 282 L545 225 Q633 174 748 193 C825 198 925 224 968 249
-    Q986 264 939 267 L530 286Z`,
-  pillars:'M760 196L773 198L755 275L742 276Z M525 277L606 207L614 208L545 286Z',
-  lamp:'M123 351 Q151 309 202 298 Q180 336 123 351Z',
-  tail:'M1094 310L1211 299L1229 311L1125 321Z',
-  trim:`M41 387L110 389L119 455L209 458L215 494H35Z M379 469L873 459L888 488H379Z
-    M1034 444L1197 428L1230 401L1240 462L1046 469Z M1156 355L1240 343L1230 360L1150 369Z`,
-  doors:'M538 284Q487 313 510 464L706 457Q761 451 784 360Q795 310 763 274 M997 315L1163 301',
-  flank:'M172 371Q401 311 534 321Q799 340 909 296Q671 343 549 345Z',
-  mirror:[580,286],handles:[[703,329]],caliper:'#111216',
-  glassRoofId:'techo-cristal',
-  rims:{
-    'carrera-19-20':[[19,20],5,'twin'], 'carrera-s':[[20,21],10,'straight'],
-    'rs-spyder':[[20,21],0,'neutral'], 'carrera-exclusive':[[20,21],0,'neutral'],
-    'exclusive-aurum':[[20,21],0,'neutral','#bc9b61'], 'turbo-20-21':[[20,21],0,'neutral'],
-    'carrera-s-jet':[[20,21],10,'straight','#1c1d21'], 'carrera-classic':[[20,21],5,'twin'],
+// Carrera 992.1, Kidfly182, CC BY-SA 4.0. Coordinates in the original crop,
+// before screen scaling. The photo documents the model, not the German order.
+export default {
+  identity:['porsche','911','Carrera',2022,'Alemania'],
+  label:'Porsche 911 Carrera 992.1',
+  src:import.meta.env.BASE_URL + 'media/configurator/992-carrera-profile.webp',
+  reference:'Perfil de referencia · Las piezas pueden variar',
+  details:['rs-spyder'],
+  closeUps:['media/configurator/992-carrera-911.webp'],
+  direction:'right', centerY:258, fit:2.76, standardPaint:'#161717',
+  geometry:{
+    width:1306, height:520,
+    hubs:[
+      {x:1107.5,y:349.5,radius:99,face:83.5,ratio:.932,tilt:14},
+      {x:348,y:353.7,radius:115,face:97.5,ratio:1.01,tilt:0},
+    ],
+    headlight:{x:1222,y:231,span:103},
   },
-})
+  // Nonlinear response of the very dark original. Preserve reflected light.
+  tones:[0,.48,.70,.75,.78,.80,.815,.83,.845,.86,.875,.89,.90,.91,.92,.93,.94,.95,.96,.97,.98,.985,.99,1,1,1,1,1,1,1,1,1,1],
+  exclusions:[
+    // Glass, seals, windshield, mirror, door handle.
+    'M210 158 Q333 105 508 73 Q688 39 765 80 L938 178 L848 179 Q597 173 466 161 Q336 157 210 158Z',
+    'M351 133 Q480 77 626 66 Q750 58 824 125 L867 180 L578 170 L384 155Z',
+    'M797 122 Q865 107 889 181 L881 200 L870 202 L870 214 Q820 207 782 182 L844 181 L801 152Z',
+    'M581 231 L651 236 L656 240 L626 242 L596 248 Q584 244 581 231Z',
+    // Wheel arches, skirts, air intakes, both lenses and rear reflector.
+    'M199 346 C204 276 268 211 337 211 C420 208 484 276 485 366 L480 441 L418 500 H214Z',
+    'M990 356 C1006 264 1058 215 1124 218 Q1215 219 1225 340 L1207 425 L1160 470 H985Z',
+    'M462 388 L1015 383 L999 434 H466Z',
+    'M40 313 Q94 329 141 331 L153 346 L45 329Z M44 331 Q82 350 167 349 L180 387 L56 380Z M56 195 Q121 205 197 206 L149 226 L48 219Z',
+    'M1190 206 Q1225 201 1263 253 L1268 262 L1228 252Z M1194 257 L1243 260 L1252 273 L1202 270Z M1287 295 L1313 290 L1292 388 L1261 404 L1198 412 L1203 393 L1266 384 L1279 366Z',
+  ],
+}

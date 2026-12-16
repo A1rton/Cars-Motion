@@ -326,7 +326,8 @@ try {
     await new Promise(r => setTimeout(r,1000))
     const zoom = matrix(host.querySelector('.cfg-layer')).a
     await scene.show(def,cabin,q)
-    const honestFallback = !host.querySelector('.cfg-layer') && !host.querySelector('.cfg-plate').hidden
+    await new Promise(r => setTimeout(r,950))
+    const honestFallback = !host.querySelector('.cfg-carrier') && !!host.querySelector('.cfg-details .cfg-plate:not([hidden])')
     scene.destroy()
     reduced = true
     const stationary = createScene(host,() => reduced)
