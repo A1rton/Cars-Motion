@@ -1,0 +1,176 @@
+{
+  "model": "Compass",
+  "version": "Limited",
+  "year": 2024,
+  "market": "Argentina",
+  "currency": "USD",
+  "basePrice": 34000,
+  "estimated": true,
+  "sources": [
+    {
+      "id": "ficha",
+      "title": "Jeep Argentina · Compass nafta 2024, columna Limited T270 AT6 4×2",
+      "url": "https://www.jeep.com.ar/content/dam/cross-regional/latam/jeep/es_ar/2023/compass/Jeep-Compass-Ficha_tecnica_Nafta_2024.pdf",
+      "market": "Argentina",
+      "consulted": "2026-12-15"
+    },
+    {
+      "id": "stellantis",
+      "title": "Stellantis Argentina · Jeep Compass T270, edición de 2024",
+      "url": "https://www.media.stellantis.com/uploads/ar/attachment/jeepcompassft-665493aa5f68c.pdf",
+      "market": "Argentina",
+      "consulted": "2026-12-15"
+    }
+  ],
+  "stages": [
+    {
+      "id": "version",
+      "title": "Modelo y versión",
+      "kind": "model",
+      "mode": "single",
+      "options": [
+        {
+          "id": "limited-t270",
+          "label": "Compass Limited T270",
+          "description": "Segunda generación del Compass. Versión argentina 4×2 con caja AT6.",
+          "price": 0,
+          "standard": true,
+          "sources": [
+            "ficha",
+            "stellantis"
+          ],
+          "facts": [
+            "Motor naftero de cuatro cilindros y 1.332 cm³ con turbo",
+            "175 CV a 5.750 rpm y 270 Nm a 1.850 rpm",
+            "Tracción delantera y caja automática de seis marchas",
+            "5 plazas y 390 litros de baúl",
+            "Distancia entre ejes de 2.570 mm y despeje de 202 mm",
+            "Dirección asistida eléctrica y suspensión independiente en ambos ejes"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pintura",
+      "title": "Exterior",
+      "kind": "colors",
+      "mode": "single",
+      "options": [
+        {
+          "id": "bicolor",
+          "label": "Carrocería bicolor",
+          "description": "Techo negro con panel panorámico eléctrico y cortina. Tono de carrocería a confirmar.",
+          "price": 0,
+          "standard": true,
+          "sources": [
+            "ficha"
+          ],
+          "facts": [
+            "Barras longitudinales y detalles cromados",
+            "Espejos negro piano de ajuste y plegado eléctricos",
+            "Manijas en color carrocería y molduras inferiores negras",
+            "Doble salida de escape cromada"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "llantas",
+      "title": "Llantas y neumáticos",
+      "kind": "wheels",
+      "mode": "single",
+      "options": [
+        {
+          "id": "aleacion-19",
+          "label": "Aleación de 19″",
+          "description": "Neumáticos 235/45 R19 y rueda de auxilio de tamaño completo.",
+          "price": 0,
+          "standard": true,
+          "sources": [
+            "ficha"
+          ],
+          "facts": [
+            "Tuercas de seguridad y monitor de presión",
+            "Discos ventilados delanteros y sólidos traseros",
+            "Control de tracción, estabilidad y mitigación de rolido"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "faros",
+      "title": "Iluminación",
+      "kind": "lighting",
+      "mode": "single",
+      "options": [
+        {
+          "id": "bi-led",
+          "label": "Faros Bi-LED",
+          "description": "Luces altas automáticas y sensor de luz.",
+          "price": 0,
+          "standard": true,
+          "sources": [
+            "ficha"
+          ],
+          "facts": [
+            "Luces diurnas y antiniebla LED",
+            "Faros traseros LED y repetidores de giro LED en los espejos"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "habitaculo",
+      "title": "Interior",
+      "kind": "interior",
+      "mode": "single",
+      "options": [
+        {
+          "id": "cuero-ecologico",
+          "label": "Cuero ecológico",
+          "description": "Butaca del conductor eléctrica y ajuste manual del acompañante.",
+          "price": 0,
+          "standard": true,
+          "sources": [
+            "ficha"
+          ],
+          "facts": [
+            "Volante en cuero regulable en altura y profundidad, con levas",
+            "Climatizador automático de dos zonas y ventilación trasera",
+            "Apoyabrazos delantero y respaldo trasero rebatible en dos partes",
+            "Espejo interior electrocrómico",
+            "Freno eléctrico de estacionamiento y Auto Hold"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "equipamiento",
+      "title": "Equipamiento",
+      "kind": "equipment",
+      "mode": "single",
+      "options": [
+        {
+          "id": "uconnect",
+          "label": "Uconnect y audio Beats",
+          "description": "Pantalla de 10,1″, tablero digital de 10,25″ y equipo Beats con subwoofer.",
+          "price": 0,
+          "standard": true,
+          "sources": [
+            "ficha"
+          ],
+          "facts": [
+            "Apple CarPlay y Android Auto sin cables, USB A y C y cargador inalámbrico",
+            "Acceso sin llave, arranque por botón y encendido remoto",
+            "Cámara trasera, sensores y estacionamiento semiautomático Park Assist",
+            "Control crucero adaptativo Stop & Go y asistencia de frenado previo a colisión",
+            "Alertas de cambio de carril y tráfico cruzado, monitoreo de punto ciego",
+            "Detección de señales de tránsito y de fatiga",
+            "Siete airbags, anclajes ISOFIX y asistencia de arranque en pendiente"
+          ]
+        }
+      ]
+    }
+  ],
+  "visuals": {}
+}

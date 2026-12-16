@@ -1,0 +1,164 @@
+{
+  "model": "A 200",
+  "version": "Progressive",
+  "year": 2021,
+  "market": "Argentina",
+  "currency": "USD",
+  "basePrice": 36500,
+  "estimated": true,
+  "sources": [
+    {
+      "id": "ficha-ar",
+      "title": "Mercedes-Benz Argentina · Clase A 08.2020, columna A 200 Progressive",
+      "url": "https://nd-mediagallery2-public-production.s3.amazonaws.com/15491c00232b8d30a39eb89322ebbfba/ft_clase_a.pdf",
+      "market": "Argentina",
+      "consulted": "2026-12-15"
+    },
+    {
+      "id": "indice-ar",
+      "title": "Mercedes-Benz Argentina · fichas técnicas de Clase A Hatchback",
+      "url": "https://www.mercedes-benz.com.ar/asesorate/fichas-tecnicas/",
+      "market": "Argentina",
+      "consulted": "2026-12-15"
+    }
+  ],
+  "stages": [
+    {
+      "id": "version",
+      "title": "Modelo y versión",
+      "kind": "model",
+      "mode": "single",
+      "options": [
+        {
+          "id": "serie",
+          "label": "A 200 Progressive",
+          "description": "Hatchback W177 anterior a la actualización de 2023.",
+          "price": 0,
+          "standard": true,
+          "sources": [
+            "ficha-ar",
+            "indice-ar"
+          ],
+          "facts": [
+            "Motor naftero de 1.332 cm³ y 163 CV",
+            "250 Nm a 1.620 rpm",
+            "Caja de doble embrague 7G-DCT",
+            "Tren de rodaje de confort y función ECO de arranque y parada"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pintura",
+      "title": "Pintura exterior",
+      "kind": "colors",
+      "mode": "single",
+      "options": [
+        {
+          "id": "metalizada",
+          "label": "Pintura metalizada",
+          "description": "Acabado incluido. El color de la unidad requiere confirmación.",
+          "price": 0,
+          "standard": true,
+          "sources": [
+            "ficha-ar"
+          ],
+          "facts": [
+            "Retrovisores eléctricos, abatibles y con función antideslumbrante"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "llantas",
+      "title": "Llantas y neumáticos",
+      "kind": "wheels",
+      "mode": "single",
+      "options": [
+        {
+          "id": "aleacion-17",
+          "label": "Aleación de 17 pulgadas",
+          "description": "Cinco radios dobles en negro mate con superficies pulidas.",
+          "price": 0,
+          "standard": true,
+          "sources": [
+            "ficha-ar"
+          ],
+          "facts": [
+            "Neumáticos 205/55 R17",
+            "Monitoreo de presión y kit TIREFIT"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "faros",
+      "title": "Iluminación",
+      "kind": "lighting",
+      "mode": "single",
+      "options": [
+        {
+          "id": "led",
+          "label": "LED High Performance",
+          "description": "Faros delanteros LED y luz de freno adaptativa intermitente.",
+          "price": 0,
+          "standard": true,
+          "sources": [
+            "ficha-ar"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "habitaculo",
+      "title": "Interior",
+      "kind": "interior",
+      "mode": "single",
+      "options": [
+        {
+          "id": "fleron",
+          "label": "ARTICO y tela Fléron",
+          "description": "Asientos delanteros de confort con tapizado negro.",
+          "price": 0,
+          "standard": true,
+          "sources": [
+            "ficha-ar"
+          ],
+          "facts": [
+            "Regulación eléctrica con memoria para el conductor",
+            "Iluminación ambiental de 64 colores",
+            "Respaldo trasero 40/20/40 y alfombras de velour"
+          ],
+          "swatch": "#2A2A2C"
+        }
+      ]
+    },
+    {
+      "id": "equipamiento",
+      "title": "Equipamiento",
+      "kind": "equipment",
+      "mode": "single",
+      "options": [
+        {
+          "id": "mbux",
+          "label": "MBUX de 10,25″",
+          "description": "Pantalla central con control por voz LINGUATRONIC y perfiles personalizados.",
+          "price": 0,
+          "standard": true,
+          "sources": [
+            "ficha-ar"
+          ],
+          "facts": [
+            "Apple CarPlay y Android Auto",
+            "Climatización THERMATIC",
+            "DYNAMIC SELECT y PARKTRONIC con asistencia activa",
+            "ATTENTION ASSIST y frenado autónomo de emergencia",
+            "ADAPTIVE BRAKE con función HOLD",
+            "Airbags frontales, laterales, de cortina y de rodilla para el conductor"
+          ]
+        }
+      ]
+    }
+  ],
+  "visuals": {}
+}

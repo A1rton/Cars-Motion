@@ -268,10 +268,10 @@ button.cfg-review:is(:hover,:focus-visible) { background:#e5e8e4; border-color:#
 .motion-paused .cfg-shell *, .motion-paused .cfg-art::before, .motion-paused .cfg-art::after { transition:none !important; }
 
 @media(max-width:1180px) {
-  #auto-configurador:is([data-kind=interior],[data-kind=equipment]) .cfg-dock { grid-template-columns:minmax(0,1fr) auto auto; }
+  #auto-configurador:is([data-kind=interior],[data-kind=equipment]) .cfg-dock:not(:has(.cfg-strip)) { grid-template-columns:minmax(0,1fr) auto auto; }
 }
 @media(max-width:895px) and (min-height:501px) {
-  #auto-configurador:is([data-kind=interior],[data-kind=equipment]) .cfg-dock { grid-template-columns:minmax(0,1fr) auto; }
+  #auto-configurador:is([data-kind=interior],[data-kind=equipment]) .cfg-dock:not(:has(.cfg-strip)) { grid-template-columns:minmax(0,1fr) auto; }
   .cfg-many { max-width:100%; }
   .cfg-stats { gap:7vw; }
 }

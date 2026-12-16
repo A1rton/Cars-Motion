@@ -84,15 +84,19 @@ export function slideIntoSummary(previous, next, summary, car) {
   return timeline
 }
 
-// Both shots travel together. The incoming cabin occludes the trailing one
-// along the same horizontal pan, without leaving a gap between photographs.
+// Move the frame so the camera framing of the incoming asset survives the pan.
 export function traverse(previous, next, direction) {
-  const timeline = gsap.timeline({defaults:{ease:'power3.inOut',duration:.87},onComplete:() => {
+  const frame = document.createElement('div')
+  frame.className = 'cfg-reveal'
+  next.replaceWith(frame)
+  frame.append(next)
+  const duration = .87
+  const ease = 'power3.inOut'
+  return gsap.timeline({defaults:{ease,duration},onComplete:() => {
     previous.remove()
-    gsap.set(next,{clearProps:'transform,clipPath'})
+    frame.replaceWith(next)
   }})
-  timeline.to(previous,{xPercent:-16*direction,scale:1.34},0)
-    .fromTo(next,{clipPath:direction>0?'inset(0 0 0 100%)':'inset(0 100% 0 0)',scale:1.28,xPercent:13*direction},
+    .to(previous,{xPercent:-16*direction,scale:1.34},0)
+    .fromTo(frame,{clipPath:direction>0?'inset(0 0 0 100%)':'inset(0 100% 0 0)',scale:1.12,xPercent:13*direction},
       {scale:1,xPercent:0,clipPath:'inset(0% 0% 0% 0%)'},0)
-  return timeline
 }

@@ -27,10 +27,16 @@ foreach ($dependency in ($dependencies | ConvertFrom-Json)) {
 Copy-Item "$repo/admin/dist" "$app/admin" -Recurse
 Copy-Item "$repo/dist","$repo/licencias" $app -Recurse
 New-Item -ItemType Directory -Path "$app/shared/configurators" -Force | Out-Null
-Copy-Item -LiteralPath "$repo/shared/configurators/mercedes-a200-progressive.json" -Destination "$app/shared/configurators"
-Copy-Item (Get-Command node.exe).Source "$app/node.exe"
-$version = & "$app/node.exe" --version
-Invoke-WebRequest "https://raw.githubusercontent.com/nodejs/node/$version/LICENSE" -OutFile "$app/licencias/Node-LICENSE.txt"
+Copy-Item -Path "$repo/shared/configurators/*.json" -Destination "$app/shared/configurators"
+$node = (Get-Command node.exe).Source
+Copy-Item -LiteralPath $node -Destination "$app/node.exe"
+$license = Join-Path (Split-Path $node) 'LICENSE'
+if ((Test-Path -LiteralPath $license -PathType Leaf) -and (Get-Content -LiteralPath $license -TotalCount 1) -match '^Node\.js is licensed') {
+  Copy-Item -LiteralPath $license -Destination "$app/licencias/Node-LICENSE.txt"
+} else {
+  $version = & "$app/node.exe" --version
+  Invoke-WebRequest "https://raw.githubusercontent.com/nodejs/node/$version/LICENSE" -OutFile "$app/licencias/Node-LICENSE.txt"
+}
 Copy-Item "$MariaDB/bin/*.dll","$MariaDB/bin/mysql_install_db.exe","$MariaDB/bin/mysqld.exe" "$app/mariadb/bin"
 Copy-Item "$MariaDB/share/*" "$app/mariadb/share" -Recurse
 Copy-Item "$MariaDB/scripts","$MariaDB/COPYING","$MariaDB/THIRDPARTY","$MariaDB/CREDITS" "$app/mariadb" -Recurse

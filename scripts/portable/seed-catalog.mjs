@@ -1,5 +1,5 @@
 import { randomUUID } from 'node:crypto';
-import { copyFile, mkdir, readFile, rm } from 'node:fs/promises';
+import { copyFile, mkdir, readdir, readFile, rm } from 'node:fs/promises';
 import { join } from 'node:path';
 import { transaction } from './dist/db.js';
 import { specifications } from './dist/validation.js';
@@ -46,6 +46,42 @@ async function seedDemoConfigurator(db, root) {
   });
 }
 
+// Only match untouched examples from initial-catalog-v1. A template arriving
+// in a later ZIP may fill a gap, but must never republish or replace an edit.
+async function seedReferenceConfigurators(db, root) {
+  const directory = join(root, 'shared', 'configurators');
+  const files = new Set(await readdir(directory));
+  for (const vehicle of referenceVehicles) {
+    const {id, brand, name, version, category, year, price, currency, description} = vehicle;
+    const filename = id + '.json';
+    if (!version || !files.has(filename)) continue;
+    await transaction(db, async client => {
+      const marker = await client.query('INSERT IGNORE INTO portable_seeds VALUES ($1)', ['configurator-v1-' + id]);
+      if (!marker.rowCount) return;
+      const {rows:[row]} = await client.query(`SELECT v.model_id, v.version_id
+        FROM vehicles v JOIN models m ON m.id=v.model_id
+        JOIN versions ver ON ver.id=v.version_id JOIN brands b ON b.id=m.brand_id
+        JOIN categories cat ON cat.id=v.category_id
+        WHERE v.id=$1 AND v.internal_code=$2 AND v.revision=1 AND v.\`condition\`='new'
+          AND v.publication='published' AND v.availability='available'
+          AND b.active AND m.active AND ver.active AND cat.active
+          AND b.id=$3 AND m.name=$4 AND ver.name=$5 AND cat.name=$6
+          AND v.year=$7 AND v.price=$8 AND v.currency=$9 AND v.description=$10
+          AND NOT EXISTS (SELECT 1 FROM vehicle_configurators WHERE vehicle_id=v.id)
+        FOR UPDATE`, [id,'DEMO-' + id,brand,name,version,category,year,price,currency,'Modelo de ejemplo. ' + description]);
+      if (!row) return;
+      const definition = parseConfigurator(JSON.parse(await readFile(join(directory,filename),'utf8')));
+      if (definition.model !== name || definition.version !== version || definition.year !== year ||
+          definition.currency !== currency || definition.basePrice !== price) {
+        throw new Error('La plantilla de demostración no coincide con la publicación ' + id + '.');
+      }
+      await client.query(`INSERT INTO vehicle_configurators
+        (vehicle_id,model_id,version_id,model_year,enabled,revision,definition)
+        VALUES ($1,$2,$3,$4,true,1,$5)`, [id,row.model_id,row.version_id,year,JSON.stringify(definition)]);
+    });
+  }
+}
+
 // Only the Windows demo calls this initializer. The marker survives inventory deletions.
 export async function seedPortableCatalog(db, root, storage) {
   await db.query('CREATE TABLE IF NOT EXISTS portable_seeds (id VARCHAR(80) PRIMARY KEY) ENGINE=InnoDB');
@@ -83,4 +119,5 @@ export async function seedPortableCatalog(db, root, storage) {
     throw error;
   }
   await seedDemoConfigurator(db, root);
+  await seedReferenceConfigurators(db, root);
 }

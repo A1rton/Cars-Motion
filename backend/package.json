@@ -15,7 +15,7 @@
     "admin:reset-password": "tsx --env-file-if-exists=.env src/cli.ts reset-password",
     "storage:clean": "tsx --env-file-if-exists=.env src/cli.ts clean",
     "test": "tsx --test test/*.test.ts",
-    "test:browser": "tsx test/admin.browser.ts"
+    "test:browser": "tsx test/admin.browser.ts && tsx test/configurator.browser.ts"
   },
   "dependencies": {
     "@fastify/cookie": "11.1.5",

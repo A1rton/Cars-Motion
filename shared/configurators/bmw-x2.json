@@ -1,0 +1,626 @@
+{
+  "model": "X2",
+  "version": "sDrive20i M Sport",
+  "year": 2020,
+  "market": "Reino Unido",
+  "currency": "USD",
+  "basePrice": 42000,
+  "estimated": true,
+  "sources": [
+    {
+      "id": "bmw-uk",
+      "title": "BMW UK · The X2, tarifas y equipamiento 2020, columna sDrive20i M Sport (archivo)",
+      "url": "https://autocatalogarchive.com/wp-content/uploads/2020/05/BMW-X2-2020-UK.pdf",
+      "market": "Reino Unido",
+      "consulted": "2026-12-15"
+    }
+  ],
+  "stages": [
+    {
+      "id": "version",
+      "title": "Modelo y versión",
+      "kind": "model",
+      "mode": "single",
+      "options": [
+        {
+          "id": "serie",
+          "label": "X2 sDrive20i M Sport",
+          "description": "Primera generación F39 de tracción delantera. Especificación para el Reino Unido.",
+          "price": 0,
+          "standard": true,
+          "sources": [
+            "bmw-uk"
+          ],
+          "facts": [
+            "192 CV y transmisión deportiva de doble embrague 2TC",
+            "Kit aerodinámico M Sport 715 y alerón M 754",
+            "Portón eléctrico 316 y climatización automática de dos zonas",
+            "Volante M Sport multifunción y asientos deportivos delanteros calefaccionados"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pintura",
+      "title": "Pintura exterior",
+      "kind": "colors",
+      "mode": "single",
+      "options": [
+        {
+          "id": "alpine",
+          "label": "Alpine White",
+          "description": "Blanco sólido incluido de serie.",
+          "price": 0,
+          "standard": true,
+          "sources": [
+            "bmw-uk"
+          ],
+          "swatch": "#EEEDE8"
+        },
+        {
+          "id": "black-sapphire",
+          "label": "Black Sapphire",
+          "description": "Muestra orientativa de pintura Black Sapphire.",
+          "price": 725,
+          "standard": false,
+          "sources": [
+            "bmw-uk"
+          ],
+          "swatch": "#24262B"
+        },
+        {
+          "id": "galvanic",
+          "label": "Galvanic Gold",
+          "description": "Muestra orientativa de pintura Galvanic Gold.",
+          "price": 725,
+          "standard": false,
+          "sources": [
+            "bmw-uk"
+          ],
+          "swatch": "#D8A62E"
+        },
+        {
+          "id": "mineral",
+          "label": "Mineral Grey",
+          "description": "Muestra orientativa de pintura Mineral Grey.",
+          "price": 725,
+          "standard": false,
+          "sources": [
+            "bmw-uk"
+          ],
+          "swatch": "#565A60"
+        },
+        {
+          "id": "misano",
+          "label": "Misano Blue",
+          "description": "Muestra orientativa de pintura Misano Blue.",
+          "price": 725,
+          "standard": false,
+          "sources": [
+            "bmw-uk"
+          ],
+          "swatch": "#0879AD"
+        },
+        {
+          "id": "sunset",
+          "label": "Sunset Orange",
+          "description": "Muestra orientativa de pintura Sunset Orange.",
+          "price": 725,
+          "standard": false,
+          "sources": [
+            "bmw-uk"
+          ],
+          "swatch": "#BA4F36"
+        }
+      ]
+    },
+    {
+      "id": "llantas",
+      "title": "Llantas y neumáticos",
+      "kind": "wheels",
+      "mode": "single",
+      "options": [
+        {
+          "id": "715m",
+          "label": "715 M de 19″",
+          "description": "Radios dobles gris Orbit con neumáticos runflat 225/45 R19. Código 22G.",
+          "price": 0,
+          "standard": true,
+          "sources": [
+            "bmw-uk"
+          ]
+        },
+        {
+          "id": "715m-performance",
+          "label": "715 M de 19″ Performance",
+          "description": "Mismo diseño de radios dobles con neumáticos Performance en lugar de runflat. Código 1PY.",
+          "price": 725,
+          "standard": false,
+          "sources": [
+            "bmw-uk"
+          ]
+        },
+        {
+          "id": "716m",
+          "label": "716 M de 20″",
+          "description": "Radios dobles con neumáticos runflat. Código 22K. Incompatibles con suspensión adaptativa.",
+          "price": 785,
+          "standard": false,
+          "sources": [
+            "bmw-uk"
+          ],
+          "excludes": [
+            "adaptativa"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "suspension",
+      "title": "Suspensión",
+      "kind": "equipment",
+      "mode": "single",
+      "options": [
+        {
+          "id": "deportiva",
+          "label": "M Sport",
+          "description": "Suspensión deportiva 704 incluida en esta versión.",
+          "price": 0,
+          "standard": true,
+          "sources": [
+            "bmw-uk"
+          ]
+        },
+        {
+          "id": "adaptativa",
+          "label": "Suspensión adaptativa",
+          "description": "La suspensión 223 reemplaza la 704 y requiere llantas de 19 pulgadas.",
+          "price": 200,
+          "standard": false,
+          "sources": [
+            "bmw-uk"
+          ],
+          "excludes": [
+            "716m"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "faros",
+      "title": "Iluminación",
+      "kind": "lighting",
+      "mode": "single",
+      "options": [
+        {
+          "id": "led",
+          "label": "Ópticas LED",
+          "description": "Faros LED 5A4 con funciones ampliadas, antiniebla delanteros LED y sensor de lluvia con encendido automático.",
+          "price": 0,
+          "standard": true,
+          "sources": [
+            "bmw-uk"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "marcos",
+      "title": "Terminación exterior",
+      "kind": "exterior",
+      "mode": "single",
+      "options": [
+        {
+          "id": "shadow",
+          "label": "Shadow Line",
+          "description": "Acabado exterior 760 en negro brillante.",
+          "price": 0,
+          "standard": true,
+          "sources": [
+            "bmw-uk"
+          ]
+        },
+        {
+          "id": "satin",
+          "label": "Aluminio satinado",
+          "description": "Terminación exterior 3MB sin cargo adicional.",
+          "price": 0,
+          "standard": false,
+          "sources": [
+            "bmw-uk"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "exterior",
+      "title": "Exterior",
+      "kind": "exterior",
+      "mode": "multiple",
+      "options": [
+        {
+          "id": "techo",
+          "label": "Techo panorámico",
+          "description": "Panel de cristal 402.",
+          "price": 1250,
+          "standard": false,
+          "sources": [
+            "bmw-uk"
+          ]
+        },
+        {
+          "id": "solar",
+          "label": "Cristales de protección solar",
+          "description": "Opción 420 incluida también en M Sport Plus.",
+          "price": 355,
+          "standard": false,
+          "sources": [
+            "bmw-uk"
+          ]
+        },
+        {
+          "id": "rieles-negro",
+          "label": "Barras Shadow Line",
+          "description": "Barras longitudinales de techo en negro brillante, código 3MC.",
+          "price": 225,
+          "standard": false,
+          "sources": [
+            "bmw-uk"
+          ],
+          "excludes": [
+            "rieles-aluminio"
+          ]
+        },
+        {
+          "id": "rieles-aluminio",
+          "label": "Barras de aluminio mate",
+          "description": "Barras longitudinales de techo 3AT.",
+          "price": 325,
+          "standard": false,
+          "sources": [
+            "bmw-uk"
+          ],
+          "excludes": [
+            "rieles-negro"
+          ]
+        },
+        {
+          "id": "bici",
+          "label": "Preparación para portabicicletas",
+          "description": "Código 3AR, incompatible con enganche desmontable 235.",
+          "price": 240,
+          "standard": false,
+          "sources": [
+            "bmw-uk"
+          ],
+          "excludes": [
+            "gancho"
+          ]
+        },
+        {
+          "id": "gancho",
+          "label": "Enganche desmontable",
+          "description": "Opción 235, incompatible con la preparación 3AR.",
+          "price": 790,
+          "standard": false,
+          "sources": [
+            "bmw-uk"
+          ],
+          "excludes": [
+            "bici"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tapizado",
+      "title": "Tapizado",
+      "kind": "interior",
+      "mode": "single",
+      "options": [
+        {
+          "id": "negro-gris",
+          "label": "Dakota negro y gris",
+          "description": "Cuero perforado negro con costura gris.",
+          "price": 0,
+          "standard": true,
+          "sources": [
+            "bmw-uk"
+          ],
+          "swatch": "#29282A"
+        },
+        {
+          "id": "negro-azul",
+          "label": "Dakota negro y azul",
+          "description": "Cuero negro perforado con costura azul.",
+          "price": 0,
+          "standard": false,
+          "sources": [
+            "bmw-uk"
+          ],
+          "swatch": "#222530"
+        },
+        {
+          "id": "magma",
+          "label": "Dakota rojo Magma",
+          "description": "Cuero rojo perforado con costura gris.",
+          "price": 0,
+          "standard": false,
+          "sources": [
+            "bmw-uk"
+          ],
+          "swatch": "#962F36"
+        },
+        {
+          "id": "mocha",
+          "label": "Dakota Mocha",
+          "description": "Cuero marrón perforado con costura en tono nogal.",
+          "price": 0,
+          "standard": false,
+          "sources": [
+            "bmw-uk"
+          ],
+          "swatch": "#624539"
+        },
+        {
+          "id": "oyster",
+          "label": "Dakota Oyster",
+          "description": "Cuero claro perforado con costura gris.",
+          "price": 0,
+          "standard": false,
+          "sources": [
+            "bmw-uk"
+          ],
+          "swatch": "#D3CAB9"
+        }
+      ]
+    },
+    {
+      "id": "molduras",
+      "title": "Molduras",
+      "kind": "interior",
+      "mode": "single",
+      "options": [
+        {
+          "id": "estoril",
+          "label": "Aluminio Hexagon",
+          "description": "Detalle en azul Estoril, código 4WF.",
+          "price": 0,
+          "standard": true,
+          "sources": [
+            "bmw-uk"
+          ]
+        },
+        {
+          "id": "antracita",
+          "label": "Hexagon antracita",
+          "description": "Aluminio antracita con remate en cromo perlado, código 4WP.",
+          "price": 0,
+          "standard": false,
+          "sources": [
+            "bmw-uk"
+          ]
+        },
+        {
+          "id": "cepillado",
+          "label": "Aluminio cepillado",
+          "description": "Remate en cromo perlado 4LS.",
+          "price": 0,
+          "standard": false,
+          "sources": [
+            "bmw-uk"
+          ]
+        },
+        {
+          "id": "fineline",
+          "label": "Madera Fineline Stream",
+          "description": "Remate en cromo perlado 4LR.",
+          "price": 160,
+          "standard": false,
+          "sources": [
+            "bmw-uk"
+          ]
+        },
+        {
+          "id": "roble",
+          "label": "Roble mate",
+          "description": "Madera de roble con remate en cromo perlado, código 4F7.",
+          "price": 225,
+          "standard": false,
+          "sources": [
+            "bmw-uk"
+          ]
+        },
+        {
+          "id": "brillo",
+          "label": "Negro brillante",
+          "description": "Acabado con remate en cromo perlado 4LU.",
+          "price": 0,
+          "standard": false,
+          "sources": [
+            "bmw-uk"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "asistencia",
+      "title": "Asistencia",
+      "kind": "packages",
+      "mode": "single",
+      "options": [
+        {
+          "id": "crucero",
+          "label": "Control crucero con freno",
+          "description": "Control 544 y sensores traseros 507.",
+          "price": 0,
+          "standard": true,
+          "sources": [
+            "bmw-uk"
+          ]
+        },
+        {
+          "id": "zbd",
+          "label": "Driver Pack",
+          "description": "Control crucero 544 y Driving Assistant 5AS. Añade sensores delanteros y traseros 508 y Park Assist 5DP.",
+          "price": 1040,
+          "standard": false,
+          "sources": [
+            "bmw-uk"
+          ],
+          "facts": [
+            "Alerta de colisión, peatones y cambio involuntario de carril",
+            "Información de límites y restricciones de adelantamiento",
+            "Asistente de luces altas"
+          ]
+        },
+        {
+          "id": "zbd-plus",
+          "label": "Driver Pack con 5AT",
+          "description": "Driving Assistant Plus sustituye 5AS y 544 por la versión con crucero activo Stop & Go y asistencia en embotellamientos.",
+          "price": 1450,
+          "standard": false,
+          "sources": [
+            "bmw-uk"
+          ],
+          "facts": [
+            "Sensores delanteros y traseros 508 y Park Assist 5DP",
+            "Incluye las funciones de alerta y asistencia de 5AS"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "navegacion",
+      "title": "Navegación",
+      "kind": "equipment",
+      "mode": "single",
+      "options": [
+        {
+          "id": "nav",
+          "label": "BMW Navigation",
+          "description": "Pantalla de 8,8″, radio digital y preparación Apple CarPlay.",
+          "price": 0,
+          "standard": true,
+          "sources": [
+            "bmw-uk"
+          ]
+        },
+        {
+          "id": "zbt",
+          "label": "Tech Pack",
+          "description": "BMW Navigation Plus, Head-Up Display y Bluetooth ampliado con carga inalámbrica.",
+          "price": 1660,
+          "standard": false,
+          "sources": [
+            "bmw-uk"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "equipamiento",
+      "title": "Equipamiento",
+      "kind": "equipment",
+      "mode": "multiple",
+      "options": [
+        {
+          "id": "lumbar",
+          "label": "Apoyo lumbar",
+          "description": "Regulación delantera 488 incluida también en Comfort Pack.",
+          "price": 305,
+          "standard": false,
+          "sources": [
+            "bmw-uk"
+          ]
+        },
+        {
+          "id": "direccion",
+          "label": "Dirección M Sport",
+          "description": "Opción deportiva 2VE.",
+          "price": 290,
+          "standard": false,
+          "sources": [
+            "bmw-uk"
+          ]
+        },
+        {
+          "id": "acceso",
+          "label": "Comfort Access",
+          "description": "Acceso de confort 322.",
+          "price": 460,
+          "standard": false,
+          "sources": [
+            "bmw-uk"
+          ]
+        },
+        {
+          "id": "tanque",
+          "label": "Tanque de 59 litros",
+          "description": "Ampliación de depósito 1AG.",
+          "price": 55,
+          "standard": false,
+          "sources": [
+            "bmw-uk"
+          ]
+        },
+        {
+          "id": "auxilio",
+          "label": "Rueda de auxilio",
+          "description": "Rueda compacta con crique, códigos 300 y 5DD.",
+          "price": 100,
+          "standard": false,
+          "sources": [
+            "bmw-uk"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "paquetes",
+      "title": "Paquetes",
+      "kind": "packages",
+      "mode": "multiple",
+      "options": [
+        {
+          "id": "zms",
+          "label": "M Sport Plus",
+          "description": "Llantas 716 M de 20″ con neumáticos runflat, cristales de protección solar, iluminación ampliada y audio Harman Kardon.",
+          "price": 1715,
+          "standard": false,
+          "sources": [
+            "bmw-uk"
+          ],
+          "includes": [
+            "716m",
+            "solar"
+          ]
+        },
+        {
+          "id": "zbc",
+          "label": "Comfort Pack",
+          "description": "Volante calefaccionado, asientos eléctricos delanteros con memoria para el conductor y apoyo lumbar.",
+          "price": 975,
+          "standard": false,
+          "sources": [
+            "bmw-uk"
+          ],
+          "includes": [
+            "lumbar"
+          ]
+        },
+        {
+          "id": "zbv",
+          "label": "Vision Pack",
+          "description": "Cámara de retroceso y espejos exteriores plegables eléctricamente con función antideslumbrante.",
+          "price": 805,
+          "standard": false,
+          "sources": [
+            "bmw-uk"
+          ]
+        }
+      ]
+    }
+  ],
+  "visuals": {}
+}

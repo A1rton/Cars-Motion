@@ -60,18 +60,24 @@ export function registerConfigurators(app: FastifyInstance, db: Database, config
     const format = (n: number) => result.currency + ' ' + n.toLocaleString('es-AR',{maximumFractionDigits:2});
     const stages = new Map(definition.stages.map(s => [s.id,s.title]));
     const details = new Map(definition.stages.flatMap(s => s.options.map(o => [o.id,o] as const)));
-    const selectedDetails = result.lines.map(line => {
+    const options = result.lines.map(line => {
       const item = details.get(line.optionId)!;
-      const charge = line.price ? '+' + format(line.price) : 'sin adicional';
-      const heading = stages.get(line.stageId) + ' · ' + line.label + ' (' + charge + ')';
-      return [heading,item.description,...item.facts].filter(Boolean).join('\n  ');
+      const charge = line.price ? ' (+' + format(line.price) + ')' : '';
+      return {
+        label: stages.get(line.stageId) + ' · ' + line.label + charge,
+        facts: [item.description,...item.facts].filter(Boolean)
+      };
     });
     const model = definition.model.toLocaleLowerCase().startsWith(brand.toLocaleLowerCase() + ' ') ? definition.model : brand + ' ' + definition.model;
-    const message = ['Hola, quiero consultar por mi configuración de ' + model + ' ' + definition.version + ' (' + definition.year + ').',
-      ...selectedDetails,
-      'Precio base: ' + format(result.basePrice), 'Adicionales: ' + format(result.extras),
-      (result.estimated ? 'Total estimado de demostración: ' : 'Total configurado: ') + format(result.total)].join('\n');
-    return {revision,...result,whatsappUrl:whatsapp ? 'https://wa.me/' + whatsapp.slice(1) + '?text=' + encodeURIComponent(message) : null};
+    const title = 'Hola, quiero consultar por mi configuración de ' + model + ' ' + definition.version + ' (' + definition.year + ').';
+    const prices = ['Precio base: ' + format(result.basePrice), 'Adicionales: ' + format(result.extras),
+      (result.estimated ? 'Total estimado de demostración: ' : 'Total configurado: ') + format(result.total)];
+    const encode = (lines: string[]) => encodeURIComponent([title,...lines,...prices].join('\n'));
+    const detailed = encode(options.map(({label,facts})=>[label,...facts].join('\n  ')));
+    // Keep every selection in the message and omit repeated specifications
+    // in builds with many options. The complete detail stays in the studio.
+    const message = detailed.length <= 1800 ? detailed : encode(options.map(({label})=>label));
+    return {revision,...result,whatsappUrl:whatsapp ? 'https://wa.me/' + whatsapp.slice(1) + '?text=' + message : null};
   });
   app.get(adminPath, async request => {
     permit(request,'inventory:read');

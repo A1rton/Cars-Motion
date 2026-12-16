@@ -1,0 +1,238 @@
+{
+  "model": "DS 4",
+  "version": "Performance Line",
+  "year": 2023,
+  "market": "Argentina",
+  "currency": "USD",
+  "basePrice": 39000,
+  "estimated": true,
+  "sources": [
+    {
+      "id": "ficha",
+      "title": "DS Automobiles Argentina · DS 4 Performance Line 215 AT8, ficha vigente desde agosto de 2022",
+      "url": "https://www.media.stellantis.com/uploads/ar/attachment/ft_ds4-62fe67d154450.pdf",
+      "market": "Argentina",
+      "consulted": "2026-12-15"
+    },
+    {
+      "id": "paleta",
+      "title": "DS Argentina · Gama de colores de la nueva generación del DS 4",
+      "url": "https://www.media.stellantis.com/ar-es/ds/press/nuevo-ds-4-sofisticacion-tecnologica",
+      "market": "Argentina",
+      "consulted": "2026-12-15"
+    },
+    {
+      "id": "lista-2023",
+      "title": "DS Argentina · Versiones comercializadas en enero de 2023",
+      "url": "https://www.media.stellantis.com/uploads/ar/attachment/01enerodslistadeprecios-63bd5ea720d73.pdf#page=2",
+      "market": "Argentina",
+      "consulted": "2026-12-15"
+    }
+  ],
+  "stages": [
+    {
+      "id": "version",
+      "title": "Modelo y versión",
+      "kind": "model",
+      "mode": "single",
+      "options": [
+        {
+          "id": "performance-line",
+          "label": "DS 4 Performance Line",
+          "description": "Segunda generación. Versión 215 AT8 argentina.",
+          "price": 0,
+          "standard": true,
+          "sources": [
+            "ficha",
+            "lista-2023"
+          ],
+          "facts": [
+            "Motor naftero de 1.598 cm³",
+            "215 CV a 5.500 rpm",
+            "300 Nm a 2.000 rpm",
+            "Transmisión automática de ocho marchas",
+            "Baúl de 430 litros"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pintura",
+      "title": "Pintura exterior",
+      "kind": "colors",
+      "mode": "single",
+      "options": [
+        {
+          "id": "gris-platino",
+          "label": "Gris Platino",
+          "description": "Tono inicial de la muestra. Confirmá disponibilidad para Performance Line.",
+          "price": 0,
+          "standard": true,
+          "sources": [
+            "paleta"
+          ],
+          "swatch": "#898B90"
+        },
+        {
+          "id": "copper-gold",
+          "label": "Copper Gold",
+          "description": "Tono cobrizo de la gama DS 4. Confirmá disponibilidad para Performance Line.",
+          "price": 550,
+          "standard": false,
+          "sources": [
+            "paleta"
+          ],
+          "swatch": "#AC8867"
+        },
+        {
+          "id": "lacquered-grey",
+          "label": "Lacquered Grey",
+          "description": "Gris de la gama DS 4. Confirmá disponibilidad para Performance Line.",
+          "price": 550,
+          "standard": false,
+          "sources": [
+            "paleta"
+          ],
+          "swatch": "#5F696C"
+        },
+        {
+          "id": "crystal-pearl",
+          "label": "Crystal Pearl",
+          "description": "Tono claro de la gama DS 4. Confirmá disponibilidad para Performance Line.",
+          "price": 550,
+          "standard": false,
+          "sources": [
+            "paleta"
+          ],
+          "swatch": "#CCCDC5"
+        },
+        {
+          "id": "perla-nera",
+          "label": "Negro Perla Nera",
+          "description": "Negro de la gama DS 4. Confirmá disponibilidad para Performance Line.",
+          "price": 550,
+          "standard": false,
+          "sources": [
+            "paleta"
+          ],
+          "swatch": "#242528"
+        },
+        {
+          "id": "rojo-velvet",
+          "label": "Rojo Velvet",
+          "description": "Rojo de la gama DS 4. Confirmá disponibilidad para Performance Line.",
+          "price": 550,
+          "standard": false,
+          "sources": [
+            "paleta"
+          ],
+          "swatch": "#892630"
+        },
+        {
+          "id": "blanco-nacarado",
+          "label": "Blanco Nacarado",
+          "description": "Blanco de la gama DS 4. Confirmá disponibilidad para Performance Line.",
+          "price": 550,
+          "standard": false,
+          "sources": [
+            "paleta"
+          ],
+          "swatch": "#F5F1E6"
+        }
+      ]
+    },
+    {
+      "id": "llantas",
+      "title": "Llantas y neumáticos",
+      "kind": "wheels",
+      "mode": "single",
+      "options": [
+        {
+          "id": "aleacion-18",
+          "label": "Aleación de 18″",
+          "description": "Neumáticos 225/55 R18 con alerta de baja presión.",
+          "price": 0,
+          "standard": true,
+          "sources": [
+            "ficha"
+          ],
+          "facts": [
+            "Control de estabilidad y de tracción",
+            "Frenos ABS con asistencia de emergencia"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "faros",
+      "title": "Iluminación",
+      "kind": "lighting",
+      "mode": "single",
+      "options": [
+        {
+          "id": "led-3d",
+          "label": "Luces traseras LED 3D",
+          "description": "Luces diurnas LED adelante y encendido automático.",
+          "price": 0,
+          "standard": true,
+          "sources": [
+            "ficha"
+          ],
+          "facts": [
+            "Ópticas traseras con efecto tridimensional"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "habitaculo",
+      "title": "Interior",
+      "kind": "interior",
+      "mode": "single",
+      "options": [
+        {
+          "id": "alcantara-cuero",
+          "label": "Alcantara y cuero",
+          "description": "Tapizado Performance Line y volante multifunción en cuero.",
+          "price": 0,
+          "standard": true,
+          "sources": [
+            "ficha"
+          ],
+          "facts": [
+            "Climatizador digital de dos zonas",
+            "Aireadores integrados DS Air",
+            "Apoyabrazos central delantero y trasero"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "equipamiento",
+      "title": "Equipamiento",
+      "kind": "equipment",
+      "mode": "single",
+      "options": [
+        {
+          "id": "smart-touch",
+          "label": "DS Smart Touch",
+          "description": "Pantalla táctil HD de 10″ e instrumental digital de 7″.",
+          "price": 0,
+          "standard": true,
+          "sources": [
+            "ficha"
+          ],
+          "facts": [
+            "Selector DS E-Toggle",
+            "Carga inalámbrica de teléfono",
+            "Cámara de retroceso y sensores delanteros y traseros",
+            "Acceso y arranque sin llave",
+            "Active Safety Brake y asistencia de carril",
+            "Detector de ángulo muerto y seis airbags"
+          ]
+        }
+      ]
+    }
+  ],
+  "visuals": {}
+}

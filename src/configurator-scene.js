@@ -1,3 +1,4 @@
+import { materialView } from './configurator-materials.js'
 import gsap from 'gsap'
 import { makeProfile, profileCamera } from './configurator-profile.js'
 import { cabinCamera, revealScene, slideIntoSummary, traverse } from './configurator-camera.js'
@@ -76,8 +77,15 @@ export function createScene(host, reduced, getProfile = () => null) {
   }
   const observer = new MutationObserver(() => { if (reduced()) settle() })
   observer.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] })
+  let width = viewport.clientWidth, height = viewport.clientHeight
   const resize = new ResizeObserver(() => {
-    if (arrival && arrival.progress() > 0 && arrival.progress() < 1) arrival.progress(1)
+    const nextWidth = viewport.clientWidth, nextHeight = viewport.clientHeight
+    // The first observation reports the current dimensions, even after the
+    // arrival has started. Only settle the animation on a real size change.
+    if (nextWidth === width && nextHeight === height) return
+    width = nextWidth
+    height = nextHeight
+    if (arrival && arrival.progress() < 1) arrival.progress(1)
     if (cameraTarget) {
       transition?.progress(1).kill()
       gsap.set(cameraPlane || layer, cameraTarget())
@@ -108,7 +116,8 @@ export function createScene(host, reduced, getProfile = () => null) {
     const useRig = !overheadShot && rigReady && (isExterior || (kind === 'wheels' && !shot))
     if (useRig) shot = rig.body
     const illustrated = !shot && art && !rig && !definition.visuals[view]?.length
-    const profileView = illustrated && (art.technical || ((isExterior || kind === 'wheels' || kind === 'lighting') &&
+    const material = illustrated && art.technical && materialView(art,stage,definition,choices)
+    const profileView = !material && illustrated && (art.technical || ((isExterior || kind === 'wheels' || kind === 'lighting') &&
       (kind === 'colors' || !stageOptions.length || kind === 'summary')))
     const cabin = illustrated && art[view]
     if (illustrated && kind === 'lighting' && art.interior && !definition.visuals.interior?.length) preload(art.interior.src)
@@ -151,12 +160,30 @@ export function createScene(host, reduced, getProfile = () => null) {
     }
     host.classList.toggle('cfg-show-profile', profileView)
     cameraTarget = cameraPlane = null
+    if (material) {
+      const key = 'material:' + material.key
+      if (key !== currentShot) {
+        const previous = layer
+        layer = document.createElement('div')
+        layer.className = 'cfg-layer'
+        layer.append(material.plane)
+        viewport.append(layer)
+        if (previous && !reduced()) transition = revealScene(previous,layer)
+        else previous?.remove()
+        currentShot = key
+      }
+      note.textContent = material.note
+      entered = true
+      return
+    }
     if (profileView) {
       const previous = layer
-      const overhead = kind === 'summary' && !!art.overhead
+      const roof = art.technical && (stage?.id === 'bandas' || stage?.id === 'techo' ||
+        lines.some(o=>[art.glassRoofId,art.blackRoofId].includes(o.id)))
+      const overhead = (kind === 'summary' || roof) && !!art.overhead
       const variant = art.technical ? [...choices].filter(id => Object.hasOwn(art.rims,id) || Object.hasOwn(art.brakes || {},id) ||
-        ['techo-cristal','cristales-privacy'].includes(id)).join('/') : ''
-      const shotKey = (overhead ? art.overhead.src : art.src) + variant
+        [art.glassRoofId,art.blackRoofId,art.shadeId,'cristales-privacy','espejos-negros','espejos-carbono','6fc','6fq','pdls-negro','matrix-negro'].includes(id) || Object.hasOwn(art.stripes || {},id)).join('/') : ''
+      const shotKey = (kind === 'summary' ? 'summary:' : '') + (overhead ? art.overhead.src : art.src) + variant
       if (!profile || currentShot !== shotKey) {
         const candidate = makeProfile(art, overhead, choices)
         const next = document.createElement('div')
@@ -181,7 +208,7 @@ export function createScene(host, reduced, getProfile = () => null) {
         gsap.set(layer,target)
         if (previous && !reduced()) {
           if (overhead) {
-            transition = slideIntoSummary(previous, layer, summary, plane)
+            transition = kind === 'summary' ? slideIntoSummary(previous, layer, summary, plane) : revealScene(previous,layer)
           } else if (previous.querySelector('.cfg-cabin-plane')) {
             transition = revealScene(previous, layer)
           } else {
@@ -210,7 +237,7 @@ export function createScene(host, reduced, getProfile = () => null) {
       } else if (reduced()) gsap.set(layer,target)
       else transition = gsap.to(layer,{...target,duration:.82,ease:'power3.inOut'})
       if (art.technical) {
-        const unavailable = kind !== 'colors' && !(kind === 'wheels' && lines.some(o => Object.hasOwn(art.rims,o.id)))
+        const unavailable = kind !== 'colors' && !(kind === 'wheels' && lines.some(o => art.rims[o.id]?.[1] || art.brakes?.[o.id]))
         note.textContent = unavailable ? 'Esquema orientativo · Sin imagen exacta de la selección.' : 'Ilustración técnica · Colores y detalles orientativos.'
         if (!paint?.swatch && kind === 'colors') note.textContent = 'Tono ilustrativo · Pintura exacta pendiente.'
       } else note.textContent = 'Representación ilustrativa · ' + art.label
@@ -218,7 +245,8 @@ export function createScene(host, reduced, getProfile = () => null) {
       return
     }
     if (!shot) { entered = true; fallback(); return }
-    const key = (kind === 'summary' ? 'summary:' : '') + (useRig ? 'rig:' : 'shot:') + shot.src
+    const layout = useRig ? 'rig' : overheadShot ? 'overhead' : cabinView ? 'cabin' : 'shot'
+    const key = (kind === 'summary' ? 'summary:' : '') + layout + ':' + (useRig ? JSON.stringify(rig) : shot.src)
     const framing = !useRig && shot.focus || {x:50,y:50,scale:1}
     const position = {transformOrigin:framing.x + '% ' + framing.y + '%',scale:framing.scale,x:0,y:0}
     const credits = [...new Set((useRig ? rigParts : [shot]).map(a => a.rights))].join(' · ')

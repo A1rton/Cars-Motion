@@ -1,0 +1,24 @@
+import { technicalProfile } from '../configurator-drawing.js'
+
+export default technicalProfile({
+  identity: ['bmw','Serie 1','118i M Sport',2020,'Reino Unido'],
+  label: '118i F40',
+  dimensions: [4319,1799,1434,2670],
+  front: 857,
+  diameters: [637.2,637.2],
+  plan: [365,568,1030,1162,96,54],
+  light: {'x':119,'y':303,'span':125},
+  body: 'M41 314Q42 278 178 252L372 230Q515 120 660 116Q860 109 1116 142L1100 154L1189 243Q1223 259 1216 323L1240 375L1234 442L1132 465L282 480Q99 485 40 457L54 431L43 415Z',
+  glass: 'M417 254Q499 165 630 146Q815 123 998 176L1060 213L1021 220L1032 234L531 254Z',
+  pillars: 'M751 142L780 143L772 248L738 248Z M980 175L991 177L1015 232L1003 232Z',
+  lamp: 'M58 299 Q113 272 186 281L157 309L69 320Z',
+  tail: 'M1094 260L1210 247L1219 289L1145 302Z',
+  trim: 'M34 375L139 354L112 439L170 464L45 453Z M367 460L938 437L913 465L366 479Z M1093 442L1252 393L1245 455L1115 479Z',
+  doors: 'M412 256Q375 386 411 461L900 441Q922 359 1004 305L1008 235M754 250L730 447',
+  flank: 'M133 333L1090 252Q865 296 715 295Z M347 448L926 358L856 400Z',
+  mirror: [469,262],
+  handles: [[660,283],[912,279]],
+  glassRoofId:'techo', shadeId:'solar',
+  rims: {'819m':[18,5,'twin','#93969a'],'552m':[19,5,'twin'],'554m':[18,5,'y','#555e69']},
+  stitches: {'negro-gris':'#acafb3','negro-azul':'#28599b'},
+})

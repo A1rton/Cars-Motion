@@ -1,0 +1,150 @@
+import { fixture } from './helpers.js'
+import { portableSeed, repo } from './portable-fixture.js'
+import { bootstrap } from '../src/auth.js'
+import { buildApp } from '../src/app.js'
+import { chromium, type Page } from 'playwright'
+import { randomBytes } from 'node:crypto'
+import { mkdir } from 'node:fs/promises'
+import { join, resolve } from 'node:path'
+import assert from 'node:assert/strict'
+
+const ctx=await fixture()
+const {config,db}=ctx
+const port=49619
+const base='http://127.0.0.1:'+port
+Object.assign(config,{PORT:port,APP_ORIGIN:base,PUBLIC_SITE_URL:base,PUBLIC_DIST:resolve(process.env.CM_PUBLIC_DIST || join(repo,'dist')),ADMIN_DIST:join(repo,'admin','dist')})
+let app,browser,page,shop
+const errors: string[] = []
+const snapshots = resolve(process.env.ARTIFACTS_DIR || join(repo,'.work','admin-captures'))
+const phone='5491100001234'
+const email='prueba@example.test',password=randomBytes(25).toString('hex')
+const id='porsche-911'
+const adminUrl='/api/admin/vehicles/'+id+'/configurator'
+const shopUrl='/api/public/vehicles/'+id+'/configurator'
+const byLabel = (label: string) => page!.getByLabel(label,{exact:true})
+async function save(label: string, endpoint: string) {
+  const [response] = await Promise.all([
+    page.waitForResponse(r=>r.request().method()==='PUT' && r.url()===base+endpoint),
+    page.getByRole('button',{name:label,exact:true}).first().click(),
+  ])
+  if(response.status()!==200)throw Error('Error al guardar '+endpoint+': '+await response.text())
+  return response.json()
+}
+async function expectPrice(value: string) {
+  await shop!.locator('.cfg-price strong').filter({hasText:value}).waitFor()
+}
+async function editor() {
+  await page.getByRole('link',{name:'Vehículos',exact:true}).click()
+  await page.locator('a[href="#vehicles/porsche-911"]').first().click()
+  await page.getByRole('link',{name:'Configurar opciones de fábrica',exact:true}).click()
+  await page.locator('.config-editor').waitFor()
+}
+try {
+  await mkdir(snapshots,{recursive:true})
+  const seed=await portableSeed(config.STORAGE_DIR)
+  await seed(db,repo,config.STORAGE_DIR)
+  await bootstrap(db,{name:'Pruebas de integración',email,password})
+  app=await buildApp(db,config)
+  await app.listen({host:'127.0.0.1',port})
+  browser=await chromium.launch({headless:true})
+  console.log('Chromium',browser.version())
+  const context=await browser.newContext({viewport:{width:1440,height:900},reducedMotion:'reduce',serviceWorkers:'block'})
+  await context.route('**/*',r=>{if(!r.request().url().startsWith(base+'/')){errors.push('Solicitud externa inesperada');return r.abort()}return r.continue()})
+  page=await context.newPage()
+  shop=await context.newPage()
+  for(const tab of [page,shop]){
+    tab.setDefaultTimeout(8000)
+    tab.on('pageerror',e=>errors.push(e.message))
+    tab.on('console', msg => {
+      if (msg.text().includes('Content Security Policy')) errors.push(msg.text().slice(-240))
+    })
+  }
+  await page.goto(base+'/admin/')
+  await byLabel('Correo electrónico').fill(email)
+  await byLabel('Contraseña').fill(password)
+  await page.getByRole('button',{name:'Ingresar',exact:true}).click()
+  await page.getByRole('heading',{name:'Resumen',exact:true}).waitFor()
+  await shop.goto(base+'/#autos')
+  const card=shop.locator('article[data-id="porsche-911"]')
+  await card.locator('.cm-card-config').waitFor()
+  await card.locator('.cm-card-link').click()
+  await shop.getByRole('link',{name:'Configurar vehículo',exact:true}).click()
+  await expectPrice('USD 178.500')
+  await shop.locator('[data-option="rojo-guardia"]').click()
+  await shop.getByRole('button',{name:'Tapizados',exact:true}).click()
+  await shop.locator('.cfg-material[data-surface="leather"]').waitFor()
+  await shop.getByRole('button',{name:'Asistencias',exact:true}).click()
+  await shop.locator('[data-option="crucero-adaptativo"]').click()
+  await expectPrice('USD 180.350')
+  await shop.locator('[data-option="innodrive"]').click()
+  await expectPrice('USD 181.870')
+  await shop.getByRole('button',{name:'Resumen',exact:true}).click()
+  await shop.getByText('WhatsApp no disponible',{exact:true}).waitFor()
+  console.log('Acceso por catálogo y ficha, cotización y dos opciones sin duplicar cargos, sin número por defecto.')
+  await page.getByRole('link',{name:'WhatsApp comercial',exact:true}).click()
+  await byLabel('Número de WhatsApp').first().fill('+'+phone)
+  await save('Guardar número','/api/admin/contact')
+  const link=shop.locator('.cfg-contact a')
+  await link.waitFor()
+  const original=new URL((await link.getAttribute('href'))!)
+  assert.equal(original.pathname,'/'+phone)
+  assert.ok(original.searchParams.get('text').includes('181.870'))
+  await editor()
+  assert.equal(await byLabel('Precio base').inputValue(),'178500')
+  await page.getByText('Asistencias',{exact:true}).click()
+  await page.getByText('Porsche InnoDrive',{exact:true}).click()
+  assert.equal(await page.getByLabel('Incluye sin cargo adicional').first().inputValue(),'crucero-adaptativo')
+  assert.equal(await page.getByLabel('Precio adicional').first().inputValue(),'3370')
+  await page.getByLabel('Precio adicional').first().fill('3810')
+  await byLabel('Precio base').fill('188000')
+  const saved=await save('Guardar configuración',adminUrl)
+  assert.equal(saved.revision,2)
+  assert.equal(saved.enabled,true)
+  await shop.locator('.cfg-bill dd').filter({hasText:'191.810'}).waitFor()
+  const revised=new URL((await link.getAttribute('href'))!)
+  assert.equal(revised.hostname,'wa.me')
+  assert.ok(revised.href.length < 2500,'La consulta no debería repetir las fichas técnicas del Carrera.')
+  assert.equal(revised.pathname,'/'+phone)
+  const body = revised.searchParams.get('text') || ''
+  for(const value of ['Porsche 911 Carrera','2022','Rojo Guardia','Crucero adaptativo','Porsche InnoDrive','USD 188.000','USD 3.810','USD 191.810']) assert.ok(body.includes(value),value)
+  assert.equal((body.match(/Porsche InnoDrive/g)||[]).length,1)
+  console.log('La cotización abierta se actualizó a USD 191.810. El enlace contiene el teléfono, el vehículo y las opciones. Longitud',revised.href.length)
+  const summary=shop.locator('.cfg-summary')
+  assert.equal(await summary.locator('.cfg-review').count()>6,true)
+  await shop.screenshot({path:join(snapshots,'connected-911-summary.png')})
+  await shop.setViewportSize({width:390,height:844})
+  await shop.waitForTimeout(250)
+  await shop.screenshot({path:join(snapshots,'connected-911-summary-mobile.png')})
+  assert.ok(await shop.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
+  await page.reload()
+  assert.equal(await byLabel('Precio base').inputValue(),'188000')
+  await byLabel('Habilitar configurador público').uncheck()
+  await page.screenshot({path:join(snapshots,'connected-911-editor.png')})
+  const off=await save('Guardar configuración',adminUrl)
+  assert.equal(off.revision,3)
+  assert.equal(off.enabled,false)
+  await shop.waitForURL(base+'/#autos/ficha/porsche-911')
+  await shop.locator('#auto-ficha:visible').waitFor()
+  assert.equal(await shop.getByRole('link',{name:'Configurar vehículo',exact:true}).count(),0)
+  assert.equal((await shop.request.get(base+shopUrl)).status(),404)
+  await shop.goto(base+'/#autos/ficha/porsche-911/configurar')
+  await shop.waitForURL(base+'/#autos/ficha/porsche-911')
+  await shop.goto(base+'/#autos')
+  await card.waitFor()
+  assert.equal(await card.locator('.cm-card-config').count(),0)
+  await seed(db,repo,config.STORAGE_DIR)
+  const {rows:[locked]}=await db.query("SELECT enabled,revision,definition FROM vehicle_configurators WHERE vehicle_id='porsche-911'")
+  assert.equal(locked.enabled,false)
+  assert.equal(locked.revision,3)
+  assert.equal(JSON.parse(locked.definition).basePrice,188000)
+  assert.deepEqual(errors,[])
+  console.log('Baja confirmada en vivo, sin acceso directo ni por ficha ni catálogo, API 404 y ediciones persistentes después de la inicialización. Sin visitas a servicios externos.')
+} catch(e){
+  console.log('Errores de página',errors)
+  for(const [tab,name] of [[page,'admin'],[shop,'public']])if(tab){ console.log(name,tab.url(),(await tab.locator('body').innerText()).slice(-850));await tab.screenshot({path:join(snapshots,'qa-err-'+name+'.png')})}
+  throw e
+} finally {
+  if(browser)await browser.close()
+  if(app)await app.close()
+  await ctx.close()
+}

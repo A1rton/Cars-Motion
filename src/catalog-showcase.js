@@ -13,8 +13,8 @@ const caption = {
 
 function showroomSlides(vehicles, maker, connected) {
   const published = vehicles.filter(v => v.images?.[0]?.src || v.configuratorUrl)
-  const liveMercedes = connected && published.find(v => v.configuratorUrl && v.condition === 'new' && maker(v).toLowerCase().includes('mercedes') &&
-    /^a\s*200\b/i.test(v.name) && /progressive/i.test(v.version || ''))
+  const liveMercedes = connected && (published.find(v => v.id === selection[0] && v.condition === 'new' && v.configuratorUrl) || published.find(v => v.configuratorUrl && v.condition === 'new' && maker(v).toLowerCase().includes('mercedes') &&
+    /^a\s*200\b/i.test(v.name) && /progressive/i.test(v.version || '')))
   const featured = connected ? published.filter(v => v.featured && v !== liveMercedes) : []
   const reference = id => references.find(v => v.id === id)
   const models = connected

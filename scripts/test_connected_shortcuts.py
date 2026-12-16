@@ -82,7 +82,19 @@ def verify_connected(package):
             assert len(admin) == 11 and {v['id'] for v in admin} == {v['id'] for v in public}
             with client.open(origin + '/') as page:
                 assert b'name="carsmotion-inventory" content="connected"' in page.read()
+            sheets = {file.stem: json.loads(file.read_text(encoding='utf-8'))
+                      for file in (package / 'shared/configurators').glob('*.json')}
+            assert len(sheets) >= 10
+            assert {v['id'] for v in public if v['configuratorUrl']} == set(sheets)
             for v in public:
+                if (definition := sheets.get(v['id'])) is not None:
+                    published = api('/api/public/vehicles/' + v['id'] + '/configurator')
+                    assert published['definition']['market'] == definition['market']
+                    standard = [option['id'] for stage in definition['stages']
+                                for option in stage['options'] if option['standard']]
+                    result = api('/api/public/vehicles/' + v['id'] + '/configurator/quote', 'POST',
+                                 {'revision': published['revision'], 'selected': standard})
+                    assert result['estimated'] and result['total'] == definition['basePrice']
                 if v['id'] == 'mercedes-a200-progressive':
                     assert v['condition'] == 'new' and v['configuratorUrl']
                     config = api('/api/public/vehicles/' + v['id'] + '/configurator')

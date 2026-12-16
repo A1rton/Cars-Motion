@@ -55,7 +55,7 @@ El tablero de 2018 solo permite estudiar el encuadre. La edición de 2023 tiene 
 
 ## Incorporación de otras publicaciones
 
-El catálogo incluye fichas de referencia de distintas generaciones. Para el Mustang GT Performance argentino la ficha de Ford especifica los colores y los rodados de las unidades producidas a partir del 2 de mayo de 2025. El selector oficial muestra además cómo se distinguen GT Performance y Dark Horse. Para el BMW Serie 1, el configurador argentino actual corresponde al F70, mientras la referencia local es un 118i M Sport de 2020. Para el Porsche, el configurador vigente del 911 Carrera tiene un código de modelo propio y la publicación de referencia es de 2022. La activación de esas publicaciones queda pendiente de confirmar la edición exacta, el equipamiento de serie y los recursos con derechos suficientes. [Ficha Ford Mustang, Argentina, agosto de 2025](https://www.ford.com.ar/content/dam/Ford/website-assets/latam/ar/nameplate/mustang/2025/pdf/far-ficha-tecnica-mustang.pdf) · [Selector del Mustang, Argentina](https://www.ford.com.ar/mustang/performance/) · [BMW Serie 1 F70, Argentina](https://www.bmw.com.ar/es/all-models/1-series/bmw-serie-1/bmw-serie-1.html) · [Porsche 911 Carrera, Argentina](https://configurator.porsche.com/es-AR/mode/model/9921B2)
+El [seguimiento multimarca](configuradores/README.md) reúne las plantillas nuevas, sus mercados, las pruebas y las tomas pendientes para cada publicación. Este documento conserva el registro del A 200 actualizado en 2023.
 
 ## Datos de demostración
 

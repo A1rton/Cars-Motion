@@ -348,6 +348,33 @@ try {
     count++
   }
   assert(count >= 3)
+  // Frame animation must preserve the framing saved for a new photograph.
+  const scale = await page.evaluate(async () => {
+    const { createScene } = await import('/src/configurator-scene.js')
+    const host = document.createElement('section')
+    host.className = 'cfg-art'
+    host.innerHTML = '<div class="cfg-viewport"></div><div class="cfg-plate"><span class="cfg-sample"></span><strong class="cfg-plate-title"></strong><p class="cfg-plate-meta"></p></div><p class="cfg-image-note"></p>'
+    document.body.prepend(host)
+    const stage = {id:'color',kind:'colors',options:[{id:'first'},{id:'second'}]}
+    const shot = (src,id,scale) => ({src:'/media/configurator/' + src,alt:'Imagen de ensayo',rights:'Prueba local',match:[id],focus:{x:53,y:55,scale}})
+    const definition = {stages:[stage],visuals:{exterior:[
+      shot('a200-profile.webp','first',1),shot('a200-overhead.webp','second',1.5),
+    ]}}
+    const scene = createScene(host,() => false)
+    try {
+      await scene.show(definition,stage,{lines:[{optionId:'first'}]})
+      await scene.show(definition,stage,{lines:[{optionId:'second'}]})
+      const deadline = performance.now() + 2500
+      while (host.querySelector('.cfg-reveal') && performance.now() < deadline) {
+        await new Promise(requestAnimationFrame)
+      }
+      return new DOMMatrixReadOnly(getComputedStyle(host.querySelector('.cfg-layer')).transform).a
+    } finally {
+      scene.destroy()
+      host.remove()
+    }
+  })
+  assert.equal(scale,1.5,'El cambio de foto debe conservar el encuadre cargado desde el panel')
   assert.deepEqual(failures,[])
   console.log('Banco de prueba Porsche: carrocería completa, ambas capas calibradas, rodadura sin deslizamiento, acercamiento, falta de interior y movimiento reducido.')
 } finally { await browser.close() }

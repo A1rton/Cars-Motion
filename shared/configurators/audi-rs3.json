@@ -1,0 +1,1256 @@
+{
+  "model": "RS 3",
+  "version": "Sedán quattro",
+  "year": 2023,
+  "market": "Alemania",
+  "currency": "USD",
+  "basePrice": 94500,
+  "estimated": true,
+  "sources": [
+    {
+      "id": "lista",
+      "title": "Audi Sport GmbH · RS 3 Limousine 8YSRWY, 2 de agosto de 2022 (archivo)",
+      "url": "https://www.auto-preisliste.de/download-preislisten-aller-marken/11-audi/2335-audi-a3-8y-2020/44897-2022-08-preisliste-audi-rs3-sportback-rs3-limousine?start=20",
+      "market": "Alemania",
+      "consulted": "2026-12-15"
+    },
+    {
+      "id": "dossier",
+      "title": "Audi MediaCenter · RS 3 Sedan, especificación alemana 8Y",
+      "url": "https://www.audi.com/en/high-performance-redefined-audi-rs-3-sportback-and-rs-3-sedan-2021-14310/download",
+      "market": "Alemania",
+      "consulted": "2026-12-15"
+    }
+  ],
+  "stages": [
+    {
+      "id": "version",
+      "title": "Modelo y versión",
+      "kind": "model",
+      "mode": "single",
+      "options": [
+        {
+          "id": "serie",
+          "label": "RS 3 Sedán quattro",
+          "description": "8Y · 8YSRWY · sedán alemán con RS Torque Splitter.",
+          "price": 0,
+          "standard": true,
+          "sources": [
+            "lista",
+            "dossier"
+          ],
+          "facts": [
+            "Cinco cilindros 2.5 TFSI de 2.480 cm³",
+            "400 CV y 500 Nm",
+            "Tracción quattro y S tronic de siete marchas",
+            "Audi drive select y Audi virtual cockpit plus de 12,3″",
+            "4.542 × 1.851 × 1.412 mm · distancia entre ejes de 2.631 mm"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pintura",
+      "title": "Pintura exterior",
+      "kind": "colors",
+      "mode": "single",
+      "options": [
+        {
+          "id": "kemora",
+          "label": "Gris Kemora metalizado",
+          "description": "8R · acabado sin recargo.",
+          "price": 0,
+          "standard": true,
+          "sources": [
+            "lista"
+          ],
+          "swatch": "#778796"
+        },
+        {
+          "id": "kyalami",
+          "label": "Verde Kyalami",
+          "description": "7R · pintura sólida.",
+          "price": 450,
+          "standard": false,
+          "sources": [
+            "lista"
+          ],
+          "swatch": "#61A536"
+        },
+        {
+          "id": "glaciar",
+          "label": "Blanco Glaciar",
+          "description": "2Y · metalizado.",
+          "price": 700,
+          "standard": false,
+          "sources": [
+            "lista"
+          ],
+          "swatch": "#E0E2E1"
+        },
+        {
+          "id": "python",
+          "label": "Amarillo Python",
+          "description": "R1 · metalizado.",
+          "price": 700,
+          "standard": false,
+          "sources": [
+            "lista"
+          ],
+          "swatch": "#DFC118"
+        },
+        {
+          "id": "mythos",
+          "label": "Negro Mythos",
+          "description": "0E · metalizado.",
+          "price": 700,
+          "standard": false,
+          "sources": [
+            "lista"
+          ],
+          "swatch": "#171A1C"
+        },
+        {
+          "id": "daytona",
+          "label": "Gris Daytona",
+          "description": "6Y · efecto perlado.",
+          "price": 700,
+          "standard": false,
+          "sources": [
+            "lista"
+          ],
+          "swatch": "#52595B"
+        },
+        {
+          "id": "exclusive",
+          "label": "Audi exclusive",
+          "description": "Q0 · pintura individual por encargo. Tono pendiente de confirmación con Audi.",
+          "price": 2700,
+          "standard": false,
+          "sources": [
+            "lista"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "llantas",
+      "title": "Llantas y neumáticos",
+      "kind": "wheels",
+      "mode": "single",
+      "options": [
+        {
+          "id": "52u",
+          "label": "Diez radios en Y",
+          "description": "52U · 19″ en gris platino torneado.",
+          "price": 0,
+          "standard": true,
+          "sources": [
+            "lista"
+          ],
+          "facts": [
+            "9 J × 19 con 265/30 R19 delante",
+            "8 J × 19 con 245/35 R19 detrás"
+          ]
+        },
+        {
+          "id": "52w",
+          "label": "Cinco Y en negro mate",
+          "description": "52W · 19″. Admite el neumático deportivo Trofeo R.",
+          "price": 600,
+          "standard": false,
+          "sources": [
+            "lista"
+          ],
+          "facts": [
+            "9 J × 19 con 265/30 R19 delante",
+            "8 J × 19 con 245/35 R19 detrás"
+          ]
+        },
+        {
+          "id": "52v",
+          "label": "Cinco Y con gráfico",
+          "description": "52V · 19″ en negro con impresión gráfica.",
+          "price": 700,
+          "standard": false,
+          "sources": [
+            "lista"
+          ],
+          "facts": [
+            "9 J × 19 con 265/30 R19 delante",
+            "8 J × 19 con 245/35 R19 detrás"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rodado",
+      "title": "Opciones del rodado",
+      "kind": "equipment",
+      "mode": "multiple",
+      "options": [
+        {
+          "id": "h0l",
+          "label": "Pirelli P Zero Trofeo R",
+          "description": "H0L · solo para 52W. Consultá las restricciones de temperatura, uso en seco y entrega de las páginas 25 y 90.",
+          "price": 800,
+          "standard": false,
+          "sources": [
+            "lista"
+          ],
+          "requires": [
+            "52w"
+          ]
+        },
+        {
+          "id": "2we",
+          "label": "Juego de invierno 2WE",
+          "description": "Cinco radios en Y de 19″ con 235/35 R19. Juego adicional.",
+          "price": 2200,
+          "standard": false,
+          "sources": [
+            "lista"
+          ],
+          "excludes": [
+            "2wf"
+          ]
+        },
+        {
+          "id": "2wf",
+          "label": "Juego de invierno 2WF",
+          "description": "Cinco Y con gráfico, 265/30 y 245/35 R19. Juego adicional.",
+          "price": 2500,
+          "standard": false,
+          "sources": [
+            "lista"
+          ],
+          "excludes": [
+            "2we"
+          ]
+        },
+        {
+          "id": "1s1",
+          "label": "Herramientas y crique",
+          "description": "1S1 · juego para el vehículo.",
+          "price": 25,
+          "standard": false,
+          "sources": [
+            "lista"
+          ]
+        },
+        {
+          "id": "1pe",
+          "label": "Tornillos antirrobo",
+          "description": "1PE · tornillos de rueda con adaptador.",
+          "price": 25,
+          "standard": false,
+          "sources": [
+            "lista"
+          ]
+        },
+        {
+          "id": "7k3",
+          "label": "Control de presión",
+          "description": "7K3 · presión y temperatura por rueda.",
+          "price": 200,
+          "standard": false,
+          "sources": [
+            "lista"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "frenos",
+      "title": "Frenos y pinzas",
+      "kind": "equipment",
+      "mode": "single",
+      "options": [
+        {
+          "id": "acero",
+          "label": "Acero con pinzas negras",
+          "description": "RS de 18″. Discos de 375 mm adelante y 310 mm atrás.",
+          "price": 0,
+          "standard": true,
+          "sources": [
+            "lista",
+            "dossier"
+          ]
+        },
+        {
+          "id": "pc2",
+          "label": "Acero con pinzas rojas",
+          "description": "PC2 · pinzas rojas con inscripción RS.",
+          "price": 300,
+          "standard": false,
+          "sources": [
+            "lista"
+          ]
+        },
+        {
+          "id": "pc6",
+          "label": "Cerámicos · antracita",
+          "description": "PC6 · discos cerámicos delanteros y pinzas gris antracita.",
+          "price": 4650,
+          "standard": false,
+          "sources": [
+            "lista"
+          ]
+        },
+        {
+          "id": "pc8",
+          "label": "Cerámicos · azul",
+          "description": "PC8 · discos cerámicos delanteros y pinzas azul brillante.",
+          "price": 4950,
+          "standard": false,
+          "sources": [
+            "lista"
+          ]
+        },
+        {
+          "id": "pc9",
+          "label": "Cerámicos · rojo",
+          "description": "PC9 · discos cerámicos delanteros y pinzas rojo brillante.",
+          "price": 4950,
+          "standard": false,
+          "sources": [
+            "lista"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "luces",
+      "title": "Iluminación",
+      "kind": "lighting",
+      "mode": "single",
+      "options": [
+        {
+          "id": "px2",
+          "label": "Faros LED",
+          "description": "PX2 · ópticas delanteras y traseras LED con guiños dinámicos.",
+          "price": 0,
+          "standard": true,
+          "sources": [
+            "lista"
+          ]
+        },
+        {
+          "id": "pxc",
+          "label": "Matrix LED",
+          "description": "PXC · firma diurna digital, intermitentes dinámicos y lavafaros.",
+          "price": 700,
+          "standard": false,
+          "sources": [
+            "lista"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "optica",
+      "title": "Paquete exterior",
+      "kind": "exterior",
+      "mode": "single",
+      "options": [
+        {
+          "id": "4zd",
+          "label": "Negro",
+          "description": "4ZD y 5L1 · piezas RS en negro mate y contornos en negro brillante.",
+          "price": 0,
+          "standard": true,
+          "sources": [
+            "lista"
+          ]
+        },
+        {
+          "id": "4zp",
+          "label": "Negro plus",
+          "description": "4ZP · aros y distintivos en negro.",
+          "price": 300,
+          "standard": false,
+          "sources": [
+            "lista"
+          ]
+        },
+        {
+          "id": "pak",
+          "label": "Aluminio",
+          "description": "PAK · marcos anodizados, elementos RS en acabado aluminio mate y rejilla negra.",
+          "price": 845,
+          "standard": false,
+          "sources": [
+            "lista"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "exterior",
+      "title": "Detalles exteriores",
+      "kind": "exterior",
+      "mode": "multiple",
+      "options": [
+        {
+          "id": "3fb",
+          "label": "Techo panorámico",
+          "description": "3FB · panel panorámico de vidrio tintado.",
+          "price": 1100,
+          "standard": false,
+          "sources": [
+            "lista"
+          ]
+        },
+        {
+          "id": "6h4",
+          "label": "Techo negro brillante",
+          "description": "6H4 · acabado de contraste para el Sedán.",
+          "price": 400,
+          "standard": false,
+          "sources": [
+            "lista"
+          ]
+        },
+        {
+          "id": "ql5",
+          "label": "Cristales oscurecidos",
+          "description": "QL5 · luneta y cristales laterales traseros.",
+          "price": 350,
+          "standard": false,
+          "sources": [
+            "lista"
+          ]
+        },
+        {
+          "id": "5l5",
+          "label": "Exterior negro brillante",
+          "description": "5L5 · elementos del frente, laterales y difusor en negro brillante.",
+          "price": 100,
+          "standard": false,
+          "sources": [
+            "lista"
+          ],
+          "excludes": [
+            "pak",
+            "6eb"
+          ]
+        },
+        {
+          "id": "6fc",
+          "label": "Espejos color aluminio",
+          "description": "6FC · carcasas en acabado aluminio.",
+          "price": 105,
+          "standard": false,
+          "sources": [
+            "lista"
+          ],
+          "excludes": [
+            "6fq"
+          ]
+        },
+        {
+          "id": "6fq",
+          "label": "Espejos de carbono",
+          "description": "6FQ · carcasas de carbono.",
+          "price": 630,
+          "standard": false,
+          "sources": [
+            "lista"
+          ],
+          "excludes": [
+            "6fc"
+          ]
+        },
+        {
+          "id": "nm5",
+          "label": "Carbono en el motor",
+          "description": "NM5 · aplique de carbono en la cubierta.",
+          "price": 500,
+          "standard": false,
+          "sources": [
+            "lista"
+          ]
+        },
+        {
+          "id": "5j2",
+          "label": "Alerón de carbono",
+          "description": "5J2 · alerón sobre la tapa de baúl del Sedán.",
+          "price": 950,
+          "standard": false,
+          "sources": [
+            "lista"
+          ]
+        },
+        {
+          "id": "6eb",
+          "label": "Zócalos con carbono",
+          "description": "6EB · insertos de carbono en los zócalos laterales.",
+          "price": 1200,
+          "standard": false,
+          "sources": [
+            "lista"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tapizado",
+      "title": "Tapizado",
+      "kind": "interior",
+      "mode": "single",
+      "options": [
+        {
+          "id": "n7s",
+          "label": "Dinamica y mono.pur 550",
+          "description": "N7S · butacas deportivas Q1D, costura de contraste en rombos y respaldo RS.",
+          "price": 0,
+          "standard": true,
+          "sources": [
+            "lista"
+          ],
+          "swatch": "#27272C"
+        },
+        {
+          "id": "n1h",
+          "label": "Napa · negro",
+          "description": "N1H · napa fina negra con diseño de panal y costuras negras.",
+          "price": 1000,
+          "standard": false,
+          "sources": [
+            "lista"
+          ],
+          "swatch": "#1A1B1E"
+        },
+        {
+          "id": "n1h-rojo",
+          "label": "Napa · rojo Express",
+          "description": "N1H · napa negra en panal y costuras rojas.",
+          "price": 1000,
+          "standard": false,
+          "sources": [
+            "lista"
+          ],
+          "swatch": "#201F21"
+        },
+        {
+          "id": "n1h-verde",
+          "label": "Napa · verde Micrommata",
+          "description": "N1H · napa negra en panal y costuras verdes.",
+          "price": 1000,
+          "standard": false,
+          "sources": [
+            "lista"
+          ],
+          "swatch": "#202123"
+        }
+      ]
+    },
+    {
+      "id": "asientos",
+      "title": "Regulación de asientos",
+      "kind": "interior",
+      "mode": "single",
+      "options": [
+        {
+          "id": "manual",
+          "label": "Regulación manual",
+          "description": "Q1D · asientos deportivos delanteros.",
+          "price": 0,
+          "standard": true,
+          "sources": [
+            "lista"
+          ]
+        },
+        {
+          "id": "7p1",
+          "label": "Apoyo lumbar eléctrico",
+          "description": "7P1 · cuatro vías en ambas butacas delanteras.",
+          "price": 270,
+          "standard": false,
+          "sources": [
+            "lista"
+          ]
+        },
+        {
+          "id": "3pb",
+          "label": "Conductor eléctrico",
+          "description": "3PB con soporte lumbar 7P1 incluido en el importe.",
+          "price": 655,
+          "standard": false,
+          "sources": [
+            "lista"
+          ]
+        },
+        {
+          "id": "3l5",
+          "label": "Ambos eléctricos",
+          "description": "3L5 con soporte lumbar 7P1 incluido en el importe.",
+          "price": 970,
+          "standard": false,
+          "sources": [
+            "lista"
+          ]
+        },
+        {
+          "id": "3l5-masaje",
+          "label": "Eléctricos con masaje",
+          "description": "3L5 con ajuste lumbar neumático 8I6 y masaje.",
+          "price": 1150,
+          "standard": false,
+          "sources": [
+            "lista"
+          ]
+        },
+        {
+          "id": "pv3",
+          "label": "Memoria y lumbar",
+          "description": "PV3 con 7P1, memorias de conductor y espejos plegables.",
+          "price": 1470,
+          "standard": false,
+          "sources": [
+            "lista"
+          ],
+          "requires": [
+            "4l6"
+          ],
+          "excludes": [
+            "6xi"
+          ]
+        },
+        {
+          "id": "pv3-masaje",
+          "label": "Memoria y masaje",
+          "description": "PV3 con 8I6, memorias de conductor y espejos plegables.",
+          "price": 1650,
+          "standard": false,
+          "sources": [
+            "lista"
+          ],
+          "requires": [
+            "4l6"
+          ],
+          "excludes": [
+            "6xi"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "volante",
+      "title": "Volante",
+      "kind": "interior",
+      "mode": "single",
+      "options": [
+        {
+          "id": "2pk",
+          "label": "Deportivo achatado",
+          "description": "2PK · volante de tres radios con levas y botón RS.",
+          "price": 0,
+          "standard": true,
+          "sources": [
+            "lista"
+          ]
+        },
+        {
+          "id": "1xx",
+          "label": "Redondo multifunción",
+          "description": "1XX · volante redondo con levas. Con asistente adaptativo incorpora detección de manos.",
+          "price": 0,
+          "standard": false,
+          "sources": [
+            "lista"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "moldura",
+      "title": "Molduras",
+      "kind": "interior",
+      "mode": "single",
+      "options": [
+        {
+          "id": "7tn",
+          "label": "Estructura Carbon Atlas",
+          "description": "7TN · iluminación ambiental plus QQ2.",
+          "price": 0,
+          "standard": true,
+          "sources": [
+            "lista"
+          ]
+        },
+        {
+          "id": "5mb",
+          "label": "Carbon Atlas mate",
+          "description": "5MB · inserciones de carbono en lugar de la guía de luz de la moldura.",
+          "price": 800,
+          "standard": false,
+          "sources": [
+            "lista"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "diseno",
+      "title": "Diseño RS",
+      "kind": "packages",
+      "mode": "single",
+      "options": [
+        {
+          "id": "base-diseno",
+          "label": "Acabado de serie",
+          "description": "Volante en cuero y equipamiento interior de serie.",
+          "price": 0,
+          "standard": true,
+          "sources": [
+            "lista"
+          ]
+        },
+        {
+          "id": "pef",
+          "label": "RS rojo",
+          "description": "PEF · volante Alcantara, detalles rojos en cinturones y alfombras.",
+          "price": 700,
+          "standard": false,
+          "sources": [
+            "lista"
+          ]
+        },
+        {
+          "id": "ped",
+          "label": "RS verde",
+          "description": "PED · volante Alcantara, detalles verdes en cinturones y alfombras.",
+          "price": 700,
+          "standard": false,
+          "sources": [
+            "lista"
+          ]
+        },
+        {
+          "id": "pej",
+          "label": "RS rojo plus",
+          "description": "PEJ · acabado rojo RS con napa, hombros Dinamica y detalles rojos en salidas de aire.",
+          "price": 900,
+          "standard": false,
+          "sources": [
+            "lista"
+          ],
+          "includes": [
+            "n1h-rojo"
+          ]
+        },
+        {
+          "id": "pee",
+          "label": "RS verde plus",
+          "description": "PEE · acabado verde RS con napa, hombros Dinamica y detalles verdes en salidas de aire.",
+          "price": 900,
+          "standard": false,
+          "sources": [
+            "lista"
+          ],
+          "includes": [
+            "n1h-verde"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "confort",
+      "title": "Confort",
+      "kind": "equipment",
+      "mode": "multiple",
+      "options": [
+        {
+          "id": "4l6",
+          "label": "Espejo antideslumbrante",
+          "description": "4L6 · retrovisor interior automático sin marco.",
+          "price": 160,
+          "standard": false,
+          "sources": [
+            "lista"
+          ]
+        },
+        {
+          "id": "6xi",
+          "label": "Espejos plegables",
+          "description": "6XI · exteriores abatibles y calefaccionados.",
+          "price": 330,
+          "standard": false,
+          "sources": [
+            "lista"
+          ],
+          "requires": [
+            "4l6"
+          ]
+        },
+        {
+          "id": "4a3",
+          "label": "Butacas calefaccionadas",
+          "description": "4A3 · calefacción delantera.",
+          "price": 340,
+          "standard": false,
+          "sources": [
+            "lista"
+          ]
+        },
+        {
+          "id": "kh5",
+          "label": "Climatizador de tres zonas",
+          "description": "KH5 · reemplaza el climatizador de dos zonas 9AK.",
+          "price": 300,
+          "standard": false,
+          "sources": [
+            "lista"
+          ]
+        },
+        {
+          "id": "4h5",
+          "label": "Seguro eléctrico infantil",
+          "description": "4H5 · accionamiento eléctrico.",
+          "price": 15,
+          "standard": false,
+          "sources": [
+            "lista"
+          ]
+        },
+        {
+          "id": "7b9",
+          "label": "USB traseros",
+          "description": "7B9 · carga para la segunda fila en lugar de la toma de 12 V.",
+          "price": 50,
+          "standard": false,
+          "sources": [
+            "lista"
+          ]
+        },
+        {
+          "id": "9jd",
+          "label": "Cenicero y encendedor",
+          "description": "9JD · conjunto delantero.",
+          "price": 30,
+          "standard": false,
+          "sources": [
+            "lista"
+          ],
+          "excludes": [
+            "7b9"
+          ]
+        },
+        {
+          "id": "pg4",
+          "label": "Llave de confort",
+          "description": "PG4 · apertura del baúl mediante sensor.",
+          "price": 430,
+          "standard": false,
+          "sources": [
+            "lista"
+          ]
+        },
+        {
+          "id": "pg2",
+          "label": "Alarma",
+          "description": "PG2 · sistema antirrobo.",
+          "price": 430,
+          "standard": false,
+          "sources": [
+            "lista"
+          ]
+        },
+        {
+          "id": "2f1",
+          "label": "Llave Audi connect",
+          "description": "2F1 · requiere teléfono y servicios compatibles.",
+          "price": 100,
+          "standard": false,
+          "sources": [
+            "lista"
+          ],
+          "requires": [
+            "pg4"
+          ]
+        },
+        {
+          "id": "vc2",
+          "label": "Apertura de garaje",
+          "description": "VC2 · verificar compatibilidad con el portón.",
+          "price": 235,
+          "standard": false,
+          "sources": [
+            "lista"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tecnologia",
+      "title": "Multimedia",
+      "kind": "equipment",
+      "mode": "multiple",
+      "options": [
+        {
+          "id": "7ug",
+          "label": "MMI Navigation plus",
+          "description": "7UG · navegación y MMI touch en lugar de MMI Radio plus.",
+          "price": 1790,
+          "standard": false,
+          "sources": [
+            "lista"
+          ]
+        },
+        {
+          "id": "it3",
+          "label": "Audi connect plus",
+          "description": "IT3 · servicios de navegación sujetos a suscripción y disponibilidad.",
+          "price": 220,
+          "standard": false,
+          "sources": [
+            "lista"
+          ],
+          "requires": [
+            "7ug"
+          ]
+        },
+        {
+          "id": "9ze",
+          "label": "Audi phone box",
+          "description": "9ZE · carga inalámbrica Qi para teléfonos compatibles.",
+          "price": 400,
+          "standard": false,
+          "sources": [
+            "lista"
+          ]
+        },
+        {
+          "id": "iu1",
+          "label": "Interfaz de teléfono",
+          "description": "IU1 · integración de smartphone.",
+          "price": 400,
+          "standard": false,
+          "sources": [
+            "lista"
+          ]
+        },
+        {
+          "id": "ks4",
+          "label": "Preparación para HUD",
+          "description": "KS4 · reemplaza el parabrisas acústico de serie.",
+          "price": 190,
+          "standard": false,
+          "sources": [
+            "lista"
+          ],
+          "excludes": [
+            "ks1"
+          ]
+        },
+        {
+          "id": "ks1",
+          "label": "Head-up display",
+          "description": "KS1 · información proyectada en el parabrisas. Sustituye el vidrio acústico.",
+          "price": 800,
+          "standard": false,
+          "sources": [
+            "lista"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "audio",
+      "title": "Sonido",
+      "kind": "equipment",
+      "mode": "single",
+      "options": [
+        {
+          "id": "8rl",
+          "label": "Seis parlantes",
+          "description": "8RL · sistema pasivo de 80 W.",
+          "price": 0,
+          "standard": true,
+          "sources": [
+            "lista"
+          ]
+        },
+        {
+          "id": "9vd",
+          "label": "Audi Soundsystem",
+          "description": "9VD · diez parlantes y 180 W.",
+          "price": 290,
+          "standard": false,
+          "sources": [
+            "lista"
+          ]
+        },
+        {
+          "id": "9vs",
+          "label": "Bang & Olufsen 3D",
+          "description": "9VS · quince parlantes y 680 W.",
+          "price": 790,
+          "standard": false,
+          "sources": [
+            "lista"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "asistencia",
+      "title": "Asistencia",
+      "kind": "equipment",
+      "mode": "multiple",
+      "options": [
+        {
+          "id": "8t8",
+          "label": "Crucero adaptativo",
+          "description": "8T8 · sustituye el control de crucero de serie.",
+          "price": 580,
+          "standard": false,
+          "sources": [
+            "lista"
+          ]
+        },
+        {
+          "id": "6i6",
+          "label": "Asistente adaptativo",
+          "description": "6I6 · guiado de carril y asistente de emergencia.",
+          "price": 260,
+          "standard": false,
+          "sources": [
+            "lista"
+          ],
+          "requires": [
+            "1xx",
+            "8t8"
+          ]
+        },
+        {
+          "id": "qr9",
+          "label": "Lectura de señales",
+          "description": "QR9 · reconocimiento por cámara.",
+          "price": 250,
+          "standard": false,
+          "sources": [
+            "lista"
+          ],
+          "requires": [
+            "7ug"
+          ]
+        },
+        {
+          "id": "79h",
+          "label": "Cambio de carril",
+          "description": "79H · incluye alertas de salida y tráfico transversal trasero.",
+          "price": 530,
+          "standard": false,
+          "sources": [
+            "lista"
+          ]
+        },
+        {
+          "id": "8g1",
+          "label": "Luces altas automáticas",
+          "description": "8G1 · asistente de luces altas.",
+          "price": 100,
+          "standard": false,
+          "sources": [
+            "lista"
+          ]
+        },
+        {
+          "id": "ka2",
+          "label": "Cámara trasera",
+          "description": "KA2 · vista trasera en el MMI.",
+          "price": 410,
+          "standard": false,
+          "sources": [
+            "lista"
+          ],
+          "excludes": [
+            "ka6"
+          ]
+        },
+        {
+          "id": "ka6",
+          "label": "Cámaras de entorno",
+          "description": "KA6 · vistas de cuatro cámaras.",
+          "price": 800,
+          "standard": false,
+          "sources": [
+            "lista"
+          ]
+        },
+        {
+          "id": "7w1",
+          "label": "Audi pre sense basic",
+          "description": "7W1 · funciones de protección preventiva.",
+          "price": 200,
+          "standard": false,
+          "sources": [
+            "lista"
+          ]
+        },
+        {
+          "id": "uh2",
+          "label": "Asistente de retención",
+          "description": "UH2 · ayuda en detenciones.",
+          "price": 80,
+          "standard": false,
+          "sources": [
+            "lista"
+          ]
+        },
+        {
+          "id": "6c4",
+          "label": "Airbags laterales traseros",
+          "description": "6C4 · laterales delanteros y traseros con cortinas.",
+          "price": 350,
+          "standard": false,
+          "sources": [
+            "lista"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "suspension",
+      "title": "Suspensión",
+      "kind": "equipment",
+      "mode": "single",
+      "options": [
+        {
+          "id": "rs-fija",
+          "label": "Suspensión deportiva RS",
+          "description": "Suspensión específica de la serie RS.",
+          "price": 0,
+          "standard": true,
+          "sources": [
+            "lista"
+          ]
+        },
+        {
+          "id": "pde",
+          "label": "Suspensión adaptativa",
+          "description": "PDE · regulación electrónica DCC y Audi drive select.",
+          "price": 1000,
+          "standard": false,
+          "sources": [
+            "lista"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rendimiento",
+      "title": "Rendimiento",
+      "kind": "equipment",
+      "mode": "multiple",
+      "options": [
+        {
+          "id": "0p8",
+          "label": "Escape deportivo RS",
+          "description": "0P8 · reemplaza el doble escape de serie 0P0.",
+          "price": 1000,
+          "standard": false,
+          "sources": [
+            "lista"
+          ]
+        },
+        {
+          "id": "6y4",
+          "label": "Límite de 280 km/h",
+          "description": "6Y4 · sustituye el límite electrónico de 250 km/h.",
+          "price": 1500,
+          "standard": false,
+          "sources": [
+            "lista"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "paquetes",
+      "title": "Paquetes técnicos",
+      "kind": "packages",
+      "mode": "multiple",
+      "options": [
+        {
+          "id": "pce",
+          "label": "Asistencia y navegación",
+          "description": "PCE · incluye MMI Navigation plus, asistentes adaptativos y de emergencia, señales y luces altas.",
+          "price": 2880,
+          "standard": false,
+          "sources": [
+            "lista"
+          ],
+          "includes": [
+            "7ug",
+            "1xx",
+            "8t8",
+            "6i6",
+            "qr9",
+            "8g1"
+          ]
+        },
+        {
+          "id": "pa3",
+          "label": "RS Dynamik plus · antracita",
+          "description": "PA3 · máximo de 290 km/h, suspensión adaptativa y frenos cerámicos PC6.",
+          "price": 6500,
+          "standard": false,
+          "sources": [
+            "lista"
+          ],
+          "includes": [
+            "pc6",
+            "pde"
+          ],
+          "excludes": [
+            "6y4",
+            "pa3-azul",
+            "pa3-rojo"
+          ]
+        },
+        {
+          "id": "pa3-azul",
+          "label": "RS Dynamik plus · azul",
+          "description": "PA3 · máximo de 290 km/h, suspensión adaptativa y frenos cerámicos PC8.",
+          "price": 6800,
+          "standard": false,
+          "sources": [
+            "lista"
+          ],
+          "includes": [
+            "pc8",
+            "pde"
+          ],
+          "excludes": [
+            "6y4",
+            "pa3",
+            "pa3-rojo"
+          ]
+        },
+        {
+          "id": "pa3-rojo",
+          "label": "RS Dynamik plus · rojo",
+          "description": "PA3 · máximo de 290 km/h, suspensión adaptativa y frenos cerámicos PC9.",
+          "price": 6800,
+          "standard": false,
+          "sources": [
+            "lista"
+          ],
+          "includes": [
+            "pc9",
+            "pde"
+          ],
+          "excludes": [
+            "6y4",
+            "pa3",
+            "pa3-azul"
+          ]
+        }
+      ]
+    }
+  ],
+  "visuals": {}
+}

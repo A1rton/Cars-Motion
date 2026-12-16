@@ -55,6 +55,7 @@ function wheel(hub,index,design,caliper) {
     ${caliper ? `<rect x="30" y="-22" width="19" height="44" rx="6" fill="${caliper}" stroke="#1118"/>` : ''}
     <g class="cfg-profile-wheel cfg-drawn-wheel">
     ${disc(61,pattern==='hole'?metal:'none',metal,3)}
+    ${spokes ? '' : '<circle r="54" fill="none" stroke="url(#alloy)" stroke-width="6" stroke-dasharray="3 2"/>'}
     ${repeat(spokes,i=>`<g transform="rotate(${360*i/spokes})">${sculpt}</g>`)}
     ${disc(16,metal,'#21272c',1)}
     ${repeat(5,i=>`<circle transform="rotate(${72*i})" cy="-11.5" r="2.2" fill="#22262d" stroke="none"/>`)}
@@ -68,21 +69,24 @@ function side(art,choices) {
   const design = art.rims[chosen] || Object.values(art.rims)[0]
   const brake = Object.keys(art.brakes || {}).find(id=>choices.has(id))
   const [mx,my] = art.mirror
-  const shade = choices.has('cristales-privacy') ? '#0b0f14' : 'url(#glass)'
+  const shadow = ['espejos-negros','espejos-carbono','6fq'].some(id=>choices.has(id))
+  const mirror = shadow ? '#161a1f' : choices.has('6fc') ? 'url(#alloy)' : 'currentColor'
+  const shade = choices.has('cristales-privacy') || choices.has(art.shadeId) ? '#0b0f14' : 'url(#glass)'
   return `<clipPath id="body">${path(body,'white')}</clipPath>
     ${path(body,'currentColor','#131c2955',1.5)}${path(body,'url(#metal)')}
     <g clip-path="url(#body)">
     ${path(art.flank,'#ffffff26','#ffffff66',1)}
     ${path(trim,'url(#dark)')}
+    ${art.roofLine ? path(art.roofLine,'#1a1d24') : ''}
     ${path(doors,'none','#151b2399',1.4)}
     ${path(glass,shade,'#0c0f12',6)}${path(glass,'none','#a4b0b6',1)}
     ${path(pillars,'#171a1e')}
-    ${path(lamp,'url(#lens)','#161a22',2)}
+    ${path(lamp,choices.has('pdls-negro') || choices.has('matrix-negro') ? 'url(#dark)' : 'url(#lens)','#161a22',2)}
     ${path(tail,'#961425','#421920',2)}
     ${art.handles.map(([x,y])=>`<g transform="translate(${x},${y})"><rect width="55" height="10" rx="5" fill="#10161b77"/><rect width="54" height="7" rx="4" fill="currentColor" stroke="#ffffff70"/></g>`).join('')}
     <g transform="translate(${mx} ${my})">
       ${path('M0 4L-6 -12Q-4 -27 24 -27Q58 -27 55 -4L49 2H19L6 12Z','url(#dark)')}
-      ${path('M-5 -13Q-3 -27 24 -27Q55 -27 55 -10Z','currentColor','#ffffffaa')}
+      ${path('M-5 -13Q-3 -27 24 -27Q55 -27 55 -10Z',mirror,'#ffffffaa')}
     </g>
     ${hubs.map(({x,y,radius:r})=>`<g transform="translate(${x},${y})">${disc(r+9,'#0c0d0e','#ffffff52',3)}${disc(r+17,'none','#ffffff35',6)}</g>`).join('')}
     </g>
@@ -108,9 +112,14 @@ function roof(art,choices) {
     path(`M1180 ${-b+36} Q1238 ${-b+60} 1227 -2 L1219 -2 Q1222 ${-b+66} 1167 ${-b+36}Z`,'#a51426'),
     path(`M143 ${-b*.59} L${hood+15} ${-b*.62} L${hood-12} ${-b*.54} Z`,'#ffffff65'),
     path(`M${start+30} ${-b*.58} L${end-35} ${-b*.58} L${end-25} ${-b*.55}Z`,'#ffffff77')].join('')
-  const roofPanel = choices.has('techo-cristal') || art.glassRoof ?
+  const vinyl = Object.entries(art.stripes || {}).find(([id])=>choices.has(id))
+  const stripes = vinyl ? [[46,hood-50],[start-19,end-start+15],[rear+1,1231-rear]].map(([x,w]) =>
+    [-1,1].map(sign=>`<rect x="${x}" y="${sign===1 ? 4 : -48}" width="${w}" height="44" fill="${vinyl[1]}"/>`).join('')).join('') : ''
+  const roofSkin = (art.blackRoof || choices.has(art.blackRoofId))
+    ? `<rect x="${start-20}" y="${-b*.68}" width="${end-start+18}" height="${b*1.36}" rx="26" fill="#15171c"/>` : ''
+  const roofPanel = choices.has(art.glassRoofId) || art.glassRoof ?
     `<rect x="${start}" y="${-b*.57}" width="${end-start-38}" height="${b*1.14}" rx="15" fill="url(#glass)"/>` : ''
-  return `<g transform="translate(0 ${half})">${halfBody}<g transform="scale(1 -1)">${halfBody}</g>${roofPanel}</g>`
+  return `<g transform="translate(0 ${half})">${halfBody}<g transform="scale(1 -1)">${halfBody}</g>${roofSkin}${roofPanel}${stripes}</g>`
 }
 
 let serial = 0

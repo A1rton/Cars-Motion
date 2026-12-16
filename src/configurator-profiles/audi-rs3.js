@@ -1,0 +1,27 @@
+import { technicalProfile } from '../configurator-drawing.js'
+
+export default technicalProfile({
+  identity: ['audi','RS 3','Sedán quattro',2023,'Alemania'],
+  label: 'RS 3 Sedán 8Y',
+  dimensions: [4542,1851,1412,2631],
+  front: 914,
+  diameters: [641.6,654.1],
+  plan: [389,562,889,1085,101,61],
+  light: {'x':125,'y':304,'span':128},
+  body: 'M41 333Q47 295 118 275Q209 252 380 238Q513 147 627 141Q852 122 1050 232L1226 244L1214 259L1219 321L1240 372L1238 433L1193 460L1030 469L289 481L40 469L52 455L46 387Z',
+  glass: 'M423 253Q518 167 650 160Q841 152 989 237L922 245L537 255Z',
+  pillars: 'M713 159L748 165L739 250L705 250Z M876 192L886 195L911 244L901 244Z',
+  lamp: 'M59 315L183 281L162 316L95 333Z',
+  tail: 'M1080 266L1215 263L1215 297L1110 294Z',
+  trim: 'M39 349L130 362L161 436L96 452L178 466L40 482Z M365 457L895 437L921 464L364 481Z M1076 430L1253 410L1237 465L1102 469Z',
+  doors: 'M428 255L401 327L412 458L866 439L939 322L912 244 M724 252L703 445',
+  flank: 'M182 305L946 254L1110 267L620 296Z M395 420L891 383L647 418Z',
+  mirror: [472,263],
+  handles: [[625,283],[836,277]],
+  rims: {'52u':[19,10,'y','#949699'],'52w':[19,5,'y','#242629'],'52v':[19,5,'y','#50555b']},
+  brakes: {'acero':'#111216','pc2':'#992129','pc6':'#383a3c','pc8':'#2447a8','pc9':'#9e1029'},
+  glassRoofId: '3fb',
+  blackRoofId: '6h4',
+  shadeId: 'ql5',
+  stitches: {'n1h-rojo':'#b7322f','n1h-verde':'#74a022'},
+})

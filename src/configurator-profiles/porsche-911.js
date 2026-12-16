@@ -18,8 +18,11 @@ export default technicalProfile({
   doors:'M538 284Q487 313 510 464L706 457Q761 451 784 360Q795 310 763 274 M997 315L1163 301',
   flank:'M172 371Q401 311 534 321Q799 340 909 296Q671 343 549 345Z',
   mirror:[580,286],handles:[[703,329]],caliper:'#111216',
+  glassRoofId:'techo-cristal',
   rims:{
     'carrera-19-20':[[19,20],5,'twin'], 'carrera-s':[[20,21],10,'straight'],
+    'rs-spyder':[[20,21],0,'neutral'], 'carrera-exclusive':[[20,21],0,'neutral'],
+    'exclusive-aurum':[[20,21],0,'neutral','#bc9b61'], 'turbo-20-21':[[20,21],0,'neutral'],
     'carrera-s-jet':[[20,21],10,'straight','#1c1d21'], 'carrera-classic':[[20,21],5,'twin'],
   },
 })

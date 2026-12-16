@@ -12,9 +12,11 @@ El ZIP incluye el servidor y la base de datos. Funciona sin Internet y sin insta
 
 ### Abrir el catálogo
 
-En Windows x64, **Abrir CarsMotion.cmd** y **Abrir Panel de Administracion.cmd** abren el sitio y el panel del mismo servidor. El catálogo arranca con once publicaciones de ejemplo editables, con precios ilustrativos. El A 200 Progressive 2023 incluye un configurador con pinturas, vistas de detalle y un resumen editable. Podés eliminar las publicaciones definitivamente. Los borradores quedan en el panel hasta que los publiques.
+En Windows x64, **Abrir CarsMotion.cmd** y **Abrir Panel de Administracion.cmd** abren el sitio y el panel del mismo servidor. El catálogo arranca con once publicaciones de ejemplo editables, con precios ilustrativos. Diez publicaciones de ejemplo tienen configurador con opciones o equipamiento de fábrica, vistas de detalle y un resumen editable. La identificación del Lexus está pendiente. Podés eliminar las publicaciones definitivamente. Los borradores quedan en el panel hasta que los publiques.
 
-Desde **Autos → Más vendidos → Configurar** se abre el A 200 Progressive 2023 de demostración. Consultá sus [opciones, fuentes y procedencia de las imágenes](docs/CONFIGURADOR-FUENTES.md).
+El botón **Configurar** está en Autos y en la ficha de cada unidad nueva con un configurador habilitado. La demo indica el mercado de cada versión y separa los importes estimados de una cotización comercial. En la versión conectada, el editor de fábrica permite revisar y guardar opciones, recursos y precios. El resumen usa el número publicado en **WhatsApp comercial**.
+
+Consultá [los vehículos, las guías de pedido y el registro de pruebas](docs/configuradores/README.md).
 
 En ARM64, x86 y cuando el Explorador extrae únicamente el CMD, se abre la muestra independiente. Para gestionar el inventario, extraé la carpeta completa en Windows x64.
 

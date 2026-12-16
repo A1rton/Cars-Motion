@@ -1,0 +1,906 @@
+{
+  "model": "Stelvio",
+  "version": "Veloce",
+  "year": 2021,
+  "market": "Grecia",
+  "currency": "USD",
+  "basePrice": 53000,
+  "estimated": true,
+  "sources": [
+    {
+      "id": "tarifa",
+      "title": "Alfa Romeo Grecia · Tarifario del Stelvio MY21, página 10, columna 630.DA8.2",
+      "url": "https://www.alfaromeo.gr/content/dam/alfa/gr/price-catalogue/2020/dogana%2029915_2020.12.29b.pdf#page=10",
+      "market": "Grecia",
+      "consulted": "2026-12-15"
+    },
+    {
+      "id": "veloce",
+      "title": "Alfa Romeo Grecia · Stelvio Veloce Q4 de 280 CV, año 2021",
+      "url": "https://www.media.stellantis.com/gr-el/alfa-romeo/press/h-alfa-romeo-stelvio-prices-2021",
+      "market": "Grecia",
+      "consulted": "2026-12-15"
+    }
+  ],
+  "stages": [
+    {
+      "id": "version",
+      "title": "Modelo y versión",
+      "kind": "model",
+      "mode": "single",
+      "options": [
+        {
+          "id": "veloce-q4",
+          "label": "Stelvio Veloce Q4",
+          "description": "Primera generación, versión naftera 2.0 de 2021. Código de pedido griego 630.DA8.2.",
+          "price": 0,
+          "standard": true,
+          "sources": [
+            "tarifa",
+            "veloce"
+          ],
+          "facts": [
+            "Motor de 1.995 cm³, 280 CV y 400 Nm",
+            "Caja automática de ocho marchas con levas y tracción integral Q4",
+            "0 a 100 km/h en 5,7 segundos",
+            "Selector Alfa D.N.A., control de descenso y Start & Stop",
+            "Kit exterior Veloce al tono y parrilla y emblemas Dark Miron",
+            "Salidas de escape oscuras mate"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pintura",
+      "title": "Pintura exterior",
+      "kind": "colors",
+      "mode": "single",
+      "options": [
+        {
+          "id": "rojo-alfa",
+          "label": "Rojo Alfa",
+          "description": "Pintura sólida 414. Código 5CA.",
+          "price": 0,
+          "standard": true,
+          "sources": [
+            "tarifa"
+          ],
+          "swatch": "#A91017"
+        },
+        {
+          "id": "blanco-alfa",
+          "label": "Blanco Alfa",
+          "description": "Pintura sólida 217. Código 5B2.",
+          "price": 575,
+          "standard": false,
+          "sources": [
+            "tarifa"
+          ],
+          "swatch": "#F3F3EF"
+        },
+        {
+          "id": "gris-stromboli",
+          "label": "Gris Stromboli",
+          "description": "Pintura metalizada 318. Código 5CC.",
+          "price": 1035,
+          "standard": false,
+          "sources": [
+            "tarifa"
+          ],
+          "swatch": "#737477"
+        },
+        {
+          "id": "azul-montecarlo",
+          "label": "Azul Montecarlo",
+          "description": "Pintura metalizada 092. Código 5CD.",
+          "price": 1035,
+          "standard": false,
+          "sources": [
+            "tarifa"
+          ],
+          "swatch": "#16365C"
+        },
+        {
+          "id": "gris-vesuvio",
+          "label": "Gris Vesuvio",
+          "description": "Pintura metalizada 035. Código 5CE.",
+          "price": 1035,
+          "standard": false,
+          "sources": [
+            "tarifa"
+          ],
+          "swatch": "#474B4F"
+        },
+        {
+          "id": "azul-misano",
+          "label": "Azul Misano",
+          "description": "Pintura metalizada 756/A. Código 5DS.",
+          "price": 1035,
+          "standard": false,
+          "sources": [
+            "tarifa"
+          ],
+          "swatch": "#1649A3"
+        },
+        {
+          "id": "verde-visconti",
+          "label": "Verde Visconti",
+          "description": "Pintura metalizada 800/A. Código 5DR.",
+          "price": 1035,
+          "standard": false,
+          "sources": [
+            "tarifa"
+          ],
+          "swatch": "#193C36"
+        },
+        {
+          "id": "negro-volcano",
+          "label": "Negro Volcano",
+          "description": "Pintura metalizada 408. Código 58B.",
+          "price": 1035,
+          "standard": false,
+          "sources": [
+            "tarifa"
+          ],
+          "swatch": "#191A1C"
+        },
+        {
+          "id": "moonlight-pearl",
+          "label": "Moonlight Pearl",
+          "description": "Pintura metalizada 252/B. Código 61Q.",
+          "price": 1035,
+          "standard": false,
+          "sources": [
+            "tarifa"
+          ],
+          "swatch": "#D3CEBD"
+        },
+        {
+          "id": "azul-anodizado",
+          "label": "Azul anodizado",
+          "description": "Pintura metalizada 486. Código 8CZ.",
+          "price": 1035,
+          "standard": false,
+          "sources": [
+            "tarifa"
+          ],
+          "swatch": "#425668"
+        },
+        {
+          "id": "gris-silverstone",
+          "label": "Gris Silverstone",
+          "description": "Pintura metalizada 620. Código 210.",
+          "price": 1035,
+          "standard": false,
+          "sources": [
+            "tarifa"
+          ],
+          "swatch": "#ABAEB4"
+        },
+        {
+          "id": "ocra",
+          "label": "Ocra",
+          "description": "Pintura tricapa 437/C. Código 5YW.",
+          "price": 2645,
+          "standard": false,
+          "sources": [
+            "tarifa"
+          ],
+          "swatch": "#CB8128"
+        },
+        {
+          "id": "rojo-villa-deste",
+          "label": "Rojo Villa d’Este",
+          "description": "Pintura tricapa 438/B. Código 5ZA.",
+          "price": 2415,
+          "standard": false,
+          "sources": [
+            "tarifa"
+          ],
+          "swatch": "#7F1423"
+        },
+        {
+          "id": "blanco-trofeo",
+          "label": "Blanco Trofeo",
+          "description": "Pintura tricapa 248. Código 4SA.",
+          "price": 2645,
+          "standard": false,
+          "sources": [
+            "tarifa"
+          ],
+          "swatch": "#E9EAE8"
+        },
+        {
+          "id": "rojo-competizione",
+          "label": "Rojo Competizione",
+          "description": "Pintura tricapa 361/B. Código 270.",
+          "price": 2645,
+          "standard": false,
+          "sources": [
+            "tarifa"
+          ],
+          "swatch": "#9E0F1D"
+        }
+      ]
+    },
+    {
+      "id": "llantas",
+      "title": "Llantas y neumáticos",
+      "kind": "wheels",
+      "mode": "single",
+      "options": [
+        {
+          "id": "rueda-3ef",
+          "label": "20″ de cinco radios dobles",
+          "description": "Aleación oscura 3EF con neumáticos de verano clase B convencionales.",
+          "price": 0,
+          "standard": true,
+          "sources": [
+            "tarifa"
+          ],
+          "facts": [
+            "Control de presión TPMS y kit de reparación de neumáticos"
+          ]
+        },
+        {
+          "id": "rueda-3eh",
+          "label": "20″ de cinco aspas",
+          "description": "Aleación 3EH con neumáticos de verano clase B convencionales.",
+          "price": 345,
+          "standard": false,
+          "sources": [
+            "tarifa"
+          ],
+          "facts": [
+            "Control de presión TPMS y kit de reparación de neumáticos"
+          ]
+        },
+        {
+          "id": "rueda-3ej",
+          "label": "20″ de cinco aspas oscuras",
+          "description": "Aleación oscura 3EJ con neumáticos de verano clase B convencionales.",
+          "price": 345,
+          "standard": false,
+          "sources": [
+            "tarifa"
+          ],
+          "facts": [
+            "Control de presión TPMS y kit de reparación de neumáticos"
+          ]
+        },
+        {
+          "id": "rueda-3er",
+          "label": "Modale de 21″",
+          "description": "Aleación 3ER con neumáticos de verano clase B convencionales.",
+          "price": 690,
+          "standard": false,
+          "sources": [
+            "tarifa"
+          ],
+          "facts": [
+            "Control de presión TPMS y kit de reparación de neumáticos"
+          ]
+        },
+        {
+          "id": "rueda-3et",
+          "label": "Modale de 21″ oscuras",
+          "description": "Aleación oscura 3ET con neumáticos de verano clase B convencionales.",
+          "price": 690,
+          "standard": false,
+          "sources": [
+            "tarifa"
+          ],
+          "facts": [
+            "Control de presión TPMS y kit de reparación de neumáticos"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "frenos",
+      "title": "Pinzas de freno",
+      "kind": "wheels",
+      "mode": "single",
+      "options": [
+        {
+          "id": "pinza-negra",
+          "label": "Pinzas negras",
+          "description": "Acabado de serie 4SU.",
+          "price": 0,
+          "standard": true,
+          "sources": [
+            "tarifa"
+          ]
+        },
+        {
+          "id": "pinza-roja",
+          "label": "Pinzas rojas",
+          "description": "Acabado 4TA.",
+          "price": 380,
+          "standard": false,
+          "sources": [
+            "tarifa"
+          ]
+        },
+        {
+          "id": "pinza-amarilla",
+          "label": "Pinzas amarillas",
+          "description": "Acabado 58I.",
+          "price": 380,
+          "standard": false,
+          "sources": [
+            "tarifa"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "faros",
+      "title": "Iluminación",
+      "kind": "lighting",
+      "mode": "single",
+      "options": [
+        {
+          "id": "bi-xenon",
+          "label": "Bi-Xenón de 35 W",
+          "description": "Paquete Lighting 8LZ con sistema adaptativo AFS y lavafaros.",
+          "price": 0,
+          "standard": true,
+          "sources": [
+            "tarifa"
+          ],
+          "facts": [
+            "Sensor de luz, luces de posición y de freno traseras LED",
+            "Iluminación LED interior"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "espejos",
+      "title": "Retrovisores",
+      "kind": "exterior",
+      "mode": "single",
+      "options": [
+        {
+          "id": "espejos-serie",
+          "label": "Retrovisores de serie",
+          "description": "Plegado eléctrico GTD.",
+          "price": 0,
+          "standard": true,
+          "sources": [
+            "tarifa"
+          ]
+        },
+        {
+          "id": "espejos-negros",
+          "label": "Negro brillante",
+          "description": "Carcasas de retrovisor 5J9.",
+          "price": 115,
+          "standard": false,
+          "sources": [
+            "tarifa"
+          ]
+        },
+        {
+          "id": "espejos-carbono",
+          "label": "Fibra de carbono",
+          "description": "Carcasas de retrovisor 4YD.",
+          "price": 920,
+          "standard": false,
+          "sources": [
+            "tarifa"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "exterior",
+      "title": "Carrocería",
+      "kind": "exterior",
+      "mode": "multiple",
+      "options": [
+        {
+          "id": "carbon-veloce",
+          "label": "Carbon Veloce",
+          "description": "Paquete 2KO con carcasas y detalles de fibra de carbono en el frente trilobulado.",
+          "price": 1495,
+          "standard": false,
+          "sources": [
+            "tarifa"
+          ],
+          "includes": [
+            "espejos-carbono"
+          ]
+        },
+        {
+          "id": "cristales-privacy",
+          "label": "Cristales traseros oscuros",
+          "description": "Cristales traseros tintados 070.",
+          "price": 405,
+          "standard": false,
+          "sources": [
+            "tarifa"
+          ]
+        },
+        {
+          "id": "barras",
+          "label": "Barras de techo",
+          "description": "Barras longitudinales negro brillante 0MV.",
+          "price": 380,
+          "standard": false,
+          "sources": [
+            "tarifa"
+          ]
+        },
+        {
+          "id": "pilares",
+          "label": "Pilares negro brillante",
+          "description": "Terminación de los pilares de las puertas MMR.",
+          "price": 425,
+          "standard": false,
+          "sources": [
+            "tarifa"
+          ]
+        },
+        {
+          "id": "techo-electrico",
+          "label": "Techo eléctrico",
+          "description": "Apertura eléctrica del techo 400.",
+          "price": 1725,
+          "standard": false,
+          "sources": [
+            "tarifa"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "asientos",
+      "title": "Asientos",
+      "kind": "interior",
+      "mode": "single",
+      "options": [
+        {
+          "id": "sport",
+          "label": "Asientos deportivos de cuero",
+          "description": "Butacas deportivas 788 y paquete Power Seats 8M8.",
+          "price": 0,
+          "standard": true,
+          "sources": [
+            "tarifa"
+          ],
+          "facts": [
+            "Apoyo lumbar regulable para las plazas delanteras",
+            "Revestimiento interior de techo negro y salidas de aire traseras",
+            "Climatizador automático de dos zonas"
+          ]
+        },
+        {
+          "id": "upgrade",
+          "label": "Interior mejorado",
+          "description": "Paquete 1PB con ajuste eléctrico delantero de ocho posiciones, detalles de cuero y calefacción trasera.",
+          "price": 2415,
+          "standard": false,
+          "sources": [
+            "tarifa"
+          ],
+          "includes": [
+            "calefaccion-trasera",
+            "cuero-paneles"
+          ]
+        },
+        {
+          "id": "luxury-nogal",
+          "label": "Luxury en nogal",
+          "description": "Paquete 1UV con butacas delanteras eléctricas de ocho posiciones y calefacción, nogal y puertas tapizadas en cuero.",
+          "price": 3395,
+          "standard": false,
+          "sources": [
+            "tarifa"
+          ],
+          "includes": [
+            "nogal"
+          ]
+        },
+        {
+          "id": "luxury-roble",
+          "label": "Luxury en roble",
+          "description": "Paquete 1UU con butacas delanteras eléctricas de ocho posiciones y calefacción, roble y puertas tapizadas en cuero.",
+          "price": 3395,
+          "standard": false,
+          "sources": [
+            "tarifa"
+          ],
+          "includes": [
+            "roble"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "molduras",
+      "title": "Molduras",
+      "kind": "interior",
+      "mode": "single",
+      "options": [
+        {
+          "id": "aluminio",
+          "label": "Aluminio",
+          "description": "Insertos de aluminio 156.",
+          "price": 0,
+          "standard": true,
+          "sources": [
+            "tarifa"
+          ]
+        },
+        {
+          "id": "roble",
+          "label": "Roble gris",
+          "description": "Insertos de madera natural 155.",
+          "price": 690,
+          "standard": false,
+          "sources": [
+            "tarifa"
+          ]
+        },
+        {
+          "id": "nogal",
+          "label": "Nogal",
+          "description": "Insertos de madera natural 4MN.",
+          "price": 690,
+          "standard": false,
+          "sources": [
+            "tarifa"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "interior",
+      "title": "Detalles interiores",
+      "kind": "interior",
+      "mode": "multiple",
+      "options": [
+        {
+          "id": "calefaccion-trasera",
+          "label": "Calefacción trasera",
+          "description": "Asientos traseros calefaccionados 368.",
+          "price": 460,
+          "standard": false,
+          "sources": [
+            "tarifa"
+          ]
+        },
+        {
+          "id": "cuero-paneles",
+          "label": "Detalles en cuero",
+          "description": "Terminaciones en puertas y tablero 4H0.",
+          "price": 1150,
+          "standard": false,
+          "sources": [
+            "tarifa"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "volante",
+      "title": "Volante",
+      "kind": "interior",
+      "mode": "single",
+      "options": [
+        {
+          "id": "volante-deportivo",
+          "label": "Volante deportivo de cuero",
+          "description": "Volante 321 con mandos de audio y levas de cambio.",
+          "price": 0,
+          "standard": true,
+          "sources": [
+            "tarifa"
+          ]
+        },
+        {
+          "id": "volante-luxury",
+          "label": "Volante Luxury",
+          "description": "Volante de cuero 6BN para asistencia a la conducción.",
+          "price": 275,
+          "standard": false,
+          "sources": [
+            "tarifa"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "audio",
+      "title": "Sonido",
+      "kind": "equipment",
+      "mode": "single",
+      "options": [
+        {
+          "id": "ocho-parlantes",
+          "label": "Audio de ocho parlantes",
+          "description": "Sistema de sonido RCH.",
+          "price": 0,
+          "standard": true,
+          "sources": [
+            "tarifa"
+          ]
+        },
+        {
+          "id": "sound-theatre",
+          "label": "Sound Theatre",
+          "description": "Diez parlantes, subwoofer e iluminación ambiental. Paquete 8PK.",
+          "price": 750,
+          "standard": false,
+          "sources": [
+            "tarifa"
+          ]
+        },
+        {
+          "id": "harman-kardon",
+          "label": "Harman Kardon",
+          "description": "Catorce parlantes, subwoofer e iluminación ambiental. Paquete 8PJ.",
+          "price": 1550,
+          "standard": false,
+          "sources": [
+            "tarifa"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "multimedia",
+      "title": "Multimedia",
+      "kind": "equipment",
+      "mode": "single",
+      "options": [
+        {
+          "id": "alfa-connect",
+          "label": "Alfa Connect de 8,8″",
+          "description": "Pantalla táctil 9YQ con mando giratorio, Bluetooth, radio digital, CarPlay y Android Auto.",
+          "price": 0,
+          "standard": true,
+          "sources": [
+            "tarifa"
+          ]
+        },
+        {
+          "id": "navegacion",
+          "label": "Navegador de 8,8″",
+          "description": "Sistema multimedia 9YP con navegación.",
+          "price": 1150,
+          "standard": false,
+          "sources": [
+            "tarifa"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "confort",
+      "title": "Confort y conectividad",
+      "kind": "equipment",
+      "mode": "multiple",
+      "options": [
+        {
+          "id": "mapas",
+          "label": "Mapa de Europa Occidental",
+          "description": "Cartografía 8TW para navegación.",
+          "price": 0,
+          "standard": false,
+          "sources": [
+            "tarifa"
+          ],
+          "requires": [
+            "navegacion"
+          ]
+        },
+        {
+          "id": "cargador",
+          "label": "Carga inalámbrica",
+          "description": "Superficie de carga RFX.",
+          "price": 140,
+          "standard": false,
+          "sources": [
+            "tarifa"
+          ]
+        },
+        {
+          "id": "nvh",
+          "label": "Aislamiento NVH",
+          "description": "Paquete 1UN con aislación adicional y vidrios delanteros térmicos y acústicos.",
+          "price": 460,
+          "standard": false,
+          "sources": [
+            "tarifa"
+          ]
+        },
+        {
+          "id": "parking",
+          "label": "Parking Assistance",
+          "description": "Paquete 6UN con sensores delanteros y traseros, aviso visual y cámara trasera con guías dinámicas.",
+          "price": 805,
+          "standard": false,
+          "sources": [
+            "tarifa"
+          ]
+        },
+        {
+          "id": "convenience",
+          "label": "Convenience",
+          "description": "Paquete 9NP con acceso sin llave, luces en puertas, parasol iluminado y portaobjetos del conductor.",
+          "price": 690,
+          "standard": false,
+          "sources": [
+            "tarifa"
+          ]
+        },
+        {
+          "id": "fumador",
+          "label": "Kit fumador",
+          "description": "Kit de fábrica 989.",
+          "price": 40,
+          "standard": false,
+          "sources": [
+            "tarifa"
+          ]
+        },
+        {
+          "id": "alarma",
+          "label": "Alarma Thatcham",
+          "description": "Protección de capó y detección de intrusos 8G2.",
+          "price": 550,
+          "standard": false,
+          "sources": [
+            "tarifa"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "carga",
+      "title": "Baúl y transporte",
+      "kind": "equipment",
+      "mode": "multiple",
+      "options": [
+        {
+          "id": "porton-manos-libres",
+          "label": "Portón manos libres",
+          "description": "Apertura sin contacto 8CL para el portón eléctrico.",
+          "price": 345,
+          "standard": false,
+          "sources": [
+            "tarifa"
+          ]
+        },
+        {
+          "id": "toma",
+          "label": "Tomacorriente de baúl",
+          "description": "Toma de 230 V y 50 Hz JKZ.",
+          "price": 115,
+          "standard": false,
+          "sources": [
+            "tarifa"
+          ]
+        },
+        {
+          "id": "enganche",
+          "label": "Enganche eléctrico",
+          "description": "Enganche de remolque eléctrico 6JA.",
+          "price": 1380,
+          "standard": false,
+          "sources": [
+            "tarifa"
+          ]
+        },
+        {
+          "id": "auxilio",
+          "label": "Auxilio compacto",
+          "description": "Rueda de repuesto compacta 803.",
+          "price": 380,
+          "standard": false,
+          "sources": [
+            "tarifa"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "asistencia",
+      "title": "Asistencias",
+      "kind": "packages",
+      "mode": "single",
+      "options": [
+        {
+          "id": "serie",
+          "label": "Asistencias de serie",
+          "description": "Crucero activo NH3, alerta de salida de carril LA1, frenado de emergencia y sensores traseros.",
+          "price": 0,
+          "standard": true,
+          "sources": [
+            "tarifa"
+          ]
+        },
+        {
+          "id": "driver",
+          "label": "Driver Assistance",
+          "description": "Paquete 3JS con control de punto ciego, espejos antideslumbrantes, asistencia de carril, detección de fatiga y altas automáticas.",
+          "price": 1150,
+          "standard": false,
+          "sources": [
+            "tarifa"
+          ]
+        },
+        {
+          "id": "driver-plus",
+          "label": "Driver Assistance Plus",
+          "description": "Paquete 2KD. Suma lectura de señales, asistencia en embotellamientos y autopista y control inteligente de velocidad a las funciones de Driver Assistance.",
+          "price": 2070,
+          "standard": false,
+          "sources": [
+            "tarifa"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "suspension",
+      "title": "Suspensión",
+      "kind": "equipment",
+      "mode": "single",
+      "options": [
+        {
+          "id": "suspension-base",
+          "label": "Suspensión de serie",
+          "description": "Sin adicionales de suspensión.",
+          "price": 0,
+          "standard": true,
+          "sources": [
+            "tarifa"
+          ]
+        },
+        {
+          "id": "fsd",
+          "label": "Amortiguación FSD",
+          "description": "Amortiguación selectiva por frecuencia 377.",
+          "price": 515,
+          "standard": false,
+          "sources": [
+            "tarifa"
+          ]
+        },
+        {
+          "id": "sdd",
+          "label": "Suspensión activa",
+          "description": "Suspensión activa SDD.",
+          "price": 1090,
+          "standard": false,
+          "sources": [
+            "tarifa"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "motor",
+      "title": "Refrigeración",
+      "kind": "equipment",
+      "mode": "multiple",
+      "options": [
+        {
+          "id": "radiador",
+          "label": "Radiador adicional",
+          "description": "Refrigeración adicional 862 para el motor naftero de 280 CV.",
+          "price": 460,
+          "standard": false,
+          "sources": [
+            "tarifa"
+          ]
+        }
+      ]
+    }
+  ],
+  "visuals": {}
+}

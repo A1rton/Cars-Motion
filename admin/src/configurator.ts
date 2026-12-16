@@ -1,4 +1,4 @@
-import template from '../../shared/configurators/mercedes-a200-progressive.json';
+import { referenceVehicles } from '../../src/reference-vehicles.js';
 import { api, bindForm, formFooter, notify, type Row } from './ui';
 import { button, collection, el, grid, input, optionalBlock, section } from './configurator-fields';
 import './configurator.css';
@@ -7,7 +7,7 @@ const kinds: [string,string][] = [
   ['model','Modelo y versión'], ['exterior','Exterior'], ['colors','Pintura'], ['wheels','Llantas y neumáticos'],
   ['lighting','Iluminación'], ['interior','Interior'], ['equipment','Equipamiento'], ['packages','Paquetes'],
 ];
-const views = [['exterior','Exterior'],['wheels','Ruedas'],['lighting','Iluminación'],['interior','Habitáculo'],['equipment','Equipamiento']];
+const views = [['exterior','Exterior'],['wheels','Ruedas'],['lighting','Iluminación'],['interior','Habitáculo'],['equipment','Equipamiento'],['overhead','Vista cenital del resumen']];
 const required = {required:true};
 const amount = {type:'number',step:0.01,min:0,required:true};
 const coordinate = {type:'number',min:0,max:16384,step:0.01,required:true};
@@ -17,11 +17,27 @@ const wheel = () => ({asset:asset(),x:'',y:'',radius:''});
 const newStage = () => ({id:'',title:'',kind:'model',mode:'single',options:[]});
 const newOption = () => ({id:'',label:'',description:'',price:0,available:true,standard:false,sources:[]});
 
-function matchesTemplate(vehicle: Row) {
-  const norm = (value: unknown) => String(value ?? '').toLowerCase().replace(/[^a-z0-9]/g, '');
-  return norm(vehicle.brand_name) === 'mercedesbenz' && norm(vehicle.name) === norm(template.model)
-    && norm(vehicle.version) === norm(template.version) && Number(vehicle.year) === template.year
-    && !/sed[aá]n|berlina/i.test(vehicle.category || '');
+const templates = import.meta.glob<Row>('../../shared/configurators/*.json', {eager:true,import:'default'});
+const normalize = (value: unknown) => String(value ?? '').normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/[^a-z0-9]/g, '');
+const bodyType = (value: unknown) => normalize(value).replace(/^sedan$/, 'berlina').replace(/^hatchback$/, 'compacto');
+
+function matchingTemplates(vehicle: Row) {
+  if (vehicle.condition !== 'new' || !vehicle.version) return [];
+  return Object.entries(templates).flatMap(([path, template]) => {
+    const id = path.split('/').pop()!.slice(0, -5);
+    const reference = id === 'mercedes-a200-progressive'
+      ? {brand:'mercedes-benz',category:'Compacto',reference:'Clase A Hatchback W177 actualizado, 163 CV, ficha 04.23'}
+      : referenceVehicles.find(item => item.id === id);
+    if (!reference || vehicle.brand !== reference.brand ||
+        normalize(vehicle.name) !== normalize(template.model) ||
+        normalize(vehicle.version) !== normalize(template.version) ||
+        Number(vehicle.year) !== template.year ||
+        (vehicle.category && bodyType(vehicle.category) !== bodyType(reference.category))) return [];
+    const model = template.stages.find((stage: Row) => stage.kind === 'model')?.options[0];
+    const edition = [reference.reference, model?.description].filter(Boolean).join(' · ');
+    const title = [vehicle.brand_name,template.model,template.version].join(' ') + ' · ' + template.year + ' · ' + template.market;
+    return [{id,template,title,edition}];
+  });
 }
 
 export async function renderConfigurator(main: HTMLElement, id: string, writable: boolean) {
@@ -104,13 +120,29 @@ export async function renderConfigurator(main: HTMLElement, id: string, writable
     for (const photo of vehicle.images) mediaPaths.append(new Option(photo.alt,photo.src));
     const identity = section('Modelo y mercado',grid(input(definition,'model','Modelo de la unidad',required),input(definition,'version','Versión exacta',required),
       input(definition,'year','Año modelo',{type:'number',min:1900,max:2200,required:true}),input(definition,'market','Mercado',required)));
-    if (writable && !saved.definition && matchesTemplate(vehicle)) identity.append(button('Cargar ficha verificada del A 200',() => {
-      if (!confirm('¿La unidad corresponde al Clase A Hatchback W177 actualizado, A 200 Progressive, ficha argentina 04.23 de 163 CV? Se reemplazará el contenido del formulario con la ficha y sus precios de demostración.')) return;
-      definition = structuredClone(template);
-      definition.model = vehicle.name;
-      definition.version = vehicle.version;
-      draw();
-    }));
+    const matches = writable && !saved.definition ? matchingTemplates(vehicle) : [];
+    if (matches.length) {
+      const choice = {id:matches[0].id};
+      const select = input(choice,'id','Plantilla compatible',{choices:matches.map(item => [item.id,item.title])});
+      const load = button('Cargar plantilla',() => {
+        const selected = matches.find(item => item.id === choice.id);
+        if (!selected) return;
+        const {template,title,edition} = selected;
+        const keepBase = vehicle.price != null && vehicle.currency === template.currency;
+        const prices = keepBase
+          ? 'Se conserva el precio base de la unidad. Los adicionales son de demostración.'
+          : 'La plantilla usa importes de demostración en ' + template.currency + '.';
+        if (!confirm('¿Confirmás que coinciden el mercado, la generación y la carrocería de esta unidad?\n\n' +
+            title + '\n' + edition + '\n\nSe reemplazará el contenido del formulario. ' + prices)) return;
+        definition = structuredClone(template);
+        definition.model = vehicle.name;
+        definition.version = vehicle.version;
+        if (keepBase) definition.basePrice = Number(vehicle.price);
+        draw();
+        notify('Plantilla cargada. Revisá la configuración antes de guardarla.');
+      });
+      identity.append(grid(select,load));
+    }
     const sources = collection<Row>(definition.sources,'fuente',() => ({id:'',title:'',url:'',market:definition.market,consulted:''}),s => s.title,
       s => [grid(input(s,'title','Título de la fuente',required),input(s,'id','Código de fuente',identifier),
         input(s,'url','URL de origen',{type:'url',required:true}),input(s,'market','Mercado de la fuente',required),input(s,'consulted','Fecha de consulta',{type:'date',required:true}))],writable);

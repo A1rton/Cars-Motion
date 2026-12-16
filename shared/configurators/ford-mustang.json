@@ -1,0 +1,415 @@
+{
+  "model": "Mustang",
+  "version": "GT Performance",
+  "year": 2025,
+  "market": "Argentina",
+  "currency": "USD",
+  "basePrice": 89500,
+  "estimated": true,
+  "sources": [
+    {
+      "id": "ficha",
+      "title": "Ford Argentina · GT Performance, producción desde el 2 de mayo de 2025",
+      "url": "https://www.ford.com.ar/content/dam/Ford/website-assets/latam/ar/nameplate/mustang/2025/pdf/far-ficha-tecnica-mustang.pdf",
+      "market": "Argentina",
+      "consulted": "2026-12-15"
+    },
+    {
+      "id": "selector",
+      "title": "Ford Argentina · Colores del Mustang GT Performance",
+      "url": "https://www.ford.com.ar/mustang/performance/",
+      "market": "Argentina",
+      "consulted": "2026-12-15"
+    },
+    {
+      "id": "accesorios",
+      "title": "Ford Argentina · Guía de accesorios Mustang, página 24",
+      "url": "https://www.ford.com.ar/content/dam/Ford/website-assets/latam/ar/home/posventa/accesorios/pdf/far-accessories-pocket-guide.pdf#page=24",
+      "market": "Argentina",
+      "consulted": "2026-12-15"
+    },
+    {
+      "id": "vinilo-blanco",
+      "title": "Tienda Ford Argentina · Bandas blancas · JR3Z/6320000/F",
+      "url": "https://www.tiendaford.ar/accesorios-938549.html",
+      "market": "Argentina",
+      "consulted": "2026-12-15"
+    },
+    {
+      "id": "vinilo-negro",
+      "title": "Tienda Ford Argentina · Bandas negras · JR3Z/6320000/E",
+      "url": "https://www.tiendaford.ar/accesorios-938550.html",
+      "market": "Argentina",
+      "consulted": "2026-12-15"
+    },
+    {
+      "id": "vinilo-mate",
+      "title": "Tienda Ford Argentina · Bandas mate translúcidas · PR3Z/6320000/A",
+      "url": "https://www.tiendaford.ar/accesorios-7334970.html",
+      "market": "Argentina",
+      "consulted": "2026-12-15"
+    },
+    {
+      "id": "vinilo-completo",
+      "title": "Tienda Ford Argentina · Bandas negras completas · FR3Z/6320000/J",
+      "url": "https://www.tiendaford.ar/accesorios-7334969.html",
+      "market": "Argentina",
+      "consulted": "2026-12-15"
+    },
+    {
+      "id": "aplique-baul",
+      "title": "Tienda Ford Argentina · Aplique de baúl · PR3Z/99425A34/A",
+      "url": "https://www.tiendaford.ar/accesorios-7334975.html",
+      "market": "Argentina",
+      "consulted": "2026-12-15"
+    },
+    {
+      "id": "spoiler-techo",
+      "title": "Tienda Ford Argentina · Spoiler de techo · PR3Z/6344210/B",
+      "url": "https://www.tiendaford.ar/accesorios-7334971.html",
+      "market": "Argentina",
+      "consulted": "2026-12-15"
+    },
+    {
+      "id": "spoiler-frontal",
+      "title": "Tienda Ford Argentina · Spoiler delantero · PR3Z/17626/A",
+      "url": "https://www.tiendaford.ar/accesorios-7334972.html",
+      "market": "Argentina",
+      "consulted": "2026-12-15"
+    },
+    {
+      "id": "aleron-trasero",
+      "title": "Tienda Ford Argentina · Alerón trasero · PR3Z/6344210/A",
+      "url": "https://www.tiendaford.ar/accesorios-7334976.html",
+      "market": "Argentina",
+      "consulted": "2026-12-15"
+    },
+    {
+      "id": "protector-baul",
+      "title": "Tienda Ford Argentina · Protector del baúl · PR3Z/7811600/AA",
+      "url": "https://www.tiendaford.ar/accesorios-7334974.html",
+      "market": "Argentina",
+      "consulted": "2026-12-15"
+    }
+  ],
+  "stages": [
+    {
+      "id": "version",
+      "title": "Modelo y versión",
+      "kind": "model",
+      "mode": "single",
+      "options": [
+        {
+          "id": "gt-performance",
+          "label": "Mustang GT Performance",
+          "description": "Coupé de séptima generación para Argentina, producción desde el 2 de mayo de 2025.",
+          "price": 0,
+          "standard": true,
+          "sources": [
+            "ficha"
+          ],
+          "facts": [
+            "V8 Coyote de 5,0 litros",
+            "492 CV a 7.250 rpm",
+            "567 Nm a 4.900 rpm",
+            "Caja automática de diez marchas y tracción trasera",
+            "Suspensión adaptativa MagneRide",
+            "Escape de cuatro salidas con sonido regulable",
+            "Techo y spoiler trasero en el color de la carrocería"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pintura",
+      "title": "Pintura exterior",
+      "kind": "colors",
+      "mode": "single",
+      "options": [
+        {
+          "id": "azul-vapor",
+          "label": "Azul Vapor",
+          "description": "Azul grisáceo elegido para la muestra del GT Performance.",
+          "price": 0,
+          "standard": true,
+          "sources": [
+            "ficha",
+            "selector"
+          ],
+          "swatch": "#526C7E"
+        },
+        {
+          "id": "gris-mercurio",
+          "label": "Gris Mercurio",
+          "description": "Gris de la gama GT Performance.",
+          "price": 500,
+          "standard": false,
+          "sources": [
+            "ficha",
+            "selector"
+          ],
+          "swatch": "#86888B"
+        },
+        {
+          "id": "negro-ebony",
+          "label": "Negro Ebony",
+          "description": "Negro de la gama GT Performance.",
+          "price": 500,
+          "standard": false,
+          "sources": [
+            "ficha",
+            "selector"
+          ],
+          "swatch": "#242427"
+        },
+        {
+          "id": "blanco-oxford",
+          "label": "Blanco Oxford",
+          "description": "Blanco de la gama GT Performance.",
+          "price": 500,
+          "standard": false,
+          "sources": [
+            "ficha",
+            "selector"
+          ],
+          "swatch": "#F3F3F0"
+        },
+        {
+          "id": "rojo-leyenda",
+          "label": "Rojo Leyenda",
+          "description": "Rojo de la gama GT Performance.",
+          "price": 500,
+          "standard": false,
+          "sources": [
+            "ficha",
+            "selector"
+          ],
+          "swatch": "#B52032"
+        }
+      ]
+    },
+    {
+      "id": "bandas",
+      "title": "Bandas deportivas",
+      "kind": "exterior",
+      "mode": "single",
+      "options": [
+        {
+          "id": "sin-vinilo",
+          "label": "Sin bandas",
+          "description": "Pintura de fábrica sin vinilos adicionales.",
+          "price": 0,
+          "standard": true,
+          "sources": [
+            "ficha"
+          ]
+        },
+        {
+          "id": "vinilo-blanco",
+          "label": "Bandas blancas",
+          "description": "Doble línea blanca de vinilo. Ref. JR3Z/6320000/F.",
+          "price": 735,
+          "standard": false,
+          "sources": [
+            "accesorios",
+            "vinilo-blanco"
+          ]
+        },
+        {
+          "id": "vinilo-negro",
+          "label": "Bandas negras",
+          "description": "Doble línea negra de vinilo. Ref. JR3Z/6320000/E.",
+          "price": 810,
+          "standard": false,
+          "sources": [
+            "accesorios",
+            "vinilo-negro"
+          ]
+        },
+        {
+          "id": "vinilo-mate",
+          "label": "Bandas mate translúcidas",
+          "description": "Dos bandas semitransparentes de 7″ con acabado mate. Ref. PR3Z/6320000/A.",
+          "price": 925,
+          "standard": false,
+          "sources": [
+            "accesorios",
+            "vinilo-mate"
+          ]
+        },
+        {
+          "id": "vinilo-completo",
+          "label": "Bandas negras completas",
+          "description": "Vinilo negro mate de doble línea con extensión a los paragolpes. Ref. FR3Z/6320000/J.",
+          "price": 950,
+          "standard": false,
+          "sources": [
+            "accesorios",
+            "vinilo-completo"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "accesorios",
+      "title": "Accesorios Ford",
+      "kind": "exterior",
+      "mode": "multiple",
+      "options": [
+        {
+          "id": "aplique-baul",
+          "label": "Aplique de baúl",
+          "description": "Terminación negra espejada de Air Design para la tapa del baúl. Ref. PR3Z/99425A34/A.",
+          "price": 835,
+          "standard": false,
+          "sources": [
+            "accesorios",
+            "aplique-baul"
+          ]
+        },
+        {
+          "id": "spoiler-techo",
+          "label": "Spoiler de techo",
+          "description": "Pieza trasera de Air Design en negro espejado para el borde del techo. Ref. PR3Z/6344210/B.",
+          "price": 1165,
+          "standard": false,
+          "sources": [
+            "accesorios",
+            "spoiler-techo"
+          ]
+        },
+        {
+          "id": "spoiler-frontal",
+          "label": "Spoiler delantero",
+          "description": "Pieza en negro satinado que se monta sobre el spoiler de fábrica. Ref. PR3Z/17626/A.",
+          "price": 1940,
+          "standard": false,
+          "sources": [
+            "accesorios",
+            "spoiler-frontal"
+          ]
+        },
+        {
+          "id": "aleron-trasero",
+          "label": "Alerón trasero",
+          "description": "Terminación negra brillante para la parte trasera del GT. Ref. PR3Z/6344210/A.",
+          "price": 1215,
+          "standard": false,
+          "sources": [
+            "accesorios",
+            "aleron-trasero"
+          ]
+        },
+        {
+          "id": "protector-baul",
+          "label": "Protector del baúl",
+          "description": "Bandeja negra desmontable de polietileno con bordes elevados. Ref. PR3Z/7811600/AA.",
+          "price": 295,
+          "standard": false,
+          "sources": [
+            "accesorios",
+            "protector-baul"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "llantas",
+      "title": "Llantas y neumáticos",
+      "kind": "wheels",
+      "mode": "single",
+      "options": [
+        {
+          "id": "cromadas-19",
+          "label": "Aleación cromada de 19″",
+          "description": "Neumáticos Pirelli P Zero. Frenos Brembo con pinzas negras.",
+          "price": 0,
+          "standard": true,
+          "sources": [
+            "ficha"
+          ],
+          "facts": [
+            "Delante 255/40 R19",
+            "Detrás 275/40 R19",
+            "Monitoreo de presión y kit de reparación"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "faros",
+      "title": "Iluminación",
+      "kind": "lighting",
+      "mode": "single",
+      "options": [
+        {
+          "id": "full-led",
+          "label": "Faros Full LED",
+          "description": "Luces de aproximación con proyección del emblema Mustang.",
+          "price": 0,
+          "standard": true,
+          "sources": [
+            "ficha"
+          ],
+          "facts": [
+            "Ópticas delanteras y traseras LED",
+            "Antiniebla trasero LED",
+            "Luces altas automáticas"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "habitaculo",
+      "title": "Interior",
+      "kind": "interior",
+      "mode": "single",
+      "options": [
+        {
+          "id": "cuero-gt",
+          "label": "Cuero con costuras en contraste",
+          "description": "Butacas delanteras con calefacción y refrigeración.",
+          "price": 0,
+          "standard": true,
+          "sources": [
+            "ficha"
+          ],
+          "facts": [
+            "Ajuste eléctrico de ocho posiciones para el conductor y cuatro para el acompañante",
+            "Volante de cuero con levas",
+            "Luz ambiental regulable",
+            "Climatizador de dos zonas"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "equipamiento",
+      "title": "Equipamiento",
+      "kind": "equipment",
+      "mode": "single",
+      "options": [
+        {
+          "id": "sync-4",
+          "label": "SYNC 4 y audio B&O",
+          "description": "Pantalla central de 13,2″ e instrumental digital de 12,4″.",
+          "price": 0,
+          "standard": true,
+          "sources": [
+            "ficha"
+          ],
+          "facts": [
+            "Once parlantes y un subwoofer",
+            "Apple CarPlay y Android Auto inalámbricos",
+            "Cámara trasera y sensores de estacionamiento",
+            "Ford Co-Pilot 360 con crucero adaptativo y centrado de carril",
+            "Detección de punto ciego y alerta de tráfico cruzado",
+            "Cinco modos de conducción y seis memorias personalizables",
+            "Track Apps y Drift Brake"
+          ]
+        }
+      ]
+    }
+  ],
+  "visuals": {}
+}

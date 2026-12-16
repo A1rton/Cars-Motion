@@ -1,9 +1,9 @@
 name: Backend y administración
 on:
   push:
-    paths: ['backend/**', 'admin/**', 'src/**', 'dist/**', 'index.html', 'package*.json', '.github/workflows/admin.yml']
+    paths: ['backend/**', 'admin/**', 'src/**', 'dist/**', 'index.html', 'package*.json', 'shared/configurators/**', 'scripts/**', '.github/workflows/admin.yml']
   pull_request:
-    paths: ['backend/**', 'admin/**', 'src/**', 'dist/**', 'index.html', 'package*.json', '.github/workflows/admin.yml']
+    paths: ['backend/**', 'admin/**', 'src/**', 'dist/**', 'index.html', 'package*.json', 'shared/configurators/**', 'scripts/**', '.github/workflows/admin.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -34,6 +34,7 @@ jobs:
             backend/package-lock.json
             admin/package-lock.json
       - run: npm ci
+      - run: npm ci
         working-directory: backend
       - run: npm ci
         working-directory: admin
@@ -47,6 +48,17 @@ jobs:
         working-directory: backend
       - run: npm run test:browser
         working-directory: backend
+      - name: Recorrer el configurador en Chromium
+        run: |
+          node node_modules/vite/bin/vite.js --host 127.0.0.1 --port 43261 --strictPort &
+          vite_pid=$!
+          trap 'kill "$vite_pid" 2>/dev/null || true' EXIT
+          for attempt in {1..20}; do
+            if curl -fsS http://127.0.0.1:43261/ -o /dev/null; then break; fi
+            sleep 1
+          done
+          node scripts/test-configurator.mjs
+          node scripts/test-configurator-catalog.mjs
       - uses: actions/upload-artifact@v6
         if: always()
         with:
