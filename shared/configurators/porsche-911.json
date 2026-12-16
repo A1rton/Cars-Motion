@@ -69,6 +69,20 @@
       "url": "https://commons.wikimedia.org/wiki/File:Porsche_992_GT3_Touring_parked_in_San_Jose_dllu.jpg",
       "market": "Estados Unidos",
       "consulted": "2026-12-16"
+    },
+    {
+      "id": "gt3-36",
+      "title": "Porsche AG · Exclusive Manufaktur · Acabados y techo",
+      "url": "https://files.porsche.com/filestore/download/germany/de/model-series-911-gt3-downloads-catalogue/default/9ab21601-71ed-11eb-80d3-005056bbdc38/911-GT3-Brosch%C3%BCre.pdf#page=36",
+      "market": "Alemania",
+      "consulted": "2026-12-16"
+    },
+    {
+      "id": "basel",
+      "title": "Porsche Finder · GT3 Touring 992 I PDK, enero de 2022 · Referencia de equipamiento",
+      "url": "https://finder.porsche.com/ch/de-CH/details/porsche-911-gt3-mit-touringpaket-gebraucht-448L85",
+      "market": "Suiza",
+      "consulted": "2026-12-16"
     }
   ],
   "stages": [
@@ -347,6 +361,17 @@
           "facts": [
             "Anclaje central · Neumáticos 255/35 ZR 20 delante y 315/30 ZR 21 detrás."
           ]
+        },
+        {
+          "id": "gt3-neodyme",
+          "label": "Neodyme satinado",
+          "description": "Acabado bronce satinado sobre la llanta forjada GT3 de 20 y 21 pulgadas.",
+          "price": 1450,
+          "standard": false,
+          "sources": [
+            "touring",
+            "gt3-36"
+          ]
         }
       ]
     },
@@ -385,6 +410,65 @@
           "standard": false,
           "sources": [
             "touring",
+            "gt3-35"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "exterior",
+      "kind": "exterior",
+      "title": "Exterior",
+      "mode": "multiple",
+      "options": [
+        {
+          "id": "techo-carbono",
+          "label": "Techo de carbono",
+          "description": "Panel de techo aligerado en fibra de carbono.",
+          "price": 4250,
+          "standard": false,
+          "sources": [
+            "gt3-36",
+            "basel"
+          ]
+        },
+        {
+          "id": "touring-negro",
+          "label": "Touring en negro",
+          "description": "Marcos de ventanillas y salidas de escape en negro satinado. Módulos delanteros oscurecidos.",
+          "price": 0,
+          "standard": false,
+          "sources": [
+            "touring"
+          ]
+        },
+        {
+          "id": "espejos-pintados",
+          "label": "Espejos color carrocería",
+          "description": "Carcasas de los retrovisores a juego con la pintura exterior.",
+          "price": 620,
+          "standard": false,
+          "sources": [
+            "gt3-35"
+          ]
+        },
+        {
+          "id": "privacy",
+          "label": "Cristales oscurecidos",
+          "description": "Cristales laterales traseros y luneta con mayor privacidad.",
+          "price": 650,
+          "standard": false,
+          "sources": [
+            "gt3-35"
+          ]
+        },
+        {
+          "id": "pilotos-exclusive",
+          "label": "Faros traseros Exclusive Design",
+          "description": "Ópticas traseras Exclusive Design, independientes de los faros delanteros.",
+          "price": 980,
+          "standard": false,
+          "sources": [
             "gt3-35"
           ]
         }
@@ -438,6 +522,96 @@
       ]
     },
     {
+      "id": "acabados",
+      "kind": "packages",
+      "title": "Acabados",
+      "mode": "multiple",
+      "options": [
+        {
+          "id": "cuero-ampliado",
+          "label": "Cuero negro ampliado",
+          "description": "Revestimiento extendido de cuero negro en el habitáculo.",
+          "price": 3950,
+          "standard": false,
+          "sources": [
+            "touring"
+          ],
+          "excludes": [
+            "bicolor"
+          ]
+        },
+        {
+          "id": "bicolor",
+          "label": "Cuero negro y rojo Lipstick",
+          "description": "Interior bicolor de Exclusive Manufaktur. Presentado para diciembre de 2021.",
+          "price": 6400,
+          "standard": false,
+          "sources": [
+            "gt3-35"
+          ],
+          "excludes": [
+            "cuero-ampliado"
+          ]
+        },
+        {
+          "id": "carbono-mate",
+          "label": "Carbono mate ampliado",
+          "description": "Tablero, puertas, consola, volante, umbrales y detalles de los respaldos. Solo con Deportivos Plus.",
+          "price": 4200,
+          "standard": false,
+          "sources": [
+            "gt3-35"
+          ],
+          "requires": [
+            "deportivos-plus"
+          ]
+        },
+        {
+          "id": "pedalera",
+          "label": "Pedales de aluminio",
+          "description": "Pedalera y apoyo para el pie izquierdo en aluminio.",
+          "price": 590,
+          "standard": false,
+          "sources": [
+            "gt3-35"
+          ]
+        },
+        {
+          "id": "viseras",
+          "label": "Parasoles Race-Tex",
+          "description": "Revestimiento en Race-Tex para ambos parasoles.",
+          "price": 480,
+          "standard": false,
+          "sources": [
+            "gt3-35"
+          ]
+        },
+        {
+          "id": "tacometro-blanco",
+          "label": "Tacómetro blanco",
+          "description": "Esfera blanca del cuentavueltas central.",
+          "price": 420,
+          "standard": false,
+          "sources": [
+            "gt3-35"
+          ]
+        },
+        {
+          "id": "chrono-blanco",
+          "label": "Cronómetro blanco",
+          "description": "Esfera blanca para el cronómetro del paquete Chrono.",
+          "price": 420,
+          "standard": false,
+          "sources": [
+            "gt3-35"
+          ],
+          "requires": [
+            "sport-chrono"
+          ]
+        }
+      ]
+    },
+    {
       "id": "equipo",
       "title": "Equipo",
       "kind": "equipment",
@@ -446,7 +620,7 @@
         {
           "id": "touring-equipo",
           "label": "Paquete Touring",
-          "description": "Alerón trasero retráctil, marcos laterales y salidas de escape en plata.",
+          "description": "Alerón trasero retráctil. Los marcos y las salidas de escape son plateados salvo con el paquete negro.",
           "price": 0,
           "standard": true,
           "sources": [
@@ -497,6 +671,28 @@
           ],
           "requires": [
             "pccb"
+          ]
+        },
+        {
+          "id": "bose",
+          "label": "BOSE® Surround",
+          "description": "Sistema de sonido envolvente BOSE.",
+          "price": 1600,
+          "standard": false,
+          "sources": [
+            "touring",
+            "basel"
+          ]
+        },
+        {
+          "id": "park-assist",
+          "label": "ParkAssist con cámara",
+          "description": "Asistencia al estacionar con vista trasera.",
+          "price": 1350,
+          "standard": false,
+          "sources": [
+            "touring",
+            "basel"
           ]
         }
       ]

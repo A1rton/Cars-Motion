@@ -10,7 +10,7 @@ En la versión inicial, la auditoría encontró un recorrido fotográfico previo
 
 | Unidad | Vista disponible en la rama | Límites comprobados |
 | --- | --- | --- |
-| 911 GT3 Touring | Imagen de Inicio, pintura, cinco acabados de llanta, acercamiento al faro y resumen lateral | La imagen de Dllu es una referencia del 992.1 adaptada con asistencia generativa. La foto no acredita el año ni el pedido alemán. Faltan interior, ópticas opcionales y vista desde arriba. |
+| 911 GT3 Touring | Imagen de Inicio, pintura, seis acabados de llanta, acercamiento al faro y resumen lateral | La imagen de Dllu es una referencia del 992.1 adaptada con asistencia generativa. La foto no acredita el año ni el pedido alemán. Faltan interior, ópticas opcionales y vista desde arriba. |
 | Audi RS 3 | Tres cuartos delantero con máscara y dos ruedas calibradas. [Original de Alexander-93](https://commons.wikimedia.org/wiki/File:Audi_RS3_8Y_Sedan_1X7A7297.jpg) | Esslingen, abril de 2023. La fecha de captura y el equipo visible no acreditan año modelo ni el código de pedido. |
 | BMW 118i | [Toma trasera de Calreyn88](https://commons.wikimedia.org/wiki/File:2020_BMW_118i_M_Sport.jpg) del F40 de 2020 con máscara | La foto, tomada en 2021, oculta los bujes. Se anima el acercamiento en su propio eje. Falta verificar la caja. |
 | DS 4 | [Tres cuartos delantero](https://commons.wikimedia.org/wiki/Special:Redirect/page/143807263), [llanta y óptica traseras](https://commons.wikimedia.org/wiki/Special:Redirect/page/143807260) de Maxi-Napo-99, Argentina, 2023 | El cordón oculta el extremo inferior de los neumáticos. |

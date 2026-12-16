@@ -1,4 +1,4 @@
-import { randomUUID } from 'node:crypto';
+import { createHash, randomUUID } from 'node:crypto';
 import { copyFile, mkdir, readdir, readFile, rm } from 'node:fs/promises';
 import { join } from 'node:path';
 import { transaction } from './dist/db.js';
@@ -150,6 +150,25 @@ async function upgradeTouring(client,root,storage,copied) {
 }
 
 // Only the Windows demo calls this initializer. The marker survives inventory deletions.
+// Only replace the original GT3 demo, including the variant upgraded from Carrera.
+async function updateTouringOptions(client, root) {
+  const marker = await client.query("INSERT IGNORE INTO portable_seeds VALUES ('demo-911-gt3-options-v1')")
+  if (!marker.rowCount) return
+  const {rows:[row]} = await client.query(`SELECT c.definition FROM vehicle_configurators c
+    JOIN vehicles v ON v.id=c.vehicle_id JOIN versions ver ON ver.id=v.version_id
+    WHERE v.id='porsche-911' AND v.internal_code='DEMO-porsche-911' AND ver.name='GT3 Touring'
+      AND v.publication='published' AND v.availability='available' AND v.\`condition\`='new'
+      AND c.enabled AND c.revision IN (1,2) AND v.revision IN (1,2)
+      AND c.version_id=v.version_id AND c.model_id=v.model_id AND c.model_year=v.year
+      AND v.year=2022 AND v.price=178500 AND v.currency='USD' FOR UPDATE`)
+  if (!row) return
+  const hash = createHash('sha256').update(row.definition).digest('hex')
+  if (hash !== '9b88792c1fbe4b4fb6cd06dda16109137889e8a22c6af2e6e8d2168be13aa352') return
+  const config = parseConfigurator(JSON.parse(await readFile(join(root,'shared/configurators/porsche-911.json'),'utf8')))
+  await client.query("UPDATE vehicle_configurators SET definition=$1,revision=revision+1 WHERE vehicle_id='porsche-911'",
+    [JSON.stringify(config)])
+}
+
 export async function seedPortableCatalog(db, root, storage) {
   await db.query('CREATE TABLE IF NOT EXISTS portable_seeds (id VARCHAR(80) PRIMARY KEY) ENGINE=InnoDB');
   const copied = [];
@@ -182,4 +201,5 @@ export async function seedPortableCatalog(db, root, storage) {
   }
   await seedDemoConfigurator(db, root);
   await seedReferenceConfigurators(db, root);
+  await transaction(db, client => updateTouringOptions(client,root));
 }

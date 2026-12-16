@@ -241,6 +241,10 @@ export function mountConfigurator(root, vehicle, { connected, reduced }) {
     const heading = model ? find('.cfg-maker').textContent : stage ? stageLabel(stage) : 'Resumen'
     find('.cfg-index').textContent = includedCabin ? heading + ' · De serie' : heading
     find('#cfg-stage-title').textContent = stage ? (single && current ? current.label : stage.title) : 'Tu configuración'
+    if (stage?.mode === 'multiple' && !includedCabin && heading === stage.title) {
+      const count = preview.lines.filter(line => line.stageId === stage.id && !line.included).length
+      find('.cfg-index').textContent = count === 1 ? '1 extra seleccionado' : count ? count + ' extras seleccionados' : 'Opcionales'
+    }
     find('.cfg-description').textContent = model ? [definition.market, definition.year, '0 km'].join(' · ')
       : single && current ? current.description : ''
     if (stage?.kind === 'equipment' && includedCabin && art?.equipment?.caption &&

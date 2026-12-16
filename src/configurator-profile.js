@@ -17,6 +17,7 @@ let serial = 0
 // close-ups in the dock and recap. The tire and center lock stay untouched.
 export function wheelFinish(node, finish) {
   node.classList.toggle('cfg-rim',!!finish)
+  node.style.setProperty('--rim-tone',finish?.tone || 'sepia(0)')
   node.style.setProperty('--rim-light',String(finish?.brightness ?? 1))
   node.style.setProperty('--rim-lip',finish?.lip || 'transparent')
 }
@@ -70,6 +71,21 @@ export function makeProfile(profile, overhead = false) {
   plane.append(overlay)
   if (!overhead && outline) img.style.clipPath = overlay.style.clipPath = 'url(#' + id + '-outline)'
   const images = overlay.querySelectorAll('g image')
+  const surfaces = Object.entries(overhead ? {} : profile.exteriorDetails || {}).map(([option,detail]) => {
+    const clip = id + '-' + option
+    overlay.insertAdjacentHTML('beforeend', `<clipPath id="${clip}"><path d="${detail.path}"/></clipPath>
+      <g clip-path="url(#${clip})" opacity="0"><image href="${source}" width="${w}" height="${h}"
+        filter="brightness(${detail.light || 1})"/>${detail.paint ? '<path d="'+detail.path+'" opacity=".68"/>' : ''}</g>`)
+    if (detail.paint) overlay.lastElementChild.lastElementChild.style.mixBlendMode = 'screen'
+    return {option, node:overlay.lastElementChild}
+  })
+  function setDetails(choices, swatch, immediate) {
+    for (const {option,node} of surfaces) {
+      node.querySelector('path')?.setAttribute('fill',swatch || '#fff')
+      node.style.transition = immediate ? 'none' : 'opacity .32s ease'
+      node.style.opacity = choices.has(option) ? '1' : '0'
+    }
+  }
   const circle = overlay.querySelector('circle')
   const channels = overlay.querySelectorAll('feComponentTransfer')
   const wheels = (overhead ? [] : hubs).map(hub => {
@@ -134,7 +150,7 @@ export function makeProfile(profile, overhead = false) {
     finish(1,color)
     reveal = gsap.fromTo(circle,{attr:{r:0}},{attr:{r:Math.ceil(Math.hypot(w,h)/2)},...revealTiming})
   }
-  return { plane, width, direction:profile.direction, ready:img.decode(), wheels, setPaint, settle:() => reveal?.progress(1).kill() }
+  return { plane, width, direction:profile.direction, ready:img.decode(), wheels, setPaint, setDetails, settle:() => reveal?.progress(1).kill() }
 }
 
 export function profileCamera(viewport, plane, kind, profile) {

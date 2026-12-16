@@ -3,6 +3,7 @@
 const wheelFinishes = {
   'gt3-plata': { brightness:1 },
   'gt3-darksilver': { brightness:.64 },
+  'gt3-neodyme': { brightness:.77, tone:'sepia(.68) saturate(1.12)' },
   'gt3-negro': { brightness:.34 },
   'gt3-azul': { brightness:.34, lip:'#1379c0' },
   'gt3-rojo': { brightness:.34, lip:'#cc2421' },
@@ -15,6 +16,13 @@ export default {
   reference:'GT3 Touring · Acabados orientativos',
   details:[...Object.keys(wheelFinishes),'luces-serie'],
   wheelFinishes, ground:'79%',
+  // Only the surfaces actually visible from this side of the car.
+  exteriorDetails:{
+    privacy:{path:'M1192 168 Q1325 188 1417 231 Q1448 250 1414 255 Q1304 268 1163 273Z M1316 151 L1597 227 L1596 235Z',light:.45},
+    'touring-negro':{path:'M740 285 Q904 167 960 156 C1071 124 1303 168 1428 226 Q1468 254 1417 258 Q1300 273 1174 276 L1174 273 Q1310 268 1414 255 Q1449 248 1416 230 C1290 176 1069 133 962 162 Q904 177 749 285Z',light:.22},
+    'techo-carbono':{path:'M891 134 Q1040 84 1304 141 L1312 150 Q1041 101 891 134Z',light:.46},
+    'espejos-pintados':{path:'M774 272 Q789 249 825 242 Q858 235 865 273 L823 275Z',paint:true},
+  },
   direction:'left', centerY:382, standardPaint:'#f4f4ee',
   geometry:{
     width:1935, height:813,

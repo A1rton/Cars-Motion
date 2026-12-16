@@ -193,3 +193,37 @@ test('911 GT3 Touring: actualiza una sola vez la demo y respeta cambios y fotos 
     await context.close();
   }
 });
+
+
+test('GT3 Touring: solo la plantilla original recibe los nuevos opcionales', async () => {
+  const context = await fixture();
+  const {db,config} = context;
+  try {
+    const seed = await portableSeed(config.STORAGE_DIR);
+    const install = () => seed(db,repo,config.STORAGE_DIR);
+    await install();
+    const id = 'porsche-911';
+    const read = async () => (await db.query('SELECT revision,definition FROM vehicle_configurators WHERE vehicle_id=$1',[id])).rows[0];
+    const first = await read();
+    const old = parseConfigurator(JSON.parse(first.definition));
+    old.sources = old.sources.filter(s => !['gt3-36','basel'].includes(s.id));
+    old.stages = old.stages.filter(s => !['exterior','acabados'].includes(s.id));
+    for (const stage of old.stages) {
+      stage.options = stage.options.filter(o => !['gt3-neodyme','bose','park-assist'].includes(o.id));
+      if (stage.id === 'equipo') stage.options[0].description = 'Alerón trasero retráctil, marcos laterales y salidas de escape en plata.';
+    }
+    for (const edited of [true,false]) {
+      await db.query("DELETE FROM portable_seeds WHERE id='demo-911-gt3-options-v1'");
+      const definition = JSON.stringify(edited ? {...old,basePrice:199000} : old);
+      await db.query('UPDATE vehicle_configurators SET definition=$1,revision=2 WHERE vehicle_id=$2',[definition,id]);
+      await install();
+      const after = await read();
+      assert.equal(after.revision,edited ? 2 : 3);
+      assert.equal(after.definition,edited ? definition : first.definition);
+      await install();
+      assert.deepEqual(await read(),after);
+    }
+  } finally {
+    await context.close();
+  }
+});

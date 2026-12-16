@@ -135,7 +135,7 @@ export function createScene(host, reduced, getProfile = () => null) {
     const illustrated = !shot && art && !rig && (art.reference ? hasReference : !definition.visuals[view]?.length)
     const profileView = illustrated && (kind === 'colors' || kind === 'summary' ||
       (kind === 'model' && !stageOptions.length) ||
-      (kind === 'exterior' && !stageOptions.length && !art.reference) ||
+      (kind === 'exterior' && (!!art.exteriorDetails || (!stageOptions.length && !art.reference))) ||
       (['wheels','lighting'].includes(kind) && (art.reference
         ? lines.length === 1 && art.details?.includes(lines[0].id)
         : !stageOptions.length)))
@@ -216,6 +216,7 @@ export function createScene(host, reduced, getProfile = () => null) {
         currentShot = shotKey
       }
       profile.setPaint(paint?.swatch, reduced())
+      profile.setDetails(choices, paint?.swatch, reduced())
       if (art.wheelFinishes) {
         const rim = Object.keys(art.wheelFinishes).find(id => choices.has(id))
         for (const {rotor} of profile.wheels) wheelFinish(rotor,art.wheelFinishes[rim])
@@ -260,6 +261,7 @@ export function createScene(host, reduced, getProfile = () => null) {
       } else if (reduced()) gsap.set(layer,target)
       else transition = gsap.to(layer,{...target,duration:.82,ease:'power3.inOut'})
       note.textContent = art.reference || 'Representación ilustrativa · ' + art.label
+      if (art.exteriorDetails && kind === 'exterior') note.textContent = 'Simulación lateral · Las ópticas traseras y el escape no se previsualizan'
       if (art.reference && kind === 'colors' && !paint?.swatch) note.textContent = 'Foto de referencia · Tono por confirmar'
       if (art.reference && kind === 'wheels') note.textContent = 'Diseño de referencia · ' + lines[0].label
       entered = true

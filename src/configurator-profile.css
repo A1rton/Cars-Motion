@@ -89,7 +89,7 @@
 .cfg-rim::before {
   background:inherit;
   mask-image:radial-gradient(closest-side,transparent 18%,#000 21% 98%,transparent 100%);
-  filter:brightness(var(--rim-light));
+  filter:brightness(var(--rim-light)) var(--rim-tone,sepia(0));
   transition:filter .32s ease-out;
 }
 .cfg-rim::after {

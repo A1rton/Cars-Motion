@@ -396,3 +396,14 @@ button.cfg-review:is(:hover,:focus-visible) { background:#e5e8e4; border-color:#
 }
 
 .cfg-overhead-photo { width:85%; height:52%; margin-bottom:17vh; }
+
+
+.cfg-extended .cfg-nav:has(> button:nth-child(8):last-child) { justify-content:safe center; width:fit-content; max-width:100%; justify-self:center; }
+/* Seven choices and summary fit in two complete rows on narrow displays. */
+@media (max-width: 760px) and (orientation:portrait) {
+  .cfg-extended .cfg-nav:has(> button:nth-child(8):last-child) {
+    display:grid; width:100%; grid-template-columns:repeat(4,minmax(0,1fr)); border-radius:17px; padding:3px;
+  }
+  .cfg-extended:has(.cfg-nav > button:nth-child(8):last-child) .cfg-identity { top:153px; }
+  .cfg-extended .cfg-nav:has(> button:nth-child(8):last-child) button { padding:9px 0; font-size:clamp(10px,2.8vw,12px); }
+}
