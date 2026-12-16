@@ -5,7 +5,7 @@ Registro al 16 de diciembre de 2026. El sitio de demostración carga diez defini
 | Referencia de Cars Motion | Edición | Mercado de la muestra | Registros de fábrica y accesorios |
 | --- | --- | --- | ---: |
 | [Mercedes-Benz A 200 Progressive](../CONFIGURADOR-FUENTES.md) | W177 actualizado 2023 | Argentina | 12 |
-| [Porsche 911 GT3 Touring](porsche-911.md) | 992.1 Coupé PDK 2022 | Alemania | 31 |
+| [Porsche 911 GT3 Touring](porsche-911.md) | 992.1 Coupé PDK 2022 | Alemania | 46 |
 | [Audi RS 3 Sedán quattro](audi-rs3.md) | 8Y 2023 | Alemania | 94 |
 | [BMW X2 sDrive20i M Sport](bmw-x2.md) | F39 2020 | Reino Unido | 45 |
 | [BMW 118i M Sport](bmw-serie-1.md) | F40 2020 | Reino Unido | 41 |
@@ -36,8 +36,8 @@ node scripts/test-configurator-catalog.mjs
 
 El segundo comando recorre el Mercedes de 2023, sus precios, ajustes para pantallas compactas, transiciones interrumpidas y encuadres de fotografías. El tercero visita las diez unidades en escritorio, notebook, tablet y celular, incluido el celular en horizontal. Durante la entrada mide el centro de cada llanta visible respecto de su neumático. También comprueba el giro, las máscaras, las dependencias, los detalles de las piezas, el estado sin foto y el resumen.
 
-Con una MariaDB de pruebas y `TEST_DATABASE_URL` se ejecuta `npm test` en `backend/`. Las pruebas comprueban 334 registros disponibles, precios del servidor, compatibilidad, actualización de la demo y sus bajas. Para el recorrido del editor, compilá el frontend y el panel y ejecutá `npm run test:browser` en `backend/`. Se prueba el cambio de precio, el WhatsApp generado y la baja de un configurador con el resumen abierto. El navegador inspecciona el enlace sin enviar la consulta.
+Con una MariaDB de pruebas y `TEST_DATABASE_URL` se ejecuta `npm test` en `backend/`. Las pruebas comprueban 349 registros definidos, precios del servidor, compatibilidad, actualización de la demo y sus bajas. Para el recorrido del editor, compilá el frontend y el panel y ejecutá `npm run test:browser` en `backend/`. Se prueba el cambio de precio, el WhatsApp generado y la baja de un configurador con el resumen abierto. El navegador inspecciona el enlace sin enviar la consulta.
 
 ## Distribución Windows
 
-La extracción del ZIP pasó en Windows x64 con los dos accesos, MariaDB y Chromium con las conexiones externas bloqueadas. En esta máquina el servidor x86 reproducido con Go 1.27.4 devolvió código cero antes de publicar la dirección local. La copia del sitio incorporada en el CMD está disponible en x86 cuando falta el ejecutable o este vuelve al lanzador. La validación del servidor x86 en otro equipo y de ARM64 nativo sigue pendiente.
+La extracción del ZIP pasó en Windows x64 con los dos accesos, MariaDB y Chromium con las conexiones externas bloqueadas. En esta máquina el servidor x86 reproducido con Go 1.27.4 devolvió código cero antes de publicar la dirección local. La copia del sitio incorporada en el CMD está disponible en x86 cuando falta el ejecutable o este vuelve al lanzador. Las verificaciones posteriores de x86 y ARM64 se pueden consultar en [el PR #37](https://github.com/A1rton/Cars-Motion/pull/37) y en el workflow vigente.

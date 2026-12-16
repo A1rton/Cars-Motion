@@ -2,6 +2,12 @@
 
 Estas instrucciones rigen para las personas y las sesiones de Codex que trabajen en este repositorio. La web se puede ejecutar en Windows sin conexión. Code → Download ZIP incluye el sitio de referencia y el panel portable x64. Al actualizar el paquete del panel, regenerá su ZIP con scripts/portable/build-admin-demo.ps1, actualizá la huella del lanzador raíz y regenerá SHA256SUMS.txt. El ZIP de Releases incluye el sitio conectado y el panel, con los componentes necesarios para Windows x64.
 
+## Memoria de proyecto
+
+Antes de comenzar cualquier tarea, consultá la [memoria compartida](docs/memoria/README.md), el [registro de decisiones](docs/memoria/decisiones.md) y la guía relacionada con el cambio. Verificá el estado real de la rama y del producto. Para cambios del configurador, revisá las [capturas y criterios del A 200 Progressive 2023](docs/memoria/a200-referencia.md).
+
+Al finalizar, registrá en el PR las decisiones aprobadas que ayuden en futuras tareas y actualizá las guías afectadas. Incluí la evidencia pública que permita comprobar qué se decidió, qué se probó y qué quedó pendiente. Mantené separados los requisitos obligatorios, las recomendaciones, las propuestas y los resultados rechazados. Si la tarea no produjo decisiones duraderas, alcanza con indicarlo en la revisión. Evitá datos personales, credenciales, rutas privadas y extractos de conversaciones privadas.
+
 ## Arquitectura y áreas
 
 | Área | Rama inicial | Alcance |
