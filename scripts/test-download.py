@@ -30,7 +30,9 @@ def address_from_output(process):
                 return match[0]
     except Empty:
         pass
-    raise RuntimeError("El lanzador no informó la dirección local.\n" + "".join(output))
+    code = process.poll()
+    status = f'El proceso terminó con código {code}.' if code is not None else 'Se agotó el tiempo de espera.'
+    raise RuntimeError('El lanzador no informó la dirección local. ' + status + '\n' + ''.join(output))
 
 
 def verify_http(url, manifest):

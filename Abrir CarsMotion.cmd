@@ -10,6 +10,7 @@ if /i "%arch%"=="ARM64" set "arch=arm64"
 if /i "%arch%"=="x86" set "arch=x86"
 if not exist "%~dp0runtime\CarsMotion-%arch%.exe" goto :offline
 "%~dp0runtime\CarsMotion-%arch%.exe"
+if /i "%arch%"=="x86" goto :offline
 exit /b %errorlevel%
 
 :connected

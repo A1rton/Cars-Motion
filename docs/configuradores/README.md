@@ -37,3 +37,7 @@ node scripts/test-configurator-catalog.mjs
 El segundo comando recorre el Mercedes de 2023, sus precios, ajustes para pantallas compactas, transiciones interrumpidas y encuadres de fotografías. El tercero visita las diez unidades en escritorio, notebook, tablet y celular, incluido el celular en horizontal. Comprueba además el giro, las dependencias, los materiales, la selección de llantas y la vista cenital.
 
 Con una MariaDB de pruebas y `TEST_DATABASE_URL` se ejecuta `npm test` en `backend/`. Las pruebas comprueban 421 registros disponibles, precios del servidor, compatibilidad, actualización de la demo y sus bajas. Para el recorrido del editor, compilá el frontend y el panel y ejecutá `npm run test:browser` en `backend/`. Se prueba el cambio de precio, el WhatsApp generado y la baja de un configurador con el resumen abierto. El navegador inspecciona el enlace sin enviar la consulta.
+
+## Distribución Windows
+
+La extracción del ZIP pasó en Windows x64 con los dos accesos, MariaDB y Chromium con las conexiones externas bloqueadas. En esta máquina el servidor x86 reproducido con Go 1.27.4 devolvió código cero antes de publicar la dirección local. La copia del sitio incorporada en el CMD está disponible en x86 cuando falta el ejecutable o este vuelve al lanzador. La validación del servidor x86 en otro equipo y de ARM64 nativo sigue pendiente.
