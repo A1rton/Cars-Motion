@@ -230,7 +230,8 @@ export function createScene(host, reduced, getProfile = () => null) {
         } else previous?.remove()
         host.classList.remove('cfg-summary-pending')
         if (!overhead && !entered && !reduced() && plane.offsetWidth > 0) {
-          const wheels = profile.wheels.map(w => ({rotor:w.rotor, radius:w.radius*plane.offsetWidth/art.geometry.width}))
+          const scale = plane.offsetWidth / art.geometry.width
+          const wheels = profile.wheels.map(wheel => ({ ...wheel, radius: wheel.radius * scale }))
           arrival = animateCarArrival(gsap, plane, wheels, ((viewport.clientWidth + plane.offsetWidth)/2+40) * (art.direction === 'right' ? -1 : 1), 1.35,
             () => host.classList.remove('cfg-arriving'))
         } else host.classList.remove('cfg-arriving')

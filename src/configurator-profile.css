@@ -52,4 +52,4 @@
     radial-gradient(ellipse 48% 35% at 50% 38%,#171b207d,transparent);
 }
 .cfg-technical::before { inset:72% -2% 3%; }
-.cfg-technical .cfg-drawn-wheel { display:inline; position:static; transform-box:fill-box; transform-origin:center; }
+.cfg-technical .cfg-drawn-wheel { display:inline; position:static; }

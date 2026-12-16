@@ -34,7 +34,7 @@ node scripts/test-configurator.mjs
 node scripts/test-configurator-catalog.mjs
 ```
 
-El segundo comando recorre el Mercedes de 2023, sus precios, ajustes para pantallas compactas, transiciones interrumpidas y encuadres de fotografías. El tercero visita las diez unidades en escritorio, notebook, tablet y celular, incluido el celular en horizontal. Comprueba además el giro, las dependencias, los materiales, la selección de llantas y la vista cenital.
+El segundo comando recorre el Mercedes de 2023, sus precios, ajustes para pantallas compactas, transiciones interrumpidas y encuadres de fotografías. El tercero visita las diez unidades en escritorio, notebook, tablet y celular, incluido el celular en horizontal. Durante la entrada mide el centro de cada llanta ilustrada respecto de su neumático. También comprueba el giro, las dependencias, los materiales, la selección de llantas y la vista cenital.
 
 Con una MariaDB de pruebas y `TEST_DATABASE_URL` se ejecuta `npm test` en `backend/`. Las pruebas comprueban 421 registros disponibles, precios del servidor, compatibilidad, actualización de la demo y sus bajas. Para el recorrido del editor, compilá el frontend y el panel y ejecutá `npm run test:browser` en `backend/`. Se prueba el cambio de precio, el WhatsApp generado y la baja de un configurador con el resumen abierto. El navegador inspecciona el enlace sin enviar la consulta.
 

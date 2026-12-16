@@ -1,7 +1,12 @@
 // The contact patch rolls through the same eased distance as the body.
 export function animateCarArrival(gsap, car, wheels, distance, duration, onComplete) {
-  const rotors = wheels.map(({ rotor, radius }) => {
-    gsap.set(rotor, { rotation: distance / radius * 180 / Math.PI })
+  const rotors = wheels.map(({ rotor, radius, setRotation }) => {
+    const angle = distance / radius * 180 / Math.PI
+    if (setRotation) {
+      setRotation(angle)
+      return { rotate: setRotation, radius }
+    }
+    gsap.set(rotor, { rotation: angle })
     return { rotate: gsap.quickSetter(rotor, 'rotation', 'deg'), radius }
   })
   return gsap.fromTo(car, { x: distance }, {

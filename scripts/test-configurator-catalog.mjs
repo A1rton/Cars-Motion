@@ -176,13 +176,32 @@ try {
           ? wheel.getCTM() : new DOMMatrixReadOnly(getComputedStyle(wheel).transform)
         return Math.atan2(matrix.b,matrix.a)
       })
+      function checkRimCenters() {
+        for (const wheel of wheels) {
+          if (!(wheel instanceof SVGGraphicsElement)) continue
+          const rim = wheel.firstElementChild
+          const tyre = wheel.parentElement.parentElement.firstElementChild
+          const rimTransform = rim.getScreenCTM()
+          const tyreTransform = tyre.getScreenCTM()
+          const rimCenter = new DOMPoint(0, 0).matrixTransform(rimTransform)
+          const tyreCenter = new DOMPoint(0, 0).matrixTransform(tyreTransform)
+          const centerOffset = Math.hypot(rimCenter.x - tyreCenter.x, rimCenter.y - tyreCenter.y)
+          const rimRadius = rim.r.baseVal.value * Math.hypot(rimTransform.a, rimTransform.b)
+          const tyreRadius = tyre.r.baseVal.value * Math.hypot(tyreTransform.a, tyreTransform.b)
+          if (centerOffset > .75 || centerOffset + rimRadius > tyreRadius + .75) {
+            throw Error('La llanta se desplazó ' + centerOffset.toFixed(2) + ' px respecto del centro del neumático.')
+          }
+        }
+      }
       const initial = readAngles()
       const changed = wheels.map(()=>false)
+      checkRimCenters()
       let before = body()
       let travelled = false
       for (;;) {
         await new Promise(requestAnimationFrame)
         const x = body()
+        checkRimCenters()
         travelled ||= Math.abs(before-x) > 2
         readAngles().forEach((angle,i)=>{ changed[i] ||= Math.abs(angle-initial[i]) > .12 })
         before = x

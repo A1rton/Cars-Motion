@@ -139,7 +139,12 @@ export function drawVehicle(art, overhead, choices) {
     <defs>${gradients()}<clipPath id="wipe"><circle cx="${w/2}" cy="${h/2}" r="0"/></clipPath></defs>
     <g id="drawing">${graphic}</g><use href="#drawing" clip-path="url(#wipe)"/></svg>`
   plane.innerHTML = content.replaceAll('id="','id="'+id).replaceAll('url(#','url(#'+id).replace('href="#','href="#'+id)
-  const wheels = Array.from(plane.querySelectorAll('.cfg-drawn-wheel'),(rotor,i) => ({rotor,radius:art.geometry.hubs[i].radius}))
+  const wheels = Array.from(plane.querySelectorAll('.cfg-drawn-wheel'), (rotor, index) => ({
+    radius: art.geometry.hubs[index].radius,
+    // The parent SVG group is already translated to the hub. Rotate about
+    // its local origin so the rim stays concentric with the tyre.
+    setRotation: angle => rotor.setAttribute('transform', `rotate(${angle} 0 0)`),
+  }))
   const circle = plane.querySelector('clipPath circle')
   const next = plane.querySelector('use')
   let color, reveal
