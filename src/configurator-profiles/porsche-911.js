@@ -1,34 +1,45 @@
-// Carrera 992.1, Kidfly182, CC BY-SA 4.0. Coordinates in the original crop,
-// before screen scaling. The photo documents the model, not the German order.
+// Same licensed cutout as Inicio. All coordinates refer to its 1935 × 813 canvas.
+// A 992.1 GT3 uses the same forged wheel with different factory finishes.
+const wheelFinishes = {
+  'gt3-plata': { brightness:1 },
+  'gt3-darksilver': { brightness:.64 },
+  'gt3-negro': { brightness:.34 },
+  'gt3-azul': { brightness:.34, lip:'#1379c0' },
+  'gt3-rojo': { brightness:.34, lip:'#cc2421' },
+}
+
 export default {
-  identity:['porsche','911','Carrera',2022,'Alemania'],
-  label:'Porsche 911 Carrera 992.1',
-  src:import.meta.env.BASE_URL + 'media/configurator/992-carrera-profile.webp',
-  reference:'Perfil ilustrativo · Llantas RS Spyder en la foto',
-  details:['rs-spyder'],
-  closeUps:['media/configurator/992-carrera-911.webp'],
-  direction:'right', centerY:258, fit:2.76, standardPaint:'#161717',
+  identity:['porsche','911','GT3 Touring',2022,'Alemania'],
+  label:'Porsche 911 GT3 Touring 992.1',
+  src:import.meta.env.BASE_URL + 'media/hero/porsche-911.webp',
+  reference:'GT3 Touring · Acabados orientativos',
+  details:[...Object.keys(wheelFinishes),'luces-serie'],
+  wheelFinishes, ground:'79%',
+  direction:'left', centerY:382, standardPaint:'#f4f4ee',
   geometry:{
-    width:1306, height:520,
+    width:1935, height:813,
     hubs:[
-      {x:1107.5,y:349.5,radius:99,face:83.5,ratio:.932,tilt:14},
-      {x:348,y:353.7,radius:115,face:97.5,ratio:1.01,tilt:0},
+      {x:446,y:504,radius:146,face:118,ratio:.984},
+      {x:1471,y:503,radius:151,face:122,ratio:.987},
     ],
-    headlight:{x:1222,y:231,span:103},
+    headlight:{x:250,y:353,span:180},
   },
-  // Nonlinear response of the very dark original. Preserve reflected light.
-  tones:[0,.48,.70,.75,.78,.80,.815,.83,.845,.86,.875,.89,.90,.91,.92,.93,.94,.95,.96,.97,.98,.985,.99,1,1,1,1,1,1,1,1,1,1],
   exclusions:[
-    // Glass, seals, windshield, mirror, door handle.
-    'M210 158 Q333 105 508 73 Q688 39 765 80 L938 178 L848 179 Q597 173 466 161 Q336 157 210 158Z',
-    'M351 133 Q480 77 626 66 Q750 58 824 125 L867 180 L578 170 L384 155Z',
-    'M797 122 Q865 107 889 181 L881 200 L870 202 L870 214 Q820 207 782 182 L844 181 L801 152Z',
-    'M581 231 L651 236 L656 240 L626 242 L596 248 Q584 244 581 231Z',
-    // Wheel arches, skirts, air intakes, both lenses and rear reflector.
-    'M199 346 C204 276 268 211 337 211 C420 208 484 276 485 366 L480 441 L418 500 H214Z',
-    'M990 356 C1006 264 1058 215 1124 218 Q1215 219 1225 340 L1207 425 L1160 470 H985Z',
-    'M462 388 L1015 383 L999 434 H466Z',
-    'M40 313 Q94 329 141 331 L153 346 L45 329Z M44 331 Q82 350 167 349 L180 387 L56 380Z M56 195 Q121 205 197 206 L149 226 L48 219Z',
-    'M1190 206 Q1225 201 1263 253 L1268 262 L1228 252Z M1194 257 L1243 260 L1252 273 L1202 270Z M1287 295 L1313 290 L1292 388 L1261 404 L1198 412 L1203 393 L1266 384 L1279 366Z',
+    // Windows, roof glass, wipers, mirror cap and handle recess.
+    'M737 287 Q873 196 961 169 C1068 132 1289 167 1426 228 Q1455 249 1410 257 Q1304 279 737 287Z',
+    'M546 257 L600 261 L868 143 L902 154 L705 288 L612 280 L553 270Z',
+    'M875 137 Q1029 79 1300 122 L1710 264 L1700 277 Q1320 152 1236 136 Q1010 109 875 137Z',
+    'M765 274 Q796 231 849 243 Q880 250 868 297 L764 286Z',
+    'M1100 363 L1168 359 L1164 365Z',
+    // Wheel wells and unpainted lower edges. Keep the light grey rocker panel.
+    'M278 551 C275 289 605 289 611 551 L607 682 H278Z',
+    'M1302 548 C1294 279 1635 272 1641 547 L1641 696 H1302Z',
+    'M0 560 L145 565 L147 576 L282 580 L491 581 L1101 575 L1306 576 L1640 548 L1734 540 L1812 524 L1846 490 L1935 490 V813 H0Z',
+    // Front lens, indicator, intakes, rear light bar and reflector.
+    'M183 401 Q240 316 323 305 Q292 367 183 401Z',
+    'M242 411 Q253 392 343 390 L331 409Z',
+    'M241 579 Q242 470 258 463 L299 457 L278 582Z',
+    'M1632 330 Q1747 320 1815 312 L1837 348 Q1780 358 1694 358 Q1668 360 1632 330Z',
+    'M1751 435 Q1758 414 1786 412 L1848 405 L1844 425Z',
   ],
 }

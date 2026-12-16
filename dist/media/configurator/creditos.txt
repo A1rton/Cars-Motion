@@ -1,6 +1,16 @@
 CarsMotion · Fotografías de referencia para el configurador
 
-Porsche 911 Carrera
+Porsche 911 GT3 Touring
+../hero/porsche-911.webp y ../hero/porsche-911-960.webp
+Dllu, Porsche 992 GT3 Touring parked in San Jose dllu.jpg
+https://commons.wikimedia.org/wiki/File:Porsche_992_GT3_Touring_parked_in_San_Jose_dllu.jpg
+CC BY-SA 4.0 · https://creativecommons.org/licenses/by-sa/4.0/
+Mismo recorte adaptado de Inicio, documentado en ../hero/credits.txt.
+El fondo se eliminó con asistencia generativa. Sobre la fotografía adaptada
+se simulan pintura y acabados de llantas, giro de ruedas y acercamientos.
+No se emplea la capa reconstruida porsche-wheel.webp en el configurador.
+
+Porsche 911 Carrera · versiones anteriores conservadas por el administrador
 992-carrera-profile.webp
 Kidfly182, Porsche 911 Carrera May 2022.jpg
 https://commons.wikimedia.org/wiki/File:Porsche_911_Carrera_May_2022.jpg

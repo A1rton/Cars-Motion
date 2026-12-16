@@ -1,4 +1,4 @@
-import { makeProfile } from './configurator-profile.js'
+import { makeProfile, wheelFinish } from './configurator-profile.js'
 import { optionPreview } from './configurator-scene.js'
 
 export function componentPicture(definition, stage, option, color, art) {
@@ -20,6 +20,16 @@ export function componentPicture(definition, stage, option, color, art) {
   const detail = view === 'wheels' ? hubs[0] : view === 'lighting' ? headlight : null
   const src = view === 'wheels' ? art.src : art[view]?.src
   picture.dataset.part = view
+  if (view === 'wheels' && art.wheelFinishes?.[option.id]) {
+    const face = document.createElement('span')
+    const d = detail.face * 2
+    face.style.backgroundImage = 'url("' + src + '")'
+    face.style.backgroundPosition = (detail.x-detail.face)/(width-d)*100+'% '+(detail.y-detail.face)/(height-d)*100+'%'
+    face.style.backgroundSize = width/d*100+'% auto'
+    wheelFinish(face,art.wheelFinishes[option.id])
+    picture.append(face)
+    return picture
+  }
   if (view === 'model' || view === 'lighting') {
     const profile = makeProfile(art)
     profile.ready.catch(() => picture.remove())

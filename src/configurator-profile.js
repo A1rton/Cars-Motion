@@ -13,6 +13,14 @@ export function findProfile(vehicle, definition) {
 
 let serial = 0
 
+// Apply a finish only to the photographed wheel faces, including their
+// close-ups in the dock and recap. The tire and center lock stay untouched.
+export function wheelFinish(node, finish) {
+  node.classList.toggle('cfg-rim',!!finish)
+  node.style.setProperty('--rim-light',String(finish?.brightness ?? 1))
+  node.style.setProperty('--rim-lip',finish?.lip || 'transparent')
+}
+
 export function makeProfile(profile, overhead = false) {
   const {geometry, src:profileSrc, outline, exclusions = [], inclusions = ''} = profile
   const {width,height,hubs} = geometry
@@ -24,6 +32,7 @@ export function makeProfile(profile, overhead = false) {
   if (profile.reference && !overhead) {
     plane.classList.add('cfg-photo')
     if (profile.shadow) plane.dataset.angle = profile.shadow
+    if (profile.ground) plane.style.setProperty('--ground',profile.ground)
     hubs.forEach(({x,y,radius},i) => {
       plane.style.setProperty('--contact-'+i, x/w*100+'% '+(y+radius)/h*100+'%')
     })

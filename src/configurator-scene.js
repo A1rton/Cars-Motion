@@ -1,5 +1,5 @@
 import gsap from 'gsap'
-import { makeProfile, profileCamera } from './configurator-profile.js'
+import { makeProfile, profileCamera, wheelFinish } from './configurator-profile.js'
 import { cabinCamera, revealScene, slideIntoSummary, traverse } from './configurator-camera.js'
 import { animateCarArrival } from './car-arrival.js'
 
@@ -216,6 +216,10 @@ export function createScene(host, reduced, getProfile = () => null) {
         currentShot = shotKey
       }
       profile.setPaint(paint?.swatch, reduced())
+      if (art.wheelFinishes) {
+        const rim = Object.keys(art.wheelFinishes).find(id => choices.has(id))
+        for (const {rotor} of profile.wheels) wheelFinish(rotor,art.wheelFinishes[rim])
+      }
       const plane = profile.plane
       cameraTarget = () => profileCamera(viewport, plane, kind, art)
       const target = cameraTarget()

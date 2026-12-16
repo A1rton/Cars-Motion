@@ -4663,7 +4663,7 @@
 }
 `,El=`{
   "model": "911",
-  "version": "Carrera",
+  "version": "GT3 Touring",
   "year": 2022,
   "market": "Alemania",
   "currency": "USD",
@@ -4671,93 +4671,65 @@
   "estimated": true,
   "sources": [
     {
-      "id": "der-911",
-      "title": "Porsche AG · Der 911, catálogo WSLC2201000210 DE/WW, vigente desde junio de 2021",
-      "url": "https://files.porsche.com/filestore/download/germany/de/modelseries-911carrera992-downloads-catalogue/default/3448ffe0-cdea-11eb-80d7-005056bbdc38/911-Carrera-Brosch%C3%BCre.pdf",
+      "id": "touring",
+      "title": "Porsche AG · 911 GT3 con paquete Touring, 16 de junio de 2021",
+      "url": "https://newsroom.porsche.com/de/2021/produkte/porsche-911-gt3-touring-paket-premiere-24791.html",
       "market": "Alemania",
-      "consulted": "2026-12-15"
-    },
-    {
-      "id": "serie",
-      "title": "Porsche Finder · Carrera 992 I, serie y opcionales, 5 Seen (01/2022)",
-      "url": "https://finder.porsche.com/de/de-DE/details/porsche-911-carrera-gebraucht-243D42",
-      "market": "Alemania",
-      "consulted": "2026-12-15"
-    },
-    {
-      "id": "wuppertal",
-      "title": "Porsche Finder · Carrera 992 I, Wuppertal (06/2022)",
-      "url": "https://finder.porsche.com/de/de-DE/details/porsche-911-carrera-gebraucht-7063GD",
-      "market": "Alemania",
-      "consulted": "2026-12-15"
-    },
-    {
-      "id": "aschaffenburg",
-      "title": "Porsche Finder · Carrera 992 I, Aschaffenburg (10/2022)",
-      "url": "https://finder.porsche.com/de/de-DE/details/porsche-911-carrera-gebraucht-7N44P4",
-      "market": "Alemania",
-      "consulted": "2026-12-15"
-    },
-    {
-      "id": "regensburg",
-      "title": "Porsche Zentrum Regensburg · Carrera 2022, SportDesign, Sport-Tex y Race-Tex",
-      "url": "https://regensburg.porsche.de/de/inventory/porsche/porsche-911-carrera-gebraucht-P0D5VE",
-      "market": "Alemania",
-      "consulted": "2026-12-15"
-    },
-    {
-      "id": "freiburg",
-      "title": "Porsche Zentrum Freiburg · Carrera modelo 2022, llantas Carrera S y asientos Plus",
-      "url": "https://offenburg.porsche.de/de/inventory/porsche/porsche-911-carrera-gebraucht-82D2DG",
-      "market": "Alemania",
-      "consulted": "2026-12-15"
-    },
-    {
-      "id": "munich",
-      "title": "Porsche Zentrum Olympiapark · Carrera 2022, calefacción y ventilación delanteras",
-      "url": "https://olympiapark.porsche.de/de/inventory/porsche/porsche-911-carrera-gebraucht-4GP95Q",
-      "market": "Alemania",
-      "consulted": "2026-12-15"
-    },
-    {
-      "id": "aero",
-      "title": "Porsche Exclusive Manufaktur · SportDesign y Aerokit para el 992 Coupé",
-      "url": "https://newsroom.porsche.com/de/2020/produkte/porsche-exclusive-manufaktur-911-aerodynamik-styling-sportdesign-pakete-19952.html",
-      "market": "Alemania",
-      "consulted": "2026-12-15"
-    },
-    {
-      "id": "pts",
-      "title": "Porsche Exclusive Manufaktur · programa de pinturas históricas",
-      "url": "https://newsroom.porsche.com/de/2021/produkte/porsche-modelle-comeback-historischer-farben-farbe-nach-wahl-optionen-26036.html",
-      "market": "Alemania",
-      "consulted": "2026-12-15"
-    },
-    {
-      "id": "opciones",
-      "title": "Porsche AG · InnoDrive, Smartlift, iluminación y vidrios para el 992 europeo",
-      "url": "https://newsroom.porsche.com/en/2020/products/porsche-911-carrera-s-4s-models-manual-transmission-20685.html",
-      "market": "Alemania",
-      "consulted": "2026-12-15"
-    },
-    {
-      "id": "tequipment",
-      "title": "Porsche Tequipment · catálogo alemán de accesorios para el 911, pp. 46–47",
-      "url": "https://files.porsche.com/filestore/download/germany/none/tequipment-katalog/default/bbb0d676-354e-11eb-80d0-005056bbdc38/Download-Zubeh%C3%B6rkatalog.pdf",
-      "market": "Alemania",
-      "consulted": "2026-12-15"
-    },
-    {
-      "id": "foto-carrera",
-      "title": "Kidfly182 · Porsche 911 Carrera, mayo de 2022 · Recorte y simulación de pintura · CC BY-SA 4.0",
-      "url": "https://commons.wikimedia.org/wiki/File:Porsche_911_Carrera_May_2022.jpg",
-      "market": "Estados Unidos",
       "consulted": "2026-12-16"
     },
     {
-      "id": "foto-rueda",
-      "title": "Charles · Porsche 911 Carrera (992, 2022) · Recortes de la rueda, la óptica y la insignia · CC0",
-      "url": "https://commons.wikimedia.org/wiki/File:Porsche_911_Carrera_(992,_2022)_(54871262887).jpg",
+      "id": "motor",
+      "title": "Porsche AG · Motor del 911 GT3 de la generación 992.1",
+      "url": "https://newsroom.porsche.com/de/2021/produkte/porsche-911-gt3-technischer-feinschliff-performance-steigerung-24106.html",
+      "market": "Alemania",
+      "consulted": "2026-12-16"
+    },
+    {
+      "id": "gt3",
+      "title": "Porsche AG · Presentación del 911 GT3, febrero de 2021",
+      "url": "https://newsroom.porsche.com/de/2021/produkte/porsche-911-gt3-weltpremiere-livestream-23623.html",
+      "market": "Alemania",
+      "consulted": "2026-12-16"
+    },
+    {
+      "id": "gt3-32",
+      "title": "Porsche AG · Die neuen 911 GT3 Modelle · Pinturas",
+      "url": "https://files.porsche.com/filestore/download/germany/de/model-series-911-gt3-downloads-catalogue/default/9ab21601-71ed-11eb-80d3-005056bbdc38/911-GT3-Brosch%C3%BCre.pdf#page=32",
+      "market": "Alemania",
+      "consulted": "2026-12-16"
+    },
+    {
+      "id": "gt3-19",
+      "title": "Porsche AG · Die neuen 911 GT3 Modelle · Llantas y neumáticos",
+      "url": "https://files.porsche.com/filestore/download/germany/de/model-series-911-gt3-downloads-catalogue/default/9ab21601-71ed-11eb-80d3-005056bbdc38/911-GT3-Brosch%C3%BCre.pdf#page=19",
+      "market": "Alemania",
+      "consulted": "2026-12-16"
+    },
+    {
+      "id": "gt3-35",
+      "title": "Porsche AG · Die neuen 911 GT3 Modelle · Exclusive Manufaktur · Touring",
+      "url": "https://files.porsche.com/filestore/download/germany/de/model-series-911-gt3-downloads-catalogue/default/9ab21601-71ed-11eb-80d3-005056bbdc38/911-GT3-Brosch%C3%BCre.pdf#page=35",
+      "market": "Alemania",
+      "consulted": "2026-12-16"
+    },
+    {
+      "id": "gt3-24",
+      "title": "Porsche AG · Die neuen 911 GT3 Modelle · Asientos",
+      "url": "https://files.porsche.com/filestore/download/germany/de/model-series-911-gt3-downloads-catalogue/default/9ab21601-71ed-11eb-80d3-005056bbdc38/911-GT3-Brosch%C3%BCre.pdf#page=24",
+      "market": "Alemania",
+      "consulted": "2026-12-16"
+    },
+    {
+      "id": "gt3-18",
+      "title": "Porsche AG · Die neuen 911 GT3 Modelle · Elevación del eje delantero",
+      "url": "https://files.porsche.com/filestore/download/germany/de/model-series-911-gt3-downloads-catalogue/default/9ab21601-71ed-11eb-80d3-005056bbdc38/911-GT3-Brosch%C3%BCre.pdf#page=18",
+      "market": "Alemania",
+      "consulted": "2026-12-16"
+    },
+    {
+      "id": "dllu",
+      "title": "Dllu · Porsche 992 GT3 Touring en San José · CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Porsche_992_GT3_Touring_parked_in_San_Jose_dllu.jpg",
       "market": "Estados Unidos",
       "consulted": "2026-12-16"
     }
@@ -4770,23 +4742,19 @@
       "mode": "single",
       "options": [
         {
-          "id": "carrera-992",
-          "label": "911 Carrera Coupé",
-          "description": "992.1 alemán de tracción trasera con caja PDK de ocho marchas. Valores de demostración en USD.",
+          "id": "gt3-touring",
+          "label": "911 GT3 Touring",
+          "description": "Coupé 992.1 con paquete Touring y PDK. Los importes en USD son estimaciones de demostración.",
           "price": 0,
           "standard": true,
           "sources": [
-            "serie",
-            "der-911"
+            "touring",
+            "motor"
           ],
           "facts": [
-            "Bóxer biturbo de seis cilindros y 2.981 cm³",
-            "385 CV y 450 Nm",
-            "4.519 mm de largo, 1.852 mm de ancho y 1.298 mm de alto",
-            "Distancia entre ejes de 2.450 mm",
-            "Frenos con discos de 330 mm y pinzas negras de cuatro pistones en ambos ejes",
-            "Suspensión activa PASM, control de estabilidad PSM y modo Wet",
-            "La disponibilidad de cada combinación requiere confirmación del concesionario."
+            "Bóxer atmosférico de 3.996 cm³ y 510 CV",
+            "470 Nm · Tracción trasera",
+            "PDK de 7 marchas · Alerón retráctil"
           ]
         }
       ]
@@ -4800,48 +4768,48 @@
         {
           "id": "blanco",
           "label": "Blanco",
-          "description": "Pintura lisa de serie.",
+          "description": "Pintura lisa.",
           "price": 0,
           "standard": true,
           "sources": [
-            "serie",
-            "der-911"
+            "gt3-32",
+            "touring"
           ],
           "swatch": "#f4f4ee"
         },
         {
           "id": "amarillo-racing",
           "label": "Amarillo Racing",
-          "description": "Pintura lisa de serie.",
+          "description": "Pintura lisa.",
           "price": 0,
           "standard": false,
           "sources": [
-            "serie",
-            "der-911"
+            "gt3-32",
+            "touring"
           ],
           "swatch": "#fbd000"
         },
         {
           "id": "rojo-guardia",
           "label": "Rojo Guardia",
-          "description": "Pintura lisa de serie.",
+          "description": "Pintura lisa.",
           "price": 0,
           "standard": false,
           "sources": [
-            "serie",
-            "der-911"
+            "gt3-32",
+            "touring"
           ],
           "swatch": "#c92123"
         },
         {
           "id": "negro",
           "label": "Negro",
-          "description": "Pintura lisa de serie.",
+          "description": "Pintura lisa.",
           "price": 0,
           "standard": false,
           "sources": [
-            "serie",
-            "der-911"
+            "gt3-32",
+            "touring"
           ],
           "swatch": "#161717"
         },
@@ -4852,7 +4820,8 @@
           "price": 1000,
           "standard": false,
           "sources": [
-            "der-911"
+            "gt3-32",
+            "touring"
           ],
           "swatch": "#e2e4e5"
         },
@@ -4863,7 +4832,8 @@
           "price": 1000,
           "standard": false,
           "sources": [
-            "der-911"
+            "gt3-32",
+            "touring"
           ],
           "swatch": "#26282b"
         },
@@ -4874,7 +4844,8 @@
           "price": 1000,
           "standard": false,
           "sources": [
-            "der-911"
+            "gt3-32",
+            "touring"
           ],
           "swatch": "#b6bfc7"
         },
@@ -4885,7 +4856,8 @@
           "price": 1000,
           "standard": false,
           "sources": [
-            "der-911"
+            "gt3-32",
+            "touring"
           ],
           "swatch": "#979999"
         },
@@ -4896,7 +4868,8 @@
           "price": 1000,
           "standard": false,
           "sources": [
-            "der-911"
+            "gt3-32",
+            "touring"
           ],
           "swatch": "#575758"
         },
@@ -4907,108 +4880,58 @@
           "price": 1000,
           "standard": false,
           "sources": [
-            "der-911"
+            "gt3-32",
+            "touring"
           ],
           "swatch": "#264571"
         },
         {
-          "id": "verde-aventurina",
-          "label": "Verde Aventurina metalizado",
-          "description": "Acabado metalizado.",
-          "price": 1000,
-          "standard": false,
-          "sources": [
-            "der-911"
-          ],
-          "swatch": "#617167"
-        },
-        {
           "id": "tiza",
           "label": "Tiza",
-          "description": "Pintura especial de fábrica.",
+          "description": "Color especial.",
           "price": 3200,
           "standard": false,
           "sources": [
-            "der-911"
+            "gt3-32",
+            "touring"
           ],
           "swatch": "#c3c1b8"
         },
         {
           "id": "naranja-lava",
           "label": "Naranja Lava",
-          "description": "Pintura especial de fábrica.",
+          "description": "Color especial.",
           "price": 3200,
           "standard": false,
           "sources": [
-            "der-911"
+            "gt3-32",
+            "touring"
           ],
           "swatch": "#ed552b"
         },
         {
-          "id": "rojo-carmin",
-          "label": "Rojo Carmín",
-          "description": "Pintura especial de fábrica.",
-          "price": 3200,
-          "standard": false,
-          "sources": [
-            "der-911"
-          ],
-          "swatch": "#991a26"
-        },
-        {
           "id": "verde-python",
           "label": "Verde Python",
-          "description": "Pintura especial de fábrica.",
+          "description": "Color especial.",
           "price": 3200,
           "standard": false,
           "sources": [
-            "der-911"
+            "gt3-32",
+            "touring"
           ],
           "swatch": "#68ae48"
         },
         {
           "id": "azul-shark",
           "label": "Azul Shark",
-          "description": "Pintura especial de fábrica.",
+          "description": "Color especial.",
           "price": 3200,
           "standard": false,
           "sources": [
-            "der-911"
+            "gt3-32",
+            "touring"
           ],
           "swatch": "#165caf"
-        },
-        {
-          "id": "azul-maritimo",
-          "label": "Azul Marítimo",
-          "description": "Pintura histórica de Porsche Exclusive Manufaktur.",
-          "price": 12500,
-          "standard": false,
-          "sources": [
-            "pts"
-          ],
-          "swatch": "#153f91"
-        },
-        {
-          "id": "rubystone",
-          "label": "Rubystone",
-          "description": "Pintura histórica de Porsche Exclusive Manufaktur.",
-          "price": 12500,
-          "standard": false,
-          "sources": [
-            "pts"
-          ],
-          "swatch": "#b81e59"
-        },
-        {
-          "id": "verde-menta",
-          "label": "Verde Menta",
-          "description": "Pintura histórica de Porsche Exclusive Manufaktur.",
-          "price": 12500,
-          "standard": false,
-          "sources": [
-            "pts"
-          ],
-          "swatch": "#60c5a4"
         }
       ]
     },
@@ -5019,1215 +4942,224 @@
       "mode": "single",
       "options": [
         {
-          "id": "carrera-19-20",
-          "label": "Carrera 19/20″",
-          "description": "Aleación de cinco radios dobles. Neumáticos 235/40 ZR19 adelante y 295/35 ZR20 atrás.",
+          "id": "gt3-plata",
+          "label": "Plata",
+          "description": "GT3 forjadas de 20″ y 21″. Acabado de serie.",
           "price": 0,
           "standard": true,
           "sources": [
-            "serie",
-            "der-911"
+            "touring",
+            "gt3-19"
           ],
           "facts": [
-            "Control de presión de neumáticos",
-            "Discos de 330 mm y pinzas fijas negras de cuatro pistones"
+            "Anclaje central · Neumáticos 255/35 ZR 20 delante y 315/30 ZR 21 detrás."
           ]
         },
         {
-          "id": "carrera-s",
-          "label": "Carrera S 20/21″",
-          "description": "Diseño de diez radios. Diámetro delantero de 20″ y trasero de 21″.",
-          "price": 2150,
+          "id": "gt3-darksilver",
+          "label": "Darksilver",
+          "description": "GT3 forjadas de 20″ y 21″. Gris oscuro satinado.",
+          "price": 1250,
           "standard": false,
           "sources": [
-            "der-911",
-            "freiburg"
+            "touring",
+            "gt3-19"
+          ],
+          "facts": [
+            "Anclaje central · Neumáticos 255/35 ZR 20 delante y 315/30 ZR 21 detrás."
           ]
         },
         {
-          "id": "carrera-s-jet",
-          "label": "Carrera S · Negro Jet",
-          "description": "Llantas Carrera S de 20/21″ pintadas en negro metalizado.",
-          "price": 3450,
+          "id": "gt3-negro",
+          "label": "Negro satinado",
+          "description": "GT3 forjadas de 20″ y 21″. Negro satinado.",
+          "price": 1250,
           "standard": false,
           "sources": [
-            "freiburg"
+            "touring",
+            "gt3-35"
+          ],
+          "facts": [
+            "Anclaje central · Neumáticos 255/35 ZR 20 delante y 315/30 ZR 21 detrás."
           ]
         },
         {
-          "id": "carrera-classic",
-          "label": "Carrera Classic 20/21″",
-          "description": "Juego Carrera Classic con diámetros de 20″ adelante y 21″ atrás.",
-          "price": 2800,
+          "id": "gt3-azul",
+          "label": "Negro · Azul Shark",
+          "description": "GT3 forjadas de 20″ y 21″. Aro exterior en Azul Shark.",
+          "price": 1600,
           "standard": false,
           "sources": [
-            "der-911",
-            "serie"
+            "touring",
+            "gt3-19"
+          ],
+          "facts": [
+            "Anclaje central · Neumáticos 255/35 ZR 20 delante y 315/30 ZR 21 detrás."
           ]
         },
         {
-          "id": "rs-spyder",
-          "label": "RS Spyder Design 20/21″",
-          "description": "Diseño RS Spyder para el Carrera de tracción trasera.",
-          "price": 3450,
+          "id": "gt3-rojo",
+          "label": "Negro · Rojo Guardia",
+          "description": "GT3 forjadas de 20″ y 21″. Aro exterior en Rojo Guardia.",
+          "price": 1600,
           "standard": false,
           "sources": [
-            "der-911",
-            "regensburg"
-          ]
-        },
-        {
-          "id": "carrera-exclusive",
-          "label": "Carrera Exclusive Design",
-          "description": "Juego de 20/21″ de Porsche Exclusive Manufaktur.",
-          "price": 3700,
-          "standard": false,
-          "sources": [
-            "der-911",
-            "tequipment"
-          ]
-        },
-        {
-          "id": "exclusive-aurum",
-          "label": "Exclusive Design · Aurum",
-          "description": "Llantas Carrera Exclusive Design de 20/21″ con acabado Aurum satinado.",
-          "price": 5100,
-          "standard": false,
-          "sources": [
-            "der-911"
-          ]
-        },
-        {
-          "id": "turbo-20-21",
-          "label": "Turbo 20/21″",
-          "description": "Diseño Turbo de 20/21″ documentado en el Carrera Coupé alemán.",
-          "price": 3800,
-          "standard": false,
-          "sources": [
-            "wuppertal"
+            "touring",
+            "gt3"
+          ],
+          "facts": [
+            "Anclaje central · Neumáticos 255/35 ZR 20 delante y 315/30 ZR 21 detrás."
           ]
         }
       ]
     },
     {
-      "id": "faros",
-      "title": "Iluminación",
+      "id": "luces",
+      "title": "Luces",
       "kind": "lighting",
       "mode": "single",
       "options": [
         {
-          "id": "led",
-          "label": "Faros LED",
-          "description": "Luz diurna de cuatro puntos y luces traseras LED.",
+          "id": "luces-serie",
+          "label": "Faros de serie",
+          "description": "Vista lateral de la óptica delantera.",
           "price": 0,
           "standard": true,
           "sources": [
-            "serie",
-            "der-911"
+            "touring",
+            "dllu"
           ]
         },
         {
-          "id": "pdls-plus",
-          "label": "LED con PDLS Plus",
-          "description": "Luces de curva y regulación dinámica del alcance.",
+          "id": "led-pdls",
+          "label": "LED con PDLS",
+          "description": "Porsche Dynamic Light System.",
           "price": 1200,
           "standard": false,
           "sources": [
-            "der-911",
-            "wuppertal"
-          ]
-        },
-        {
-          "id": "pdls-negro",
-          "label": "LED en negro con PDLS Plus",
-          "description": "Faros en negro del catálogo Tequipment con iluminación dinámica.",
-          "price": 1750,
-          "standard": false,
-          "sources": [
-            "tequipment"
+            "touring"
           ]
         },
         {
           "id": "matrix-led",
           "label": "LED Matrix con PDLS Plus",
-          "description": "Haz de luz regulado por segmentos con 84 diodos controlados individualmente.",
-          "price": 2800,
-          "standard": false,
-          "sources": [
-            "der-911"
-          ]
-        },
-        {
-          "id": "matrix-negro",
-          "label": "LED Matrix en negro",
-          "description": "Faros LED Matrix con PDLS Plus y acabado negro de Exclusive Manufaktur.",
+          "description": "Faros oscurecidos con Porsche Dynamic Light System Plus.",
           "price": 3500,
           "standard": false,
           "sources": [
-            "der-911"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "carroceria",
-      "title": "Carrocería",
-      "kind": "exterior",
-      "mode": "single",
-      "options": [
-        {
-          "id": "carroceria-serie",
-          "label": "Carrera de serie",
-          "description": "Alerón trasero de despliegue automático.",
-          "price": 0,
-          "standard": true,
-          "sources": [
-            "serie"
-          ]
-        },
-        {
-          "id": "sportdesign",
-          "label": "Paquete SportDesign",
-          "description": "Frente con labio de spoiler y paragolpes trasero con nuevas tomas de aire.",
-          "price": 4900,
-          "standard": false,
-          "sources": [
-            "aero",
-            "regensburg"
-          ]
-        },
-        {
-          "id": "sportdesign-negro",
-          "label": "SportDesign · Negro",
-          "description": "Paquete SportDesign con elementos en negro brillante.",
-          "price": 5500,
-          "standard": false,
-          "sources": [
-            "aero"
-          ]
-        },
-        {
-          "id": "aerokit",
-          "label": "Aerokit",
-          "description": "Sobre la base SportDesign, incorpora spoiler delantero y alerón trasero fijo. Incluye el diseño del paquete en el precio.",
-          "price": 7800,
-          "standard": false,
-          "sources": [
-            "aero"
-          ]
-        },
-        {
-          "id": "aerokit-negro",
-          "label": "Aerokit · Negro",
-          "description": "Conjunto aerodinámico con alerón fijo y elementos en negro brillante.",
-          "price": 8500,
-          "standard": false,
-          "sources": [
-            "aero",
-            "der-911"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "techo",
-      "title": "Techo",
-      "kind": "exterior",
-      "mode": "single",
-      "options": [
-        {
-          "id": "techo-serie",
-          "label": "Techo fijo",
-          "description": "Techo de serie de la carrocería Coupé.",
-          "price": 0,
-          "standard": true,
-          "sources": [
-            "serie",
-            "der-911"
-          ]
-        },
-        {
-          "id": "techo-electrico",
-          "label": "Techo corredizo",
-          "description": "Apertura y elevación eléctricas.",
-          "price": 1700,
-          "standard": false,
-          "sources": [
-            "der-911"
-          ]
-        },
-        {
-          "id": "techo-cristal",
-          "label": "Techo corredizo de vidrio",
-          "description": "Accionamiento eléctrico y cortina parasol eléctrica.",
-          "price": 2350,
-          "standard": false,
-          "sources": [
-            "der-911",
-            "wuppertal"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "insignia",
-      "title": "Insignia trasera",
-      "kind": "exterior",
-      "mode": "single",
-      "options": [
-        {
-          "id": "insignia-serie",
-          "label": "Carrera · Lightsilver",
-          "description": "Denominación del modelo en acabado Lightsilver.",
-          "price": 0,
-          "standard": true,
-          "sources": [
-            "serie"
-          ]
-        },
-        {
-          "id": "sin-insignia",
-          "label": "Sin denominación",
-          "description": "Se omite la identificación del modelo en la parte trasera.",
-          "price": 0,
-          "standard": false,
-          "sources": [
-            "wuppertal",
-            "regensburg"
-          ]
-        },
-        {
-          "id": "insignia-911",
-          "label": "Inscripción 911",
-          "description": "El número 911 sustituye la denominación del modelo.",
-          "price": 200,
-          "standard": false,
-          "sources": [
-            "serie"
-          ]
-        },
-        {
-          "id": "insignia-911-negra",
-          "label": "911 · Negro brillante",
-          "description": "Identificación 911 pintada en negro brillante.",
-          "price": 380,
-          "standard": false,
-          "sources": [
-            "tequipment"
-          ]
-        },
-        {
-          "id": "insignia-carrera-negra",
-          "label": "Carrera · Negro brillante",
-          "description": "Denominación del modelo pintada en negro brillante.",
-          "price": 380,
-          "standard": false,
-          "sources": [
-            "tequipment",
-            "der-911"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "exterior",
-      "title": "Detalles exteriores",
-      "kind": "exterior",
-      "mode": "multiple",
-      "options": [
-        {
-          "id": "faldones",
-          "label": "Faldones SportDesign",
-          "description": "Revestimientos laterales SportDesign.",
-          "price": 1250,
-          "standard": false,
-          "sources": [
-            "aero",
-            "aschaffenburg",
-            "regensburg"
-          ]
-        },
-        {
-          "id": "espejos-color",
-          "label": "Espejos color carrocería",
-          "description": "Retrovisores pintados en el color exterior.",
-          "price": 660,
-          "standard": false,
-          "sources": [
-            "aschaffenburg",
-            "regensburg"
-          ]
-        },
-        {
-          "id": "espejos-plegables",
-          "label": "Espejos plegables",
-          "description": "Plegado eléctrico e iluminación del entorno de los espejos.",
-          "price": 380,
-          "standard": false,
-          "sources": [
-            "serie",
-            "wuppertal"
-          ]
-        },
-        {
-          "id": "espejos-auto",
-          "label": "Espejos antideslumbrantes",
-          "description": "Retrovisores interior y exteriores con atenuación automática y sensor de lluvia.",
-          "price": 650,
-          "standard": false,
-          "sources": [
-            "serie",
-            "wuppertal"
-          ]
-        },
-        {
-          "id": "molduras-negras",
-          "label": "Marcos en negro brillante",
-          "description": "Terminación en negro brillante de los perfiles de las ventanillas.",
-          "price": 510,
-          "standard": false,
-          "sources": [
-            "aschaffenburg"
-          ]
-        },
-        {
-          "id": "lamas-color",
-          "label": "Rejilla a tono",
-          "description": "Insertos de la rejilla trasera pintados en color carrocería.",
-          "price": 680,
-          "standard": false,
-          "sources": [
-            "wuppertal",
-            "regensburg"
-          ]
-        },
-        {
-          "id": "letras-negras",
-          "label": "PORSCHE · Negro brillante",
-          "description": "Letras de la marca pintadas en negro brillante en la parte trasera.",
-          "price": 340,
-          "standard": false,
-          "sources": [
-            "regensburg",
-            "tequipment"
-          ]
-        },
-        {
-          "id": "traseras-exclusive",
-          "label": "Luces traseras Exclusive Design",
-          "description": "Conjunto óptico posterior de la línea Exclusive Design.",
-          "price": 1150,
-          "standard": false,
-          "sources": [
-            "regensburg",
-            "tequipment"
-          ]
-        },
-        {
-          "id": "proyectores",
-          "label": "Proyectores de puerta",
-          "description": "Luces de cortesía LED que proyectan la marca.",
-          "price": 290,
-          "standard": false,
-          "sources": [
-            "aschaffenburg"
-          ]
-        },
-        {
-          "id": "parabrisas-gris",
-          "label": "Franja superior gris",
-          "description": "Parabrisas con degradado gris en el borde superior.",
-          "price": 150,
-          "standard": false,
-          "sources": [
-            "serie",
-            "regensburg"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "cristales",
-      "title": "Cristales",
-      "kind": "exterior",
-      "mode": "single",
-      "options": [
-        {
-          "id": "cristales-serie",
-          "label": "Vidrios de serie",
-          "description": "Cristales con protección térmica y tinte verde.",
-          "price": 0,
-          "standard": true,
-          "sources": [
-            "serie"
-          ]
-        },
-        {
-          "id": "cristales-privacy",
-          "label": "Privacy",
-          "description": "Acristalamiento de privacidad.",
-          "price": 640,
-          "standard": false,
-          "sources": [
-            "wuppertal",
-            "regensburg"
-          ]
-        },
-        {
-          "id": "cristales-ligeros",
-          "label": "Vidrios acústicos livianos",
-          "description": "Cristales laminados de menor peso con aislamiento acústico para el Coupé.",
-          "price": 1300,
-          "standard": false,
-          "sources": [
-            "der-911",
-            "opciones"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "asientos",
-      "title": "Asientos",
-      "kind": "interior",
-      "mode": "single",
-      "options": [
-        {
-          "id": "deportivos",
-          "label": "Asientos deportivos",
-          "description": "Respaldo y altura eléctricos con desplazamiento longitudinal manual.",
-          "price": 0,
-          "standard": true,
-          "sources": [
-            "serie"
-          ]
-        },
-        {
-          "id": "deportivos-plus",
-          "label": "Deportivos Plus",
-          "description": "Apoyos laterales más firmes y regulación eléctrica de cuatro vías.",
-          "price": 980,
-          "standard": false,
-          "sources": [
-            "der-911",
-            "freiburg"
-          ]
-        },
-        {
-          "id": "electricos-14",
-          "label": "Eléctricos de 14 vías",
-          "description": "Asientos deportivos con memoria, apoyo lumbar y columna de dirección eléctrica.",
-          "price": 2280,
-          "standard": false,
-          "sources": [
-            "der-911",
-            "serie"
-          ]
-        },
-        {
-          "id": "adaptativos-18",
-          "label": "Adaptativos Plus de 18 vías",
-          "description": "Regulación eléctrica de los laterales, memoria y columna de dirección eléctrica.",
-          "price": 3450,
-          "standard": false,
-          "sources": [
-            "der-911",
-            "regensburg"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "tapizados",
-      "title": "Tapizados",
-      "kind": "interior",
-      "mode": "single",
-      "options": [
-        {
-          "id": "negro-serie",
-          "label": "Negro de serie",
-          "description": "Cuero granulado en el centro, laterales y apoyacabezas de los asientos delanteros de serie.",
-          "price": 0,
-          "standard": true,
-          "sources": [
-            "serie"
-          ],
-          "swatch": "#252629"
-        },
-        {
-          "id": "paquete-cuero",
-          "label": "Paquete de cuero negro",
-          "description": "Cuero liso en los asientos delanteros y la parte superior del tablero y las puertas.",
-          "price": 1850,
-          "standard": false,
-          "sources": [
-            "aschaffenburg"
-          ],
-          "swatch": "#252629"
-        },
-        {
-          "id": "cuero-negro",
-          "label": "Cuero negro",
-          "description": "Interior de cuero en negro.",
-          "price": 4200,
-          "standard": false,
-          "sources": [
-            "der-911",
-            "munich"
-          ],
-          "swatch": "#252629"
-        },
-        {
-          "id": "cuero-negro-tiza",
-          "label": "Cuero negro · costuras Tiza",
-          "description": "Contraste en el tablero, los paneles de las puertas y las butacas.",
-          "price": 4650,
-          "standard": false,
-          "sources": [
-            "serie"
-          ],
-          "swatch": "#212226"
-        },
-        {
-          "id": "cuero-pizarra",
-          "label": "Cuero Gris Pizarra",
-          "description": "Interior en cuero gris oscuro.",
-          "price": 4200,
-          "standard": false,
-          "sources": [
-            "der-911"
-          ],
-          "swatch": "#50555b"
-        },
-        {
-          "id": "cuero-grafito",
-          "label": "Cuero Azul Grafito",
-          "description": "Interior en cuero de color azul grafito.",
-          "price": 4200,
-          "standard": false,
-          "sources": [
-            "der-911"
-          ],
-          "swatch": "#343f54"
-        },
-        {
-          "id": "cuero-burdeos",
-          "label": "Cuero Rojo Burdeos",
-          "description": "Interior en cuero de color rojo burdeos.",
-          "price": 4200,
-          "standard": false,
-          "sources": [
-            "der-911"
-          ],
-          "swatch": "#722233"
-        },
-        {
-          "id": "negro-burdeos",
-          "label": "Negro y Rojo Burdeos",
-          "description": "Cuero bicolor con revestimiento de techo y alfombras negros.",
-          "price": 4700,
-          "standard": false,
-          "sources": [
-            "der-911"
-          ],
-          "swatch": "#652435"
-        },
-        {
-          "id": "negro-mojave",
-          "label": "Negro y Beige Mojave",
-          "description": "Cuero bicolor con revestimiento de techo y alfombras negros.",
-          "price": 4700,
-          "standard": false,
-          "sources": [
-            "der-911"
-          ],
-          "swatch": "#b5a48e"
-        },
-        {
-          "id": "pizarra-tiza",
-          "label": "Gris Pizarra y Tiza",
-          "description": "Cuero bicolor con costuras de contraste.",
-          "price": 4700,
-          "standard": false,
-          "sources": [
-            "der-911",
-            "wuppertal"
-          ],
-          "swatch": "#c3bcaf"
-        },
-        {
-          "id": "negro-island",
-          "label": "Negro y Verde Island",
-          "description": "Cuero bicolor con revestimiento de techo y alfombras negros.",
-          "price": 4700,
-          "standard": false,
-          "sources": [
-            "der-911"
-          ],
-          "swatch": "#465f54"
-        },
-        {
-          "id": "sport-tex",
-          "label": "Sport-Tex negro · costuras Tiza",
-          "description": "Paneles centrales de los asientos en Sport-Tex con cuero y costuras en contraste.",
-          "price": 4900,
-          "standard": false,
-          "sources": [
-            "regensburg"
-          ],
-          "swatch": "#292e32"
-        },
-        {
-          "id": "club-trufa",
-          "label": "Cuero Club Marrón Trufa",
-          "description": "Tapizado en cuero Club de color marrón trufa.",
-          "price": 5900,
-          "standard": false,
-          "sources": [
-            "der-911"
-          ],
-          "swatch": "#543e37"
-        },
-        {
-          "id": "club-agave",
-          "label": "Cuero Club Verde Agave",
-          "description": "Tapizado en cuero Club de color verde agave.",
-          "price": 5900,
-          "standard": false,
-          "sources": [
-            "der-911"
-          ],
-          "swatch": "#474c3f"
-        },
-        {
-          "id": "negro-ventilado",
-          "label": "Cuero negro · ventilación",
-          "description": "Combinación documentada en Múnich con butacas deportivas, calefacción y ventilación delanteras.",
-          "standard": false,
-          "price": 5600,
-          "sources": [
-            "munich"
-          ],
-          "includes": [
-            "deportivos",
-            "calefaccion"
-          ],
-          "swatch": "#212226"
-        },
-        {
-          "id": "pizarra-ventilado",
-          "label": "Pizarra y Tiza · ventilación",
-          "description": "Combinación de Wuppertal con asientos eléctricos de 14 vías, calefacción y ventilación delanteras.",
-          "standard": false,
-          "price": 8380,
-          "sources": [
-            "wuppertal"
-          ],
-          "includes": [
-            "electricos-14",
-            "calefaccion"
-          ],
-          "swatch": "#b3b1aa"
-        }
-      ]
-    },
-    {
-      "id": "molduras",
-      "title": "Molduras",
-      "kind": "interior",
-      "mode": "single",
-      "options": [
-        {
-          "id": "diamar",
-          "label": "Diamar Darksilver",
-          "description": "Acabado de serie en tablero, consola central y puertas.",
-          "price": 0,
-          "standard": true,
-          "sources": [
-            "serie"
-          ]
-        },
-        {
-          "id": "aluminio",
-          "label": "Aluminio cepillado",
-          "description": "Paquete de molduras interiores en aluminio cepillado.",
-          "price": 950,
-          "standard": false,
-          "sources": [
-            "der-911",
-            "wuppertal"
-          ]
-        },
-        {
-          "id": "paldao",
-          "label": "Madera Paldao",
-          "description": "Madera oscura de poro abierto. La veta varía en cada pieza.",
-          "price": 1450,
-          "standard": false,
-          "sources": [
-            "der-911"
-          ]
-        },
-        {
-          "id": "carbono",
-          "label": "Carbono mate",
-          "description": "Detalles de habitáculo en fibra de carbono mate.",
-          "price": 1750,
-          "standard": false,
-          "sources": [
-            "der-911"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "volante",
-      "title": "Volante",
-      "kind": "interior",
-      "mode": "single",
-      "options": [
-        {
-          "id": "volante-deportivo",
-          "label": "Deportivo multifunción",
-          "description": "Aro de cuero liso, controles integrados y levas para el cambio PDK.",
-          "price": 0,
-          "standard": true,
-          "sources": [
-            "serie",
-            "der-911"
-          ]
-        },
-        {
-          "id": "volante-calefaccion",
-          "label": "Deportivo calefaccionado",
-          "description": "Volante deportivo multifunción con calefacción.",
-          "price": 350,
-          "standard": false,
-          "sources": [
-            "serie",
-            "wuppertal"
-          ]
-        },
-        {
-          "id": "volante-gt",
-          "label": "GT Sport en cuero",
-          "description": "Diseño GT de cuero con apoyos para los pulgares.",
-          "price": 550,
-          "standard": false,
-          "sources": [
-            "der-911",
-            "aschaffenburg",
-            "munich"
-          ]
-        },
-        {
-          "id": "volante-race-tex",
-          "label": "GT Sport en Race-Tex",
-          "description": "Volante multifunción GT Sport revestido en Race-Tex.",
-          "price": 820,
-          "standard": false,
-          "sources": [
-            "regensburg"
+            "touring",
+            "gt3-35"
           ]
         }
       ]
     },
     {
       "id": "interior",
-      "title": "Detalles interiores",
+      "title": "Interior",
       "kind": "interior",
-      "mode": "multiple",
-      "options": [
-        {
-          "id": "calefaccion",
-          "label": "Asientos calefaccionados",
-          "description": "Calefacción de los asientos delanteros. Las variantes con ventilación en Tapizados ya la incluyen.",
-          "price": 490,
-          "standard": false,
-          "sources": [
-            "serie",
-            "regensburg",
-            "munich",
-            "wuppertal"
-          ]
-        },
-        {
-          "id": "luz-ambiental",
-          "label": "Paquete de iluminación",
-          "description": "Iluminación ambiental del habitáculo regulable en siete colores.",
-          "price": 520,
-          "standard": false,
-          "sources": [
-            "wuppertal",
-            "opciones"
-          ]
-        },
-        {
-          "id": "ionizador",
-          "label": "Ionizador",
-          "description": "Ionización del aire de la climatización automática de dos zonas.",
-          "price": 390,
-          "standard": false,
-          "sources": [
-            "der-911"
-          ]
-        },
-        {
-          "id": "portaobjetos",
-          "label": "Paquete portaobjetos",
-          "description": "Espacios de guardado adicionales.",
-          "price": 270,
-          "standard": false,
-          "sources": [
-            "serie",
-            "wuppertal"
-          ]
-        },
-        {
-          "id": "cinturones-tiza",
-          "label": "Cinturones Tiza",
-          "description": "Cinturones de seguridad en color Tiza.",
-          "price": 570,
-          "standard": false,
-          "sources": [
-            "wuppertal"
-          ],
-          "excludes": [
-            "cinturones-rojos"
-          ]
-        },
-        {
-          "id": "cinturones-rojos",
-          "label": "Cinturones Rojo Guardia",
-          "description": "Cinturones de seguridad en rojo.",
-          "price": 570,
-          "standard": false,
-          "sources": [
-            "regensburg"
-          ],
-          "excludes": [
-            "cinturones-tiza"
-          ]
-        },
-        {
-          "id": "tacometro-rojo",
-          "label": "Tacómetro Rojo Guardia",
-          "description": "Esfera del cuentavueltas central en rojo.",
-          "price": 450,
-          "standard": false,
-          "sources": [
-            "regensburg"
-          ]
-        },
-        {
-          "id": "selector-aluminio",
-          "label": "Selector de aluminio",
-          "description": "Selector de la caja PDK en aluminio.",
-          "price": 690,
-          "standard": false,
-          "sources": [
-            "regensburg"
-          ]
-        },
-        {
-          "id": "pedales-aluminio",
-          "label": "Pedalera de aluminio",
-          "description": "Pedales y reposapié en aluminio.",
-          "price": 520,
-          "standard": false,
-          "sources": [
-            "regensburg"
-          ]
-        },
-        {
-          "id": "parasoles-race-tex",
-          "label": "Parasoles en Race-Tex",
-          "description": "Revestimiento de los parasoles en Race-Tex.",
-          "price": 560,
-          "standard": false,
-          "sources": [
-            "regensburg"
-          ]
-        },
-        {
-          "id": "tapa-race-tex",
-          "label": "Tapa de consola en Race-Tex",
-          "description": "Escudo Porsche en la tapa del compartimento de la consola.",
-          "price": 420,
-          "standard": false,
-          "sources": [
-            "regensburg"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "audio",
-      "title": "Audio",
-      "kind": "equipment",
       "mode": "single",
       "options": [
         {
-          "id": "sound-plus",
-          "label": "Sound Package Plus",
-          "description": "Ocho parlantes y 150 W de potencia total.",
+          "id": "deportivos-plus",
+          "label": "Deportivos Plus",
+          "description": "Laterales de cuero, centros de tela y escudo Porsche en los apoyacabezas.",
           "price": 0,
           "standard": true,
           "sources": [
-            "serie",
-            "der-911"
+            "touring",
+            "gt3-24"
           ],
           "facts": [
-            "PCM con pantalla táctil de 10,9″, Apple CarPlay y Android Auto",
-            "Tacómetro central y dos pantallas de 7″"
+            "Altura y respaldo eléctricos. Ajuste longitudinal manual."
           ]
         },
         {
-          "id": "bose",
-          "label": "BOSE Surround",
-          "description": "Doce parlantes y 570 W de potencia total.",
-          "price": 1600,
+          "id": "adaptativos-18",
+          "label": "Deportivos Plus adaptativos",
+          "description": "Regulación eléctrica de 18 posiciones.",
+          "price": 3450,
           "standard": false,
           "sources": [
-            "der-911",
-            "wuppertal"
+            "touring",
+            "gt3-24"
           ]
         },
         {
-          "id": "burmester",
-          "label": "Burmester High-End Surround",
-          "description": "Trece parlantes y 855 W de potencia total.",
-          "price": 5800,
+          "id": "baquets",
+          "label": "Butacas de carbono",
+          "description": "Estructura de fibra de carbono y panel central de tela.",
+          "price": 5900,
           "standard": false,
           "sources": [
-            "der-911"
+            "touring",
+            "gt3-24"
+          ],
+          "facts": [
+            "Altura eléctrica y desplazamiento longitudinal manual."
           ]
         }
       ]
     },
     {
-      "id": "escape",
-      "title": "Escape",
-      "kind": "exterior",
-      "mode": "single",
-      "options": [
-        {
-          "id": "escape-serie",
-          "label": "Escape de serie",
-          "description": "Dos salidas individuales con terminación de acero inoxidable.",
-          "price": 0,
-          "standard": true,
-          "sources": [
-            "serie"
-          ]
-        },
-        {
-          "id": "escape-plata",
-          "label": "Escape deportivo · Plata",
-          "description": "Sistema deportivo con salidas plateadas.",
-          "price": 2980,
-          "standard": false,
-          "sources": [
-            "der-911",
-            "aschaffenburg",
-            "tequipment"
-          ]
-        },
-        {
-          "id": "escape-negro",
-          "label": "Escape deportivo · Negro",
-          "description": "Sistema deportivo con salidas negras.",
-          "price": 3100,
-          "standard": false,
-          "sources": [
-            "regensburg",
-            "tequipment"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "rendimiento",
-      "title": "Rendimiento",
-      "kind": "packages",
+      "id": "equipo",
+      "title": "Equipo",
+      "kind": "equipment",
       "mode": "multiple",
       "options": [
         {
+          "id": "touring-equipo",
+          "label": "Paquete Touring",
+          "description": "Alerón trasero retráctil, marcos laterales y salidas de escape en plata.",
+          "price": 0,
+          "standard": true,
+          "sources": [
+            "touring"
+          ]
+        },
+        {
           "id": "sport-chrono",
-          "label": "Paquete Sport Chrono",
-          "description": "Incluye cronómetro, selector de modos, Launch Control, Sport Response y aplicación Track Precision.",
+          "label": "Paquete Chrono",
+          "description": "Cronómetro en el tablero.",
           "price": 2900,
           "standard": false,
           "sources": [
-            "der-911",
-            "regensburg",
-            "aschaffenburg"
-          ],
-          "facts": [
-            "Aceleración de 0 a 100 km/h en 4,0 s con Launch Control, frente a 4,2 s de serie.",
-            "Incluye indicación de temperatura de neumáticos y modo PSM Sport."
-          ]
-        },
-        {
-          "id": "crono-rojo",
-          "label": "Cronómetro Rojo Guardia",
-          "description": "Esfera roja para el cronómetro del paquete Sport Chrono.",
-          "price": 450,
-          "standard": false,
-          "sources": [
-            "regensburg",
-            "der-911"
-          ],
-          "requires": [
-            "sport-chrono"
-          ]
-        },
-        {
-          "id": "direccion-plus",
-          "label": "Dirección Plus",
-          "description": "Asistencia de dirección Servolenkung Plus.",
-          "price": 340,
-          "standard": false,
-          "sources": [
-            "serie",
-            "wuppertal"
+            "touring",
+            "gt3-35"
           ]
         },
         {
           "id": "smartlift",
-          "label": "Elevación delantera Smartlift",
-          "description": "Permite elevar el frente unos 40 mm y memorizar ubicaciones frecuentes.",
+          "label": "Elevación delantera",
+          "description": "Eleva el eje delantero unos 40 mm y recuerda ubicaciones.",
           "price": 3200,
           "standard": false,
           "sources": [
-            "der-911",
-            "opciones"
+            "touring",
+            "gt3-18"
           ]
         },
         {
-          "id": "tanque-90",
-          "label": "Tanque de 90 litros",
-          "description": "El depósito de 90 litros reemplaza al de 64 litros de serie.",
-          "price": 280,
+          "id": "pccb",
+          "label": "Frenos PCCB",
+          "description": "Discos cerámicos Porsche Ceramic Composite Brake.",
+          "price": 9200,
           "standard": false,
           "sources": [
-            "serie",
-            "regensburg",
-            "der-911"
+            "touring",
+            "gt3-35"
           ]
         },
         {
-          "id": "sellador",
-          "label": "Kit para neumáticos",
-          "description": "Sellador de neumáticos con compresor eléctrico.",
-          "price": 120,
+          "id": "pccb-negro",
+          "label": "Pinzas PCCB negras",
+          "description": "Terminación en negro brillante para los frenos cerámicos.",
+          "price": 850,
           "standard": false,
           "sources": [
-            "aschaffenburg"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "estacionamiento",
-      "title": "Estacionamiento",
-      "kind": "equipment",
-      "mode": "single",
-      "options": [
-        {
-          "id": "parkassist",
-          "label": "ParkAssist",
-          "description": "Sensores de estacionamiento delanteros y traseros.",
-          "price": 0,
-          "standard": true,
-          "sources": [
-            "serie"
-          ]
-        },
-        {
-          "id": "camara",
-          "label": "ParkAssist con cámara",
-          "description": "Asistencia delantera y trasera con cámara de retroceso.",
-          "price": 870,
-          "standard": false,
-          "sources": [
-            "serie",
-            "der-911"
-          ]
-        },
-        {
-          "id": "surround",
-          "label": "Surround View",
-          "description": "Integra la cámara trasera y otras tres para ofrecer una vista de 360°.",
-          "price": 1750,
-          "standard": false,
-          "sources": [
-            "der-911"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "asistencia",
-      "title": "Asistencias",
-      "kind": "equipment",
-      "mode": "multiple",
-      "options": [
-        {
-          "id": "crucero-adaptativo",
-          "label": "Crucero adaptativo",
-          "description": "Control de velocidad con regulación de distancia.",
-          "price": 1850,
-          "standard": false,
-          "sources": [
-            "der-911",
-            "serie"
-          ]
-        },
-        {
-          "id": "innodrive",
-          "label": "Porsche InnoDrive",
-          "description": "Integra el crucero adaptativo y el guiado activo de carril. Ajusta la marcha según el recorrido.",
-          "price": 3370,
-          "standard": false,
-          "sources": [
-            "der-911",
-            "opciones"
+            "gt3-35"
           ],
-          "includes": [
-            "crucero-adaptativo"
-          ]
-        },
-        {
-          "id": "cambio-carril",
-          "label": "Cambio de carril",
-          "description": "Asistente de cambio de carril con vigilancia del ángulo muerto.",
-          "price": 1120,
-          "standard": false,
-          "sources": [
-            "aschaffenburg",
-            "der-911"
-          ]
-        },
-        {
-          "id": "mantenimiento-carril",
-          "label": "Mantenimiento de carril",
-          "description": "Asistente de mantenimiento de carril con reconocimiento de señales.",
-          "price": 1200,
-          "standard": false,
-          "sources": [
-            "serie",
-            "der-911"
-          ]
-        },
-        {
-          "id": "vision-nocturna",
-          "label": "Visión nocturna",
-          "description": "Asistencia con cámara infrarroja para detectar peatones y animales grandes.",
-          "price": 2950,
-          "standard": false,
-          "sources": [
-            "der-911"
+          "requires": [
+            "pccb"
           ]
         }
       ]
@@ -6236,57 +5168,26 @@
   "visuals": {
     "exterior": [
       {
-        "src": "media/configurator/992-carrera-profile.webp",
-        "alt": "Carrera 992.1 de referencia, perfil derecho. Las piezas de la foto pueden diferir de las elegidas.",
-        "sourceId": "foto-carrera",
-        "rights": "Kidfly182 · Recorte y color · CC BY-SA 4.0",
+        "src": "media/hero/porsche-911.webp",
+        "alt": "Porsche 911 GT3 Touring 992.1 blanco, de perfil.",
+        "sourceId": "dllu",
+        "rights": "Dllu · Recorte adaptado de Inicio · CC BY-SA 4.0",
         "match": [
-          "carrera-992"
-        ]
-      },
-      {
-        "src": "media/configurator/992-carrera-911.webp",
-        "alt": "Inscripción 911 bajo la franja de luz trasera del Carrera",
-        "sourceId": "foto-rueda",
-        "rights": "Inscripción de referencia · Charles · CC0",
-        "match": [
-          "insignia-911"
-        ]
-      }
-    ],
-    "wheels": [
-      {
-        "src": "media/configurator/992-carrera-wheel.webp",
-        "alt": "Llanta de cinco radios dobles del Carrera 992 de referencia",
-        "sourceId": "foto-rueda",
-        "rights": "Detalle de referencia · Charles · CC0",
-        "match": [
-          "carrera-19-20"
-        ]
-      }
-    ],
-    "lighting": [
-      {
-        "src": "media/configurator/992-carrera-rear-light.webp",
-        "alt": "Detalle de la luz trasera LED del 911 Carrera 992.1",
-        "sourceId": "foto-rueda",
-        "rights": "Óptica trasera de referencia · Charles · CC0",
-        "match": [
-          "led"
+          "gt3-touring"
         ]
       }
     ]
   }
 }
-`,Dl={"porsche-911":{reference:`911 Carrera Coupé PDK (992.1)`,source:`https://newsroom.porsche.com/en_AU/2019/products/porsche-911-carrera-coupe-cabriolet-eighth-generation-18248.html`,description:`El seis cilindros bóxer va detrás del eje trasero. En este Carrera, dos turbos lo llevan a 385 CV y la caja PDK reparte sus ocho marchas entre aceleraciones cortas y cruceros de ruta.`,engine:`3.0 bóxer biturbo de seis cilindros`,fuel:`Nafta`,power:385,transmission:`Automática PDK de 8 marchas`,drive:`Trasera`,performance:[{label:`Par máximo`,value:`450 Nm entre 1.950 y 5.000 rpm`}],technology:[{label:`Pantalla central`,value:`Táctil de 10,9 pulgadas`},{label:`Asistencia en piso mojado`,value:`Porsche Wet Mode`}]},"audi-rs3":{reference:`Sedán 2.5 TFSI quattro (8Y)`,source:`https://www.audi-mediacenter.com/en/high-performance-redefined-audi-rs-3-sportback-and-rs-3-sedan-2021-14310`,description:`El cinco cilindros turbo distingue al RS 3 por su sonido y por la forma en que entrega el par. El sistema RS Torque Splitter puede repartir el empuje entre las dos ruedas traseras al salir de una curva.`,engine:`2.5 TFSI turbo de cinco cilindros`,fuel:`Nafta`,power:400,transmission:`Automática S tronic de 7 marchas`,drive:`Integral quattro`,performance:[{label:`Par máximo`,value:`500 Nm`},{label:`0 a 100 km/h`,value:`3,8 segundos`}],exterior:[{label:`Iluminación`,value:`Faros LED. Matrix LED opcionales`}],technology:[{label:`Instrumental`,value:`Audi virtual cockpit plus de 12,3 pulgadas`}]},"mercedes-a200":{reference:`Progressive Hatchback 7G-DCT (W177)`,source:`https://media.mercedes-benz.com/en/article/46d77873-b7d6-4e3f-b0ab-48d0c58f10c3`,description:`Este Clase A combina un motor turbo transversal y una caja de doble embrague. A carga parcial puede desactivar dos de sus cuatro cilindros para reducir el consumo.`,engine:`1.33 M 282 turbo de cuatro cilindros`,fuel:`Nafta`,power:163,transmission:`Automática 7G-DCT de 7 marchas`,drive:`Delantera`,performance:[{label:`Par máximo`,value:`250 Nm`}],technology:[{label:`Motor`,value:`Desactivación de cilindros a carga parcial`},{label:`Alimentación`,value:`Inyección directa`}]},"bmw-x2":{reference:`X2 sDrive20i M Sport (F39)`,source:`https://www.press.bmwgroup.com/global/article/attachment/T0275174EN/442040#page=4`,description:`La primera generación del X2 combina el portón y las cinco puertas de un SUV compacto con una línea de techo baja. En la variante sDrive20i, el cuatro cilindros turbo entrega 280 Nm al eje delantero.`,engine:`2.0 TwinPower Turbo de cuatro cilindros`,fuel:`Nafta`,power:192,transmission:`Automática Steptronic de 7 marchas`,drive:`Delantera`,performance:[{label:`Par máximo`,value:`280 Nm`}],dimensions:[{label:`Baúl`,value:`470 litros`}]},"bmw-serie-1":{reference:`118i M Sport Steptronic (F40)`,source:`https://www.press.bmwgroup.com/global/article/attachment/T0296071EN/441777#page=1`,description:`El 118i de tercera generación lleva el motor por delante del habitáculo y transmite la potencia a las ruedas delanteras. En la configuración Steptronic, su tres cilindros turbo trabaja con una caja de doble embrague.`,engine:`1.5 TwinPower Turbo de tres cilindros`,fuel:`Nafta`,power:140,transmission:`Automática Steptronic de 7 marchas`,drive:`Delantera`,tractionControl:!0,performance:[{label:`Par máximo`,value:`220 Nm`}],dimensions:[{label:`Baúl`,value:`380 litros`},{label:`Distancia entre ejes`,value:`2.670 mm`}]}},Ol={"lexus-ls300h":{version:null,reference:`Versión pendiente de identificación`,source:`https://pressroom.lexus.com/whats-new-for-2022/`,description:`La ilustración muestra una berlina Lexus con la parrilla en forma de huso. La placa dice «LS 300h». La documentación de Lexus distingue el LS 500h del ES 300h, por lo que la versión de la imagen queda pendiente de identificación.`},"ford-mustang":{version:`GT Performance`,reference:`GT Performance 5.0 V8`,source:`https://www.ford.com.ar/autos/mustang/gt-performance/`,description:`El Mustang de séptima generación conserva el V8 Coyote atmosférico y la tracción trasera. La versión GT Performance de Ford Argentina combina suspensión adaptativa y una caja de diez marchas con levas.`,engine:`5.0 Coyote V8 atmosférico`,fuel:`Nafta`,power:492,transmission:`Automática de 10 marchas`,drive:`Trasera`,performance:[{label:`Par máximo`,value:`567 Nm`},{label:`0 a 100 km/h`,value:`4,3 segundos`}],technology:[{label:`Suspensión`,value:`Adaptativa MagneRide`},{label:`Multimedia`,value:`SYNC 4 con pantalla de 13,2 pulgadas`}]},"alfa-stelvio":{reference:`Veloce 2.0 Turbo Q4`,source:`https://www.media.stellantis.com/gr-el/alfa-romeo/press/h-alfa-romeo-stelvio-prices-2021`,description:`En el Stelvio Veloce, el cuatro cilindros turbo se combina con una caja automática de ocho marchas y tracción integral Q4.`,engine:`2.0 turbo de cuatro cilindros`,fuel:`Nafta`,power:280,transmission:`Automática de 8 marchas`,drive:`Integral Q4`,performance:[{label:`Par máximo`,value:`400 Nm`},{label:`0 a 100 km/h`,value:`5,7 segundos`}]},"ds-4":{reference:`Performance Line 215 AT8`,source:`https://www.media.stellantis.com/uploads/ar/attachment/ft_ds4-62fe67d154450.pdf`,description:`En la versión Performance Line para Argentina, el DS 4 combina tapizado de Alcantara y cuero con una pantalla central de 10 pulgadas y climatización automática de dos zonas.`,engine:`1.6 naftero de 1.598 cm³`,fuel:`Nafta`,power:215,transmission:`Automática de 8 marchas`,tractionControl:!0,steering:`Eléctrica variable`,performance:[{label:`Par máximo`,value:`300 Nm`},{label:`0 a 100 km/h`,value:`8,7 segundos`}],safety:[{label:`Frenado automático`,value:`Active Safety Brake`},{label:`Airbags`,value:`6`}]},"jeep-compass":{reference:`Limited T270 AT6 4×2`,source:`https://www.media.stellantis.com/uploads/ar/attachment/jeepcompassft-665493aa5f68c.pdf`,description:`El Compass Limited para Argentina combina el motor T270 con una caja automática y tracción delantera. El equipamiento incluye techo panorámico y control crucero adaptativo.`,engine:`1.3 T270 turbo de cuatro cilindros`,fuel:`Nafta`,power:175,transmission:`Automática AT6 de 6 marchas`,drive:`Delantera`,tractionControl:!0,steering:`Eléctrica`,seats:5,performance:[{label:`Par máximo`,value:`270 Nm`}],safety:[{label:`Punto ciego`,value:`Detector con alerta de tráfico cruzado`}],technology:[{label:`Multimedia`,value:`Uconnect de 10,1 pulgadas`}]}},kl={...Dl,...Ol},Al=[[`porsche-911`,`porsche`,`911`,`Coupé`,`Plateado`,`Carrera`,2,2022,23800,178500],[`audi-rs3`,`audi`,`RS 3`,`Berlina`,`Gris grafito`,`Sedán quattro`,4,2023,19500,94500],[`mercedes-a200`,`mercedes-benz`,`A 200`,`Compacto`,`Blanco`,`Progressive`,5,2021,38600,36500],[`bmw-x2`,`bmw`,`X2`,`SUV`,`Azul`,`sDrive20i M Sport`,5,2020,49700,42e3],[`lexus-ls300h`,`lexus`,`LS 300h`,`Berlina`,`Gris`,null,4,2021,34200,59500],[`ford-mustang`,`ford`,`Mustang`,`Coupé`,`Azul`,`GT Performance`,2,2025,7600,89500],[`alfa-stelvio`,`alfa-romeo`,`Stelvio`,`SUV`,`Rojo`,`Veloce`,5,2021,31500,53e3],[`bmw-serie-1`,`bmw`,`Serie 1`,`Compacto`,`Azul oscuro`,`118i M Sport`,5,2020,46500,33e3],[`ds-4`,`ds`,`DS 4`,`Compacto`,`Gris`,`Performance Line`,5,2023,25700,39e3],[`jeep-compass`,`jeep`,`Compass`,`SUV`,`Blanco`,`Limited`,5,2024,18400,34e3]].map(([e,t,n,r,i,a,o,s,c,l])=>({id:e,brand:t,name:n,category:r,color:i,version:a,doors:o,demo:!0,year:s,mileage:c,price:l,currency:`USD`,...kl[e]})),jl=e=>`./media/${e}`,Ml=[[`porsche`,`Porsche`,`porsche.svg`],[`lexus`,`Lexus`,`lexus.svg`],[`mercedes-benz`,`Mercedes-Benz`,`mercedes-benz.svg`],[`alfa-romeo`,`Alfa Romeo`,`alfa-romeo.svg`],[`bmw`,`BMW`,`bmw.svg`],[`volvo`,`Volvo`,`volvo.svg`],[`ds`,`DS Automobiles`,`ds.svg`],[`audi`,`Audi`,`audi.svg`],[`jeep`,`Jeep`,`jeep.svg`],[`ford`,`Ford`,`ford.svg`],[`toyota`,`Toyota`,`toyota.svg`],[`volkswagen`,`Volkswagen`,`volkswagen.svg`]].map(([e,t,n])=>({id:e,name:t,logo:n&&jl(`brands/`+n)})),Nl=new Map(Object.entries(Object.assign({"../shared/configurators/alfa-stelvio.json":_l,"../shared/configurators/audi-rs3.json":vl,"../shared/configurators/bmw-serie-1.json":yl,"../shared/configurators/bmw-x2.json":bl,"../shared/configurators/ds-4.json":xl,"../shared/configurators/ford-mustang.json":Sl,"../shared/configurators/jeep-compass.json":Cl,"../shared/configurators/mercedes-a200-progressive.json":wl,"../shared/configurators/mercedes-a200.json":Tl,"../shared/configurators/porsche-911.json":El})).map(([e,t])=>[e.split(`/`).pop().slice(0,-5),t]));function Pl(e){let t=Nl.get(e);if(typeof t!=`string`)return t;let n=JSON.parse(t);return Nl.set(e,n),n}var Fl=e=>`#autos/ficha/`+encodeURIComponent(e)+`/configurar`,Il=Al.map(e=>{let{id:t,brand:n,name:r}=e;return{...e,condition:`new`,mileage:0,configuratorUrl:Nl.has(t)?Fl(t):null,images:[{src:jl(`catalog/studio/`+t+`-1600.webp`),small:jl(`catalog/studio/`+t+`-800.webp`),width:1600,height:800,alt:Ml.find(e=>e.id===n).name+` `+r+`, vista de tres cuartos.`}]}}),Ll=`mercedes-a200-progressive`,Rl=Pl(Ll);Il.push({id:Ll,brand:`mercedes-benz`,name:`A 200`,version:Rl.version,condition:`new`,year:Rl.year,mileage:0,category:`Compacto`,demo:!0,currency:Rl.currency,price:Rl.basePrice,doors:5,images:[],description:`Configuración de demostración del hatchback argentino.`,configuratorUrl:Fl(Ll)});var zl=!!document.querySelector(`meta[name="carsmotion-inventory"][content="connected"]`)||location.protocol!==`file:`&&![`localhost`,`127.0.0.1`,`[::1]`,``].includes(location.hostname);async function Bl(e,t){let n=await fetch(`/api/public/`+e,{signal:t,cache:`no-store`,credentials:`omit`});if(!n.ok){let e=Error(`No se pudo cargar el inventario.`);throw e.status=n.status,e}return n.json()}async function Vl(e){return(await Bl(`brands`,e)).map(e=>({...e,logo:e.logo||Ml.find(t=>t.id===e.id)?.logo}))}async function Hl(e){let t=new Map;for(let n=1;;n++){let r=await Bl(`vehicles?limit=100&page=`+n,e);for(let e of r.items)t.set(e.id,e);if(r.items.length<r.limit||n*r.limit>=r.total)return[...t.values()]}}function Ul(e){if(!e.offer)return``;if(!(Number.isFinite(e.price)&&Number.isFinite(e.previousPrice)&&e.previousPrice>e.price))return`Oferta`;let t=Math.floor(100*(e.previousPrice-e.price)/e.previousPrice);return t?`Oferta · `+t+`% de descuento`:`Oferta`}function Wl(e,t){return t+` `+e.toLocaleString(`es-AR`,{maximumFractionDigits:2})}function Gl(e,t,n){let r=document.querySelector(`#seleccion`),i=r.querySelector(`.vehicle-grid`),a=r.querySelector(`.filter-bar`),o=r.querySelector(`.selection-footer p`),s=document.querySelector(`#menu-brands`),c=document.querySelector(`.footer [data-whatsapp]`);r.querySelector(`.section-heading p`).hidden=!0,r.querySelector(`h2`).textContent=`Selección destacada`,i.replaceChildren(),a.replaceChildren(),o.textContent=`Cargando selección…`;let l;function u(e){let n=e.map(e=>{let t=document.createElement(`a`);t.className=`vehicle-tile inventory-tile`,t.href=`#autos/ficha/`+e.id,t.dataset.category=e.category||``,t.innerHTML=`<span class="tile-media"><span class="tile-expand" aria-hidden="true">↗</span></span><span class="tile-caption"><span></span><span></span></span>`;let n=t.querySelector(`.tile-media`),r=e.images[0];if(r){let e=document.createElement(`img`);e.loading=`lazy`,e.src=r.small,e.alt=r.alt,n.prepend(e)}else{let e=document.createElement(`span`);e.className=`cm-photo-empty`,e.textContent=`Sin imagen`,n.prepend(e)}return t.querySelector(`.tile-caption span`).textContent=e.brandName+` `+e.name,t.querySelector(`.tile-caption span:last-child`).textContent=e.version||``,t});i.replaceChildren(...n);let r=[...new Set(e.map(e=>e.category).filter(Boolean))];if(a.replaceChildren(),r.length>1)for(let e of[null,...r]){let r=document.createElement(`button`);r.type=`button`,r.className=e?`filter`:`filter active`,r.textContent=e||`Todos`,r.setAttribute(`aria-pressed`,String(!e)),r.onclick=()=>{for(let e of a.children)e.classList.toggle(`active`,e===r),e.setAttribute(`aria-pressed`,String(e===r));for(let t of n)t.hidden=!!(e&&t.dataset.category!==e);t()},a.append(r)}o.textContent=e.length?``:`Todavía no hay destacados publicados.`,t()}function d(e){n(e),s.replaceChildren();for(let t of e){let e=document.createElement(`a`);e.href=`#autos/`+t.id;let n=document.createElement(`span`);n.className=`motion-underline`,n.textContent=t.name,e.append(n),s.append(e)}}function f(e){let t=e.whatsapp||e.branches?.find(e=>e.whatsapp)?.whatsapp;return t?(c.href=`https://wa.me/`+t.slice(1),c.removeAttribute(`aria-disabled`),c.querySelector(`small`).textContent=``):(c.removeAttribute(`href`),c.setAttribute(`aria-disabled`,`true`),c.querySelector(`small`).textContent=`Sin configurar`),c.getAttribute(`href`)}async function p(){l?.abort(),l=new AbortController;let e=l.signal;await Promise.allSettled([Bl(`vehicles?featured=true&limit=6`,e).then(e=>u(e.items)).catch(()=>{e.aborted||(u([]),o.textContent=`No se pudo cargar la selección.`)}),Vl(e).then(d).catch(()=>{e.aborted||d([])}),Bl(`contact`,e).then(f).catch(()=>{e.aborted||f({})})])}return e.addEventListener(`abort`,()=>l?.abort(),{once:!0}),{refresh:p,async contact(){return f(await Bl(`contact`,e))}}}function Kl(e,t,n){let r=new IntersectionObserver(e=>{let t=0;for(let n of e){if(!n.isIntersecting)continue;let e=n.target;e.style.setProperty(`--arrival-delay`,t++*45+`ms`),e.classList.add(`is-arriving`),r.unobserve(e)}},{threshold:.2});t.addEventListener(`abort`,()=>r.disconnect(),{once:!0});let i;return function(t){let a=[];for(let e of Ml){let n=t.find(t=>t.id===e.id)||t.find(t=>t.name.trim().toLowerCase()===e.name.toLowerCase());n&&a.push({emblem:e,brand:n})}let o=JSON.stringify(a.map(({emblem:e,brand:t})=>[e.id,t.id]));o!==i&&(i=o,r.disconnect(),e.style.setProperty(`--brand-count`,String(a.length||1)),e.replaceChildren(...a.map(({emblem:e,brand:t})=>{let n=document.createElement(`a`);n.href=`#autos/`+encodeURIComponent(t.id),n.dataset.page=t.id,n.dataset.emblem=e.id,n.className=`brand-button`,n.setAttribute(`aria-label`,`Ver autos `+e.name);let i=document.createElement(`img`);return i.src=e.logo,i.alt=``,n.append(i),r.observe(n),n})),e.closest(`.brand-strip`).hidden=a.length===0,n())}}function ql(e,t={}){return X.from(e,{y:34,opacity:0,duration:.85,ease:`power3.out`,...t})}function Jl(e=document){let t=`.pill-button, .nav-contact, .filter, .footer-up, .dialog-close, [data-motion-round], [data-motion-icon]`;for(let n of e.querySelectorAll(t+`, `+`.navigation > :not(.nav-contact), .text-link, .footer-links > :not(#motion-toggle), [data-motion-plain]`)){let e=n.matches(t);n.classList.toggle(`roll-button`,e);for(let t of Array.from(n.childNodes)){if(t.nodeType!==Node.TEXT_NODE||!t.textContent.trim())continue;let n=document.createElement(`span`);if(n.className=e?`roll-label`:`motion-underline`,t.replaceWith(n),!e){n.append(t);continue}let r=document.createElement(`span`);r.className=`roll-line`;let i=document.createElement(`span`);i.className=`roll-echo`,i.setAttribute(`aria-hidden`,`true`),i.dataset.copy=t.textContent.trim(),r.append(t,i),n.append(r)}}}var Yl={offer:`En oferta`,singleOwner:`Único dueño`,condition:`Condición`,brand:`Marca`,name:`Modelo`,category:`Carrocería`,version:`Versión`,priceMin:`Precio mínimo`,priceMax:`Precio máximo`,yearMin:`Año desde`,yearMax:`Año hasta`,mileageMin:`Kilómetros desde`,mileageMax:`Kilómetros hasta`,fuel:`Combustible`,tractionControl:`Control de tracción`,doors:`Puertas`,transmission:`Transmisión`,steering:`Dirección`},Xl={priceMin:`price`,priceMax:`price`,yearMin:`year`,yearMax:`year`,mileageMin:`mileage`,mileageMax:`mileage`},Zl={new:`Nuevo (0 km)`,used:`Usado`},Ql=new Intl.Collator(`es-AR`,{numeric:!0,sensitivity:`base`}),$l=e=>String(e??``).normalize(`NFD`).replace(/[\u0300-\u036f]/g,``).toLowerCase().trim(),eu=e=>e!=null&&e!==``&&(typeof e!=`number`||Number.isFinite(e)),tu=e=>[`ARS`,`USD`].includes(e.currency)&&Number.isFinite(e.price)&&e.price>=0;function nu(e,t,n){return e===`brand`?n.get(t)||t:e===`condition`?Zl[t]:t===`true`?`Sí`:t===`false`?`No`:e.startsWith(`mileage`)?Number(t).toLocaleString(`es-AR`)+` km`:String(t)}function ru(e,t,n){return Object.entries(t).every(([t,r])=>{let i=Xl[t];if(i){if(i===`price`&&(!tu(e)||e.currency!==n))return!1;let a=e[i];return Number.isFinite(a)&&(t.endsWith(`Min`)?a>=Number(r):a<=Number(r))}return t===`singleOwner`&&e.condition!==`used`?!1:eu(e[t])&&String(e[t])===r})}var iu={heart:`<path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"/>`,search:`<path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/>`,"sliders-horizontal":`<path d="M10 5H3"/><path d="M12 19H3"/><path d="M14 3v4"/><path d="M16 17v4"/><path d="M21 12h-9"/><path d="M21 19h-5"/><path d="M21 5h-7"/><path d="M8 10v4"/><path d="M8 12H3"/>`,"arrow-up-right":`<path d="M7 7h10v10"/><path d="M7 17 17 7"/>`,"arrow-right":`<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>`,"chevron-left":`<path d="m15 18-6-6 6-6"/>`,"chevron-right":`<path d="m9 18 6-6-6-6"/>`,x:`<path d="M18 6 6 18"/><path d="m6 6 12 12"/>`,"chevron-down":`<path d="m6 9 6 6 6-6"/>`,"arrow-left":`<path d="m12 19-7-7 7-7"/><path d="M19 12H5"/>`,check:`<path d="M20 6 9 17l-5-5"/>`,expand:`<path d="m15 15 6 6"/><path d="m15 9 6-6"/><path d="M21 16v5h-5"/><path d="M21 8V3h-5"/><path d="M3 16v5h5"/><path d="m3 21 6-6"/><path d="M3 8V3h5"/><path d="M9 9 3 3"/>`,"layout-grid":`<rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/>`};function au(e){return`<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${iu[e]}</svg>`}var ou=[`mercedes-a200-progressive`,`porsche-911`,`ford-mustang`],su={"mercedes-a200":`El carácter del Clase A, en formato compacto.`,"porsche-911":`La silueta del Carrera. El carácter de un bóxer.`,"ford-mustang":`La presencia de un gran turismo americano.`};function cu(e,t,n){let r=e.filter(e=>e.images?.[0]?.src||e.configuratorUrl),i=n&&(r.find(e=>e.id===ou[0]&&e.condition===`new`&&e.configuratorUrl)||r.find(e=>e.configuratorUrl&&e.condition===`new`&&t(e).toLowerCase().includes(`mercedes`)&&/^a\s*200\b/i.test(e.name)&&/progressive/i.test(e.version||``))),a=n?r.filter(e=>e.featured&&e!==i):[];return(n?[...new Set([i,...a,...r].filter(Boolean))].slice(0,3):ou.map(e=>Il.find(t=>t.id===e))).map(e=>{let r=Il.includes(e),i=r?Ml.find(t=>t.id===e.brand).name:t(e);return{photo:e.images?.[0],configurator:e.condition===`new`&&e.configuratorUrl,cutout:r,brand:i,model:[e.name,e.version].filter(Boolean).join(` `),text:su[e.id]||e.category||``,href:`#autos/`+(n&&r?`referencia/`:`ficha/`)+encodeURIComponent(e.id),specs:[[`Potencia`,e.power?e.power+` CV`:``],[`Tracción`,e.drive],[`Transmisión`,e.transmission?.includes(`7G-DCT`)?`7G-DCT`:e.transmission],[`Carrocería`,e.category],[`Puertas`,e.doors]].filter(([,e])=>e).slice(0,3)}})}function lu(e,t,n,r,i){let a=cu(n,r,i),o=e.querySelector(`.cm-hero`);o.innerHTML=`
+`,Dl={"porsche-911":{reference:`911 GT3 con paquete Touring · PDK (992.1)`,source:`https://newsroom.porsche.com/de/2021/produkte/porsche-911-gt3-touring-paket-premiere-24791.html`,description:`El 911 GT3 Touring lleva un bóxer atmosférico de cuatro litros detrás del eje trasero. Su alerón se despliega automáticamente y deja intacta la línea del techo cuando está guardado.`,engine:`4.0 bóxer atmosférico de seis cilindros`,fuel:`Nafta`,power:510,transmission:`Automática PDK de 7 marchas`,drive:`Trasera`,performance:[{label:`Par máximo`,value:`470 Nm`},{label:`Potencia máxima`,value:`510 CV a 8.400 rpm`}],technology:[{label:`Aerodinámica`,value:`Alerón trasero retráctil`},{label:`Llantas`,value:`GT3 forjadas de 20″ delante y 21″ detrás`}]},"audi-rs3":{reference:`Sedán 2.5 TFSI quattro (8Y)`,source:`https://www.audi-mediacenter.com/en/high-performance-redefined-audi-rs-3-sportback-and-rs-3-sedan-2021-14310`,description:`El cinco cilindros turbo distingue al RS 3 por su sonido y por la forma en que entrega el par. El sistema RS Torque Splitter puede repartir el empuje entre las dos ruedas traseras al salir de una curva.`,engine:`2.5 TFSI turbo de cinco cilindros`,fuel:`Nafta`,power:400,transmission:`Automática S tronic de 7 marchas`,drive:`Integral quattro`,performance:[{label:`Par máximo`,value:`500 Nm`},{label:`0 a 100 km/h`,value:`3,8 segundos`}],exterior:[{label:`Iluminación`,value:`Faros LED. Matrix LED opcionales`}],technology:[{label:`Instrumental`,value:`Audi virtual cockpit plus de 12,3 pulgadas`}]},"mercedes-a200":{reference:`Progressive Hatchback 7G-DCT (W177)`,source:`https://media.mercedes-benz.com/en/article/46d77873-b7d6-4e3f-b0ab-48d0c58f10c3`,description:`Este Clase A combina un motor turbo transversal y una caja de doble embrague. A carga parcial puede desactivar dos de sus cuatro cilindros para reducir el consumo.`,engine:`1.33 M 282 turbo de cuatro cilindros`,fuel:`Nafta`,power:163,transmission:`Automática 7G-DCT de 7 marchas`,drive:`Delantera`,performance:[{label:`Par máximo`,value:`250 Nm`}],technology:[{label:`Motor`,value:`Desactivación de cilindros a carga parcial`},{label:`Alimentación`,value:`Inyección directa`}]},"bmw-x2":{reference:`X2 sDrive20i M Sport (F39)`,source:`https://www.press.bmwgroup.com/global/article/attachment/T0275174EN/442040#page=4`,description:`La primera generación del X2 combina el portón y las cinco puertas de un SUV compacto con una línea de techo baja. En la variante sDrive20i, el cuatro cilindros turbo entrega 280 Nm al eje delantero.`,engine:`2.0 TwinPower Turbo de cuatro cilindros`,fuel:`Nafta`,power:192,transmission:`Automática Steptronic de 7 marchas`,drive:`Delantera`,performance:[{label:`Par máximo`,value:`280 Nm`}],dimensions:[{label:`Baúl`,value:`470 litros`}]},"bmw-serie-1":{reference:`118i M Sport Steptronic (F40)`,source:`https://www.press.bmwgroup.com/global/article/attachment/T0296071EN/441777#page=1`,description:`El 118i de tercera generación lleva el motor por delante del habitáculo y transmite la potencia a las ruedas delanteras. En la configuración Steptronic, su tres cilindros turbo trabaja con una caja de doble embrague.`,engine:`1.5 TwinPower Turbo de tres cilindros`,fuel:`Nafta`,power:140,transmission:`Automática Steptronic de 7 marchas`,drive:`Delantera`,tractionControl:!0,performance:[{label:`Par máximo`,value:`220 Nm`}],dimensions:[{label:`Baúl`,value:`380 litros`},{label:`Distancia entre ejes`,value:`2.670 mm`}]}},Ol={"lexus-ls300h":{version:null,reference:`Versión pendiente de identificación`,source:`https://pressroom.lexus.com/whats-new-for-2022/`,description:`La ilustración muestra una berlina Lexus con la parrilla en forma de huso. La placa dice «LS 300h». La documentación de Lexus distingue el LS 500h del ES 300h, por lo que la versión de la imagen queda pendiente de identificación.`},"ford-mustang":{version:`GT Performance`,reference:`GT Performance 5.0 V8`,source:`https://www.ford.com.ar/autos/mustang/gt-performance/`,description:`El Mustang de séptima generación conserva el V8 Coyote atmosférico y la tracción trasera. La versión GT Performance de Ford Argentina combina suspensión adaptativa y una caja de diez marchas con levas.`,engine:`5.0 Coyote V8 atmosférico`,fuel:`Nafta`,power:492,transmission:`Automática de 10 marchas`,drive:`Trasera`,performance:[{label:`Par máximo`,value:`567 Nm`},{label:`0 a 100 km/h`,value:`4,3 segundos`}],technology:[{label:`Suspensión`,value:`Adaptativa MagneRide`},{label:`Multimedia`,value:`SYNC 4 con pantalla de 13,2 pulgadas`}]},"alfa-stelvio":{reference:`Veloce 2.0 Turbo Q4`,source:`https://www.media.stellantis.com/gr-el/alfa-romeo/press/h-alfa-romeo-stelvio-prices-2021`,description:`En el Stelvio Veloce, el cuatro cilindros turbo se combina con una caja automática de ocho marchas y tracción integral Q4.`,engine:`2.0 turbo de cuatro cilindros`,fuel:`Nafta`,power:280,transmission:`Automática de 8 marchas`,drive:`Integral Q4`,performance:[{label:`Par máximo`,value:`400 Nm`},{label:`0 a 100 km/h`,value:`5,7 segundos`}]},"ds-4":{reference:`Performance Line 215 AT8`,source:`https://www.media.stellantis.com/uploads/ar/attachment/ft_ds4-62fe67d154450.pdf`,description:`En la versión Performance Line para Argentina, el DS 4 combina tapizado de Alcantara y cuero con una pantalla central de 10 pulgadas y climatización automática de dos zonas.`,engine:`1.6 naftero de 1.598 cm³`,fuel:`Nafta`,power:215,transmission:`Automática de 8 marchas`,tractionControl:!0,steering:`Eléctrica variable`,performance:[{label:`Par máximo`,value:`300 Nm`},{label:`0 a 100 km/h`,value:`8,7 segundos`}],safety:[{label:`Frenado automático`,value:`Active Safety Brake`},{label:`Airbags`,value:`6`}]},"jeep-compass":{reference:`Limited T270 AT6 4×2`,source:`https://www.media.stellantis.com/uploads/ar/attachment/jeepcompassft-665493aa5f68c.pdf`,description:`El Compass Limited para Argentina combina el motor T270 con una caja automática y tracción delantera. El equipamiento incluye techo panorámico y control crucero adaptativo.`,engine:`1.3 T270 turbo de cuatro cilindros`,fuel:`Nafta`,power:175,transmission:`Automática AT6 de 6 marchas`,drive:`Delantera`,tractionControl:!0,steering:`Eléctrica`,seats:5,performance:[{label:`Par máximo`,value:`270 Nm`}],safety:[{label:`Punto ciego`,value:`Detector con alerta de tráfico cruzado`}],technology:[{label:`Multimedia`,value:`Uconnect de 10,1 pulgadas`}]}},kl={...Dl,...Ol},Al=[[`porsche-911`,`porsche`,`911`,`Coupé`,`Blanco`,`GT3 Touring`,2,2022,0,178500],[`audi-rs3`,`audi`,`RS 3`,`Berlina`,`Gris grafito`,`Sedán quattro`,4,2023,19500,94500],[`mercedes-a200`,`mercedes-benz`,`A 200`,`Compacto`,`Blanco`,`Progressive`,5,2021,38600,36500],[`bmw-x2`,`bmw`,`X2`,`SUV`,`Azul`,`sDrive20i M Sport`,5,2020,49700,42e3],[`lexus-ls300h`,`lexus`,`LS 300h`,`Berlina`,`Gris`,null,4,2021,34200,59500],[`ford-mustang`,`ford`,`Mustang`,`Coupé`,`Azul`,`GT Performance`,2,2025,7600,89500],[`alfa-stelvio`,`alfa-romeo`,`Stelvio`,`SUV`,`Rojo`,`Veloce`,5,2021,31500,53e3],[`bmw-serie-1`,`bmw`,`Serie 1`,`Compacto`,`Azul oscuro`,`118i M Sport`,5,2020,46500,33e3],[`ds-4`,`ds`,`DS 4`,`Compacto`,`Gris`,`Performance Line`,5,2023,25700,39e3],[`jeep-compass`,`jeep`,`Compass`,`SUV`,`Blanco`,`Limited`,5,2024,18400,34e3]].map(([e,t,n,r,i,a,o,s,c,l])=>({id:e,brand:t,name:n,category:r,color:i,version:a,doors:o,demo:!0,year:s,mileage:c,price:l,currency:`USD`,...kl[e]}));function jl(e){return e===`porsche-911`?{src:`hero/porsche-911.webp`,small:`hero/porsche-911-960.webp`,width:1935,height:813,alt:`Porsche 911 GT3 Touring, vista lateral.`}:{src:`catalog/studio/`+e+`-1600.webp`,small:`catalog/studio/`+e+`-800.webp`,width:1600,height:800}}var Ml=e=>`./media/${e}`,Nl=[[`porsche`,`Porsche`,`porsche.svg`],[`lexus`,`Lexus`,`lexus.svg`],[`mercedes-benz`,`Mercedes-Benz`,`mercedes-benz.svg`],[`alfa-romeo`,`Alfa Romeo`,`alfa-romeo.svg`],[`bmw`,`BMW`,`bmw.svg`],[`volvo`,`Volvo`,`volvo.svg`],[`ds`,`DS Automobiles`,`ds.svg`],[`audi`,`Audi`,`audi.svg`],[`jeep`,`Jeep`,`jeep.svg`],[`ford`,`Ford`,`ford.svg`],[`toyota`,`Toyota`,`toyota.svg`],[`volkswagen`,`Volkswagen`,`volkswagen.svg`]].map(([e,t,n])=>({id:e,name:t,logo:n&&Ml(`brands/`+n)})),Pl=new Map(Object.entries(Object.assign({"../shared/configurators/alfa-stelvio.json":_l,"../shared/configurators/audi-rs3.json":vl,"../shared/configurators/bmw-serie-1.json":yl,"../shared/configurators/bmw-x2.json":bl,"../shared/configurators/ds-4.json":xl,"../shared/configurators/ford-mustang.json":Sl,"../shared/configurators/jeep-compass.json":Cl,"../shared/configurators/mercedes-a200-progressive.json":wl,"../shared/configurators/mercedes-a200.json":Tl,"../shared/configurators/porsche-911.json":El})).map(([e,t])=>[e.split(`/`).pop().slice(0,-5),t]));function Fl(e){let t=Pl.get(e);if(typeof t!=`string`)return t;let n=JSON.parse(t);return Pl.set(e,n),n}var Il=e=>`#autos/ficha/`+encodeURIComponent(e)+`/configurar`,Ll=Al.map(e=>{let{id:t,brand:n,name:r}=e,i=jl(t);return{...e,condition:`new`,mileage:0,configuratorUrl:Pl.has(t)?Il(t):null,images:[{src:Ml(i.src),small:Ml(i.small),width:i.width,height:i.height,alt:i.alt||Nl.find(e=>e.id===n).name+` `+r+`, vista de tres cuartos.`}]}}),Rl=`mercedes-a200-progressive`,zl=Fl(Rl);Ll.push({id:Rl,brand:`mercedes-benz`,name:`A 200`,version:zl.version,condition:`new`,year:zl.year,mileage:0,category:`Compacto`,demo:!0,currency:zl.currency,price:zl.basePrice,doors:5,images:[],description:`Configuración de demostración del hatchback argentino.`,configuratorUrl:Il(Rl)});var Bl=!!document.querySelector(`meta[name="carsmotion-inventory"][content="connected"]`)||location.protocol!==`file:`&&![`localhost`,`127.0.0.1`,`[::1]`,``].includes(location.hostname);async function Vl(e,t){let n=await fetch(`/api/public/`+e,{signal:t,cache:`no-store`,credentials:`omit`});if(!n.ok){let e=Error(`No se pudo cargar el inventario.`);throw e.status=n.status,e}return n.json()}async function Hl(e){return(await Vl(`brands`,e)).map(e=>({...e,logo:e.logo||Nl.find(t=>t.id===e.id)?.logo}))}async function Ul(e){let t=new Map;for(let n=1;;n++){let r=await Vl(`vehicles?limit=100&page=`+n,e);for(let e of r.items)t.set(e.id,e);if(r.items.length<r.limit||n*r.limit>=r.total)return[...t.values()]}}function Wl(e){if(!e.offer)return``;if(!(Number.isFinite(e.price)&&Number.isFinite(e.previousPrice)&&e.previousPrice>e.price))return`Oferta`;let t=Math.floor(100*(e.previousPrice-e.price)/e.previousPrice);return t?`Oferta · `+t+`% de descuento`:`Oferta`}function Gl(e,t){return t+` `+e.toLocaleString(`es-AR`,{maximumFractionDigits:2})}function Kl(e,t,n){let r=document.querySelector(`#seleccion`),i=r.querySelector(`.vehicle-grid`),a=r.querySelector(`.filter-bar`),o=r.querySelector(`.selection-footer p`),s=document.querySelector(`#menu-brands`),c=document.querySelector(`.footer [data-whatsapp]`);r.querySelector(`.section-heading p`).hidden=!0,r.querySelector(`h2`).textContent=`Selección destacada`,i.replaceChildren(),a.replaceChildren(),o.textContent=`Cargando selección…`;let l;function u(e){let n=e.map(e=>{let t=document.createElement(`a`);t.className=`vehicle-tile inventory-tile`,t.href=`#autos/ficha/`+e.id,t.dataset.category=e.category||``,t.innerHTML=`<span class="tile-media"><span class="tile-expand" aria-hidden="true">↗</span></span><span class="tile-caption"><span></span><span></span></span>`;let n=t.querySelector(`.tile-media`),r=e.images[0];if(r){let e=document.createElement(`img`);e.loading=`lazy`,e.src=r.small,e.alt=r.alt,n.prepend(e)}else{let e=document.createElement(`span`);e.className=`cm-photo-empty`,e.textContent=`Sin imagen`,n.prepend(e)}return t.querySelector(`.tile-caption span`).textContent=e.brandName+` `+e.name,t.querySelector(`.tile-caption span:last-child`).textContent=e.version||``,t});i.replaceChildren(...n);let r=[...new Set(e.map(e=>e.category).filter(Boolean))];if(a.replaceChildren(),r.length>1)for(let e of[null,...r]){let r=document.createElement(`button`);r.type=`button`,r.className=e?`filter`:`filter active`,r.textContent=e||`Todos`,r.setAttribute(`aria-pressed`,String(!e)),r.onclick=()=>{for(let e of a.children)e.classList.toggle(`active`,e===r),e.setAttribute(`aria-pressed`,String(e===r));for(let t of n)t.hidden=!!(e&&t.dataset.category!==e);t()},a.append(r)}o.textContent=e.length?``:`Todavía no hay destacados publicados.`,t()}function d(e){n(e),s.replaceChildren();for(let t of e){let e=document.createElement(`a`);e.href=`#autos/`+t.id;let n=document.createElement(`span`);n.className=`motion-underline`,n.textContent=t.name,e.append(n),s.append(e)}}function f(e){let t=e.whatsapp||e.branches?.find(e=>e.whatsapp)?.whatsapp;return t?(c.href=`https://wa.me/`+t.slice(1),c.removeAttribute(`aria-disabled`),c.querySelector(`small`).textContent=``):(c.removeAttribute(`href`),c.setAttribute(`aria-disabled`,`true`),c.querySelector(`small`).textContent=`Sin configurar`),c.getAttribute(`href`)}async function p(){l?.abort(),l=new AbortController;let e=l.signal;await Promise.allSettled([Vl(`vehicles?featured=true&limit=6`,e).then(e=>u(e.items)).catch(()=>{e.aborted||(u([]),o.textContent=`No se pudo cargar la selección.`)}),Hl(e).then(d).catch(()=>{e.aborted||d([])}),Vl(`contact`,e).then(f).catch(()=>{e.aborted||f({})})])}return e.addEventListener(`abort`,()=>l?.abort(),{once:!0}),{refresh:p,async contact(){return f(await Vl(`contact`,e))}}}function ql(e,t,n){let r=new IntersectionObserver(e=>{let t=0;for(let n of e){if(!n.isIntersecting)continue;let e=n.target;e.style.setProperty(`--arrival-delay`,t++*45+`ms`),e.classList.add(`is-arriving`),r.unobserve(e)}},{threshold:.2});t.addEventListener(`abort`,()=>r.disconnect(),{once:!0});let i;return function(t){let a=[];for(let e of Nl){let n=t.find(t=>t.id===e.id)||t.find(t=>t.name.trim().toLowerCase()===e.name.toLowerCase());n&&a.push({emblem:e,brand:n})}let o=JSON.stringify(a.map(({emblem:e,brand:t})=>[e.id,t.id]));o!==i&&(i=o,r.disconnect(),e.style.setProperty(`--brand-count`,String(a.length||1)),e.replaceChildren(...a.map(({emblem:e,brand:t})=>{let n=document.createElement(`a`);n.href=`#autos/`+encodeURIComponent(t.id),n.dataset.page=t.id,n.dataset.emblem=e.id,n.className=`brand-button`,n.setAttribute(`aria-label`,`Ver autos `+e.name);let i=document.createElement(`img`);return i.src=e.logo,i.alt=``,n.append(i),r.observe(n),n})),e.closest(`.brand-strip`).hidden=a.length===0,n())}}function Jl(e,t={}){return X.from(e,{y:34,opacity:0,duration:.85,ease:`power3.out`,...t})}function Yl(e=document){let t=`.pill-button, .nav-contact, .filter, .footer-up, .dialog-close, [data-motion-round], [data-motion-icon]`;for(let n of e.querySelectorAll(t+`, `+`.navigation > :not(.nav-contact), .text-link, .footer-links > :not(#motion-toggle), [data-motion-plain]`)){let e=n.matches(t);n.classList.toggle(`roll-button`,e);for(let t of Array.from(n.childNodes)){if(t.nodeType!==Node.TEXT_NODE||!t.textContent.trim())continue;let n=document.createElement(`span`);if(n.className=e?`roll-label`:`motion-underline`,t.replaceWith(n),!e){n.append(t);continue}let r=document.createElement(`span`);r.className=`roll-line`;let i=document.createElement(`span`);i.className=`roll-echo`,i.setAttribute(`aria-hidden`,`true`),i.dataset.copy=t.textContent.trim(),r.append(t,i),n.append(r)}}}var Xl={offer:`En oferta`,singleOwner:`Único dueño`,condition:`Condición`,brand:`Marca`,name:`Modelo`,category:`Carrocería`,version:`Versión`,priceMin:`Precio mínimo`,priceMax:`Precio máximo`,yearMin:`Año desde`,yearMax:`Año hasta`,mileageMin:`Kilómetros desde`,mileageMax:`Kilómetros hasta`,fuel:`Combustible`,tractionControl:`Control de tracción`,doors:`Puertas`,transmission:`Transmisión`,steering:`Dirección`},Zl={priceMin:`price`,priceMax:`price`,yearMin:`year`,yearMax:`year`,mileageMin:`mileage`,mileageMax:`mileage`},Ql={new:`Nuevo (0 km)`,used:`Usado`},$l=new Intl.Collator(`es-AR`,{numeric:!0,sensitivity:`base`}),eu=e=>String(e??``).normalize(`NFD`).replace(/[\u0300-\u036f]/g,``).toLowerCase().trim(),tu=e=>e!=null&&e!==``&&(typeof e!=`number`||Number.isFinite(e)),nu=e=>[`ARS`,`USD`].includes(e.currency)&&Number.isFinite(e.price)&&e.price>=0;function ru(e,t,n){return e===`brand`?n.get(t)||t:e===`condition`?Ql[t]:t===`true`?`Sí`:t===`false`?`No`:e.startsWith(`mileage`)?Number(t).toLocaleString(`es-AR`)+` km`:String(t)}function iu(e,t,n){return Object.entries(t).every(([t,r])=>{let i=Zl[t];if(i){if(i===`price`&&(!nu(e)||e.currency!==n))return!1;let a=e[i];return Number.isFinite(a)&&(t.endsWith(`Min`)?a>=Number(r):a<=Number(r))}return t===`singleOwner`&&e.condition!==`used`?!1:tu(e[t])&&String(e[t])===r})}var au={heart:`<path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"/>`,search:`<path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/>`,"sliders-horizontal":`<path d="M10 5H3"/><path d="M12 19H3"/><path d="M14 3v4"/><path d="M16 17v4"/><path d="M21 12h-9"/><path d="M21 19h-5"/><path d="M21 5h-7"/><path d="M8 10v4"/><path d="M8 12H3"/>`,"arrow-up-right":`<path d="M7 7h10v10"/><path d="M7 17 17 7"/>`,"arrow-right":`<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>`,"chevron-left":`<path d="m15 18-6-6 6-6"/>`,"chevron-right":`<path d="m9 18 6-6-6-6"/>`,x:`<path d="M18 6 6 18"/><path d="m6 6 12 12"/>`,"chevron-down":`<path d="m6 9 6 6 6-6"/>`,"arrow-left":`<path d="m12 19-7-7 7-7"/><path d="M19 12H5"/>`,check:`<path d="M20 6 9 17l-5-5"/>`,expand:`<path d="m15 15 6 6"/><path d="m15 9 6-6"/><path d="M21 16v5h-5"/><path d="M21 8V3h-5"/><path d="M3 16v5h5"/><path d="m3 21 6-6"/><path d="M3 8V3h5"/><path d="M9 9 3 3"/>`,"layout-grid":`<rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/>`};function ou(e){return`<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${au[e]}</svg>`}var su=[`mercedes-a200-progressive`,`porsche-911`,`ford-mustang`],cu={"mercedes-a200":`El carácter del Clase A, en formato compacto.`,"porsche-911":`La línea del 911. El bóxer del GT3.`,"ford-mustang":`La presencia de un gran turismo americano.`};function lu(e,t,n){let r=e.filter(e=>e.images?.[0]?.src||e.configuratorUrl),i=n&&(r.find(e=>e.id===su[0]&&e.condition===`new`&&e.configuratorUrl)||r.find(e=>e.configuratorUrl&&e.condition===`new`&&t(e).toLowerCase().includes(`mercedes`)&&/^a\s*200\b/i.test(e.name)&&/progressive/i.test(e.version||``))),a=n?r.filter(e=>e.featured&&e!==i):[];return(n?[...new Set([i,...a,...r].filter(Boolean))].slice(0,3):su.map(e=>Ll.find(t=>t.id===e))).map(e=>{let r=Ll.includes(e),i=r?Nl.find(t=>t.id===e.brand).name:t(e);return{photo:e.images?.[0],configurator:e.condition===`new`&&e.configuratorUrl,cutout:r,brand:i,model:[e.name,e.version].filter(Boolean).join(` `),text:(e.id===`porsche-911`&&e.version!==`GT3 Touring`?``:cu[e.id])||e.category||``,href:`#autos/`+(n&&r?`referencia/`:`ficha/`)+encodeURIComponent(e.id),specs:[[`Potencia`,e.power?e.power+` CV`:``],[`Tracción`,e.drive],[`Transmisión`,e.transmission?.includes(`7G-DCT`)?`7G-DCT`:e.transmission],[`Carrocería`,e.category],[`Puertas`,e.doors]].filter(([,e])=>e).slice(0,3)}})}function uu(e,t,n,r,i){let a=lu(n,r,i),o=e.querySelector(`.cm-hero`);o.innerHTML=`
     <h1 class="cm-title" tabindex="-1">MÁS VENDIDOS</h1>
     <div class="cm-scene"></div>
     <div class="cm-hero-content">
       <div class="cm-identity"><p class="cm-show-brand"></p><h2 class="cm-show-model"></h2><p class="cm-show-caption"></p></div>
-      <div class="cm-hero-actions"><a class="pill-button button-dark cm-config">Configurar ${au(`arrow-right`)}</a>
-        <a class="text-link cm-feature-model">Ver ficha técnica ${au(`arrow-up-right`)}</a></div>
+      <div class="cm-hero-actions"><a class="pill-button button-dark cm-config">Configurar ${ou(`arrow-right`)}</a>
+        <a class="text-link cm-feature-model">Ver ficha técnica ${ou(`arrow-up-right`)}</a></div>
     </div>
-    <dl class="cm-show-specs"></dl>`;let s=e=>o.querySelector(e),c=s(`.cm-scene`),l=a.map(({photo:e,cutout:t},n)=>{let r=document.createElement(`picture`);if(r.className=t?`cm-slide cm-slide-cutout`:`cm-slide`,r.dataset.visible=String(n===0),!e){let e=Ml.find(e=>e.name===a[n].brand)?.logo;if(e){let t=document.createElement(`img`);t.className=`cm-brand-preview`,t.src=e,t.alt=``,r.append(t)}return c.append(r),r}let i=document.createElement(`source`);i.media=`(max-width:600px)`,i.srcset=e.small||e.src;let o=document.createElement(`img`);return o.alt=e.alt||``,o.src=e.src,r.append(i,o),c.append(r),r}),u=s(`.cm-show-specs`);function d(e){let t=a[e];s(`.cm-show-brand`).textContent=t.brand,s(`.cm-show-model`).textContent=t.model,s(`.cm-show-caption`).textContent=t.text,s(`.cm-feature-model`).href=t.href;let n=s(`.cm-config`);n.hidden=!t.configurator,t.configurator?n.href=t.configurator:n.removeAttribute(`href`),u.replaceChildren(...t.specs.map(([e,t])=>{let n=document.createElement(`div`),r=document.createElement(`dt`),i=document.createElement(`dd`);return r.textContent=e,i.textContent=t,n.append(r,i),n}))}if(a.length)d(0);else return o.innerHTML=`<h1 class="cm-title" tabindex="-1">Autos</h1>`,{show(){},hide(){},destroy(){}};let f=matchMedia(`(prefers-reduced-motion: reduce)`),p=()=>f.matches||document.documentElement.classList.contains(`motion-paused`),m=0,h,g,_,v=!1,y=new Set;function b(){clearTimeout(h),a.length>1&&!p()&&!e.hidden&&v&&!document.hidden&&!S.matches(`:focus-within, :hover`)&&(h=setTimeout(()=>x(1),3800))}function x(e,t=!0){g?.progress(1).kill();let n=l[m];m=(m+e+a.length)%a.length;let r=l[m];r.dataset.visible=`true`,d(m),p()||!t?n.dataset.visible=`false`:(g=X.timeline({onComplete:()=>{n.dataset.visible=`false`,X.set([n,r],{clearProps:`transform,opacity`})}}),g.to(n,{xPercent:9,opacity:0,duration:.2,ease:`power2.in`},0),g.fromTo(r,{xPercent:-16,opacity:0},{xPercent:0,opacity:1,duration:.4,ease:`power3.out`},.05),g.fromTo([s(`.cm-identity`),...u.children],{y:8,opacity:0},{y:0,opacity:1,stagger:.035,duration:.3,ease:`power3.out`,clearProps:`opacity,transform`},.04)),b()}let S=s(`.cm-hero-actions`);S.addEventListener(`pointerenter`,b),S.addEventListener(`pointerleave`,b),o.addEventListener(`focusin`,b),o.addEventListener(`focusout`,()=>queueMicrotask(b));let C=new IntersectionObserver(([e])=>{v=e.isIntersecting,b()});C.observe(o);let w=new IntersectionObserver(e=>{for(let t of e){if(!t.isIntersecting||(w.unobserve(t.target),p()))continue;let e=ql(t.target.firstElementChild,{clearProps:`opacity,transform`,onComplete:()=>y.delete(e)});y.add(e)}},{threshold:.14});for(let e of t.values())w.observe(e);function T(){if(p()){g?.progress(1),_?.progress(1);for(let e of y)e.progress(1)}b()}let E=new MutationObserver(T);return E.observe(document.documentElement,{attributes:!0,attributeFilter:[`class`]}),f.addEventListener(`change`,T),document.addEventListener(`visibilitychange`,b),{show(e){e&&m!==0&&x(-m,!1),l.length&&e&&!p()&&(_=X.from(l[m],{xPercent:-9,opacity:0,duration:.62,ease:`power3.out`,clearProps:`opacity,transform`})),b()},hide(){clearTimeout(h),g?.progress(1).kill(),_?.progress(1).kill()},destroy(){this.hide();for(let e of y)e.progress(1).kill();w.disconnect(),C.disconnect(),E.disconnect(),f.removeEventListener(`change`,T),document.removeEventListener(`visibilitychange`,b)}}}function uu(e,t,n){let r=document.createElement(e);return r.className=t,n&&(r.textContent=n),r}function du(e,t){let n=e.images?.[0],r=uu(`article`,`catalog-card`);r.dataset.id=e.id;let i=uu(`a`,`cm-card-link`);i.href=`#autos/ficha/`+e.id,i.setAttribute(`aria-label`,`Ver ficha de `+t+` `+e.name);let a=uu(`div`,`cm-card-frame`);if(n){let e=uu(`img`,`cm-photo`);e.src=n.small||n.src,e.srcset=(n.small||n.src)+` 800w, `+n.src+` 1600w`,e.sizes=`(min-width: 1450px) 22vw, (min-width: 901px) 32vw, (min-width: 620px) 45vw, 95vw`,e.alt=n.alt,e.loading=`lazy`,e.decoding=`async`,e.style.objectPosition=n.position||`50% 50%`,a.append(e)}else a.append(uu(`span`,`cm-photo-empty`,`Sin imagen`));let o=uu(`div`,`cm-card-info`);o.append(uu(`p`,`cm-maker`,t),uu(`h3`,`cm-model`,e.name)),e.version&&o.append(uu(`p`,`cm-version`,e.version));let s=[e.transmission||(e.demo?`Transmisión a confirmar`:``),e.doors&&e.doors+` puertas`].filter(Boolean).join(` · `);if(s&&o.append(uu(`p`,`cm-category`,s)),!e.demo){let t=[e.year,e.condition===`used`&&Number.isFinite(e.mileage)&&e.mileage.toLocaleString(`es-AR`)+` km`,e.availability===`out_of_stock`&&e.availabilityLabel].filter(Boolean);t.length&&o.append(uu(`p`,`cm-category`,t.join(` · `))),tu(e)&&o.append(uu(`strong`,`cm-unit-price`,Wl(e.price,e.currency)+(e.priceIllustrative?` · Demo`:``))),e.offer&&o.append(uu(`span`,`cm-offer`,Ul(e)))}if(i.append(a,o),r.append(i),e.condition===`new`&&e.configuratorUrl){let n=uu(`a`,`cm-card-config text-link`,`Configurar`);n.href=`#autos/ficha/`+encodeURIComponent(e.id)+`/configurar`,n.setAttribute(`aria-label`,`Configurar `+[t,e.name,e.version,e.year].filter(Boolean).join(` `)),n.insertAdjacentHTML(`beforeend`,au(`arrow-right`)),r.append(n)}return r}function fu(e,{navigateBrand:t,brands:n,vehicles:r,connected:i,initialState:a}){let o=new Map(n.map(e=>[e.id,e.name])),s=e=>e.brandName||o.get(e.brand)||e.brand,c=e=>s(e)+` `+e.name,l={...a?.filters},u,d=matchMedia(`(max-width: 900px)`);e.innerHTML=`
+    <dl class="cm-show-specs"></dl>`;let s=e=>o.querySelector(e),c=s(`.cm-scene`),l=a.map(({photo:e,cutout:t},n)=>{let r=document.createElement(`picture`);if(r.className=t?`cm-slide cm-slide-cutout`:`cm-slide`,r.dataset.visible=String(n===0),!e){let e=Nl.find(e=>e.name===a[n].brand)?.logo;if(e){let t=document.createElement(`img`);t.className=`cm-brand-preview`,t.src=e,t.alt=``,r.append(t)}return c.append(r),r}let i=document.createElement(`source`);i.media=`(max-width:600px)`,i.srcset=e.small||e.src;let o=document.createElement(`img`);return o.alt=e.alt||``,o.src=e.src,r.append(i,o),c.append(r),r}),u=s(`.cm-show-specs`);function d(e){let t=a[e];s(`.cm-show-brand`).textContent=t.brand,s(`.cm-show-model`).textContent=t.model,s(`.cm-show-caption`).textContent=t.text,s(`.cm-feature-model`).href=t.href;let n=s(`.cm-config`);n.hidden=!t.configurator,t.configurator?n.href=t.configurator:n.removeAttribute(`href`),u.replaceChildren(...t.specs.map(([e,t])=>{let n=document.createElement(`div`),r=document.createElement(`dt`),i=document.createElement(`dd`);return r.textContent=e,i.textContent=t,n.append(r,i),n}))}if(a.length)d(0);else return o.innerHTML=`<h1 class="cm-title" tabindex="-1">Autos</h1>`,{show(){},hide(){},destroy(){}};let f=matchMedia(`(prefers-reduced-motion: reduce)`),p=()=>f.matches||document.documentElement.classList.contains(`motion-paused`),m=0,h,g,_,v=!1,y=new Set;function b(){clearTimeout(h),a.length>1&&!p()&&!e.hidden&&v&&!document.hidden&&!S.matches(`:focus-within, :hover`)&&(h=setTimeout(()=>x(1),3800))}function x(e,t=!0){g?.progress(1).kill();let n=l[m];m=(m+e+a.length)%a.length;let r=l[m];r.dataset.visible=`true`,d(m),p()||!t?n.dataset.visible=`false`:(g=X.timeline({onComplete:()=>{n.dataset.visible=`false`,X.set([n,r],{clearProps:`transform,opacity`})}}),g.to(n,{xPercent:9,opacity:0,duration:.2,ease:`power2.in`},0),g.fromTo(r,{xPercent:-16,opacity:0},{xPercent:0,opacity:1,duration:.4,ease:`power3.out`},.05),g.fromTo([s(`.cm-identity`),...u.children],{y:8,opacity:0},{y:0,opacity:1,stagger:.035,duration:.3,ease:`power3.out`,clearProps:`opacity,transform`},.04)),b()}let S=s(`.cm-hero-actions`);S.addEventListener(`pointerenter`,b),S.addEventListener(`pointerleave`,b),o.addEventListener(`focusin`,b),o.addEventListener(`focusout`,()=>queueMicrotask(b));let C=new IntersectionObserver(([e])=>{v=e.isIntersecting,b()});C.observe(o);let w=new IntersectionObserver(e=>{for(let t of e){if(!t.isIntersecting||(w.unobserve(t.target),p()))continue;let e=Jl(t.target.firstElementChild,{clearProps:`opacity,transform`,onComplete:()=>y.delete(e)});y.add(e)}},{threshold:.14});for(let e of t.values())w.observe(e);function T(){if(p()){g?.progress(1),_?.progress(1);for(let e of y)e.progress(1)}b()}let E=new MutationObserver(T);return E.observe(document.documentElement,{attributes:!0,attributeFilter:[`class`]}),f.addEventListener(`change`,T),document.addEventListener(`visibilitychange`,b),{show(e){e&&m!==0&&x(-m,!1),l.length&&e&&!p()&&(_=X.from(l[m],{xPercent:-9,opacity:0,duration:.62,ease:`power3.out`,clearProps:`opacity,transform`})),b()},hide(){clearTimeout(h),g?.progress(1).kill(),_?.progress(1).kill()},destroy(){this.hide();for(let e of y)e.progress(1).kill();w.disconnect(),C.disconnect(),E.disconnect(),f.removeEventListener(`change`,T),document.removeEventListener(`visibilitychange`,b)}}}function du(e,t,n){let r=document.createElement(e);return r.className=t,n&&(r.textContent=n),r}function fu(e,t){let n=e.images?.[0],r=du(`article`,`catalog-card`);r.dataset.id=e.id;let i=du(`a`,`cm-card-link`);i.href=`#autos/ficha/`+e.id,i.setAttribute(`aria-label`,`Ver ficha de `+t+` `+e.name);let a=du(`div`,`cm-card-frame`);if(n){let e=du(`img`,`cm-photo`);e.src=n.small||n.src,e.srcset=(n.small||n.src)+` 800w, `+n.src+` 1600w`,e.sizes=`(min-width: 1450px) 22vw, (min-width: 901px) 32vw, (min-width: 620px) 45vw, 95vw`,e.alt=n.alt,e.loading=`lazy`,e.decoding=`async`,e.style.objectPosition=n.position||`50% 50%`,a.append(e)}else a.append(du(`span`,`cm-photo-empty`,`Sin imagen`));let o=du(`div`,`cm-card-info`);o.append(du(`p`,`cm-maker`,t),du(`h3`,`cm-model`,e.name)),e.version&&o.append(du(`p`,`cm-version`,e.version));let s=[e.transmission||(e.demo?`Transmisión a confirmar`:``),e.doors&&e.doors+` puertas`].filter(Boolean).join(` · `);if(s&&o.append(du(`p`,`cm-category`,s)),!e.demo){let t=[e.year,e.condition===`used`&&Number.isFinite(e.mileage)&&e.mileage.toLocaleString(`es-AR`)+` km`,e.availability===`out_of_stock`&&e.availabilityLabel].filter(Boolean);t.length&&o.append(du(`p`,`cm-category`,t.join(` · `))),nu(e)&&o.append(du(`strong`,`cm-unit-price`,Gl(e.price,e.currency)+(e.priceIllustrative?` · Demo`:``))),e.offer&&o.append(du(`span`,`cm-offer`,Wl(e)))}if(i.append(a,o),r.append(i),e.condition===`new`&&e.configuratorUrl){let n=du(`a`,`cm-card-config text-link`,`Configurar`);n.href=`#autos/ficha/`+encodeURIComponent(e.id)+`/configurar`,n.setAttribute(`aria-label`,`Configurar `+[t,e.name,e.version,e.year].filter(Boolean).join(` `)),n.insertAdjacentHTML(`beforeend`,ou(`arrow-right`)),r.append(n)}return r}function pu(e,{navigateBrand:t,brands:n,vehicles:r,connected:i,initialState:a}){let o=new Map(n.map(e=>[e.id,e.name])),s=e=>e.brandName||o.get(e.brand)||e.brand,c=e=>s(e)+` `+e.name,l={...a?.filters},u,d=matchMedia(`(max-width: 900px)`);e.innerHTML=`
     <header class="cm-hero"></header>
     <div class="cm-content"><div class="cm-layout">
       <section class="cm-results" aria-labelledby="cm-models">
@@ -6294,21 +5195,21 @@
           <label class="cm-order"><span>Ordenar por</span><select id="catalog-order"><option value="featured">Destacados</option><option value="asc">Marca A–Z</option><option value="desc">Marca Z–A</option></select></label>
         </header>
         <div class="cm-search-row">
-          <label class="cm-search">${au(`search`)}<span class="sr-only">Buscar marca o modelo</span><input type="search" placeholder="Buscar marca o modelo" autocomplete="off"></label>
-          <button type="button" class="cm-open-filters cm-filter-open pill-button button-dark" aria-haspopup="dialog" aria-controls="cm-dialog">${au(`sliders-horizontal`)} Filtrar <span data-filter-count>0</span></button>
+          <label class="cm-search">${ou(`search`)}<span class="sr-only">Buscar marca o modelo</span><input type="search" placeholder="Buscar marca o modelo" autocomplete="off"></label>
+          <button type="button" class="cm-open-filters cm-filter-open pill-button button-dark" aria-haspopup="dialog" aria-controls="cm-dialog">${ou(`sliders-horizontal`)} Filtrar <span data-filter-count>0</span></button>
         </div>
         <div class="cm-active cm-chips" role="group" aria-label="Filtros activos" hidden><button type="button" class="cm-clear text-link">Limpiar filtros</button></div>
         <div class="cm-grid"></div>
-        <div class="catalog-empty" hidden><h3></h3><p></p><button class="pill-button button-dark" type="button" data-catalog-reset>Ver todos los modelos ${au(`arrow-right`)}</button></div>
+        <div class="catalog-empty" hidden><h3></h3><p></p><button class="pill-button button-dark" type="button" data-catalog-reset>Ver todos los modelos ${ou(`arrow-right`)}</button></div>
       </section>
       <aside class="cm-sidebar" aria-label="Filtrar catálogo"><div class="cm-filter-panel">
         <div class="cm-panel-head"><h2 id="cm-filter-title">Filtros</h2>
-          <button type="button" data-motion-icon class="cm-close-filters button-light" aria-label="Cerrar filtros">${au(`x`)}</button></div>
+          <button type="button" data-motion-icon class="cm-close-filters button-light" aria-label="Cerrar filtros">${ou(`x`)}</button></div>
         <div class="cm-filter-groups"></div>
-        <button type="button" class="cm-filter-done pill-button button-dark">Ver resultados <span data-mobile-results></span> ${au(`arrow-right`)}</button>
+        <button type="button" class="cm-filter-done pill-button button-dark">Ver resultados <span data-mobile-results></span> ${ou(`arrow-right`)}</button>
       </div></aside>
     </div></div>
-    <dialog id="cm-dialog" class="cm-filter-dialog" aria-labelledby="cm-filter-title"></dialog>`;let f=t=>e.querySelector(t),p=new Map(r.map(e=>{let t=du(e,s(e));return Jl(t),[e.id,t]})),m=lu(e,p,r,s,i),h=f(`.cm-grid`),g=f(`input[type=search]`),_=f(`#catalog-order`);g.value=a?.search||``,_.value=a?.order||`featured`;let v=f(`.cm-active`),y=f(`.cm-clear`),b=f(`.cm-filter-dialog`),x=f(`.cm-filter-panel`),S=new Map;function C(e,t=!1){let n=uu(`details`,`cm-filter-group cm-group`);n.open=t;let r=uu(`summary`,``,e);r.insertAdjacentHTML(`beforeend`,au(`chevron-down`));let i=uu(`div`,`cm-fields`);return n.append(r,i),f(`.cm-filter-groups`).append(n),i}function w(e,t,n){let r=uu(`div`,t===`brand`?`cm-brands`:`cm-conditions`);r.setAttribute(`role`,`group`),r.setAttribute(`aria-label`,Yl[t]);for(let{id:e,name:i,logo:a}of n){let n=uu(`button`,t===`brand`?`cm-brand`:`cm-choice`);if(n.type=`button`,n.dataset[t]=e,n.setAttribute(`aria-label`,i),a){let e=uu(`img`,``);e.alt=``,e.src=a,n.title=i,n.append(e)}else n.textContent=i,n.dataset.motionPlain=``;n.onclick=()=>F(t,e===`all`?``:e),r.append(n)}e.append(r)}function T(e,t){let n=uu(`label`,`cm-field`),r=uu(`select`,``);r.id=t===`category`?`catalog-body`:`catalog-`+t,r.setAttribute(`aria-label`,Yl[t]),r.onchange=()=>F(t,r.value),n.append(uu(`span`,``,Yl[t]),r),e.append(n),S.set(t,r)}function E(e,t,n){let r=uu(`div`,`cm-range`);for(let e of[t,n]){let t=uu(`label`,`cm-field`),n=uu(`input`,``);n.type=`number`,n.min=`0`,n.step=Xl[e]===`price`?`any`:`1`,n.inputMode=Xl[e]===`price`?`decimal`:`numeric`,n.placeholder=`Sin límite`,n.oninput=()=>{n.validity.valid?F(e,n.value):n.reportValidity()},t.append(uu(`span`,``,Yl[e]),n),r.append(t),S.set(e,n)}e.append(r)}let D=C(`Condición`,!0);w(D,`condition`,[{id:`all`,name:`Todos`},{id:`new`,name:i?`Nuevos`:`0 km`},{id:`used`,name:`Usados`}]),!i&&!r.some(e=>Zl[e.condition])&&D.append(uu(`p`,`cm-filter-note`,`Los modelos de referencia todavía no tienen condición publicada.`)),i&&(T(D,`offer`),r.some(e=>e.condition===`used`&&eu(e.singleOwner))&&T(D,`singleOwner`));let O=C(`Marca y modelo`,!0);w(O,`brand`,[{id:`all`,name:`Todas`},...n]);for(let e of[`name`,`category`,`version`])T(O,e);let k=C(`Precio, año y kilómetros`),A=[...new Set(r.filter(tu).map(e=>e.currency))],j=A.includes(`ARS`)?`ARS`:A[0]||`ARS`;if(A.length>1){let e=uu(`label`,`cm-field`,`Moneda del precio`),t=uu(`select`,``);for(let e of A)t.add(new Option(e,e));t.value=j,t.onchange=()=>{j=t.value,I()},e.append(t),k.append(e)}E(k,`priceMin`,`priceMax`),E(k,`yearMin`,`yearMax`),E(k,`mileageMin`,`mileageMax`);let M=C(`Características técnicas`);for(let e of[`fuel`,`tractionControl`,`doors`,`transmission`,`steering`])T(M,e);function N(){let e=l.brand?r.filter(e=>e.brand===l.brand):r;for(let[t,n]of S){if(Xl[t]){n.placeholder=Xl[t]===`price`?j:`Sin límite`,n.value!==(l[t]||``)&&(n.value=l[t]||``);continue}let i=r;t===`singleOwner`&&(i=r.filter(e=>e.condition===`used`)),t===`name`&&(i=e),t===`version`&&(i=e.filter(e=>!l.name||e.name===l.name));let a=[...new Set(i.map(e=>e[t]).filter(eu).map(String))].sort(Ql.compare),s=JSON.stringify(a);if(n.dataset.options!==s){n.replaceChildren(new Option(a.length?`Todos`:`Sin datos publicados`,``));for(let e of a)n.add(new Option(nu(t,e,o),e));n.dataset.options=s}n.disabled=!a.length,n.value=l[t]||``}for(let e of x.querySelectorAll(`[data-brand], [data-condition]`)){let t=e.hasAttribute(`data-brand`)?`brand`:`condition`;e.setAttribute(`aria-pressed`,String(e.dataset[t]===(l[t]||`all`)))}}function P(e){(l.brand||``)!==e&&(delete l.name,delete l.version),e?l.brand=e:delete l.brand}function F(e,n){e===`brand`?(P(n),t(n||`all`)):n?l[e]=n:delete l[e],e===`name`&&delete l.version,I(!Xl[e])}function ee(){v.querySelectorAll(`.cm-chip`).forEach(e=>e.remove());let e=Object.entries(l).map(([e,t])=>[e,Yl[e]+` · `+nu(e,t,o)+(Xl[e]===`price`?` `+j:``)]);g.value.trim()&&e.push([`search`,g.value.trim()]);for(let[t,n]of e){let e=uu(`button`,`cm-chip`,n);e.type=`button`,e.setAttribute(`aria-label`,`Quitar filtro `+n),e.insertAdjacentHTML(`beforeend`,au(`x`)),e.onclick=()=>{t===`search`?g.value=``:F(t,``),t===`search`&&I(!0),(v.querySelector(`.cm-chip`)||g).focus({preventScroll:!0})},v.insertBefore(e,y)}v.hidden=!e.length,f(`[data-filter-count]`).textContent=e.length}function I(t=!1){N(),ee();let n=$l(g.value).split(/\s+/).filter(Boolean),a=r.filter(e=>ru(e,l,j)&&n.every(t=>$l(c(e)+` `+e.category+` `+(e.version||``)).includes(t)));if(i&&_.value===`featured`&&a.sort((e,t)=>Number(t.featured)-Number(e.featured)),_.value!==`featured`){let e=_.value===`asc`?1:-1;a.sort((t,n)=>e*Ql.compare(c(t),c(n)))}u?.progress(1).kill();let o=t&&!e.hidden&&!matchMedia(`(prefers-reduced-motion: reduce)`).matches&&!document.documentElement.classList.contains(`motion-paused`),s=a.map(e=>p.get(e.id)).filter(e=>h.contains(e)),d=o&&s.length?gl.getState(s):null;h.replaceChildren(...a.map(e=>p.get(e.id))),d&&(u=gl.from(d,{targets:s,duration:.5,ease:`power2.inOut`})),f(`.cm-count`).textContent=a.length===1?`1 modelo`:a.length+` modelos`,f(`[data-mobile-results]`).textContent=`(`+a.length+`)`;let m=f(`.catalog-empty`);m.hidden=a.length>0,a.length||(m.querySelector(`h3`).textContent=r.length?`Sin resultados para esta selección.`:`Todavía no hay vehículos publicados.`,m.querySelector(`p`).hidden=m.querySelector(`button`).hidden=!r.length,m.querySelector(`p`).textContent=`Quitá un filtro o probá con otra búsqueda.`)}function L(){Object.keys(l).forEach(e=>delete l[e]),g.value=``,_.value=`featured`}function R(){L(),t(`all`),I(!0),g.focus({preventScroll:!0})}function z(){!d.matches&&b.open&&b.close();let e=d.matches?b:f(`.cm-sidebar`);x.parentElement!==e&&e.append(x)}return z(),d.addEventListener(`change`,z),f(`.cm-open-filters`).onclick=()=>b.showModal(),f(`.cm-close-filters`).onclick=f(`.cm-filter-done`).onclick=()=>b.close(),b.onclick=e=>{e.target===b&&b.close()},g.oninput=()=>I(),_.onchange=()=>I(!0),y.onclick=f(`[data-catalog-reset]`).onclick=R,Jl(e),{getState(){return{filters:{...l},search:g.value,order:_.value}},show(e,t){t&&L(),P(o.has(e)?e:``),I(),m.show(t)},hide(){m.hide()},destroy(){m.destroy(),d.removeEventListener(`change`,z),b.open&&b.close(),u?.kill(),e.replaceChildren()}}}function pu(e){return e.stages.flatMap(e=>e.options.filter(e=>e.standard).map(e=>e.id))}function mu(e,t){let n=new Set,r=new Set(t);for(let t of r)for(let i of e.get(t)?.includes||[])n.add(i),r.add(i);return{effective:r,included:n}}function hu(e,t){let n=new Map(e.stages.flatMap(e=>e.options.map(e=>[e.id,e])));if(new Set(t).size!==t.length||t.some(e=>!n.has(e)))throw Error(`Revisá las opciones seleccionadas.`);let{effective:r,included:i}=mu(n,t),a=[],o=0;for(let t of e.stages){let e=t.options.filter(e=>r.has(e.id));if(t.mode===`single`&&e.length!==1)throw Error(`Revisá `+t.title+`.`);if(t.mode===`multiple`&&t.options.some(e=>e.standard&&!r.has(e.id)))throw Error(`Conservá el equipamiento de serie de `+t.title+`.`);for(let s of e){if(s.available===!1)throw Error(s.label+` está fuera de disponibilidad.`);let e=s.requires?.find(e=>!r.has(e));if(e)throw Error(s.label+` requiere `+n.get(e).label+`.`);let c=s.excludes?.find(e=>r.has(e));if(c)throw Error(s.label+` es incompatible con `+n.get(c).label+`.`);let l=i.has(s.id)?0:s.price;o+=Math.round(l*100),a.push({stageId:t.id,optionId:s.id,label:s.label,price:l,included:i.has(s.id)||s.standard})}}return{basePrice:e.basePrice,currency:e.currency,estimated:e.estimated,extras:o/100,total:(Math.round(e.basePrice*100)+o)/100,lines:a}}function gu(e,t,n,r){let i=new Set(t);if(n.mode===`multiple`&&i.has(r.id)){if(r.standard)throw Error(`Incluido de serie.`);i.delete(r.id)}else n.mode===`single`&&n.options.forEach(e=>i.delete(e.id)),i.add(r.id);let{included:a}=mu(new Map(e.stages.flatMap(e=>e.options.map(e=>[e.id,e]))),i);for(let t of e.stages.filter(e=>e.mode===`single`))if(t.options.filter(e=>a.has(e.id)).length){if(t===n&&!a.has(r.id))throw Error(`Otra opción seleccionada determina este componente.`);t.options.forEach(e=>i.delete(e.id))}else t.options.some(e=>i.has(e.id))||i.add(t.options.find(e=>e.standard).id);let o=[...i];return hu(e,o),o}var _u={identity:[`audi`,`RS 3`,`Sedán quattro`,2023,`Alemania`],label:`RS 3 Sedán 8Y`,reference:`Referencia · RS 3 Sedán 8Y · Equipamiento ilustrativo`,src:`./media/configurator/rs3-sedan.webp`,shadow:`front-left`,direction:`left`,angle:`Vista tres cuartos delantera`,geometry:{width:1350,height:704,hubs:[{x:674,y:541.6,radius:124,face:102,ratio:.665,tilt:7},{x:1198.6,y:414.6,radius:99,face:81,ratio:.54,tilt:5}],headlight:{x:442,y:428,span:251}},centerY:370,fit:2.02,standardPaint:`#778796`,tones:[0,.115,.23,.35,.45,.545,.63,.705,.77,.82,.86,.895,.93,.955,.975,.99,1],exclusions:[`M347 244 L404 193 L534 113 Q677 113 839 131 Q803 177 740 282.5 Q499 265 347 244Z`,`M765 293 Q789 228 843 159 Q872 114 967 108
+    <dialog id="cm-dialog" class="cm-filter-dialog" aria-labelledby="cm-filter-title"></dialog>`;let f=t=>e.querySelector(t),p=new Map(r.map(e=>{let t=fu(e,s(e));return Yl(t),[e.id,t]})),m=uu(e,p,r,s,i),h=f(`.cm-grid`),g=f(`input[type=search]`),_=f(`#catalog-order`);g.value=a?.search||``,_.value=a?.order||`featured`;let v=f(`.cm-active`),y=f(`.cm-clear`),b=f(`.cm-filter-dialog`),x=f(`.cm-filter-panel`),S=new Map;function C(e,t=!1){let n=du(`details`,`cm-filter-group cm-group`);n.open=t;let r=du(`summary`,``,e);r.insertAdjacentHTML(`beforeend`,ou(`chevron-down`));let i=du(`div`,`cm-fields`);return n.append(r,i),f(`.cm-filter-groups`).append(n),i}function w(e,t,n){let r=du(`div`,t===`brand`?`cm-brands`:`cm-conditions`);r.setAttribute(`role`,`group`),r.setAttribute(`aria-label`,Xl[t]);for(let{id:e,name:i,logo:a}of n){let n=du(`button`,t===`brand`?`cm-brand`:`cm-choice`);if(n.type=`button`,n.dataset[t]=e,n.setAttribute(`aria-label`,i),a){let e=du(`img`,``);e.alt=``,e.src=a,n.title=i,n.append(e)}else n.textContent=i,n.dataset.motionPlain=``;n.onclick=()=>F(t,e===`all`?``:e),r.append(n)}e.append(r)}function T(e,t){let n=du(`label`,`cm-field`),r=du(`select`,``);r.id=t===`category`?`catalog-body`:`catalog-`+t,r.setAttribute(`aria-label`,Xl[t]),r.onchange=()=>F(t,r.value),n.append(du(`span`,``,Xl[t]),r),e.append(n),S.set(t,r)}function E(e,t,n){let r=du(`div`,`cm-range`);for(let e of[t,n]){let t=du(`label`,`cm-field`),n=du(`input`,``);n.type=`number`,n.min=`0`,n.step=Zl[e]===`price`?`any`:`1`,n.inputMode=Zl[e]===`price`?`decimal`:`numeric`,n.placeholder=`Sin límite`,n.oninput=()=>{n.validity.valid?F(e,n.value):n.reportValidity()},t.append(du(`span`,``,Xl[e]),n),r.append(t),S.set(e,n)}e.append(r)}let D=C(`Condición`,!0);w(D,`condition`,[{id:`all`,name:`Todos`},{id:`new`,name:i?`Nuevos`:`0 km`},{id:`used`,name:`Usados`}]),!i&&!r.some(e=>Ql[e.condition])&&D.append(du(`p`,`cm-filter-note`,`Los modelos de referencia todavía no tienen condición publicada.`)),i&&(T(D,`offer`),r.some(e=>e.condition===`used`&&tu(e.singleOwner))&&T(D,`singleOwner`));let O=C(`Marca y modelo`,!0);w(O,`brand`,[{id:`all`,name:`Todas`},...n]);for(let e of[`name`,`category`,`version`])T(O,e);let k=C(`Precio, año y kilómetros`),A=[...new Set(r.filter(nu).map(e=>e.currency))],j=A.includes(`ARS`)?`ARS`:A[0]||`ARS`;if(A.length>1){let e=du(`label`,`cm-field`,`Moneda del precio`),t=du(`select`,``);for(let e of A)t.add(new Option(e,e));t.value=j,t.onchange=()=>{j=t.value,I()},e.append(t),k.append(e)}E(k,`priceMin`,`priceMax`),E(k,`yearMin`,`yearMax`),E(k,`mileageMin`,`mileageMax`);let M=C(`Características técnicas`);for(let e of[`fuel`,`tractionControl`,`doors`,`transmission`,`steering`])T(M,e);function N(){let e=l.brand?r.filter(e=>e.brand===l.brand):r;for(let[t,n]of S){if(Zl[t]){n.placeholder=Zl[t]===`price`?j:`Sin límite`,n.value!==(l[t]||``)&&(n.value=l[t]||``);continue}let i=r;t===`singleOwner`&&(i=r.filter(e=>e.condition===`used`)),t===`name`&&(i=e),t===`version`&&(i=e.filter(e=>!l.name||e.name===l.name));let a=[...new Set(i.map(e=>e[t]).filter(tu).map(String))].sort($l.compare),s=JSON.stringify(a);if(n.dataset.options!==s){n.replaceChildren(new Option(a.length?`Todos`:`Sin datos publicados`,``));for(let e of a)n.add(new Option(ru(t,e,o),e));n.dataset.options=s}n.disabled=!a.length,n.value=l[t]||``}for(let e of x.querySelectorAll(`[data-brand], [data-condition]`)){let t=e.hasAttribute(`data-brand`)?`brand`:`condition`;e.setAttribute(`aria-pressed`,String(e.dataset[t]===(l[t]||`all`)))}}function P(e){(l.brand||``)!==e&&(delete l.name,delete l.version),e?l.brand=e:delete l.brand}function F(e,n){e===`brand`?(P(n),t(n||`all`)):n?l[e]=n:delete l[e],e===`name`&&delete l.version,I(!Zl[e])}function ee(){v.querySelectorAll(`.cm-chip`).forEach(e=>e.remove());let e=Object.entries(l).map(([e,t])=>[e,Xl[e]+` · `+ru(e,t,o)+(Zl[e]===`price`?` `+j:``)]);g.value.trim()&&e.push([`search`,g.value.trim()]);for(let[t,n]of e){let e=du(`button`,`cm-chip`,n);e.type=`button`,e.setAttribute(`aria-label`,`Quitar filtro `+n),e.insertAdjacentHTML(`beforeend`,ou(`x`)),e.onclick=()=>{t===`search`?g.value=``:F(t,``),t===`search`&&I(!0),(v.querySelector(`.cm-chip`)||g).focus({preventScroll:!0})},v.insertBefore(e,y)}v.hidden=!e.length,f(`[data-filter-count]`).textContent=e.length}function I(t=!1){N(),ee();let n=eu(g.value).split(/\s+/).filter(Boolean),a=r.filter(e=>iu(e,l,j)&&n.every(t=>eu(c(e)+` `+e.category+` `+(e.version||``)).includes(t)));if(i&&_.value===`featured`&&a.sort((e,t)=>Number(t.featured)-Number(e.featured)),_.value!==`featured`){let e=_.value===`asc`?1:-1;a.sort((t,n)=>e*$l.compare(c(t),c(n)))}u?.progress(1).kill();let o=t&&!e.hidden&&!matchMedia(`(prefers-reduced-motion: reduce)`).matches&&!document.documentElement.classList.contains(`motion-paused`),s=a.map(e=>p.get(e.id)).filter(e=>h.contains(e)),d=o&&s.length?gl.getState(s):null;h.replaceChildren(...a.map(e=>p.get(e.id))),d&&(u=gl.from(d,{targets:s,duration:.5,ease:`power2.inOut`})),f(`.cm-count`).textContent=a.length===1?`1 modelo`:a.length+` modelos`,f(`[data-mobile-results]`).textContent=`(`+a.length+`)`;let m=f(`.catalog-empty`);m.hidden=a.length>0,a.length||(m.querySelector(`h3`).textContent=r.length?`Sin resultados para esta selección.`:`Todavía no hay vehículos publicados.`,m.querySelector(`p`).hidden=m.querySelector(`button`).hidden=!r.length,m.querySelector(`p`).textContent=`Quitá un filtro o probá con otra búsqueda.`)}function L(){Object.keys(l).forEach(e=>delete l[e]),g.value=``,_.value=`featured`}function R(){L(),t(`all`),I(!0),g.focus({preventScroll:!0})}function z(){!d.matches&&b.open&&b.close();let e=d.matches?b:f(`.cm-sidebar`);x.parentElement!==e&&e.append(x)}return z(),d.addEventListener(`change`,z),f(`.cm-open-filters`).onclick=()=>b.showModal(),f(`.cm-close-filters`).onclick=f(`.cm-filter-done`).onclick=()=>b.close(),b.onclick=e=>{e.target===b&&b.close()},g.oninput=()=>I(),_.onchange=()=>I(!0),y.onclick=f(`[data-catalog-reset]`).onclick=R,Yl(e),{getState(){return{filters:{...l},search:g.value,order:_.value}},show(e,t){t&&L(),P(o.has(e)?e:``),I(),m.show(t)},hide(){m.hide()},destroy(){m.destroy(),d.removeEventListener(`change`,z),b.open&&b.close(),u?.kill(),e.replaceChildren()}}}function mu(e){return e.stages.flatMap(e=>e.options.filter(e=>e.standard).map(e=>e.id))}function hu(e,t){let n=new Set,r=new Set(t);for(let t of r)for(let i of e.get(t)?.includes||[])n.add(i),r.add(i);return{effective:r,included:n}}function gu(e,t){let n=new Map(e.stages.flatMap(e=>e.options.map(e=>[e.id,e])));if(new Set(t).size!==t.length||t.some(e=>!n.has(e)))throw Error(`Revisá las opciones seleccionadas.`);let{effective:r,included:i}=hu(n,t),a=[],o=0;for(let t of e.stages){let e=t.options.filter(e=>r.has(e.id));if(t.mode===`single`&&e.length!==1)throw Error(`Revisá `+t.title+`.`);if(t.mode===`multiple`&&t.options.some(e=>e.standard&&!r.has(e.id)))throw Error(`Conservá el equipamiento de serie de `+t.title+`.`);for(let s of e){if(s.available===!1)throw Error(s.label+` está fuera de disponibilidad.`);let e=s.requires?.find(e=>!r.has(e));if(e)throw Error(s.label+` requiere `+n.get(e).label+`.`);let c=s.excludes?.find(e=>r.has(e));if(c)throw Error(s.label+` es incompatible con `+n.get(c).label+`.`);let l=i.has(s.id)?0:s.price;o+=Math.round(l*100),a.push({stageId:t.id,optionId:s.id,label:s.label,price:l,included:i.has(s.id)||s.standard})}}return{basePrice:e.basePrice,currency:e.currency,estimated:e.estimated,extras:o/100,total:(Math.round(e.basePrice*100)+o)/100,lines:a}}function _u(e,t,n,r){let i=new Set(t);if(n.mode===`multiple`&&i.has(r.id)){if(r.standard)throw Error(`Incluido de serie.`);i.delete(r.id)}else n.mode===`single`&&n.options.forEach(e=>i.delete(e.id)),i.add(r.id);let{included:a}=hu(new Map(e.stages.flatMap(e=>e.options.map(e=>[e.id,e]))),i);for(let t of e.stages.filter(e=>e.mode===`single`))if(t.options.filter(e=>a.has(e.id)).length){if(t===n&&!a.has(r.id))throw Error(`Otra opción seleccionada determina este componente.`);t.options.forEach(e=>i.delete(e.id))}else t.options.some(e=>i.has(e.id))||i.add(t.options.find(e=>e.standard).id);let o=[...i];return gu(e,o),o}var vu={identity:[`audi`,`RS 3`,`Sedán quattro`,2023,`Alemania`],label:`RS 3 Sedán 8Y`,reference:`Referencia · RS 3 Sedán 8Y · Equipamiento ilustrativo`,src:`./media/configurator/rs3-sedan.webp`,shadow:`front-left`,direction:`left`,angle:`Vista tres cuartos delantera`,geometry:{width:1350,height:704,hubs:[{x:674,y:541.6,radius:124,face:102,ratio:.665,tilt:7},{x:1198.6,y:414.6,radius:99,face:81,ratio:.54,tilt:5}],headlight:{x:442,y:428,span:251}},centerY:370,fit:2.02,standardPaint:`#778796`,tones:[0,.115,.23,.35,.45,.545,.63,.705,.77,.82,.86,.895,.93,.955,.975,.99,1],exclusions:[`M347 244 L404 193 L534 113 Q677 113 839 131 Q803 177 740 282.5 Q499 265 347 244Z`,`M765 293 Q789 228 843 159 Q872 114 967 108
       Q1049 103 1097 134 Q1152 163 1178 190 Q1183 198 1176 200
       L869 266 L858 275 Q858 280 852 280 L844 291
       Q824 291 819 279 Z`,`M946 82 L953 70 L962 71 L960 84Z`,`M77 401 L100 355 Q100 379 114 382
@@ -6319,13 +5220,13 @@
       Q508 496 514 510 Q543 566 534 583 Q514 615 452 611Z`,`M1260 231 Q1261 218 1272 217 L1288 240 L1281 262Z`,`M513 633 L574 622 Q578 613 578 602
       C589 479 632 403 698 404 C755 404 782 476 766 551
       L768 582 L710 675 L613 678Z`,`M1100 486 L1144 469 L1141 444 C1151 360 1187 296 1221 310
-      C1250 319 1266 359 1260 434 L1241 511 L1166 529Z`,`M806 567 Q820 549 854 538 L1094 467 Q1108 465 1125 474 L1110 489Z`],inclusions:``},vu={identity:[`bmw`,`Serie 1`,`118i M Sport`,2020,`Reino Unido`],label:`BMW 118i M Sport F40`,reference:`Referencia · BMW 118i M Sport F40 · Equipamiento ilustrativo`,src:`./media/configurator/bmw-118i.webp`,shadow:`rear`,angle:`Vista trasera`,geometry:{width:1340,height:1060,hubs:[]},centerY:530,fit:1.14,tones:[0,.14,.29,.42,.57,.69,.77,.83,.875,.915,.95,.97,.98,.99,.995,1,1],exclusions:[`M92 233 L233 211 L205 301 L105 324 Z`,`M221 351 C221 325 259 217 289 173 Q328 145 393 145 C510 133 824 129 1034 144 Q1103 147 1126 161 C1141 170 1167 226 1213 346 Q1216 356 1194 360 C1023 389 459 397 229 363 Q222 361 221 351 Z`,`M121 421 Q135 416 163 430 L223 457 Q244 477 310 484 L497 513 Q455 549 401 578 C327 579 186 574 112 560 Q96 556 98 508 Q103 454 121 421Z`,`M934 513 Q1020 505 1170 480 Q1210 472 1222 453 L1283 417 C1300 437 1322 532 1310 553 Q1305 566 1027 576 Q998 563 934 513Z`,`M686 475 C683 429 751 423 753 469 C756 512 688 519 686 475Z`,`M1025 452 L1113 449 L1104 474 L1024 476Z`,`M494 513 L938 512 L934 536 L917 634 L903 632 L896 639 L545 645 L543 636 L501 635 L498 547 L465 538Z`,`M97 715 Q108 705 115 715 L114 847 Q112 861 90 863 Q84 854 88 793 Q88 743 97 715Z`,`M1288 720 Q1296 704 1311 721 Q1316 775 1287 864 Q1263 861 1267 848Z`,`M10 756 L63 793 C68 899 81 946 101 952 L184 962 Q182 898 202 866 Q260 779 306 789 L419 788 Q451 795 458 814 Q504 836 884 823 Q941 824 965 801 Q977 787 996 787 L1101 786 Q1138 786 1168 822 Q1213 864 1197 965 L1279 954 L1304 877 L1346 1054 L1 1103Z`],inclusions:``},yu={identity:[`ds`,`DS 4`,`Performance Line`,2023,`Argentina`],label:`DS 4 Performance Line`,src:`./media/configurator/ds4-performance-line.webp`,angle:`Vista de tres cuartos delantera`,shadow:`front-right`,direction:`right`,reference:`Referencia · DS 4 Performance Line · Color orientativo`,geometry:{width:950,height:610,hubs:[{x:433.9,y:451.5,radius:102,face:79.5,ratio:.565,tilt:-25},{x:102.6,y:331.5,radius:60,face:47,ratio:.38,tilt:-16}],headlight:{x:609,y:336,span:232}},centerY:323,fit:1.78,standardPaint:`#898b90`,exclusions:[`M291 119 Q370 105 466 110 Q511 110 584 157 L626 184 Q490 215 381 230 L316 225 L310 232 L299 234 L266 226 Q181 208 144 197 Q133 193 110 168 L109 165 Q160 123 216 117 Q269 115 291 119Z`,`M575 146L622 165L603 170L580 156Z M70 194L98 202L99 208L65 207Z`,`M115 229L132 235Q131 244 116 239Q109 235 115 229Z M196 255L222 263Q222 270 210 267L198 262Z`,`M59 276 L62 248 L69 254 L72 268 Q75 241 99 264 Q125 290 144 350 L176 336 L275 384 L366 437 Q342 327 408 328.4 Q448 328.4 489 388 Q523 446 527 512 L540 569 L58 537Z`,`M69 255L72 280L77 313L55 346L54 237Z M776 259L782 256L800 268L792 272Z`,`M499 310L505 304Q552 318 596 318Q664 318 749 311Q832 286 854 269L883 281L891 356L881 382Q874 413 714 498L707 482L730 449L616 464L618 458Q709 448 760 428L740 350L681 346Q642 354 585 356L615 377L592 478L598 481L692 484L668 497Q604 498 569 489L585 376L566 357Z`,`M525 507 Q580 538 724 505 L714 490 Q776 471 864 404 Q880 394 880 368L889 366L912 400L789 509L647 554L523 538Z`,`M475 108 Q549 125 605 167 L626 181 L620 185 Q544 130 475 108Z`],inclusions:`M265 226L297 234L315 226L304 236L288 238Z`},bu={identity:[`mercedes-benz`,`A 200`,`Progressive`,2023,`Argentina`],label:`A 200 Progressive`,geometry:{width:1774,height:887,hubs:[{x:361,y:640,radius:144.5},{x:1477,y:640,radius:144.5}],headlight:{x:146,y:481},overhead:{width:1500,height:614}},standardPaint:`#f2f3ef`,src:`./media/configurator/a200-profile.webp`,outline:`M37 469 Q42 450 99 426 Q243 366 466 340 L517 346
+      C1250 319 1266 359 1260 434 L1241 511 L1166 529Z`,`M806 567 Q820 549 854 538 L1094 467 Q1108 465 1125 474 L1110 489Z`],inclusions:``},yu={identity:[`bmw`,`Serie 1`,`118i M Sport`,2020,`Reino Unido`],label:`BMW 118i M Sport F40`,reference:`Referencia · BMW 118i M Sport F40 · Equipamiento ilustrativo`,src:`./media/configurator/bmw-118i.webp`,shadow:`rear`,angle:`Vista trasera`,geometry:{width:1340,height:1060,hubs:[]},centerY:530,fit:1.14,tones:[0,.14,.29,.42,.57,.69,.77,.83,.875,.915,.95,.97,.98,.99,.995,1,1],exclusions:[`M92 233 L233 211 L205 301 L105 324 Z`,`M221 351 C221 325 259 217 289 173 Q328 145 393 145 C510 133 824 129 1034 144 Q1103 147 1126 161 C1141 170 1167 226 1213 346 Q1216 356 1194 360 C1023 389 459 397 229 363 Q222 361 221 351 Z`,`M121 421 Q135 416 163 430 L223 457 Q244 477 310 484 L497 513 Q455 549 401 578 C327 579 186 574 112 560 Q96 556 98 508 Q103 454 121 421Z`,`M934 513 Q1020 505 1170 480 Q1210 472 1222 453 L1283 417 C1300 437 1322 532 1310 553 Q1305 566 1027 576 Q998 563 934 513Z`,`M686 475 C683 429 751 423 753 469 C756 512 688 519 686 475Z`,`M1025 452 L1113 449 L1104 474 L1024 476Z`,`M494 513 L938 512 L934 536 L917 634 L903 632 L896 639 L545 645 L543 636 L501 635 L498 547 L465 538Z`,`M97 715 Q108 705 115 715 L114 847 Q112 861 90 863 Q84 854 88 793 Q88 743 97 715Z`,`M1288 720 Q1296 704 1311 721 Q1316 775 1287 864 Q1263 861 1267 848Z`,`M10 756 L63 793 C68 899 81 946 101 952 L184 962 Q182 898 202 866 Q260 779 306 789 L419 788 Q451 795 458 814 Q504 836 884 823 Q941 824 965 801 Q977 787 996 787 L1101 786 Q1138 786 1168 822 Q1213 864 1197 965 L1279 954 L1304 877 L1346 1054 L1 1103Z`],inclusions:``},bu={identity:[`ds`,`DS 4`,`Performance Line`,2023,`Argentina`],label:`DS 4 Performance Line`,src:`./media/configurator/ds4-performance-line.webp`,angle:`Vista de tres cuartos delantera`,shadow:`front-right`,direction:`right`,reference:`Referencia · DS 4 Performance Line · Color orientativo`,geometry:{width:950,height:610,hubs:[{x:433.9,y:451.5,radius:102,face:79.5,ratio:.565,tilt:-25},{x:102.6,y:331.5,radius:60,face:47,ratio:.38,tilt:-16}],headlight:{x:609,y:336,span:232}},centerY:323,fit:1.78,standardPaint:`#898b90`,exclusions:[`M291 119 Q370 105 466 110 Q511 110 584 157 L626 184 Q490 215 381 230 L316 225 L310 232 L299 234 L266 226 Q181 208 144 197 Q133 193 110 168 L109 165 Q160 123 216 117 Q269 115 291 119Z`,`M575 146L622 165L603 170L580 156Z M70 194L98 202L99 208L65 207Z`,`M115 229L132 235Q131 244 116 239Q109 235 115 229Z M196 255L222 263Q222 270 210 267L198 262Z`,`M59 276 L62 248 L69 254 L72 268 Q75 241 99 264 Q125 290 144 350 L176 336 L275 384 L366 437 Q342 327 408 328.4 Q448 328.4 489 388 Q523 446 527 512 L540 569 L58 537Z`,`M69 255L72 280L77 313L55 346L54 237Z M776 259L782 256L800 268L792 272Z`,`M499 310L505 304Q552 318 596 318Q664 318 749 311Q832 286 854 269L883 281L891 356L881 382Q874 413 714 498L707 482L730 449L616 464L618 458Q709 448 760 428L740 350L681 346Q642 354 585 356L615 377L592 478L598 481L692 484L668 497Q604 498 569 489L585 376L566 357Z`,`M525 507 Q580 538 724 505 L714 490 Q776 471 864 404 Q880 394 880 368L889 366L912 400L789 509L647 554L523 538Z`,`M475 108 Q549 125 605 167 L626 181 L620 185 Q544 130 475 108Z`],inclusions:`M265 226L297 234L315 226L304 236L288 238Z`},xu={identity:[`mercedes-benz`,`A 200`,`Progressive`,2023,`Argentina`],label:`A 200 Progressive`,geometry:{width:1774,height:887,hubs:[{x:361,y:640,radius:144.5},{x:1477,y:640,radius:144.5}],headlight:{x:146,y:481},overhead:{width:1500,height:614}},standardPaint:`#f2f3ef`,src:`./media/configurator/a200-profile.webp`,outline:`M37 469 Q42 450 99 426 Q243 366 466 340 L517 346
   C605 298 731 212 787 195 C911 147 1275 151 1458 185 L1573 209 Q1583 215 1556 224
   Q1560 239 1570 247 L1660 321 Q1719 364 1710 402 Q1711 460 1734 484
   Q1758 506 1744 598 Q1757 629 1721 656 L1634 682 L1613 679
   C1578 805 1395 824 1345 701 L1307 699 Q959 698 522 709 L488 708
   C434 810 293 811 234 707 L198 711 Q63 695 31 665 Q28 657 41 643
-  L32 616 L36 557 Q24 520 39 483 Z`,exclusions:[`M567 377 C578 354 642 295 763 240 Q851 190 1042 187 Q1271 187 1347 221 Q1450 275 1454 344 Q1117 338 711 362 Q706 376 684 372 L681 387 Q647 392 638 383 L637 371Z`,`M516 345 Q691 232 783 195 L798 202 Q706 241 579 327 L545 344Z`,`M1002 662 L1286 651 L1307 651 L1307 655 L523 680 L523 676Z M1639 680 Q1708 650 1746 600 L1764 656 L1640 695Z`,`M1456 193 Q1509 195 1580 209 L1555 224 Q1578 265 1669 332 L1621 329 Q1537 270 1456 193Z`,`M65 479 C73 466 145 446 184 447 Q219 446 240 468 Q126 506 81 530 Q69 512 65 479Z`,`M1607 371 Q1616 349 1668 352 Q1703 355 1713 379 Q1718 419 1683 431 Q1659 434 1606 384Z`,`M204 708 Q185 599 245 521 C322 434 455 460 502 561 Q532 631 521 715 L520 800 L190 800Z`,`M1308 704 Q1303 600 1349 533 C1409 455 1528 455 1592 530 Q1645 590 1640 680 L1635 795 L1308 795Z`,`M75 589 Q76 565 100 574 Q119 582 142 637 Q151 663 114 654 Q102 652 79 611 Q73 600 75 589Z`,`M31 479 L45 492 L47 557 L35 567Z M33 576 L43 574 L44 628 L31 628Z M1735 524 L1748 517 L1747 530 L1734 534Z`],wheelFace:115,centerY:470,inclusions:`M638 351 Q633 324 674 312 Q704 301 709 321 L712 342 Q680 339 638 354Z`,overhead:{src:`./media/configurator/a200-overhead.webp`,mask:`./media/configurator/a200-overhead-paint.webp`},interior:{src:`./media/configurator/a200-cabin-seats.webp`,alt:`Vista ilustrativa de los asientos delanteros con tapizado negro de tela y símil cuero`,rights:`Representación ilustrativa del habitáculo`,focus:{x:68,y:45,scale:1.02,tabletX:57}},equipment:{src:`./media/configurator/a200-w177-cockpit.webp`,alt:`Tablero y puesto de conducción del Mercedes-Benz A 200 W177`,rights:`Tablero de referencia · A 200 W177 (2018)`,caption:`Tablero de referencia del W177 de 2018.`,focus:{x:43,y:43,scale:1.01,tabletX:35},credits:[[`Alexander Migl`,`https://commons.wikimedia.org/wiki/File:Mercedes-Benz_A_200_Monrepos_2018_IMG_0081.jpg`],[`CC BY-SA 4.0`,`https://creativecommons.org/licenses/by-sa/4.0/`]],adaptation:`Recorte`}},xu={identity:[`porsche`,`911`,`Carrera`,2022,`Alemania`],label:`Porsche 911 Carrera 992.1`,src:`./media/configurator/992-carrera-profile.webp`,reference:`Perfil ilustrativo · Llantas RS Spyder en la foto`,details:[`rs-spyder`],closeUps:[`media/configurator/992-carrera-911.webp`],direction:`right`,centerY:258,fit:2.76,standardPaint:`#161717`,geometry:{width:1306,height:520,hubs:[{x:1107.5,y:349.5,radius:99,face:83.5,ratio:.932,tilt:14},{x:348,y:353.7,radius:115,face:97.5,ratio:1.01,tilt:0}],headlight:{x:1222,y:231,span:103}},tones:[0,.48,.7,.75,.78,.8,.815,.83,.845,.86,.875,.89,.9,.91,.92,.93,.94,.95,.96,.97,.98,.985,.99,1,1,1,1,1,1,1,1,1,1],exclusions:[`M210 158 Q333 105 508 73 Q688 39 765 80 L938 178 L848 179 Q597 173 466 161 Q336 157 210 158Z`,`M351 133 Q480 77 626 66 Q750 58 824 125 L867 180 L578 170 L384 155Z`,`M797 122 Q865 107 889 181 L881 200 L870 202 L870 214 Q820 207 782 182 L844 181 L801 152Z`,`M581 231 L651 236 L656 240 L626 242 L596 248 Q584 244 581 231Z`,`M199 346 C204 276 268 211 337 211 C420 208 484 276 485 366 L480 441 L418 500 H214Z`,`M990 356 C1006 264 1058 215 1124 218 Q1215 219 1225 340 L1207 425 L1160 470 H985Z`,`M462 388 L1015 383 L999 434 H466Z`,`M40 313 Q94 329 141 331 L153 346 L45 329Z M44 331 Q82 350 167 349 L180 387 L56 380Z M56 195 Q121 205 197 206 L149 226 L48 219Z`,`M1190 206 Q1225 201 1263 253 L1268 262 L1228 252Z M1194 257 L1243 260 L1252 273 L1202 270Z M1287 295 L1313 290 L1292 388 L1261 404 L1198 412 L1203 393 L1266 384 L1279 366Z`]},Su=window.matchMedia(`(orientation: portrait), (max-width: 960px) and (max-height: 500px)`);function Cu(e,t,{x:n,y:r,scale:i,tabletX:a}){let o=e.clientWidth,s=e.clientHeight,c=Math.max(o/t.naturalWidth,s/t.naturalHeight),l=t.naturalWidth*c,u=t.naturalHeight*c;if(Object.assign(t.style,{width:l+`px`,height:u+`px`}),Su.matches){let t=e.closest(`.cfg-shell`),n=t.querySelector(`.cfg-top`),r=t.querySelector(`.cfg-identity`),i=t.querySelector(`.cfg-dock`),a=Math.max(n.offsetTop+n.offsetHeight,r.offsetTop+r.offsetHeight)+12,s=Math.max(1,i.offsetTop-12-a),c=Math.min(o/l,s/u);return{transformOrigin:`0 0`,scale:c,x:(o-l*c)/2,y:a+(s-u*c)/2}}let d=o/s<=1.5,f=d?a??n:n,p=d?1:i,m=(e,t,n)=>X.utils.clamp(n-t,0,n/2-e*t);return{transformOrigin:`0 0`,scale:p,x:m(f/100,l*p,o),y:m(r/100,u*p,s)}}var wu={duration:.68,ease:`power2.inOut`};function Tu(e,t){let n=document.createElement(`div`);n.className=`cfg-reveal`,t.replaceWith(n),n.append(t);let r=Math.ceil(Math.hypot(n.clientWidth,n.clientHeight)/2);return X.fromTo(n,{clipPath:`circle(0px at 50% 50%)`},{clipPath:`circle(${r}px at 50% 50%)`,...wu,onComplete(){e.remove(),n.replaceWith(t)}})}function Eu(e,t,n,r,i){let a=document.createElement(`div`);a.className=`cfg-summary-slide`,t.replaceWith(a),a.append(t);let o=X.timeline({onComplete(){e.remove(),a.replaceWith(t),X.set(n,{clearProps:`transform,opacity,visibility,clipPath`}),r&&X.set(r,{clearProps:`transform`})}});if(o.fromTo([a,n],{clipPath:`inset(0% 0% 0% 100%)`},{clipPath:`inset(0% 0% 0% 0%)`,duration:1.04,ease:`power3.inOut`},0),o.to(e,{xPercent:-7,duration:1.04,ease:`power3.inOut`},0),r){let e=((a.clientWidth+r.offsetWidth)/2+16)*(i?.direction===`right`?-1:1),t=r.offsetWidth/(i?.width||1);i&&!i.wheels.length?o.fromTo(r,{scale:.88},{scale:1,duration:1.24,ease:`power3.out`},.22):o.fromTo(r,{x:e},{x:0,duration:1.36,ease:`power2.out`,onUpdate(){if(!i||!t)return;let e=Number(X.getProperty(r,`x`));for(let n of i.wheels)n.setRotation?.(e/(n.radius*t)*180/Math.PI)}},.18)}return o.fromTo(n,{x:22,autoAlpha:0},{x:0,autoAlpha:1,duration:.52,ease:`power2.out`},.62),o}function Du(e,t,n){let r=document.createElement(`div`);return r.className=`cfg-reveal`,t.replaceWith(r),r.append(t),X.timeline({defaults:{ease:`power3.inOut`,duration:.87},onComplete:()=>{e.remove(),r.replaceWith(t)}}).to(e,{xPercent:-16*n,scale:1.34},0).fromTo(r,{clipPath:n>0?`inset(0 0 0 100%)`:`inset(0 100% 0 0)`,scale:1.12,xPercent:13*n},{scale:1,xPercent:0,clipPath:`inset(0% 0% 0% 0%)`},0)}var Ou=Object.values([_u,vu,yu,bu,xu]),ku=e=>String(e??``).toLowerCase().replace(/[\s-]/g,``);function Au(e,t){let n=[e.brand,e.name,t.version,t.year,t.market];return Ou.find(e=>e.identity.every((e,t)=>ku(e)===ku(n[t])))}var ju=0;function Mu(e,t=!1){let{geometry:n,src:r,outline:i,exclusions:a=[],inclusions:o=``}=e,{width:s,height:c,hubs:l}=n,{src:u,mask:d}=e.overhead||{},f=t?u:r,{width:p,height:m}=t?n.overhead:n,h=document.createElement(`div`);h.className=`cfg-carrier cfg-profile-plane`+(t?` cfg-overhead-plane`:``),e.reference&&!t&&(h.classList.add(`cfg-photo`),e.shadow&&(h.dataset.angle=e.shadow),l.forEach(({x:e,y:t,radius:n},r)=>{h.style.setProperty(`--contact-`+r,e/p*100+`% `+(t+n)/m*100+`%`)})),h.style.aspectRatio=p+` / `+m;let g=new Image;g.alt=(t?`Vista cenital`:e.angle||`Vista lateral`)+` ilustrativa · `+e.label,g.src=f,g.decoding=`async`,h.append(g);let _=`cfg-finish-`+ ++ju,v=document.createElementNS(`http://www.w3.org/2000/svg`,`svg`);v.setAttribute(`viewBox`,`0 0 `+p+` `+m),v.setAttribute(`aria-hidden`,`true`),v.setAttribute(`class`,`cfg-profile-finish`);let y=t?`<image href="${d}" width="${p}" height="${m}"/>`:`
+  L32 616 L36 557 Q24 520 39 483 Z`,exclusions:[`M567 377 C578 354 642 295 763 240 Q851 190 1042 187 Q1271 187 1347 221 Q1450 275 1454 344 Q1117 338 711 362 Q706 376 684 372 L681 387 Q647 392 638 383 L637 371Z`,`M516 345 Q691 232 783 195 L798 202 Q706 241 579 327 L545 344Z`,`M1002 662 L1286 651 L1307 651 L1307 655 L523 680 L523 676Z M1639 680 Q1708 650 1746 600 L1764 656 L1640 695Z`,`M1456 193 Q1509 195 1580 209 L1555 224 Q1578 265 1669 332 L1621 329 Q1537 270 1456 193Z`,`M65 479 C73 466 145 446 184 447 Q219 446 240 468 Q126 506 81 530 Q69 512 65 479Z`,`M1607 371 Q1616 349 1668 352 Q1703 355 1713 379 Q1718 419 1683 431 Q1659 434 1606 384Z`,`M204 708 Q185 599 245 521 C322 434 455 460 502 561 Q532 631 521 715 L520 800 L190 800Z`,`M1308 704 Q1303 600 1349 533 C1409 455 1528 455 1592 530 Q1645 590 1640 680 L1635 795 L1308 795Z`,`M75 589 Q76 565 100 574 Q119 582 142 637 Q151 663 114 654 Q102 652 79 611 Q73 600 75 589Z`,`M31 479 L45 492 L47 557 L35 567Z M33 576 L43 574 L44 628 L31 628Z M1735 524 L1748 517 L1747 530 L1734 534Z`],wheelFace:115,centerY:470,inclusions:`M638 351 Q633 324 674 312 Q704 301 709 321 L712 342 Q680 339 638 354Z`,overhead:{src:`./media/configurator/a200-overhead.webp`,mask:`./media/configurator/a200-overhead-paint.webp`},interior:{src:`./media/configurator/a200-cabin-seats.webp`,alt:`Vista ilustrativa de los asientos delanteros con tapizado negro de tela y símil cuero`,rights:`Representación ilustrativa del habitáculo`,focus:{x:68,y:45,scale:1.02,tabletX:57}},equipment:{src:`./media/configurator/a200-w177-cockpit.webp`,alt:`Tablero y puesto de conducción del Mercedes-Benz A 200 W177`,rights:`Tablero de referencia · A 200 W177 (2018)`,caption:`Tablero de referencia del W177 de 2018.`,focus:{x:43,y:43,scale:1.01,tabletX:35},credits:[[`Alexander Migl`,`https://commons.wikimedia.org/wiki/File:Mercedes-Benz_A_200_Monrepos_2018_IMG_0081.jpg`],[`CC BY-SA 4.0`,`https://creativecommons.org/licenses/by-sa/4.0/`]],adaptation:`Recorte`}},Su={"gt3-plata":{brightness:1},"gt3-darksilver":{brightness:.64},"gt3-negro":{brightness:.34},"gt3-azul":{brightness:.34,lip:`#1379c0`},"gt3-rojo":{brightness:.34,lip:`#cc2421`}},Cu={identity:[`porsche`,`911`,`GT3 Touring`,2022,`Alemania`],label:`Porsche 911 GT3 Touring 992.1`,src:`./media/hero/porsche-911.webp`,reference:`GT3 Touring · Acabados orientativos`,details:[...Object.keys(Su),`luces-serie`],wheelFinishes:Su,ground:`79%`,direction:`left`,centerY:382,standardPaint:`#f4f4ee`,geometry:{width:1935,height:813,hubs:[{x:446,y:504,radius:146,face:118,ratio:.984},{x:1471,y:503,radius:151,face:122,ratio:.987}],headlight:{x:250,y:353,span:180}},exclusions:[`M737 287 Q873 196 961 169 C1068 132 1289 167 1426 228 Q1455 249 1410 257 Q1304 279 737 287Z`,`M546 257 L600 261 L868 143 L902 154 L705 288 L612 280 L553 270Z`,`M875 137 Q1029 79 1300 122 L1710 264 L1700 277 Q1320 152 1236 136 Q1010 109 875 137Z`,`M765 274 Q796 231 849 243 Q880 250 868 297 L764 286Z`,`M1100 363 L1168 359 L1164 365Z`,`M278 551 C275 289 605 289 611 551 L607 682 H278Z`,`M1302 548 C1294 279 1635 272 1641 547 L1641 696 H1302Z`,`M0 560 L145 565 L147 576 L282 580 L491 581 L1101 575 L1306 576 L1640 548 L1734 540 L1812 524 L1846 490 L1935 490 V813 H0Z`,`M183 401 Q240 316 323 305 Q292 367 183 401Z`,`M242 411 Q253 392 343 390 L331 409Z`,`M241 579 Q242 470 258 463 L299 457 L278 582Z`,`M1632 330 Q1747 320 1815 312 L1837 348 Q1780 358 1694 358 Q1668 360 1632 330Z`,`M1751 435 Q1758 414 1786 412 L1848 405 L1844 425Z`]},wu=window.matchMedia(`(orientation: portrait), (max-width: 960px) and (max-height: 500px)`);function Tu(e,t,{x:n,y:r,scale:i,tabletX:a}){let o=e.clientWidth,s=e.clientHeight,c=Math.max(o/t.naturalWidth,s/t.naturalHeight),l=t.naturalWidth*c,u=t.naturalHeight*c;if(Object.assign(t.style,{width:l+`px`,height:u+`px`}),wu.matches){let t=e.closest(`.cfg-shell`),n=t.querySelector(`.cfg-top`),r=t.querySelector(`.cfg-identity`),i=t.querySelector(`.cfg-dock`),a=Math.max(n.offsetTop+n.offsetHeight,r.offsetTop+r.offsetHeight)+12,s=Math.max(1,i.offsetTop-12-a),c=Math.min(o/l,s/u);return{transformOrigin:`0 0`,scale:c,x:(o-l*c)/2,y:a+(s-u*c)/2}}let d=o/s<=1.5,f=d?a??n:n,p=d?1:i,m=(e,t,n)=>X.utils.clamp(n-t,0,n/2-e*t);return{transformOrigin:`0 0`,scale:p,x:m(f/100,l*p,o),y:m(r/100,u*p,s)}}var Eu={duration:.68,ease:`power2.inOut`};function Du(e,t){let n=document.createElement(`div`);n.className=`cfg-reveal`,t.replaceWith(n),n.append(t);let r=Math.ceil(Math.hypot(n.clientWidth,n.clientHeight)/2);return X.fromTo(n,{clipPath:`circle(0px at 50% 50%)`},{clipPath:`circle(${r}px at 50% 50%)`,...Eu,onComplete(){e.remove(),n.replaceWith(t)}})}function Ou(e,t,n,r,i){let a=document.createElement(`div`);a.className=`cfg-summary-slide`,t.replaceWith(a),a.append(t);let o=X.timeline({onComplete(){e.remove(),a.replaceWith(t),X.set(n,{clearProps:`transform,opacity,visibility,clipPath`}),r&&X.set(r,{clearProps:`transform`})}});if(o.fromTo([a,n],{clipPath:`inset(0% 0% 0% 100%)`},{clipPath:`inset(0% 0% 0% 0%)`,duration:1.04,ease:`power3.inOut`},0),o.to(e,{xPercent:-7,duration:1.04,ease:`power3.inOut`},0),r){let e=((a.clientWidth+r.offsetWidth)/2+16)*(i?.direction===`right`?-1:1),t=r.offsetWidth/(i?.width||1);i&&!i.wheels.length?o.fromTo(r,{scale:.88},{scale:1,duration:1.24,ease:`power3.out`},.22):o.fromTo(r,{x:e},{x:0,duration:1.36,ease:`power2.out`,onUpdate(){if(!i||!t)return;let e=Number(X.getProperty(r,`x`));for(let n of i.wheels)n.setRotation?.(e/(n.radius*t)*180/Math.PI)}},.18)}return o.fromTo(n,{x:22,autoAlpha:0},{x:0,autoAlpha:1,duration:.52,ease:`power2.out`},.62),o}function ku(e,t,n){let r=document.createElement(`div`);return r.className=`cfg-reveal`,t.replaceWith(r),r.append(t),X.timeline({defaults:{ease:`power3.inOut`,duration:.87},onComplete:()=>{e.remove(),r.replaceWith(t)}}).to(e,{xPercent:-16*n,scale:1.34},0).fromTo(r,{clipPath:n>0?`inset(0 0 0 100%)`:`inset(0 100% 0 0)`,scale:1.12,xPercent:13*n},{scale:1,xPercent:0,clipPath:`inset(0% 0% 0% 0%)`},0)}var Au=Object.values([vu,yu,bu,xu,Cu]),ju=e=>String(e??``).toLowerCase().replace(/[\s-]/g,``);function Mu(e,t){let n=[e.brand,e.name,t.version,t.year,t.market];return Au.find(e=>e.identity.every((e,t)=>ju(e)===ju(n[t])))}var Nu=0;function Pu(e,t){e.classList.toggle(`cfg-rim`,!!t),e.style.setProperty(`--rim-light`,String(t?.brightness??1)),e.style.setProperty(`--rim-lip`,t?.lip||`transparent`)}function Fu(e,t=!1){let{geometry:n,src:r,outline:i,exclusions:a=[],inclusions:o=``}=e,{width:s,height:c,hubs:l}=n,{src:u,mask:d}=e.overhead||{},f=t?u:r,{width:p,height:m}=t?n.overhead:n,h=document.createElement(`div`);h.className=`cfg-carrier cfg-profile-plane`+(t?` cfg-overhead-plane`:``),e.reference&&!t&&(h.classList.add(`cfg-photo`),e.shadow&&(h.dataset.angle=e.shadow),e.ground&&h.style.setProperty(`--ground`,e.ground),l.forEach(({x:e,y:t,radius:n},r)=>{h.style.setProperty(`--contact-`+r,e/p*100+`% `+(t+n)/m*100+`%`)})),h.style.aspectRatio=p+` / `+m;let g=new Image;g.alt=(t?`Vista cenital`:e.angle||`Vista lateral`)+` ilustrativa · `+e.label,g.src=f,g.decoding=`async`,h.append(g);let _=`cfg-finish-`+ ++Nu,v=document.createElementNS(`http://www.w3.org/2000/svg`,`svg`);v.setAttribute(`viewBox`,`0 0 `+p+` `+m),v.setAttribute(`aria-hidden`,`true`),v.setAttribute(`class`,`cfg-profile-finish`);let y=t?`<image href="${d}" width="${p}" height="${m}"/>`:`
       <rect width="${p}" height="${m}" fill="white"/>
       <path fill="black" d="${a.join(` `)}"/>
       <path fill="white" d="${o}"/>`,b=e=>`
@@ -6341,7 +5242,7 @@
     <g mask="url(#${_}-mask)">
       <image href="${f}" width="${p}" height="${m}"/>
       <image href="${f}" width="${p}" height="${m}" clip-path="url(#${_}-reveal)"/>
-    </g>`,h.append(v),!t&&i&&(g.style.clipPath=v.style.clipPath=`url(#`+_+`-outline)`);let x=v.querySelectorAll(`g image`),S=v.querySelector(`circle`),C=v.querySelectorAll(`feComponentTransfer`),w=(t?[]:l).map(t=>{let n=document.createElement(`span`);n.className=`cfg-profile-wheel`;let i=t.face??e.wheelFace,a=i*2;if(Object.assign(n.style,{width:a/s*100+`%`,left:(t.x-i)/s*100+`%`,top:(t.y-i)/c*100+`%`,backgroundImage:`url("`+r+`")`,backgroundSize:s/a*100+`% auto`,backgroundPosition:(t.x-i)/(s-a)*100+`% `+(t.y-i)/(c-a)*100+`%`}),h.append(n),!t.ratio)return{rotor:n,radius:t.radius};let{ratio:o,tilt:l=0}=t,u=e=>`rotate(${l}deg) scaleX(${o}) rotate(${e}deg) scaleX(${1/o}) rotate(${-l}deg)`,d=e=>{n.style.transform=e?u(e):``},f=l*Math.PI/180,p=Array.from({length:80},(e,t)=>{let n=t*Math.PI/40,r=50*o*Math.cos(n),i=50*Math.sin(n);return 50+r*Math.cos(f)-i*Math.sin(f)+`% `+(50+r*Math.sin(f)+i*Math.cos(f))+`%`});return n.style.clipPath=`polygon(`+p.join(`,`)+`)`,n.style.borderRadius=`0`,{rotor:n,radius:t.radius,setRotation:d}}),T,E;function D(t,n){let r=x[t];if(!/^#[a-f0-9]{6}$/i.test(n||``)||n.toLowerCase()===e.standardPaint)r.removeAttribute(`filter`);else{for(let[r,i]of[1,3,5].entries()){let a=parseInt(n.slice(i,i+2),16)/255,o=e.tones?e.tones.map((t,n)=>{let r=(n/(e.tones.length-1))**3;return t*a*(1-r)+r}):[0,a*.22,a*.5,a*.85,a*1.08+.055,1];C[t].children[r].setAttribute(`tableValues`,o.map(e=>Math.min(1,e).toFixed(3)).join(` `))}r.setAttribute(`filter`,`url(#`+_+`-tone-`+t+`)`)}}function O(e,t){if(T===e)return;E?.kill();let n=T;T=e,t||!n?(D(0,T),S.setAttribute(`r`,`0`)):(D(0,n),D(1,T),E=X.fromTo(S,{attr:{r:0}},{attr:{r:Math.ceil(Math.hypot(p,m)/2)},...wu}))}return{plane:h,width:s,direction:e.direction,ready:g.decode(),wheels:w,setPaint:O,settle:()=>E?.progress(1).kill()}}function Nu(e,t,n,r){let{width:i,height:a,hubs:o,headlight:s}=r.geometry,c=e.clientWidth,l=e.clientHeight,u=e.closest(`.cfg-shell`),d=u.querySelector(`.cfg-top`),f=u.querySelector(n===`summary`?`.cfg-summary`:`.cfg-dock`),p=u.querySelector(`.cfg-identity`),m=Math.max(d.offsetTop+d.offsetHeight,r.reference&&![`wheels`,`lighting`].includes(n)?p.offsetTop+p.offsetHeight:0),h=Math.max(32,f.offsetTop-m),g=n===`wheels`,_=n===`lighting`,v=g?o[0]:_?s:{x:i/2,y:n===`summary`?a/2:r.centerY??a/2},y=g?Math.min(c*.68,h*.73,535):Math.min(c*.44,h*.33,318),b=m+h*(_?.39:.5);if(!g&&!_){let e=n===`summary`&&r.geometry.overhead,o=r.reference?Math.min(r.fit??i/a,.98*i/a):r.fit??2.48;t.style.maxWidth=h*(e?.84*e.width/e.height:o)+`px`}let x=g||_?y/(g?o[0].radius*2:s.span??180)*i/t.offsetWidth:1;return{transformOrigin:`50% 50%`,scale:x,x:(.5-v.x/i)*t.offsetWidth*x-(_?c*.12*(r.direction===`right`?-1:1):0),y:(.5-v.y/a)*t.offsetHeight*x+b-l/2}}function Pu(e,t,n,r,i,a){let o=n.map(({rotor:t,radius:n,setRotation:i})=>{let a=r/n*180/Math.PI;return i?(i(a),{rotate:i,radius:n}):(e.set(t,{rotation:a}),{rotate:e.quickSetter(t,`rotation`,`deg`),radius:n})});return e.fromTo(t,{x:r},{x:0,duration:i,delay:.2,ease:`power2.inOut`,overwrite:`auto`,onUpdate(){let n=Number(e.getProperty(t,`x`));for(let e of o)e.rotate(n/e.radius*180/Math.PI)},onComplete(){for(let e of o)e.rotate(0);a?.()}})}var Fu=[`model`,`exterior`,`colors`,`wheels`,`lighting`,`packages`],Iu=e=>({model:`exterior`,colors:`exterior`,packages:`equipment`,summary:`exterior`})[e]||e;function Lu(e,t,n){let r=e.match||[];return r.every(e=>t.has(e))&&n.every(e=>r.includes(e))}function Ru(e,t,n){return e.stages.filter(e=>n.includes(e.kind)&&e.options.length>1).flatMap(e=>e.options.filter(e=>t.has(e.id)).map(e=>e.id))}function zu(e){let t=new Image;return t.alt=e.alt,t.decoding=`async`,t.src=e.src.startsWith(`/media/`)&&location.protocol===`file:`?`.`+e.src:e.src,t}function Bu(e,t,n){if(![`wheels`,`lighting`,`interior`,`equipment`,`packages`].includes(t.kind))return;let r=e.visuals[Iu(t.kind)]?.find(e=>e.match?.length===1&&e.match[0]===n.id);if(!r)return;let i=zu(r);return i.alt=``,i.loading=`lazy`,i.className=`cfg-thumbnail`,i.addEventListener(`error`,()=>i.remove(),{once:!0}),i}function Vu(e,t,n=()=>null){let r=e.querySelector(`.cfg-viewport`),i=e.querySelector(`.cfg-plate`),a=e.querySelector(`.cfg-image-note`),o=e.closest(`.cfg-shell`)?.querySelector(`.cfg-summary`),s=e.closest(`.cfg-shell`);function c(e,t){let n=s?.querySelector(t===`summary`?`.cfg-summary`:`.cfg-dock`),i=e=>e?e.offsetTop+e.offsetHeight:0,a=Math.max(i(s?.querySelector(`.cfg-top`)),i(s?.querySelector(`.cfg-identity`))),o=Math.max(1,(n?.offsetTop??r.clientHeight)-a);return e.style.top=a+`px`,e.style.height=o+`px`,{x:0,y:0,scale:1}}let l,u,d,f=0,p,m,h=!1,g,_,v,y=new Set;function b(e){if(y.has(e))return;y.add(e);let t=new Image;t.fetchPriority=`low`,t.src=e,t.decode().catch(()=>{})}function x(e,t){let n=t.wheels[0],i=e.offsetLeft+e.offsetWidth*n.x/t.width,a=e.offsetTop+e.offsetHeight*n.y/t.height,o=2.3;return{transformOrigin:`50% 50%`,scale:o,x:(r.clientWidth/2-i)*o,y:(r.clientHeight/2-a)*o}}function S(){p?.progress(1).kill(),m?.progress(1).kill(),g?.settle(),e.classList.remove(`cfg-arriving`,`cfg-summary-pending`)}let C=new MutationObserver(()=>{t()&&S()});C.observe(document.documentElement,{attributes:!0,attributeFilter:[`class`]});let w=r.clientWidth,T=r.clientHeight,E=new ResizeObserver(()=>{let e=r.clientWidth,t=r.clientHeight;(e!==w||t!==T)&&(w=e,T=t,m&&m.progress()<1&&m.progress(1),_&&(p?.progress(1).kill(),X.set(v||l,_())))});E.observe(r);async function D(s,y,C){let w=++f,T=y?.kind||`summary`,E=Iu(T),D=new Set(C.lines.map(e=>e.optionId)),O=y?y.options.filter(e=>D.has(e.id)):[],k=s.stages.find(e=>e.kind===`colors`)?.options.find(e=>D.has(e.id)),A=E===`exterior`,j=Ru(s,D,Fu),M=Ru(s,D,[T]),N=n(),P=s.visuals.rig,F=P?[P.body,...P.wheels.map(e=>e.asset)]:[],ee=F.flatMap(e=>e.match||[]),I=P&&Lu({match:ee},D,j),L=(e,t)=>(e||[]).filter(e=>Lu(e,D,t)).sort((e,t)=>(t.match?.length||0)-(e.match?.length||0))[0],R=T===`summary`&&L(s.visuals.overhead,j),z=s.visuals.exterior?.filter(e=>N?.closeUps?.includes(e.src))||[],B=A?s.visuals.exterior?.filter(e=>!z.includes(e)):s.visuals[E],te=T===`exterior`&&O.length&&L(z,O.map(e=>e.id)),V=R||te||L(B,A?j:M),ne=!R&&!te&&I&&(A||T===`wheels`&&!V);ne&&(V=P.body);let re=N?.reference&&s.visuals.exterior?.some(e=>N.src.endsWith(`/`+e.src.replace(/^\//,``))&&e.match?.every(e=>D.has(e))),ie=!V&&N&&!P&&(N.reference?re:!s.visuals[E]?.length),H=ie&&(T===`colors`||T===`summary`||T===`model`&&!M.length||T===`exterior`&&!M.length&&!N.reference||[`wheels`,`lighting`].includes(T)&&(N.reference?O.length===1&&N.details?.includes(O[0].id):!M.length)),U=ie&&N[E];ie&&T===`lighting`&&N.interior&&!s.visuals.interior?.length&&b(N.interior.src),U&&M.length===0&&(V=U,T===`interior`&&N.equipment&&!s.visuals.equipment?.length&&b(N.equipment.src),T!==`interior`&&N.overhead&&(b(N.overhead.src),b(N.overhead.mask)));let W=!!V&&(E===`interior`||E===`equipment`),G=y?.id||`summary`,ae=G!==d;d=G,S(),T===`summary`&&l&&ae&&!t()&&e.classList.add(`cfg-summary-pending`),e.dataset.scene=E,e.classList.remove(`cfg-art-missing`),a.textContent=``,i.hidden=!0;function oe(){let n=l,d=i.cloneNode(!0),f=d.querySelector(`.cfg-sample`);d.hidden=!1,e.classList.add(`cfg-art-missing`),e.classList.remove(`cfg-show-profile`,`cfg-summary-pending`),f.hidden=![`colors`,`summary`].includes(T)||!k?.swatch,f.hidden||(f.style.backgroundColor=k.swatch);let m=O[0],h=O.length>1?O.map(e=>e.label):m?.facts?.slice(0,3);d.querySelector(`.cfg-plate-title`).textContent=y?O.length>1?y.title:m?.label||y.title:[s.model,s.version].join(` `),d.querySelector(`.cfg-plate-meta`).textContent=y?h?.length?[O.length===1&&m.description,...h].filter(Boolean).join(` · `):m?.description||(m?``:y.options.map(e=>e.label).join(` · `)):[k?.label,s.year,s.market].filter(Boolean).join(` · `),a.textContent=f.hidden?`Sin foto de esta selección`:`Color orientativo · Foto pendiente`;let g=document.createElement(`div`);g.className=`cfg-layer cfg-details`,g.append(d),r.append(g),l=g,u=void 0,_=()=>c(d,T),_(),!t()&&n?p=T===`summary`&&o?Eu(n,g,o):ae?Tu(n,g):X.fromTo(g,{autoAlpha:0},{autoAlpha:1,duration:.28,onComplete:()=>n.remove()}):(n?.remove(),t()||(p=X.fromTo(d,{y:16,autoAlpha:0},{y:0,autoAlpha:1,duration:.54,ease:`power3.out`})))}if(e.classList.toggle(`cfg-show-profile`,!!H),_=v=null,H){let n=l,i=T===`summary`&&!!N.overhead,s=(T===`summary`?`summary:`:``)+(i?N.overhead.src:N.src);if(!g||u!==s){let n=Mu(N,i),a=document.createElement(`div`);a.className=`cfg-layer`,a.append(n.plane),!h&&!t()&&e.classList.add(`cfg-arriving`);try{await n.ready}catch{w===f&&(e.classList.remove(`cfg-arriving`),oe());return}if(w!==f)return;r.append(a),g=n,l=a,u=s}g.setPaint(k?.swatch,t());let c=g.plane;_=()=>Nu(r,c,T,N);let d=_();if(n!==l){if(X.set(l,d),n&&!t()){if(T===`summary`)p=Eu(n,l,o,c,i?null:g);else if(n.querySelector(`.cfg-cabin-plane`))p=Tu(n,l);else{let e=document.createElement(`div`);e.className=`cfg-lift`,r.append(e),e.append(l),p=X.timeline({onComplete:()=>{e.replaceWith(l),n.remove()}}),p.to(n,{scale:1.15,yPercent:6,duration:.7,ease:`power2.inOut`},0).fromTo(e,{clipPath:`inset(0 0 100% 0)`},{clipPath:`inset(0 0 0% 0)`,duration:.73,ease:`power3.inOut`},0).fromTo(l,{scale:d.scale*.9},{scale:d.scale,duration:.82,ease:`power3.out`},0)}}else n?.remove();if(e.classList.remove(`cfg-summary-pending`),!i&&!h&&!t()&&!g.wheels.length)m=X.fromTo(c,{autoAlpha:0,scale:.88},{autoAlpha:1,scale:1,duration:1.1,ease:`power3.out`,onComplete:()=>e.classList.remove(`cfg-arriving`)});else if(!i&&!h&&!t()&&c.offsetWidth>0){let t=c.offsetWidth/N.geometry.width;m=Pu(X,c,g.wheels.map(e=>({...e,radius:e.radius*t})),((r.clientWidth+c.offsetWidth)/2+40)*(N.direction===`right`?-1:1),1.35,()=>e.classList.remove(`cfg-arriving`))}else e.classList.remove(`cfg-arriving`)}else t()?X.set(l,d):p=X.to(l,{...d,duration:.82,ease:`power3.inOut`});a.textContent=N.reference||`Representación ilustrativa · `+N.label,N.reference&&T===`colors`&&!k?.swatch&&(a.textContent=`Foto de referencia · Tono por confirmar`),N.reference&&T===`wheels`&&(a.textContent=`Diseño de referencia · `+O[0].label),h=!0;return}if(!V){h=!0,oe();return}let se=!ne&&!V.focus&&(te||[`wheels`,`lighting`].includes(T)),ce=(T===`summary`?`summary:`:``)+(ne?`rig`:R?`overhead`:W?`cabin`:se?`detail`:`shot`)+`:`+(ne?JSON.stringify(P):V.src),le=!ne&&V.focus||{x:50,y:50,scale:1},ue={transformOrigin:le.x+`% `+le.y+`%`,scale:le.scale,x:0,y:0},de=[...new Set((ne?F:[V]).map(e=>e.rights))].join(` · `),fe=()=>{a.textContent=de;for(let[e,t]of V.credits||[]){let n=document.createElement(`a`);n.textContent=e,n.href=t,n.target=`_blank`,n.rel=`noopener noreferrer`,a.append(` · `,n)}V.adaptation&&a.append(` · `,V.adaptation)},pe=ne&&T===`wheels`;if(l&&ce===u){v=W?l.querySelector(`img`):l,_=()=>W?Cu(r,v,le):se?c(l.firstElementChild,T):pe?x(l.firstElementChild,P):ue;let e=_();t()?X.set(v,e):p=X.to(v,{...e,duration:.76,ease:`power3.inOut`}),fe();return}let K=document.createElement(`div`);K.className=`cfg-layer`;let q=document.createElement(`div`);q.className=W?`cfg-carrier cfg-cabin-plane cfg-cabin-`+T:`cfg-carrier`,R&&q.classList.add(`cfg-overhead-photo`),se&&q.classList.add(`cfg-detail-photo`);let J=zu(V);q.append(J);let me=[J],he=[];if(ne){q.classList.add(`cfg-rig`),q.style.aspectRatio=P.width+` / `+P.height,q.style.setProperty(`--rig-ratio`,P.width/P.height);for(let e of P.wheels){let t=zu(e.asset);t.className=`cfg-rotor`,t.alt=``;let n=document.createElement(`div`);n.className=`cfg-wheel-plane`,Object.assign(n.style,{left:(e.x-e.radius)*100/P.width+`%`,top:(e.y-e.radius)*100/P.height+`%`,width:e.radius*200/P.width+`%`,transform:`scaleX(`+(e.radiusX||e.radius)/e.radius+`)`}),n.append(t),q.append(n),me.push(t),he.push(t)}}K.append(q);try{await Promise.all(me.map(e=>e.decode()))}catch{w===f&&(h=!0,oe());return}if(w!==f)return;let ge=l;if(l=K,u=ce,r.append(K),v=W?J:K,_=()=>W?Cu(r,J,le):se?c(q,T):pe?x(q,P):ue,X.set(v,_()),!t()&&ge?p=T===`summary`&&o?Eu(ge,K,o,R?q:null):se?X.timeline().add(Tu(ge,K),0).fromTo(q,{scale:.78},{scale:1,duration:.8,ease:`power3.out`},0):W||ge.querySelector(`.cfg-cabin-plane`)?Tu(ge,K):Du(ge,K,E===`equipment`?1:-1):ge?.remove(),e.classList.remove(`cfg-summary-pending`),!h&&ne&&!t()){let e=he.map(e=>({rotor:e,radius:e.parentElement.getBoundingClientRect().height/2}));e.every(e=>e.radius>0)&&(m=Pu(X,q,e,(r.clientWidth+40)*(P.direction===`right`?-1:1),1.65))}h=!0,fe()}return{show:D,destroy(){f++,S(),C.disconnect(),E.disconnect(),r.replaceChildren()}}}function Hu(e,t,n,r,i){let a=document.createElement(`span`);if(a.className=`cfg-picture`,a.setAttribute(`aria-hidden`,`true`),n?.swatch)return a.classList.add(`cfg-swatch`),a.style.setProperty(`--swatch`,n.swatch),a;if(!n)return;let o=Bu(e,t,n);if(o)return a.append(o),a;if(!i||i.reference&&!i.details?.includes(n.id)||!i.reference&&t.options.length!==1||e.visuals.rig||!i.reference&&e.visuals[t.kind===`model`?`exterior`:t.kind]?.length)return;let s=t.kind,{hubs:c,headlight:l,width:u,height:d}=i.geometry,f=s===`wheels`?c[0]:s===`lighting`?l:null,p=s===`wheels`?i.src:i[s]?.src;if(a.dataset.part=s,s===`model`||s===`lighting`){let e=Mu(i);if(e.ready.catch(()=>a.remove()),e.setPaint(r,!0),a.append(e.plane),s===`model`)return a}else if(p){let e=new Image;e.alt=``,e.src=p,f||(e.className=`cfg-thumbnail`),a.append(e)}else return;if(f){let e=f.x*100/u,t=f.y*100/d,n=u*96/(f.radius?2*f.radius:f.span??200);Object.assign(a.firstChild.style,{width:n+`%`,left:`50%`,top:`50%`,transform:`translate(-`+e+`%,-`+t+`%)`})}return a}function Uu(e){let t=document.createElement(`dl`);t.className=`cfg-stats`;for(let[n,r]of[[`Cilindrada`,`cm³`],[`Potencia`,`CV`],[`Torque`,`Nm`]]){let i=e?.join(` `).match(RegExp(`[0-9.]+ `+r));if(!i)continue;let a=document.createElement(`div`),o=document.createElement(`dt`),s=document.createElement(`dd`);o.textContent=n,s.textContent=i[0],a.append(o,s),t.append(a)}if(t.childElementCount)return t}function Wu(e,t){let n=e.querySelector(`.cfg-price-label`),r=e.querySelector(`.cfg-price-delta`),i=e.querySelector(`strong`),a=e.querySelector(`[role="status"]`),o,s,c;function l(e,t){s=e,i.textContent=Wl(e/100,t)}function u(){c&&(c.kill(),c=null,e.classList.remove(`cfg-price-gain`,`cfg-price-loss`),X.set([n,r],{clearProps:`transform,opacity,visibility`}),r.textContent=``)}function d(){u(),n.textContent=o.title,l(o.cents,o.currency)}function f(){u(),e.setAttribute(`aria-busy`,`true`),n.textContent=s==null?`Calculando…`:`Actualizando…`}function p(){u(),o=s=void 0,n.textContent=`Sin cotización`,i.textContent=`—`,a.textContent=``,e.setAttribute(`aria-busy`,`false`)}function m(i,u){let f=o,{currency:p,total:m,estimated:h}=i,g=Math.round(m*100),_=h?`Total estimado`:`Precio configurado`,v=f?.currency===p?g-f.cents:0,y=s??g;if(o={cents:g,currency:p,title:_},e.setAttribute(`aria-busy`,`false`),a.textContent=_+` `+Wl(m,p),!u||!v||t()){d();return}let b=Math.sign(v),x=b>0,S=b*6;if(n.textContent=_,r.textContent=(x?`+ `:`− `)+Wl(Math.abs(v)/100,p),e.classList.add(x?`cfg-price-gain`:`cfg-price-loss`),c=X.timeline({defaults:{ease:`power2.out`},onComplete:d}),c.to(n,{y:-S,autoAlpha:0,duration:.16},0),c.fromTo(r,{y:S,autoAlpha:0},{y:0,autoAlpha:1,duration:.24},.07),c.to(r,{y:-S,autoAlpha:0,duration:.22},.78),c.fromTo(n,{y:S,autoAlpha:0},{y:0,autoAlpha:1,duration:.24,immediateRender:!1},.9),b*(g-y)<=0){l(g,p);return}let C=y%100||g%100?1:100,w=x?Math.floor:Math.ceil,T={cents:y};c.to(T,{cents:g,duration:.8,onUpdate:()=>l(w(T.cents/C)*C,p)},0)}let h=new MutationObserver(()=>{t()&&c&&d()});return h.observe(document.documentElement,{attributes:!0,attributeFilter:[`class`]}),{pending:f,confirm:m,unavailable:p,destroy(){h.disconnect(),u()}}}function Gu(e,t,n){let r=document.createElement(e);return t&&(r.className=t),n!=null&&(r.textContent=n),r}function Ku(e,t,{connected:n,reduced:r}){let i=`vehicles/`+encodeURIComponent(t.id)+`/configurator`,a,o,s,c=[],l=[],u=0,d,f,p,m;e.innerHTML=`<div class="cfg-shell">
+    </g>`,h.append(v),!t&&i&&(g.style.clipPath=v.style.clipPath=`url(#`+_+`-outline)`);let x=v.querySelectorAll(`g image`),S=v.querySelector(`circle`),C=v.querySelectorAll(`feComponentTransfer`),w=(t?[]:l).map(t=>{let n=document.createElement(`span`);n.className=`cfg-profile-wheel`;let i=t.face??e.wheelFace,a=i*2;if(Object.assign(n.style,{width:a/s*100+`%`,left:(t.x-i)/s*100+`%`,top:(t.y-i)/c*100+`%`,backgroundImage:`url("`+r+`")`,backgroundSize:s/a*100+`% auto`,backgroundPosition:(t.x-i)/(s-a)*100+`% `+(t.y-i)/(c-a)*100+`%`}),h.append(n),!t.ratio)return{rotor:n,radius:t.radius};let{ratio:o,tilt:l=0}=t,u=e=>`rotate(${l}deg) scaleX(${o}) rotate(${e}deg) scaleX(${1/o}) rotate(${-l}deg)`,d=e=>{n.style.transform=e?u(e):``},f=l*Math.PI/180,p=Array.from({length:80},(e,t)=>{let n=t*Math.PI/40,r=50*o*Math.cos(n),i=50*Math.sin(n);return 50+r*Math.cos(f)-i*Math.sin(f)+`% `+(50+r*Math.sin(f)+i*Math.cos(f))+`%`});return n.style.clipPath=`polygon(`+p.join(`,`)+`)`,n.style.borderRadius=`0`,{rotor:n,radius:t.radius,setRotation:d}}),T,E;function D(t,n){let r=x[t];if(!/^#[a-f0-9]{6}$/i.test(n||``)||n.toLowerCase()===e.standardPaint)r.removeAttribute(`filter`);else{for(let[r,i]of[1,3,5].entries()){let a=parseInt(n.slice(i,i+2),16)/255,o=e.tones?e.tones.map((t,n)=>{let r=(n/(e.tones.length-1))**3;return t*a*(1-r)+r}):[0,a*.22,a*.5,a*.85,a*1.08+.055,1];C[t].children[r].setAttribute(`tableValues`,o.map(e=>Math.min(1,e).toFixed(3)).join(` `))}r.setAttribute(`filter`,`url(#`+_+`-tone-`+t+`)`)}}function O(e,t){if(T===e)return;E?.kill();let n=T;T=e,t||!n?(D(0,T),S.setAttribute(`r`,`0`)):(D(0,n),D(1,T),E=X.fromTo(S,{attr:{r:0}},{attr:{r:Math.ceil(Math.hypot(p,m)/2)},...Eu}))}return{plane:h,width:s,direction:e.direction,ready:g.decode(),wheels:w,setPaint:O,settle:()=>E?.progress(1).kill()}}function Iu(e,t,n,r){let{width:i,height:a,hubs:o,headlight:s}=r.geometry,c=e.clientWidth,l=e.clientHeight,u=e.closest(`.cfg-shell`),d=u.querySelector(`.cfg-top`),f=u.querySelector(n===`summary`?`.cfg-summary`:`.cfg-dock`),p=u.querySelector(`.cfg-identity`),m=Math.max(d.offsetTop+d.offsetHeight,r.reference&&![`wheels`,`lighting`].includes(n)?p.offsetTop+p.offsetHeight:0),h=Math.max(32,f.offsetTop-m),g=n===`wheels`,_=n===`lighting`,v=g?o[0]:_?s:{x:i/2,y:n===`summary`?a/2:r.centerY??a/2},y=g?Math.min(c*.68,h*.73,535):Math.min(c*.44,h*.33,318),b=m+h*(_?.39:.5);if(!g&&!_){let e=n===`summary`&&r.geometry.overhead,o=r.reference?Math.min(r.fit??i/a,.98*i/a):r.fit??2.48;t.style.maxWidth=h*(e?.84*e.width/e.height:o)+`px`}let x=g||_?y/(g?o[0].radius*2:s.span??180)*i/t.offsetWidth:1;return{transformOrigin:`50% 50%`,scale:x,x:(.5-v.x/i)*t.offsetWidth*x-(_?c*.12*(r.direction===`right`?-1:1):0),y:(.5-v.y/a)*t.offsetHeight*x+b-l/2}}function Lu(e,t,n,r,i,a){let o=n.map(({rotor:t,radius:n,setRotation:i})=>{let a=r/n*180/Math.PI;return i?(i(a),{rotate:i,radius:n}):(e.set(t,{rotation:a}),{rotate:e.quickSetter(t,`rotation`,`deg`),radius:n})});return e.fromTo(t,{x:r},{x:0,duration:i,delay:.2,ease:`power2.inOut`,overwrite:`auto`,onUpdate(){let n=Number(e.getProperty(t,`x`));for(let e of o)e.rotate(n/e.radius*180/Math.PI)},onComplete(){for(let e of o)e.rotate(0);a?.()}})}var Ru=[`model`,`exterior`,`colors`,`wheels`,`lighting`,`packages`],zu=e=>({model:`exterior`,colors:`exterior`,packages:`equipment`,summary:`exterior`})[e]||e;function Bu(e,t,n){let r=e.match||[];return r.every(e=>t.has(e))&&n.every(e=>r.includes(e))}function Vu(e,t,n){return e.stages.filter(e=>n.includes(e.kind)&&e.options.length>1).flatMap(e=>e.options.filter(e=>t.has(e.id)).map(e=>e.id))}function Hu(e){let t=new Image;return t.alt=e.alt,t.decoding=`async`,t.src=e.src.startsWith(`/media/`)&&location.protocol===`file:`?`.`+e.src:e.src,t}function Uu(e,t,n){if(![`wheels`,`lighting`,`interior`,`equipment`,`packages`].includes(t.kind))return;let r=e.visuals[zu(t.kind)]?.find(e=>e.match?.length===1&&e.match[0]===n.id);if(!r)return;let i=Hu(r);return i.alt=``,i.loading=`lazy`,i.className=`cfg-thumbnail`,i.addEventListener(`error`,()=>i.remove(),{once:!0}),i}function Wu(e,t,n=()=>null){let r=e.querySelector(`.cfg-viewport`),i=e.querySelector(`.cfg-plate`),a=e.querySelector(`.cfg-image-note`),o=e.closest(`.cfg-shell`)?.querySelector(`.cfg-summary`),s=e.closest(`.cfg-shell`);function c(e,t){let n=s?.querySelector(t===`summary`?`.cfg-summary`:`.cfg-dock`),i=e=>e?e.offsetTop+e.offsetHeight:0,a=Math.max(i(s?.querySelector(`.cfg-top`)),i(s?.querySelector(`.cfg-identity`))),o=Math.max(1,(n?.offsetTop??r.clientHeight)-a);return e.style.top=a+`px`,e.style.height=o+`px`,{x:0,y:0,scale:1}}let l,u,d,f=0,p,m,h=!1,g,_,v,y=new Set;function b(e){if(y.has(e))return;y.add(e);let t=new Image;t.fetchPriority=`low`,t.src=e,t.decode().catch(()=>{})}function x(e,t){let n=t.wheels[0],i=e.offsetLeft+e.offsetWidth*n.x/t.width,a=e.offsetTop+e.offsetHeight*n.y/t.height,o=2.3;return{transformOrigin:`50% 50%`,scale:o,x:(r.clientWidth/2-i)*o,y:(r.clientHeight/2-a)*o}}function S(){p?.progress(1).kill(),m?.progress(1).kill(),g?.settle(),e.classList.remove(`cfg-arriving`,`cfg-summary-pending`)}let C=new MutationObserver(()=>{t()&&S()});C.observe(document.documentElement,{attributes:!0,attributeFilter:[`class`]});let w=r.clientWidth,T=r.clientHeight,E=new ResizeObserver(()=>{let e=r.clientWidth,t=r.clientHeight;(e!==w||t!==T)&&(w=e,T=t,m&&m.progress()<1&&m.progress(1),_&&(p?.progress(1).kill(),X.set(v||l,_())))});E.observe(r);async function D(s,y,C){let w=++f,T=y?.kind||`summary`,E=zu(T),D=new Set(C.lines.map(e=>e.optionId)),O=y?y.options.filter(e=>D.has(e.id)):[],k=s.stages.find(e=>e.kind===`colors`)?.options.find(e=>D.has(e.id)),A=E===`exterior`,j=Vu(s,D,Ru),M=Vu(s,D,[T]),N=n(),P=s.visuals.rig,F=P?[P.body,...P.wheels.map(e=>e.asset)]:[],ee=F.flatMap(e=>e.match||[]),I=P&&Bu({match:ee},D,j),L=(e,t)=>(e||[]).filter(e=>Bu(e,D,t)).sort((e,t)=>(t.match?.length||0)-(e.match?.length||0))[0],R=T===`summary`&&L(s.visuals.overhead,j),z=s.visuals.exterior?.filter(e=>N?.closeUps?.includes(e.src))||[],B=A?s.visuals.exterior?.filter(e=>!z.includes(e)):s.visuals[E],te=T===`exterior`&&O.length&&L(z,O.map(e=>e.id)),V=R||te||L(B,A?j:M),ne=!R&&!te&&I&&(A||T===`wheels`&&!V);ne&&(V=P.body);let re=N?.reference&&s.visuals.exterior?.some(e=>N.src.endsWith(`/`+e.src.replace(/^\//,``))&&e.match?.every(e=>D.has(e))),ie=!V&&N&&!P&&(N.reference?re:!s.visuals[E]?.length),H=ie&&(T===`colors`||T===`summary`||T===`model`&&!M.length||T===`exterior`&&!M.length&&!N.reference||[`wheels`,`lighting`].includes(T)&&(N.reference?O.length===1&&N.details?.includes(O[0].id):!M.length)),U=ie&&N[E];ie&&T===`lighting`&&N.interior&&!s.visuals.interior?.length&&b(N.interior.src),U&&M.length===0&&(V=U,T===`interior`&&N.equipment&&!s.visuals.equipment?.length&&b(N.equipment.src),T!==`interior`&&N.overhead&&(b(N.overhead.src),b(N.overhead.mask)));let W=!!V&&(E===`interior`||E===`equipment`),G=y?.id||`summary`,ae=G!==d;d=G,S(),T===`summary`&&l&&ae&&!t()&&e.classList.add(`cfg-summary-pending`),e.dataset.scene=E,e.classList.remove(`cfg-art-missing`),a.textContent=``,i.hidden=!0;function oe(){let n=l,d=i.cloneNode(!0),f=d.querySelector(`.cfg-sample`);d.hidden=!1,e.classList.add(`cfg-art-missing`),e.classList.remove(`cfg-show-profile`,`cfg-summary-pending`),f.hidden=![`colors`,`summary`].includes(T)||!k?.swatch,f.hidden||(f.style.backgroundColor=k.swatch);let m=O[0],h=O.length>1?O.map(e=>e.label):m?.facts?.slice(0,3);d.querySelector(`.cfg-plate-title`).textContent=y?O.length>1?y.title:m?.label||y.title:[s.model,s.version].join(` `),d.querySelector(`.cfg-plate-meta`).textContent=y?h?.length?[O.length===1&&m.description,...h].filter(Boolean).join(` · `):m?.description||(m?``:y.options.map(e=>e.label).join(` · `)):[k?.label,s.year,s.market].filter(Boolean).join(` · `),a.textContent=f.hidden?`Sin foto de esta selección`:`Color orientativo · Foto pendiente`;let g=document.createElement(`div`);g.className=`cfg-layer cfg-details`,g.append(d),r.append(g),l=g,u=void 0,_=()=>c(d,T),_(),!t()&&n?p=T===`summary`&&o?Ou(n,g,o):ae?Du(n,g):X.fromTo(g,{autoAlpha:0},{autoAlpha:1,duration:.28,onComplete:()=>n.remove()}):(n?.remove(),t()||(p=X.fromTo(d,{y:16,autoAlpha:0},{y:0,autoAlpha:1,duration:.54,ease:`power3.out`})))}if(e.classList.toggle(`cfg-show-profile`,!!H),_=v=null,H){let n=l,i=T===`summary`&&!!N.overhead,s=(T===`summary`?`summary:`:``)+(i?N.overhead.src:N.src);if(!g||u!==s){let n=Fu(N,i),a=document.createElement(`div`);a.className=`cfg-layer`,a.append(n.plane),!h&&!t()&&e.classList.add(`cfg-arriving`);try{await n.ready}catch{w===f&&(e.classList.remove(`cfg-arriving`),oe());return}if(w!==f)return;r.append(a),g=n,l=a,u=s}if(g.setPaint(k?.swatch,t()),N.wheelFinishes){let e=Object.keys(N.wheelFinishes).find(e=>D.has(e));for(let{rotor:t}of g.wheels)Pu(t,N.wheelFinishes[e])}let c=g.plane;_=()=>Iu(r,c,T,N);let d=_();if(n!==l){if(X.set(l,d),n&&!t()){if(T===`summary`)p=Ou(n,l,o,c,i?null:g);else if(n.querySelector(`.cfg-cabin-plane`))p=Du(n,l);else{let e=document.createElement(`div`);e.className=`cfg-lift`,r.append(e),e.append(l),p=X.timeline({onComplete:()=>{e.replaceWith(l),n.remove()}}),p.to(n,{scale:1.15,yPercent:6,duration:.7,ease:`power2.inOut`},0).fromTo(e,{clipPath:`inset(0 0 100% 0)`},{clipPath:`inset(0 0 0% 0)`,duration:.73,ease:`power3.inOut`},0).fromTo(l,{scale:d.scale*.9},{scale:d.scale,duration:.82,ease:`power3.out`},0)}}else n?.remove();if(e.classList.remove(`cfg-summary-pending`),!i&&!h&&!t()&&!g.wheels.length)m=X.fromTo(c,{autoAlpha:0,scale:.88},{autoAlpha:1,scale:1,duration:1.1,ease:`power3.out`,onComplete:()=>e.classList.remove(`cfg-arriving`)});else if(!i&&!h&&!t()&&c.offsetWidth>0){let t=c.offsetWidth/N.geometry.width;m=Lu(X,c,g.wheels.map(e=>({...e,radius:e.radius*t})),((r.clientWidth+c.offsetWidth)/2+40)*(N.direction===`right`?-1:1),1.35,()=>e.classList.remove(`cfg-arriving`))}else e.classList.remove(`cfg-arriving`)}else t()?X.set(l,d):p=X.to(l,{...d,duration:.82,ease:`power3.inOut`});a.textContent=N.reference||`Representación ilustrativa · `+N.label,N.reference&&T===`colors`&&!k?.swatch&&(a.textContent=`Foto de referencia · Tono por confirmar`),N.reference&&T===`wheels`&&(a.textContent=`Diseño de referencia · `+O[0].label),h=!0;return}if(!V){h=!0,oe();return}let se=!ne&&!V.focus&&(te||[`wheels`,`lighting`].includes(T)),ce=(T===`summary`?`summary:`:``)+(ne?`rig`:R?`overhead`:W?`cabin`:se?`detail`:`shot`)+`:`+(ne?JSON.stringify(P):V.src),le=!ne&&V.focus||{x:50,y:50,scale:1},ue={transformOrigin:le.x+`% `+le.y+`%`,scale:le.scale,x:0,y:0},de=[...new Set((ne?F:[V]).map(e=>e.rights))].join(` · `),fe=()=>{a.textContent=de;for(let[e,t]of V.credits||[]){let n=document.createElement(`a`);n.textContent=e,n.href=t,n.target=`_blank`,n.rel=`noopener noreferrer`,a.append(` · `,n)}V.adaptation&&a.append(` · `,V.adaptation)},pe=ne&&T===`wheels`;if(l&&ce===u){v=W?l.querySelector(`img`):l,_=()=>W?Tu(r,v,le):se?c(l.firstElementChild,T):pe?x(l.firstElementChild,P):ue;let e=_();t()?X.set(v,e):p=X.to(v,{...e,duration:.76,ease:`power3.inOut`}),fe();return}let K=document.createElement(`div`);K.className=`cfg-layer`;let q=document.createElement(`div`);q.className=W?`cfg-carrier cfg-cabin-plane cfg-cabin-`+T:`cfg-carrier`,R&&q.classList.add(`cfg-overhead-photo`),se&&q.classList.add(`cfg-detail-photo`);let J=Hu(V);q.append(J);let me=[J],he=[];if(ne){q.classList.add(`cfg-rig`),q.style.aspectRatio=P.width+` / `+P.height,q.style.setProperty(`--rig-ratio`,P.width/P.height);for(let e of P.wheels){let t=Hu(e.asset);t.className=`cfg-rotor`,t.alt=``;let n=document.createElement(`div`);n.className=`cfg-wheel-plane`,Object.assign(n.style,{left:(e.x-e.radius)*100/P.width+`%`,top:(e.y-e.radius)*100/P.height+`%`,width:e.radius*200/P.width+`%`,transform:`scaleX(`+(e.radiusX||e.radius)/e.radius+`)`}),n.append(t),q.append(n),me.push(t),he.push(t)}}K.append(q);try{await Promise.all(me.map(e=>e.decode()))}catch{w===f&&(h=!0,oe());return}if(w!==f)return;let ge=l;if(l=K,u=ce,r.append(K),v=W?J:K,_=()=>W?Tu(r,J,le):se?c(q,T):pe?x(q,P):ue,X.set(v,_()),!t()&&ge?p=T===`summary`&&o?Ou(ge,K,o,R?q:null):se?X.timeline().add(Du(ge,K),0).fromTo(q,{scale:.78},{scale:1,duration:.8,ease:`power3.out`},0):W||ge.querySelector(`.cfg-cabin-plane`)?Du(ge,K):ku(ge,K,E===`equipment`?1:-1):ge?.remove(),e.classList.remove(`cfg-summary-pending`),!h&&ne&&!t()){let e=he.map(e=>({rotor:e,radius:e.parentElement.getBoundingClientRect().height/2}));e.every(e=>e.radius>0)&&(m=Lu(X,q,e,(r.clientWidth+40)*(P.direction===`right`?-1:1),1.65))}h=!0,fe()}return{show:D,destroy(){f++,S(),C.disconnect(),E.disconnect(),r.replaceChildren()}}}function Gu(e,t,n,r,i){let a=document.createElement(`span`);if(a.className=`cfg-picture`,a.setAttribute(`aria-hidden`,`true`),n?.swatch)return a.classList.add(`cfg-swatch`),a.style.setProperty(`--swatch`,n.swatch),a;if(!n)return;let o=Uu(e,t,n);if(o)return a.append(o),a;if(!i||i.reference&&!i.details?.includes(n.id)||!i.reference&&t.options.length!==1||e.visuals.rig||!i.reference&&e.visuals[t.kind===`model`?`exterior`:t.kind]?.length)return;let s=t.kind,{hubs:c,headlight:l,width:u,height:d}=i.geometry,f=s===`wheels`?c[0]:s===`lighting`?l:null,p=s===`wheels`?i.src:i[s]?.src;if(a.dataset.part=s,s===`wheels`&&i.wheelFinishes?.[n.id]){let e=document.createElement(`span`),t=f.face*2;return e.style.backgroundImage=`url("`+p+`")`,e.style.backgroundPosition=(f.x-f.face)/(u-t)*100+`% `+(f.y-f.face)/(d-t)*100+`%`,e.style.backgroundSize=u/t*100+`% auto`,Pu(e,i.wheelFinishes[n.id]),a.append(e),a}if(s===`model`||s===`lighting`){let e=Fu(i);if(e.ready.catch(()=>a.remove()),e.setPaint(r,!0),a.append(e.plane),s===`model`)return a}else if(p){let e=new Image;e.alt=``,e.src=p,f||(e.className=`cfg-thumbnail`),a.append(e)}else return;if(f){let e=f.x*100/u,t=f.y*100/d,n=u*96/(f.radius?2*f.radius:f.span??200);Object.assign(a.firstChild.style,{width:n+`%`,left:`50%`,top:`50%`,transform:`translate(-`+e+`%,-`+t+`%)`})}return a}function Ku(e){let t=document.createElement(`dl`);t.className=`cfg-stats`;for(let[n,r]of[[`Cilindrada`,`cm³`],[`Potencia`,`CV`],[`Torque`,`Nm`]]){let i=e?.join(` `).match(RegExp(`[0-9.]+ `+r));if(!i)continue;let a=document.createElement(`div`),o=document.createElement(`dt`),s=document.createElement(`dd`);o.textContent=n,s.textContent=i[0],a.append(o,s),t.append(a)}if(t.childElementCount)return t}function qu(e,t){let n=e.querySelector(`.cfg-price-label`),r=e.querySelector(`.cfg-price-delta`),i=e.querySelector(`strong`),a=e.querySelector(`[role="status"]`),o,s,c;function l(e,t){s=e,i.textContent=Gl(e/100,t)}function u(){c&&(c.kill(),c=null,e.classList.remove(`cfg-price-gain`,`cfg-price-loss`),X.set([n,r],{clearProps:`transform,opacity,visibility`}),r.textContent=``)}function d(){u(),n.textContent=o.title,l(o.cents,o.currency)}function f(){u(),e.setAttribute(`aria-busy`,`true`),n.textContent=s==null?`Calculando…`:`Actualizando…`}function p(){u(),o=s=void 0,n.textContent=`Sin cotización`,i.textContent=`—`,a.textContent=``,e.setAttribute(`aria-busy`,`false`)}function m(i,u){let f=o,{currency:p,total:m,estimated:h}=i,g=Math.round(m*100),_=h?`Total estimado`:`Precio configurado`,v=f?.currency===p?g-f.cents:0,y=s??g;if(o={cents:g,currency:p,title:_},e.setAttribute(`aria-busy`,`false`),a.textContent=_+` `+Gl(m,p),!u||!v||t()){d();return}let b=Math.sign(v),x=b>0,S=b*6;if(n.textContent=_,r.textContent=(x?`+ `:`− `)+Gl(Math.abs(v)/100,p),e.classList.add(x?`cfg-price-gain`:`cfg-price-loss`),c=X.timeline({defaults:{ease:`power2.out`},onComplete:d}),c.to(n,{y:-S,autoAlpha:0,duration:.16},0),c.fromTo(r,{y:S,autoAlpha:0},{y:0,autoAlpha:1,duration:.24},.07),c.to(r,{y:-S,autoAlpha:0,duration:.22},.78),c.fromTo(n,{y:S,autoAlpha:0},{y:0,autoAlpha:1,duration:.24,immediateRender:!1},.9),b*(g-y)<=0){l(g,p);return}let C=y%100||g%100?1:100,w=x?Math.floor:Math.ceil,T={cents:y};c.to(T,{cents:g,duration:.8,onUpdate:()=>l(w(T.cents/C)*C,p)},0)}let h=new MutationObserver(()=>{t()&&c&&d()});return h.observe(document.documentElement,{attributes:!0,attributeFilter:[`class`]}),{pending:f,confirm:m,unavailable:p,destroy(){h.disconnect(),u()}}}function Ju(e,t,n){let r=document.createElement(e);return t&&(r.className=t),n!=null&&(r.textContent=n),r}function Yu(e,t,{connected:n,reduced:r}){let i=`vehicles/`+encodeURIComponent(t.id)+`/configurator`,a,o,s,c=[],l=[],u=0,d,f,p,m;e.innerHTML=`<div class="cfg-shell">
     <section class="cfg-art" aria-label="Vista de la configuración">
       <div class="cfg-viewport"></div>
       <div class="cfg-plate" hidden><span class="cfg-sample" hidden></span>
@@ -6349,7 +5250,7 @@
       <p class="cfg-image-note"></p>
     </section>
     <div class="cfg-top">
-      <div class="cfg-brand"><a class="cfg-back" data-motion-icon aria-label="Volver a la ficha" title="Volver a la ficha">${au(`arrow-left`)}</a>
+      <div class="cfg-brand"><a class="cfg-back" data-motion-icon aria-label="Volver a la ficha" title="Volver a la ficha">${ou(`arrow-left`)}</a>
         <a href="#inicio" aria-label="CarsMotion, inicio"><img alt="CarsMotion" src="./media/logo.webp"></a>
       </div>
       <nav class="cfg-nav" aria-label="Etapas de configuración"></nav>
@@ -6372,22 +5273,22 @@
             <p class="cfg-description"></p>
           </div>
           <div class="cfg-options"></div>
-          <div class="cfg-controls"><button class="cfg-prev" type="button" data-motion-icon aria-label="Etapa anterior">${au(`arrow-left`)}</button>
+          <div class="cfg-controls"><button class="cfg-prev" type="button" data-motion-icon aria-label="Etapa anterior">${ou(`arrow-left`)}</button>
             <button class="cfg-next pill-button button-dark" type="button"></button></div>
         </div>
         <div class="cfg-summary" hidden></div>
         <button class="cfg-info" type="button" aria-haspopup="dialog" data-motion-plain>Datos y fuentes</button>
         <dialog class="cfg-sources" aria-labelledby="cfg-info-title">
           <form method="dialog"><h3 id="cfg-info-title">Datos y fuentes</h3>
-            <button type="submit" aria-label="Cerrar" data-motion-icon>${au(`x`)}</button></form>
+            <button type="submit" aria-label="Cerrar" data-motion-icon>${ou(`x`)}</button></form>
           <p class="cfg-edition"></p><div class="cfg-specs"></div><ul></ul>
         </dialog>
       </section>
-    </div></div>`;let h=t=>e.querySelector(t),g=Vu(h(`.cfg-art`),r,()=>o),_=Wu(h(`.cfg-price`),r);h(`.cfg-back`).href=`#autos/ficha/`+encodeURIComponent(t.id),h(`h1`).textContent=[t.name,t.version].filter(Boolean).join(` `),h(`.cfg-maker`).textContent=t.brandName||Ml.find(e=>e.id===t.brand)?.name||t.brand;let v=h(`.cfg-notice`),y=h(`.cfg-nav`),b=h(`.cfg-options`);for(let e of[y,b])e.addEventListener(`wheel`,t=>{t.ctrlKey||t.shiftKey||t.deltaX||e.scrollWidth<=e.clientWidth||(t.preventDefault(),e.scrollLeft+=t.deltaY)},{passive:!1});let x=h(`.cfg-summary`),S=h(`.cfg-sources`);h(`.cfg-info`).onclick=()=>S.showModal();let C=e=>Wl(e,a.currency);function w(e,t,n=`Reintentar`){if(v.replaceChildren(),v.hidden=!e,e&&(v.append(document.createTextNode(e+` `)),t)){let e=Gu(`button`,`text-link`,n);e.type=`button`,e.onclick=t,v.append(e)}}function T(){let e=x.querySelector(`.cfg-contact`);if(!e)return;let t=d?.whatsappUrl&&/^https:\/\/wa\.me\/\d+\?text=/.test(d.whatsappUrl),n=Gu(`a`,`pill-button button-dark`,`Consultar por WhatsApp`);if(t){let e=new URL(d.whatsappUrl);if(location.protocol===`https:`&&!/^(localhost|127\.|\[::1\]|192\.168\.|10\.|172\.(1[6-9]|2\d|3[01])\.)/.test(location.hostname)){let t=new URL(h(`.cfg-back`).hash,location.origin+location.pathname);e.searchParams.set(`text`,e.searchParams.get(`text`)+`
-`+t.href)}n.href=e.href,n.target=`_blank`,n.rel=`noopener noreferrer`}let r=d?`WhatsApp no disponible`:`Calculando…`;e.replaceChildren(t?n:Gu(`p`,`cfg-unavailable`,r)),Jl(e)}async function E(e=!1){f?.abort();let t=new AbortController;f=t,d=null,w(``),_.pending(),T();try{if(n){let e=await fetch(`/api/public/`+i+`/quote`,{method:`POST`,credentials:`omit`,cache:`no-store`,signal:t.signal,headers:{"Content-Type":`application/json`},body:JSON.stringify({revision:s,selected:l})});if(t.signal.aborted)return;if(!e.ok){if(e.status===409||e.status===404){_.unavailable(),w(`La publicación cambió. Actualizá sus opciones para continuar.`,j,`Actualizar`);return}throw Error(`No se pudo validar la cotización.`)}let n=await e.json();if(t.signal.aborted)return;d=n}else d=hu(a,l);_.confirm(d,e),u===c.length&&D(d),T()}catch{t.signal.aborted||(_.unavailable(),w(`No se pudo validar la cotización.`,E))}}function D(t){x.replaceChildren();let r=Gu(`div`,`cfg-breakdown`),i=a.stages.find(e=>e.kind===`colors`)?.options.find(e=>t.lines.some(t=>t.optionId===e.id));for(let[n,s]of c.entries()){let c=t.lines.filter(e=>e.stageId===s.id);if(!c.length)continue;let l=s.options.some(e=>!e.standard&&e.available!==!1),u=Gu(l?`button`:`div`,`cfg-review`),d=e.classList.contains(`cfg-extended`)?s.title:{model:`Versión`,wheels:`Llantas`,colors:`Pintura`}[s.kind]||s.title;u.append(Gu(`span`,`cfg-review-heading`,d));let f=s.options.find(e=>e.id===c[0]?.optionId),p=Hu(a,s,f,i?.swatch,o);p&&u.append(p);for(let e of c){let t=Gu(`span`,`cfg-review-line`,e.label);e.price&&t.append(Gu(`small`,``,`+ `+C(e.price))),u.append(t)}l&&(u.type=`button`,u.setAttribute(`aria-label`,`Editar `+s.title),u.onclick=()=>O(n)),r.append(u)}r.classList.toggle(`cfg-scroll`,r.childElementCount>5||!!r.querySelector(`.cfg-review-line + .cfg-review-line`));let s=Gu(`dl`,`cfg-bill`),l=t.extras?[[`Precio base`,t.basePrice],[`Adicionales`,t.extras]]:[];l.push([t.estimated?`Total estimado`:`Total`,t.total]);for(let[e,t]of l){let r=Gu(`div`);r.append(Gu(`dt`,``,e),Gu(`dd`,``,d||!n?C(t):`Calculando…`)),s.append(r)}let u=Gu(`div`,`cfg-finish`);u.append(s,Gu(`div`,`cfg-contact`)),r.childElementCount&&x.append(r),x.append(u),T()}function O(t){S.open&&S.close(),u=Math.max(0,Math.min(t,c.length)),A(!0),(u===c.length?y.children[u]:h(`#cfg-stage-title`)).focus({preventScroll:!0}),e.getBoundingClientRect().top<-40&&e.scrollIntoView({block:`start`,behavior:r()?`instant`:`smooth`})}h(`.cfg-prev`).onclick=()=>u?O(u-1):h(`.cfg-back`).click(),h(`.cfg-next`).onclick=()=>O(u+1);function k(e,t,n){let r=e.kind===`model`&&Uu(t.facts);if(r){b.append(r);return}let i=Hu(a,e,t,n?.swatch,o);i&&b.append(i);let s=Gu(`div`,`cfg-included`);s.insertAdjacentHTML(`beforeend`,au(`check`)),s.append(`Incluido de serie`),b.append(s)}function A(t=!1){let n=c[u],i=d||hu(a,l);Array.from(y.children).forEach((e,t)=>t===u?e.setAttribute(`aria-current`,`step`):e.removeAttribute(`aria-current`));let s=y.children[u];s&&y.scrollWidth>y.clientWidth&&y.scrollTo({left:s.offsetLeft-y.offsetLeft-(y.clientWidth-s.offsetWidth)/2,behavior:r()?`instant`:`smooth`});let f=[`interior`,`equipment`,`packages`],p=f.includes(e.dataset.kind)||f.includes(n?.kind);e.dataset.kind=n?.kind||`summary`;let _=a.stages.find(e=>e.kind===`colors`)?.options.find(e=>i.lines.some(t=>t.optionId===e.id));e.style.setProperty(`--cfg-paint`,_?.swatch||`#dde0db`);let v=n?.options.find(e=>i.lines.some(t=>t.optionId===e.id)),S=n?.mode===`single`,w=n?.kind===`model`,O=f.includes(n?.kind)&&n.options.every(e=>e.standard),j=w?h(`.cfg-maker`).textContent:n?.title||`Resumen`;h(`.cfg-index`).textContent=O?j+` · De serie`:j,h(`#cfg-stage-title`).textContent=n?S&&v?v.label:n.title:`Tu configuración`,h(`.cfg-description`).textContent=w?[a.market,a.year,`0 km`].join(` · `):S&&v?v.description:``,n?.kind===`equipment`&&O&&o?.equipment?.caption&&!a.visuals.equipment?.length&&!a.visuals.rig&&(h(`.cfg-description`).textContent=o.equipment.caption);let M=h(`.cfg-prev`);M.setAttribute(`aria-label`,u?`Etapa anterior`:`Volver a la ficha`),M.hidden=!u;let N=h(`.cfg-next`);N.replaceChildren(u===c.length-1?`Ver resumen`:`Continuar`),N.insertAdjacentHTML(`beforeend`,au(`arrow-right`)),Jl(h(`.cfg-controls`)),h(`.cfg-dock`).hidden=!n,h(`.cfg-info`).hidden=!n,x.replaceChildren(),b.replaceChildren(),b.classList.toggle(`cfg-strip`,!!n&&(n.options.length>7||n.options.length>1&&n.kind!==`colors`)),b.classList.toggle(`cfg-many`,!!n&&n.options.length>1&&n.kind!==`colors`),x.hidden=!!n;let P=h(`.cfg-sources ul`),F=h(`.cfg-specs`);if(F.replaceChildren(),P.replaceChildren(),!n)D(i);else{let e=new Set(Object.values(a.visuals).filter(Array.isArray).flat().map(e=>e.sourceId));for(let t of a.stages.filter(e=>!c.includes(e)))for(let n of t.options.filter(e=>e.standard)){n.sources.forEach(t=>e.add(t));let t=Gu(`div`,`cfg-option-facts`);t.append(Gu(`strong`,``,n.label));for(let e of[n.description,...n.facts||[]].filter(Boolean))t.append(Gu(`p`,``,e));F.append(t)}for(let t of n.options){t.sources.forEach(t=>e.add(t));let o=i.lines.some(e=>e.optionId===t.id),s=Gu(`button`,`cfg-option`);s.type=`button`,s.dataset.option=t.id,s.setAttribute(`aria-pressed`,String(o));let c=i.lines.find(e=>e.optionId===t.id)?.included&&!t.standard,u=t.standard?`De serie`:c?`Incluido en el paquete`:t.price?`+ `+C(t.price):`Sin adicional`,f;try{if(t.available===!1)throw Error(`Sin disponibilidad`);if(c&&!l.includes(t.id))throw Error(`Incluido en el paquete`);f=gu(a,l,n,t)}catch(e){s.disabled=!0,u=e.message}let p=S&&n.options.length===1;if(s.setAttribute(`aria-label`,t.label+` · `+u),t.swatch&&n.kind===`colors`)s.classList.add(`cfg-color`),s.style.setProperty(`--swatch`,t.swatch),s.title=t.label+` · `+u,s.innerHTML=`<span class="cfg-swatch"></span>`,o&&(h(`.cfg-description`).textContent=[u,t.description].filter(Boolean).join(` · `));else{let e=Bu(a,n,t);e?s.append(e):t.swatch&&s.append(Hu(a,n,t)),s.append(Gu(`strong`,``,t.label),Gu(`small`,``,u))}if(s.disabled&&!o&&(s.title=u),o&&(t.description||t.facts?.length)){let e=Gu(`div`,`cfg-option-facts`);e.append(Gu(`strong`,``,t.label)),t.description&&e.append(Gu(`p`,``,t.description));for(let n of t.facts||[])e.append(Gu(`p`,``,n));F.append(e)}s.onclick=()=>{if(!f||n.mode===`single`&&o)return;l=f,d=null;let e=b.scrollLeft;A(),r()||X.fromTo(h(`.cfg-caption`),{opacity:.4,y:4},{opacity:1,y:0,duration:.32,overwrite:!0}),b.scrollLeft=e,Array.from(b.children).find(e=>e.dataset.option===t.id)?.focus({preventScroll:!0}),E(!0)},O||(p?k(n,t,_):b.append(s))}if(o?.reference){let e=Gu(`a`,``,`Créditos, cambios y licencias de las fotografías`);e.href=`./media/configurator/creditos.txt`,e.target=`_blank`,e.rel=`noopener noreferrer`;let t=Gu(`li`);t.append(e),P.append(t)}for(let t of a.sources.filter(t=>e.has(t.id))){let e=Gu(`a`,``,t.title);e.href=t.url,e.target=`_blank`,e.rel=`noopener noreferrer`;let n=Gu(`li`);n.append(e,` · `+t.market+` · `+t.consulted),P.append(n)}}b.hidden=!b.childElementCount,t&&(b.scrollLeft=0),g.show(a,n,i),T(),m?.progress(1).kill(),t&&n&&!r()&&(m=X.fromTo([h(`.cfg-caption`),b],{y:12,opacity:0},{y:0,opacity:1,delay:p?.46:.18,duration:.47,ease:`power3.out`,clearProps:`transform,opacity`}))}async function j(){p?.abort(),f?.abort();let r=new AbortController;p=r,d=null,_.pending(),T(),a||(h(`.cfg-work`).hidden=!0),a||w(`Cargando configuración…`);try{let d=n?await Bl(i,r.signal):{revision:1,definition:Pl(t.id)};if(!d?.definition)throw Error(`Configuración inexistente.`);if(r.signal.aborted)return;if(a&&s===d.revision){E();return}let f=a,p=new Set(l),m=c[u]?.id;if(a=d.definition,o=Au(t,a),n&&o?.reference&&!Object.values(a.visuals).some(e=>Array.isArray(e)?e.length:e)){let e=Pl(t.id);if(e&&Au(t,e)===o){let t=new Set(a.stages.flatMap(e=>e.options.map(e=>e.id))),n=Object.fromEntries(Object.entries(e.visuals).filter(([,e])=>Array.isArray(e)).map(([e,n])=>[e,n.filter(e=>e.match.every(e=>t.has(e)))])),r=e.sources.filter(e=>Object.values(n).flat().some(t=>t.sourceId===e.id)),i=a.stages.map(t=>t.kind===`lighting`&&t.title===`Faros delanteros`&&n.lighting?.length&&e.stages.some(e=>e.id===t.id&&e.title===`Iluminación`)?{...t,title:`Iluminación`}:t);a={...a,stages:i,visuals:n,sources:[...a.sources,...r.filter(e=>!a.sources.some(t=>t.id===e.id))]}}}if(c=a.stages.filter(e=>e.kind!==`model`||e.options.some(e=>!e.standard&&e.available!==!1)),s=d.revision,l=pu(a),f){for(let e of a.stages)for(let t of e.options)if(p.has(t.id)&&!l.includes(t.id))try{l=gu(a,l,e,t)}catch{}u=m?Math.max(0,c.findIndex(e=>e.id===m)):c.length}h(`.cfg-edition`).textContent=[a.market,a.year,`0 km`].join(` · `);let g=c.length>6||c.some((e,t)=>c.findIndex(t=>e.kind===t.kind)!==t);e.classList.toggle(`cfg-extended`,g),h(`.cfg-maker`).textContent=[t.brandName||Ml.find(e=>e.id===t.brand)?.name||t.brand,a.market,a.year].join(` · `),y.replaceChildren(...[...c.map(e=>e.title),`Resumen`].map((e,t)=>{let n=Gu(`button`,``,g?e:{model:`Versión`,colors:`Pintura`,wheels:`Llantas`,lighting:`Luces`,interior:`Interior`,equipment:`Equipo`,packages:`Paquetes`}[c[t]?.kind]||e);return n.setAttribute(`aria-label`,e),n.type=`button`,n.onclick=()=>O(t),n})),h(`.cfg-work`).hidden=!1,A(),E()}catch(e){if(r.signal.aborted)return;_.unavailable(),w(e.status===404?`Esta configuración dejó de estar disponible.`:`No se pudo cargar la configuración.`,j)}}return Jl(e),j(),{refresh:j,destroy(){f?.abort(),p?.abort(),m?.kill(),_.destroy(),S.open&&S.close(),g.destroy(),e.replaceChildren()}}}function qu(e=``){return e.trim().split(` `).filter(e=>!!e.trim())}function Ju(e){Object.keys(e).forEach(t=>{try{e[t]=null}catch{}try{delete e[t]}catch{}})}function Yu(e,t=0){return setTimeout(e,t)}function Xu(){return Date.now()}function Zu(e){return window.getComputedStyle(e,null)}function Qu(e,t=`x`){let n=Zu(e),r=n.transform||n.webkitTransform;if(!r||r===`none`)return 0;let i=new DOMMatrixReadOnly(r);return t===`x`?i.m41:i.m42}function $u(e){return typeof e==`object`&&!!e&&!!e.constructor&&Object.prototype.toString.call(e).slice(8,-1)===`Object`}function ed(e){return typeof HTMLElement<`u`&&e instanceof HTMLElement||!!e&&typeof e==`object`&&(e.nodeType===1||e.nodeType===11)}function td(e,...t){let n=Object(e);for(let e=0;e<t.length;e+=1){let r=t[e];if(r==null||ed(r))continue;let i=r,a=Object.keys(Object(i));for(let e=0,t=a.length;e<t;e+=1){let t=a[e];if(t===`__proto__`||t===`constructor`||t===`prototype`)continue;let r=Object.getOwnPropertyDescriptor(i,t);if(!r||!r.enumerable)continue;let o=i[t];$u(n[t])&&$u(o)?o.__swiper__?n[t]=o:td(n[t],o):!$u(n[t])&&$u(o)?(n[t]={},o.__swiper__?n[t]=o:td(n[t],o)):n[t]=o}}return n}function nd(e,t,n){e.style.setProperty(t,n)}function rd(e,t=``){let n=[...e.children];return e instanceof HTMLSlotElement&&n.push(...e.assignedElements()),t?n.filter(e=>e.matches(t)):n}function id(e,t){let n=[t];for(;n.length>0;){let t=n.shift();if(e===t)return!0;n.push(...t.children,...t.shadowRoot?t.shadowRoot.children:[],...t.assignedElements?t.assignedElements():[])}return!1}function ad(e,t){let n=t.contains(e);return!n&&t instanceof HTMLSlotElement&&(n=[...t.assignedElements()].includes(e),n||=id(e,t)),n}function od(e){try{console.warn(e)}catch{}}function sd(e,t=[]){let n=document.createElement(e);return n.classList.add(...Array.isArray(t)?t:qu(t)),n}function cd(e,t){let n=[],r=e.previousElementSibling;for(;r;)(!t||r.matches(t))&&n.push(r),r=r.previousElementSibling;return n}function ld(e,t){let n=[],r=e.nextElementSibling;for(;r;)(!t||r.matches(t))&&n.push(r),r=r.nextElementSibling;return n}function ud(e,t){return window.getComputedStyle(e,null).getPropertyValue(t)}function dd(e){if(e&&e.parentNode)return[...e.parentNode.children].indexOf(e)}function fd(e,t){let n=[],r=e.parentElement;for(;r;)(!t||r.matches(t))&&n.push(r),r=r.parentElement;return n}function pd(e,t,n){{let n=window.getComputedStyle(e,null);return e[t===`width`?`offsetWidth`:`offsetHeight`]+parseFloat(n.getPropertyValue(t===`width`?`margin-right`:`margin-top`))+parseFloat(n.getPropertyValue(t===`width`?`margin-left`:`margin-bottom`))}}var md;function hd(){return typeof window>`u`?{touch:!1}:{touch:`ontouchstart`in window||navigator.maxTouchPoints>0}}function gd(){return md||=hd(),md}var _d;function vd({userAgent:e}={}){if(typeof window>`u`)return{ios:!1,android:!1};let t=gd(),n=navigator.platform,r=e||navigator.userAgent,i={ios:!1,android:!1},a=/(Android);?[\s/]+([\d.]+)?/.test(r),o=/(iPhone\sOS|iOS|iPod)/.test(r),s=/iPad/.test(r),c=n===`MacIntel`&&t.touch&&navigator.maxTouchPoints>1,l=s||c;return a&&n!==`Win32`&&(i.os=`android`,i.android=!0),(l||o)&&(i.os=`ios`,i.ios=!0),i}function yd(e={}){return _d||=vd(e),_d}var bd;function xd(){if(typeof window>`u`)return{isSafari:!1,isWebView:!1,need3dFix:!1};let e=yd(),t=navigator.userAgent,n=t.toLowerCase(),r=n.includes(`safari`)&&!n.includes(`chrome`)&&!n.includes(`android`),i=/(iPhone|iPod|iPad).*AppleWebKit(?!.*Safari)/i.test(t);return{isSafari:r,isWebView:i,need3dFix:r||i&&e.ios}}function Sd(){return bd||=xd(),bd}var Cd=(e,t)=>{if(!e||e.destroyed||!e.params||!e.params.lazyPreload)return;let n=t.closest(e.isElement?`swiper-slide`:`.${e.params.slideClass}`);if(n){let t=n.querySelector(`.${e.params.lazyPreloaderClass}`);!t&&e.isElement&&(n.shadowRoot?t=n.shadowRoot.querySelector(`.${e.params.lazyPreloaderClass}`):requestAnimationFrame(()=>{if(n.shadowRoot){let t=n.shadowRoot.querySelector(`.${e.params.lazyPreloaderClass}`);t&&!t.lazyPreloaderManaged&&t.remove()}})),t&&!t.lazyPreloaderManaged&&t.remove()}},wd=(e,t)=>{if(!e.slides[t])return;let n=e.slides[t].querySelector(`[loading="lazy"]`);n&&n.removeAttribute(`loading`)},Td=e=>{if(!e||e.destroyed||!e.params||!e.params.lazyPreload)return;let t=e.params.lazyPreloadPrevNext,n=e.slides.length;if(!n||!t||t<0)return;t=Math.min(t,n);let r=e.params.slidesPerView===`auto`?e.slidesPerViewDynamic():Math.ceil(e.params.slidesPerView),i=e.activeIndex;if(e.params.grid&&(e.params.grid.rows??1)>1){let n=i,a=[n-t];a.push(...Array.from({length:t}).map((e,t)=>n+r+t)),e.slides.forEach((t,n)=>{t.column!==void 0&&a.includes(t.column)&&wd(e,n)});return}let a=i+r-1;if(e.params.rewind||e.params.loop)for(let r=i-t;r<=a+t;r+=1){let t=(r%n+n)%n;(t<i||t>a)&&wd(e,t)}else for(let r=Math.max(i-t,0);r<=Math.min(a+t,n-1);r+=1)r!==i&&(r>a||r<i)&&wd(e,r)};function Ed(e,t=`window`,n){if(!e||t===`container`&&!n)return;let r=!1,i=t===`window`?window.innerHeight:n.clientHeight,a=Object.keys(e).map(e=>{if(typeof e==`string`&&e.indexOf(`@`)===0){let t=parseFloat(e.substr(1));return{value:i*t,point:e}}return{value:e,point:e}});a.sort((e,t)=>parseInt(String(e.value),10)-parseInt(String(t.value),10));for(let e=0;e<a.length;e+=1){let{point:i,value:o}=a[e];t===`window`?window.matchMedia(`(min-width: ${o}px)`).matches&&(r=i):o<=n.clientWidth&&(r=i)}return r||`max`}var Dd=(e,t)=>!!(e.grid&&t.grid&&t.grid.rows>1);function Od(){let e=this,{realIndex:t,initialized:n,params:r,el:i}=e,a=r.breakpoints;if(!a||a&&Object.keys(a).length===0)return;let o=r.breakpointsBase===`window`||!r.breakpointsBase?r.breakpointsBase:`container`,s=[`window`,`container`].includes(r.breakpointsBase)||!r.breakpointsBase?e.el:document.querySelector(r.breakpointsBase),c=e.getBreakpoint(a,o,s);if(!c||e.currentBreakpoint===c)return;let l=a,u=(c in l?l[c]:void 0)||e.originalParams,d=Dd(e,r),f=Dd(e,u),p=e.params.grabCursor,m=u.grabCursor,h=r.enabled;d&&!f?(i.classList.remove(`${r.containerModifierClass}grid`,`${r.containerModifierClass}grid-column`),e.emitContainerClasses()):!d&&f&&(i.classList.add(`${r.containerModifierClass}grid`),(u.grid.fill&&u.grid.fill===`column`||!u.grid.fill&&r.grid.fill===`column`)&&i.classList.add(`${r.containerModifierClass}grid-column`),e.emitContainerClasses()),p&&!m?e.unsetGrabCursor():!p&&m&&e.setGrabCursor();let g=(e,t)=>e[t];[`navigation`,`pagination`,`scrollbar`].forEach(t=>{let n=g(u,t);if(n===void 0)return;let i=g(r,t),a=typeof i==`object`&&!!i&&i.enabled,o=typeof n==`object`&&!!n&&n.enabled,s=e[t];a&&!o&&s?.disable?.(),!a&&o&&s?.enable?.()});let _=u.direction&&u.direction!==r.direction,v=r.loop&&(u.slidesPerView!==r.slidesPerView||_),y=r.loop;_&&n&&e.changeDirection(),td(e.params,u);let b=e.params.enabled,x=e.params.loop;Object.assign(e,{allowTouchMove:e.params.allowTouchMove,allowSlideNext:e.params.allowSlideNext,allowSlidePrev:e.params.allowSlidePrev}),h&&!b?e.disable():!h&&b&&e.enable(),e.currentBreakpoint=c,e.emit(`_beforeBreakpoint`,u),n&&(v?(e.loopDestroy(),e.updateSlides(),e.loopCreate(t)):!y&&x?(e.updateSlides(),e.loopCreate(t)):y&&!x&&e.loopDestroy()),e.emit(`breakpoint`,u)}var kd={setBreakpoint:Od,getBreakpoint:Ed};function Ad(){let e=this,{isLocked:t,params:n}=e,{slidesOffsetBefore:r}=n;if(r){let t=e.slides.length-1,n=e.slidesGrid[t]+e.slidesSizesGrid[t]+r*2;e.isLocked=e.size>n}else e.isLocked=e.snapGrid.length===1;n.allowSlideNext===!0&&(e.allowSlideNext=!e.isLocked),n.allowSlidePrev===!0&&(e.allowSlidePrev=!e.isLocked),t&&t!==e.isLocked&&(e.isEnd=!1),t!==e.isLocked&&e.emit(e.isLocked?`lock`:`unlock`)}var jd={checkOverflow:Ad};function Md(e,t){let n=[];return e.forEach(e=>{typeof e==`object`?Object.keys(e).forEach(r=>{e[r]&&n.push(t+r)}):typeof e==`string`&&n.push(t+e)}),n}function Nd(){let e=this,{classNames:t,params:n,rtl:r,el:i,device:a}=e,o=Md([`initialized`,n.direction,{"free-mode":e.params.freeMode&&n.freeMode.enabled},{autoheight:n.autoHeight},{rtl:r},{grid:n.grid&&n.grid.rows>1},{"grid-column":n.grid&&n.grid.rows>1&&n.grid.fill===`column`},{android:a.android},{ios:a.ios},{"css-mode":n.cssMode},{centered:n.cssMode&&n.centeredSlides},{"watch-progress":n.watchSlidesProgress}],n.containerModifierClass);t.push(...o),i.classList.add(...t),e.emitContainerClasses()}function Pd(){let e=this,{el:t,classNames:n}=e;t&&typeof t!=`string`&&(t.classList.remove(...n),e.emitContainerClasses())}var Fd={addClasses:Nd,removeClasses:Pd},Id={init:!0,direction:`horizontal`,oneWayMovement:!1,swiperElementNodeName:`SWIPER-CONTAINER`,touchEventsTarget:`wrapper`,initialSlide:0,speed:300,cssMode:!1,updateOnWindowResize:!0,resizeObserver:!0,nested:!1,createElements:!1,eventsPrefix:`swiper`,enabled:!0,focusableElements:`input, select, option, textarea, button, video, label`,width:null,height:null,preventInteractionOnTransition:!1,userAgent:null,url:null,edgeSwipeDetection:!1,edgeSwipeThreshold:20,autoHeight:!1,setWrapperSize:!1,virtualTranslate:!1,effect:`slide`,breakpoints:void 0,breakpointsBase:`window`,spaceBetween:0,slidesPerView:1,slidesPerGroup:1,slidesPerGroupSkip:0,slidesPerGroupAuto:!1,centeredSlides:!1,centeredSlidesBounds:!1,slidesOffsetBefore:0,slidesOffsetAfter:0,normalizeSlideIndex:!0,centerInsufficientSlides:!1,snapToSlideEdge:!1,watchOverflow:!0,roundLengths:!1,touchRatio:1,touchAngle:45,simulateTouch:!0,shortSwipes:!0,longSwipes:!0,longSwipesRatio:.5,longSwipesMs:300,followFinger:!0,allowTouchMove:!0,threshold:5,touchMoveStopPropagation:!1,touchStartPreventDefault:!0,touchStartForcePreventDefault:!1,touchReleaseOnEdges:!1,uniqueNavElements:!0,resistance:!0,resistanceRatio:.85,watchSlidesProgress:!1,grabCursor:!1,preventClicks:!0,preventClicksPropagation:!0,slideToClickedSlide:!1,loop:!1,loopAddBlankSlides:!0,loopAdditionalSlides:0,loopPreventsSliding:!0,rewind:!1,allowSlidePrev:!0,allowSlideNext:!0,swipeHandler:null,noSwiping:!0,noSwipingClass:`swiper-no-swiping`,noSwipingSelector:null,passiveListeners:!0,maxBackfaceHiddenSlides:10,containerModifierClass:`swiper-`,slideClass:`swiper-slide`,slideBlankClass:`swiper-slide-blank`,slideActiveClass:`swiper-slide-active`,slideVisibleClass:`swiper-slide-visible`,slideFullyVisibleClass:`swiper-slide-fully-visible`,slideNextClass:`swiper-slide-next`,slidePrevClass:`swiper-slide-prev`,wrapperClass:`swiper-wrapper`,lazyPreload:!0,lazyPreloaderClass:`swiper-lazy-preloader`,lazyPreloadPrevNext:0,runCallbacksOnInit:!0,_emitClasses:!1},Ld={on(e,t,n){let r=this;if(!r.eventsListeners||r.destroyed||typeof t!=`function`)return r;let i=n?`unshift`:`push`;return e.split(` `).forEach(e=>{r.eventsListeners[e]||(r.eventsListeners[e]=[]),r.eventsListeners[e][i](t)}),r},once(e,t,n){let r=this;if(!r.eventsListeners||r.destroyed||typeof t!=`function`)return r;let i=function(...n){r.off(e,i),i.__emitterProxy&&delete i.__emitterProxy,t.apply(r,n)};return i.__emitterProxy=t,r.on(e,i,n)},onAny(e,t){let n=this;if(!n.eventsListeners||n.destroyed||typeof e!=`function`)return n;let r=t?`unshift`:`push`;return n.eventsAnyListeners.indexOf(e)<0&&n.eventsAnyListeners[r](e),n},offAny(e){let t=this;if(!t.eventsListeners||t.destroyed||!t.eventsAnyListeners)return t;let n=t.eventsAnyListeners.indexOf(e);return n>=0&&t.eventsAnyListeners.splice(n,1),t},off(e,t){let n=this;return!n.eventsListeners||n.destroyed||!n.eventsListeners||e.split(` `).forEach(e=>{t===void 0?n.eventsListeners[e]=[]:n.eventsListeners[e]&&n.eventsListeners[e].forEach((r,i)=>{(r===t||r.__emitterProxy&&r.__emitterProxy===t)&&n.eventsListeners[e].splice(i,1)})}),n},emit(...e){let t=this;if(!t.eventsListeners||t.destroyed||!t.eventsListeners)return t;let n,r,i;if(typeof e[0]==`string`||Array.isArray(e[0]))n=e[0],r=e.slice(1,e.length),i=t;else{let a=e[0];n=a.events,r=a.data??[],i=a.context||t}return r.unshift(i),(Array.isArray(n)?n:n.split(` `)).forEach(e=>{t.eventsAnyListeners&&t.eventsAnyListeners.length&&t.eventsAnyListeners.forEach(t=>{t.apply(i,[e,...r])}),t.eventsListeners&&t.eventsListeners[e]&&t.eventsListeners[e].forEach(e=>{e.apply(i,r)})}),t}};function Rd(e){let t=this;t.destroyed||t.enabled&&(t.allowClick||(t.params.preventClicks&&e.preventDefault(),t.params.preventClicksPropagation&&t.animating&&(e.stopPropagation(),e.stopImmediatePropagation())))}function zd(){let e=this;e.destroyed||e.documentTouchHandlerProceeded||(e.documentTouchHandlerProceeded=!0,e.params.touchReleaseOnEdges&&(e.el.style.touchAction=`auto`))}function Bd(e){let t=this;t.destroyed||(Cd(t,e.target),e.type===`error`||t.params.cssMode||t.params.slidesPerView!==`auto`&&!t.params.autoHeight||t.update())}function Vd(){let e=this,{params:t,el:n}=e;if(n&&n.offsetWidth===0)return;t.breakpoints&&e.setBreakpoint();let{allowSlideNext:r,allowSlidePrev:i,snapGrid:a}=e,o=e.virtual&&e.params.virtual?.enabled;e.allowSlideNext=!0,e.allowSlidePrev=!0,e.updateSize(),e.updateSlides(),e.updateSlidesClasses();let s=o&&t.loop;if((t.slidesPerView===`auto`||t.slidesPerView>1)&&e.isEnd&&!e.isBeginning&&!e.params.centeredSlides&&!s){let t=o?e.virtual.slides.length:e.slides.length;e.slideTo(t-1,0,!1,!0)}else e.params.loop&&!o?e.slideToLoop(e.realIndex,0,!1,!0):e.slideTo(e.activeIndex,0,!1,!0);if(e.autoplay&&e.autoplay.running&&e.autoplay.paused){let t=e.autoplay;clearTimeout(t.resizeTimeout),t.resizeTimeout=setTimeout(()=>{e.autoplay&&e.autoplay.running&&e.autoplay.paused&&e.autoplay.resume()},500)}e.allowSlidePrev=i,e.allowSlideNext=r,e.params.watchOverflow&&a!==e.snapGrid&&e.checkOverflow()}function Hd(){let e=this;if(e.destroyed)return;let{wrapperEl:t,rtlTranslate:n,enabled:r}=e;if(!r)return;e.previousTranslate=e.translate,e.translate=e.isHorizontal()?-t.scrollLeft:-t.scrollTop,e.translate===0&&(e.translate=0),e.updateActiveIndex(),e.updateSlidesClasses();let i,a=e.maxTranslate()-e.minTranslate();i=a===0?0:(e.translate-e.minTranslate())/a,i!==e.progress&&e.updateProgress(n?-e.translate:e.translate),e.emit(`setTranslate`,e.translate,!1)}function Ud(e){let t=this;if(t.destroyed)return;let n=t.touchEventsData,r=e.originalEvent??e;if(r.type!==`touchend`&&r.type!==`touchcancel`){if(n.touchId!==null||r.pointerId!==n.pointerId)return}else{let e=[...r.changedTouches].find(e=>e.identifier===n.touchId);if(!e||e.identifier!==n.touchId)return}if([`pointercancel`,`pointerout`,`pointerleave`,`contextmenu`].includes(r.type)&&!([`pointercancel`,`contextmenu`].includes(r.type)&&(t.browser.isSafari||t.browser.isWebView)))return;n.pointerId=null,n.touchId=null,n.startEventPath=void 0,n.lastMoveEvent=void 0;let{params:i,touches:a,rtlTranslate:o,slidesGrid:s,enabled:c}=t;if(!c||!i.simulateTouch&&r.pointerType===`mouse`)return;if(n.allowTouchCallbacks&&t.emit(`touchEnd`,r),n.allowTouchCallbacks=!1,!n.isTouched){n.isMoved&&i.grabCursor&&t.setGrabCursor(!1),n.isMoved=!1,n.startMoving=!1;return}i.grabCursor&&n.isMoved&&n.isTouched&&(t.allowSlideNext===!0||t.allowSlidePrev===!0)&&t.setGrabCursor(!1);let l=Xu(),u=l-n.touchStartTime;if(t.allowClick){let e=r.path??(r.composedPath&&r.composedPath());t.updateClickedSlide(e&&e[0],e),t.emit(`tap click`,r),u<300&&l-n.lastClickTime<300&&t.emit(`doubleTap doubleClick`,r)}if(n.lastClickTime=Xu(),Yu(()=>{t.destroyed||(t.allowClick=!0)}),!n.isTouched||!n.isMoved||!t.swipeDirection||a.diff===0&&!n.loopSwapReset||n.currentTranslate===n.startTranslate&&!n.loopSwapReset){n.isTouched=!1,n.isMoved=!1,n.startMoving=!1;return}n.isTouched=!1,n.isMoved=!1,n.startMoving=!1;let d;if(d=i.followFinger?o?t.translate:-t.translate:-(n.currentTranslate??0),i.cssMode)return;if(i.freeMode&&i.freeMode.enabled){t.freeMode.onTouchEnd({currentPos:d});return}let f=d>=-t.maxTranslate()&&!t.params.loop,p=0,m=t.slidesSizesGrid[0];for(let e=0;e<s.length;e+=e<i.slidesPerGroupSkip?1:i.slidesPerGroup){let t=e<i.slidesPerGroupSkip-1?1:i.slidesPerGroup;s[e+t]===void 0?(f||d>=s[e])&&(p=e,m=s[s.length-1]-s[s.length-2]):(f||d>=s[e]&&d<s[e+t])&&(p=e,m=s[e+t]-s[e])}let h=null,g=null;i.rewind&&(t.isBeginning?g=i.virtual?.enabled&&t.virtual?t.virtual.slides.length-1:t.slides.length-1:t.isEnd&&(h=0));let _=(d-s[p])/m,v=p<i.slidesPerGroupSkip-1?1:i.slidesPerGroup;if(u>i.longSwipesMs){if(!i.longSwipes){t.slideTo(t.activeIndex);return}t.swipeDirection===`next`&&(_>=i.longSwipesRatio?t.slideTo(i.rewind&&t.isEnd?h:p+v):t.slideTo(p)),t.swipeDirection===`prev`&&(_>1-i.longSwipesRatio?t.slideTo(p+v):g!==null&&_<0&&Math.abs(_)>i.longSwipesRatio?t.slideTo(g):t.slideTo(p))}else{if(!i.shortSwipes){t.slideTo(t.activeIndex);return}!t.navigation||r.target!==t.navigation.nextEl&&r.target!==t.navigation.prevEl?(t.swipeDirection===`next`&&t.slideTo(h===null?p+v:h),t.swipeDirection===`prev`&&t.slideTo(g===null?p:g)):r.target===t.navigation.nextEl?t.slideTo(p+v):t.slideTo(p)}}function Wd(e){let t=this;if(t.destroyed)return;let n=t.touchEventsData,{params:r,touches:i,rtlTranslate:a,enabled:o}=t;if(!o||!r.simulateTouch&&e.pointerType===`mouse`)return;let s=e,c=s.originalEvent??s;if(c.type===`pointermove`&&(n.touchId!==null||c.pointerId!==n.pointerId))return;let l;if(c.type===`touchmove`){let e=[...c.changedTouches].find(e=>e.identifier===n.touchId);if(!e||e.identifier!==n.touchId)return;l=e}else l=c;if(!n.isTouched){n.startMoving&&n.isScrolling&&t.emit(`touchMoveOpposite`,c);return}if(n.lastMoveEvent===c)return;n.lastMoveEvent=c;for(let r of n.startEventPath??[]){if(r===t.el)break;let n=r.swiper;n&&n!==t&&!n.destroyed&&n.params.nested&&n.touchEventsData.isTouched&&n.onTouchMove(e)}let u=l.pageX,d=l.pageY;if(c.preventedByNestedSwiper){i.startX=u,i.startY=d;return}if(!t.allowTouchMove){c.target.matches(n.focusableElements)||(t.allowClick=!1),n.isTouched&&(Object.assign(i,{startX:u,startY:d,currentX:u,currentY:d}),n.touchStartTime=Xu());return}if(r.touchReleaseOnEdges&&!r.loop){if(t.isVertical()){if(d<i.startY&&t.translate<=t.maxTranslate()||d>i.startY&&t.translate>=t.minTranslate()){n.isTouched=!1,n.isMoved=!1;return}}else if(a&&(u>i.startX&&-t.translate<=t.maxTranslate()||u<i.startX&&-t.translate>=t.minTranslate()))return;else if(!a&&(u<i.startX&&t.translate<=t.maxTranslate()||u>i.startX&&t.translate>=t.minTranslate()))return}if(document.activeElement&&document.activeElement.matches(n.focusableElements)&&document.activeElement!==c.target&&c.pointerType!==`mouse`&&document.activeElement.blur(),document.activeElement&&c.target===document.activeElement&&c.target.matches(n.focusableElements)){n.isMoved=!0,t.allowClick=!1;return}n.allowTouchCallbacks&&t.emit(`touchMove`,c),i.previousX=i.currentX,i.previousY=i.currentY,i.currentX=u,i.currentY=d;let f=i.currentX-i.startX,p=i.currentY-i.startY;if(t.params.threshold&&Math.sqrt(f**2+p**2)<t.params.threshold)return;if(n.isScrolling===void 0){let e;t.isHorizontal()&&i.currentY===i.startY||t.isVertical()&&i.currentX===i.startX?n.isScrolling=!1:f*f+p*p>=25&&(e=Math.atan2(Math.abs(p),Math.abs(f))*180/Math.PI,n.isScrolling=t.isHorizontal()?e>r.touchAngle:90-e>r.touchAngle)}if(n.isScrolling&&t.emit(`touchMoveOpposite`,c),n.startMoving===void 0&&(i.currentX!==i.startX||i.currentY!==i.startY)&&(n.startMoving=!0),n.isScrolling||c.type===`touchmove`&&n.preventTouchMoveFromPointerMove){n.isTouched=!1;return}if(!n.startMoving)return;t.allowClick=!1,!r.cssMode&&c.cancelable&&c.preventDefault(),r.touchMoveStopPropagation&&!r.nested&&c.stopPropagation();let m=t.isHorizontal()?f:p,h=t.isHorizontal()?i.currentX-i.previousX:i.currentY-i.previousY;r.oneWayMovement&&(m=Math.abs(m)*(a?1:-1),h=Math.abs(h)*(a?1:-1)),i.diff=m,m*=r.touchRatio,a&&(m=-m,h=-h);let g=t.touchesDirection;t.swipeDirection=m>0?`prev`:`next`,t.touchesDirection=h>0?`prev`:`next`;let _=t.params.loop&&!r.cssMode,v=t.touchesDirection===`next`&&t.allowSlideNext||t.touchesDirection===`prev`&&t.allowSlidePrev;if(!n.isMoved){if(_&&v&&t.loopFix({direction:t.swipeDirection}),n.startTranslate=t.getTranslate(),t.setTransition(0),t.animating){let e=new window.CustomEvent(`transitionend`,{bubbles:!0,cancelable:!0,detail:{bySwiperTouchMove:!0}});t.wrapperEl.dispatchEvent(e)}n.allowMomentumBounce=!1,r.grabCursor&&(t.allowSlideNext===!0||t.allowSlidePrev===!0)&&t.setGrabCursor(!0),t.emit(`sliderFirstMove`,c)}if(new Date().getTime(),r._loopSwapReset!==!1&&n.isMoved&&n.allowThresholdMove&&g!==t.touchesDirection&&_&&v&&Math.abs(m)>=1){Object.assign(i,{startX:u,startY:d,currentX:u,currentY:d,startTranslate:n.currentTranslate}),n.loopSwapReset=!0,n.startTranslate=n.currentTranslate;return}t.emit(`sliderMove`,c),n.isMoved=!0;let y=n.startTranslate??0;n.currentTranslate=m+y;let b=!0,x=r.resistanceRatio;if(r.touchReleaseOnEdges&&(x=0),m>0?(_&&v&&n.allowThresholdMove&&n.currentTranslate>(r.centeredSlides?t.minTranslate()-t.slidesSizesGrid[t.activeIndex+1]-(r.slidesPerView!==`auto`&&t.slides.length-r.slidesPerView>=2?t.slidesSizesGrid[t.activeIndex+1]+t.params.spaceBetween:0)-t.params.spaceBetween:t.minTranslate())&&t.loopFix({direction:`prev`,setTranslate:!0,activeSlideIndex:0}),n.currentTranslate>t.minTranslate()&&(b=!1,r.resistance&&(n.currentTranslate=t.minTranslate()-1+(-t.minTranslate()+y+m)**x))):m<0&&(_&&v&&n.allowThresholdMove&&n.currentTranslate<(r.centeredSlides?t.maxTranslate()+t.slidesSizesGrid[t.slidesSizesGrid.length-1]+t.params.spaceBetween+(r.slidesPerView!==`auto`&&t.slides.length-r.slidesPerView>=2?t.slidesSizesGrid[t.slidesSizesGrid.length-1]+t.params.spaceBetween:0):t.maxTranslate())&&t.loopFix({direction:`next`,setTranslate:!0,activeSlideIndex:t.slides.length-(r.slidesPerView===`auto`?t.slidesPerViewDynamic():Math.ceil(parseFloat(String(r.slidesPerView))))}),n.currentTranslate<t.maxTranslate()&&(b=!1,r.resistance&&(n.currentTranslate=t.maxTranslate()+1-(t.maxTranslate()-y-m)**x))),b&&(c.preventedByNestedSwiper=!0),!t.allowSlideNext&&t.swipeDirection===`next`&&(n.currentTranslate??0)<y&&(n.currentTranslate=y),!t.allowSlidePrev&&t.swipeDirection===`prev`&&(n.currentTranslate??0)>y&&(n.currentTranslate=y),!t.allowSlidePrev&&!t.allowSlideNext&&(n.currentTranslate=y),r.threshold>0){if(Math.abs(m)>r.threshold||n.allowThresholdMove){if(!n.allowThresholdMove){n.allowThresholdMove=!0,i.startX=i.currentX,i.startY=i.currentY,n.currentTranslate=n.startTranslate,i.diff=t.isHorizontal()?i.currentX-i.startX:i.currentY-i.startY;return}}else{n.currentTranslate=n.startTranslate;return}}r.followFinger&&!r.cssMode&&((r.freeMode&&r.freeMode.enabled&&t.freeMode||r.watchSlidesProgress)&&(t.updateActiveIndex(),t.updateSlidesClasses()),r.freeMode&&r.freeMode.enabled&&t.freeMode&&t.freeMode.onTouchMove(),t.updateProgress(n.currentTranslate),t.setTranslate(n.currentTranslate??0))}function Gd(e,t){function n(t){if(!t||t===document||t===window)return null;let r=t;r.assignedSlot&&(r=r.assignedSlot);let i=r.closest(e);if(!i&&!r.getRootNode)return null;let a=r.getRootNode();return i||n(a.host)}return n(t)}function Kd(e,t,n){let{params:r}=e,i=r.edgeSwipeDetection,a=r.edgeSwipeThreshold;return i&&(n<=a||n>=window.innerWidth-a)?i===`prevent`&&(t.preventDefault(),!0):!0}function qd(e){let t=this;if(t.destroyed)return;let n=e.originalEvent??e,r=t.touchEventsData;if(n.type===`pointerdown`){let e=n;if(r.pointerId!==null&&r.pointerId!==e.pointerId)return;r.pointerId=e.pointerId}else n.type===`touchstart`&&n.targetTouches.length===1&&(r.touchId=n.targetTouches[0].identifier);if(n.type===`touchstart`){Kd(t,n,n.targetTouches[0].pageX);return}let{params:i,touches:a,enabled:o}=t;if(!o||!i.simulateTouch&&n.pointerType===`mouse`||t.animating&&i.preventInteractionOnTransition)return;!t.animating&&i.cssMode&&i.loop&&t.loopFix();let s=n.target;if(i.touchEventsTarget===`wrapper`&&!ad(s,t.wrapperEl))return;let c=n;if(typeof c.which==`number`&&c.which===3||typeof c.button==`number`&&c.button>0||r.isTouched&&r.isMoved)return;let l=!!i.noSwipingClass&&i.noSwipingClass!==``,u=n.composedPath?n.composedPath():n.path;l&&n.target&&n.target.shadowRoot&&u&&(s=u[0]);let d=i.noSwipingSelector?i.noSwipingSelector:`.${i.noSwipingClass}`,f=!!(n.target&&n.target.shadowRoot);if(i.noSwiping&&(f?Gd(d,s):s.closest(d))){t.allowClick=!0;return}if(i.swipeHandler&&typeof i.swipeHandler==`string`&&!s.closest(i.swipeHandler))return;let p=n;a.currentX=p.pageX,a.currentY=p.pageY;let m=a.currentX,h=a.currentY;if(!Kd(t,n,m))return;Object.assign(r,{isTouched:!0,isMoved:!1,allowTouchCallbacks:!0,isScrolling:void 0,startMoving:void 0}),a.startX=m,a.startY=h,r.touchStartTime=Xu(),r.startEventPath=u,t.allowClick=!0,t.updateSize(),t.swipeDirection=void 0,i.threshold>0&&(r.allowThresholdMove=!1);let g=!0;s.matches(r.focusableElements)&&(g=!1,s.nodeName===`SELECT`&&(r.isTouched=!1)),document.activeElement&&document.activeElement.matches(r.focusableElements)&&document.activeElement!==s&&(p.pointerType===`mouse`||p.pointerType!==`mouse`&&!s.matches(r.focusableElements))&&document.activeElement.blur();let _=g&&t.allowTouchMove&&i.touchStartPreventDefault;(i.touchStartForcePreventDefault||_)&&!s.isContentEditable&&n.preventDefault(),i.freeMode&&i.freeMode.enabled&&t.freeMode&&t.animating&&!i.cssMode&&t.freeMode.onTouchStart(),t.emit(`touchStart`,n)}var Jd=(e,t)=>{let{params:n,el:r,wrapperEl:i,device:a}=e,o=!!n.nested,s=t===`on`?`addEventListener`:`removeEventListener`,c=t;if(!r||typeof r==`string`)return;document[s](`touchstart`,e.onDocumentTouchStart,{passive:!1,capture:o}),r[s](`touchstart`,e.onTouchStart,{passive:!1}),r[s](`pointerdown`,e.onTouchStart,{passive:!1}),document[s](`touchmove`,e.onTouchMove,{passive:!1,capture:o}),document[s](`pointermove`,e.onTouchMove,{passive:!1,capture:o}),document[s](`touchend`,e.onTouchEnd,{passive:!0}),document[s](`pointerup`,e.onTouchEnd,{passive:!0}),document[s](`pointercancel`,e.onTouchEnd,{passive:!0}),document[s](`touchcancel`,e.onTouchEnd,{passive:!0}),document[s](`pointerout`,e.onTouchEnd,{passive:!0}),document[s](`pointerleave`,e.onTouchEnd,{passive:!0}),document[s](`contextmenu`,e.onTouchEnd,{passive:!0}),(n.preventClicks||n.preventClicksPropagation)&&r[s](`click`,e.onClick,!0),n.cssMode&&i[s](`scroll`,e.onScroll);let l=t=>{e[c](t,Vd,!0)};n.updateOnWindowResize?l(a.ios||a.android?`resize orientationchange observerUpdate`:`resize observerUpdate`):l(`observerUpdate`),n.lazyPreload&&(r[s](`load`,e.onLoad,{capture:!0}),r[s](`error`,e.onLoad,{capture:!0}))};function Yd(){let e=this,{params:t}=e;e.onTouchStart=qd.bind(e),e.onTouchMove=Wd.bind(e),e.onTouchEnd=Ud.bind(e),e.onDocumentTouchStart=zd.bind(e),t.cssMode&&(e.onScroll=Hd.bind(e)),e.onClick=Rd.bind(e),e.onLoad=Bd.bind(e),Jd(e,`on`)}function Xd(){Jd(this,`off`)}var Zd={attachEvents:Yd,detachEvents:Xd};function Qd(e){let t=this;if(!t.params.simulateTouch||t.params.watchOverflow&&t.isLocked||t.params.cssMode)return;let n=t.params.touchEventsTarget===`container`?t.el:t.wrapperEl;t.isElement&&(t.__preventObserver__=!0),n.style.cursor=`move`,n.style.cursor=e?`grabbing`:`grab`,t.isElement&&requestAnimationFrame(()=>{t.__preventObserver__=!1})}function $d(){let e=this;e.params.watchOverflow&&e.isLocked||e.params.cssMode||(e.isElement&&(e.__preventObserver__=!0),e[e.params.touchEventsTarget===`container`?`el`:`wrapperEl`].style.cursor=``,e.isElement&&requestAnimationFrame(()=>{e.__preventObserver__=!1}))}var ef={setGrabCursor:Qd,unsetGrabCursor:$d};function tf(e,t){let n=this,{params:r,slidesEl:i}=n;if(!r.loop||n.virtual&&n.params.virtual?.enabled)return;let a=()=>{rd(i,`.${r.slideClass}, swiper-slide`).forEach((e,t)=>{e.setAttribute(`data-swiper-slide-index`,String(t))})},o=()=>{let e=rd(i,`.${r.slideBlankClass}`);e.forEach(e=>{e.remove()}),e.length>0&&(n.recalcSlides(),n.updateSlides())},s=n.grid&&r.grid&&r.grid.rows>1;r.loopAddBlankSlides&&(r.slidesPerGroup>1||s)&&o();let c=r.slidesPerGroup*(s?r.grid.rows:1),l=n.slides.length%c!==0,u=s&&n.slides.length%r.grid.rows!==0,d=e=>{for(let t=0;t<e;t+=1){let e=n.isElement?sd(`swiper-slide`,[r.slideBlankClass]):sd(`div`,[r.slideClass,r.slideBlankClass]);n.slidesEl.append(e)}};l?(r.loopAddBlankSlides?(d(c-n.slides.length%c),n.recalcSlides(),n.updateSlides()):od(`Swiper Loop Warning: The number of slides is not even to slidesPerGroup, loop mode may not function properly. You need to add more slides (or make duplicates, or empty slides)`),a()):(u&&(r.loopAddBlankSlides?(d(r.grid.rows-n.slides.length%r.grid.rows),n.recalcSlides(),n.updateSlides()):od(`Swiper Loop Warning: The number of slides is not even to grid.rows, loop mode may not function properly. You need to add more slides (or make duplicates, or empty slides)`)),a());let f=r.centeredSlides||!!r.slidesOffsetBefore||!!r.slidesOffsetAfter;n.loopFix({slideRealIndex:e,direction:f?void 0:`next`,initial:t})}function nf(){let e=this,{params:t,slidesEl:n}=e;if(!t.loop||!n||e.virtual&&e.params.virtual?.enabled)return;e.recalcSlides();let r=[];e.slides.forEach(e=>{let t=e,n=t.swiperSlideIndex===void 0?Number(e.getAttribute(`data-swiper-slide-index`)):t.swiperSlideIndex;r[n]=e}),e.slides.forEach(e=>{e.removeAttribute(`data-swiper-slide-index`)}),r.forEach(e=>{n.append(e)}),e.recalcSlides(),e.slideTo(e.realIndex,0)}function rf(e={}){let{slideRealIndex:t,slideTo:n=!0,direction:r,setTranslate:i,activeSlideIndex:a,initial:o,byController:s,byMousewheel:c}=e,l=a,u=this;if(!u.params.loop||u.params.watchOverflow&&u.isLocked)return;u.emit(`beforeLoopFix`),u.__loopFixInProgress__=!0;let{slides:d,allowSlidePrev:f,allowSlideNext:p,slidesEl:m,params:h}=u,{centeredSlides:g,slidesOffsetBefore:_,slidesOffsetAfter:v,initialSlide:y}=h,b=g||!!_||!!v;if(u.allowSlidePrev=!0,u.allowSlideNext=!0,u.virtual&&h.virtual?.enabled){if(n){let e=u.virtual.slides.length,t=u.virtual.slidesBefore??0;!b&&u.snapIndex===0?u.slideTo(e,0,!1,!0):b&&u.snapIndex<h.slidesPerView?u.slideTo(e+u.snapIndex,0,!1,!0):u.snapIndex===u.snapGrid.length-1&&u.slideTo(t,0,!1,!0)}u.allowSlidePrev=f,u.allowSlideNext=p,u.__loopFixInProgress__=!1,u.emit(`loopFix`);return}let x=h.slidesPerView;x===`auto`?x=u.slidesPerViewDynamic():(x=Math.ceil(parseFloat(String(h.slidesPerView))),b&&x%2==0&&(x+=1));let S=h.slidesPerGroupAuto?x:h.slidesPerGroup,C=e=>(typeof e==`function`?e.call(u):e)||0,w=u.slidesGrid.length>1?(u.slidesGrid[u.slidesGrid.length-1]-u.slidesGrid[0])/(u.slidesGrid.length-1):u.size,T=w>0?C(_)/w:0,E=w>0?C(v)/w:0,D=b?Math.max(S,(g?Math.ceil(x/2):0)+Math.ceil(Math.max(T,E))):S;D%S!==0&&(D+=S-D%S),D+=h.loopAdditionalSlides,u.loopedSlides=D;let O=u.grid&&h.grid&&h.grid.rows>1;d.length<x+D||u.params.effect===`cards`&&d.length<x+D*2?od(`Swiper Loop Warning: The number of slides is not enough for loop mode, it will be disabled or not function properly. You need to add more slides (or make duplicates) or lower the values of slidesPerView and slidesPerGroup parameters`):O&&h.grid.fill===`row`&&od("Swiper Loop Warning: Loop mode is not compatible with grid.fill = `row`");let k=[],A=[],j=O?Math.ceil(d.length/h.grid.rows):d.length,M=o&&j-y<x&&!b,N=M?y:u.activeIndex;l===void 0?l=u.getSlideIndex(d.find(e=>e.classList.contains(h.slideActiveClass))):N=l;let P=r===`next`||!r,F=r===`prev`||!r,ee=0,I=0,L=(O?d[l].column??0:l)+(b&&i===void 0?(g?-x/2+.5:0)-T:0);if(L<D){ee=Math.max(D-L,S);for(let e=0;e<D-L;e+=1){let t=e-Math.floor(e/j)*j;if(O){let e=j-t-1;for(let t=d.length-1;t>=0;--t)d[t].column===e&&k.push(t)}else k.push(j-t-1)}}else if(L+x>j-D){I=Math.max(L-(j-D*2),S),M&&(I=Math.max(I,x-j+y+1));for(let e=0;e<I;e+=1){let t=e-Math.floor(e/j)*j;O?d.forEach((e,n)=>{e.column===t&&A.push(n)}):A.push(t)}}if(u.__preventObserver__=!0,requestAnimationFrame(()=>{u.__preventObserver__=!1}),u.params.effect===`cards`&&d.length<x+D*2&&(A.includes(l)&&A.splice(A.indexOf(l),1),k.includes(l)&&k.splice(k.indexOf(l),1)),F&&k.forEach(e=>{let t=d[e];t.swiperLoopMoveDOM=!0,m.prepend(t),t.swiperLoopMoveDOM=!1}),P&&A.forEach(e=>{let t=d[e];t.swiperLoopMoveDOM=!0,m.append(t),t.swiperLoopMoveDOM=!1}),u.recalcSlides(),h.slidesPerView===`auto`?u.updateSlides():O&&(k.length>0&&F||A.length>0&&P)&&u.slides.forEach((e,t)=>{u.grid.updateSlide(t,e,u.slides)}),h.watchSlidesProgress&&u.updateSlidesOffset(),n){if(k.length>0&&F){if(t===void 0){let e=u.slidesGrid[N],t=u.slidesGrid[N+ee]-e;c?u.setTranslate(u.translate-t):(u.slideTo(N+Math.ceil(ee),0,!1,!0),i&&(u.touchEventsData.startTranslate=u.touchEventsData.startTranslate-t,u.touchEventsData.currentTranslate=u.touchEventsData.currentTranslate-t))}else if(i){let e=O?k.length/h.grid.rows:k.length;u.slideTo(u.activeIndex+e,0,!1,!0),u.touchEventsData.currentTranslate=u.translate}}else if(A.length>0&&P){if(t===void 0){let e=u.slidesGrid[N],t=u.slidesGrid[N-I]-e;c?u.setTranslate(u.translate-t):(u.slideTo(N-I,0,!1,!0),i&&(u.touchEventsData.startTranslate=u.touchEventsData.startTranslate-t,u.touchEventsData.currentTranslate=u.touchEventsData.currentTranslate-t))}else{let e=O?A.length/h.grid.rows:A.length;u.slideTo(u.activeIndex-e,0,!1,!0)}}}u.allowSlidePrev=f,u.allowSlideNext=p;let R=u.controller?.control;if(R&&!s){let e={slideRealIndex:t,direction:r,setTranslate:i,activeSlideIndex:l,byController:!0};Array.isArray(R)?R.forEach(t=>{!t.destroyed&&t.params.loop&&t.loopFix({...e,slideTo:t.params.slidesPerView===h.slidesPerView&&n})}):R instanceof u.constructor&&R.params.loop&&R.loopFix({...e,slideTo:R.params.slidesPerView===h.slidesPerView&&n})}u.__loopFixInProgress__=!1,u.emit(`loopFix`)}var af={loopCreate:tf,loopFix:rf,loopDestroy:nf};function of(e,t){return function(n={}){let r=Object.keys(n)[0],i=n[r];typeof i!=`object`||!i||(e[r]===!0&&(e[r]={enabled:!0}),r===`navigation`&&e[r]&&e[r].enabled&&!e[r].prevEl&&!e[r].nextEl&&(e[r].auto=!0),[`pagination`,`scrollbar`].indexOf(r)>=0&&e[r]&&e[r].enabled&&!e[r].el&&(e[r].auto=!0),r in e&&`enabled`in i&&(typeof e[r]==`object`&&!(`enabled`in e[r])&&(e[r].enabled=!0),e[r]||(e[r]={enabled:!1}))),td(t,n)}}var sf=({swiper:e,extendParams:t,on:n})=>{let r=[],i=(t,n={})=>{let i=window.MutationObserver||window.WebkitMutationObserver;if(!i)return;let a=new i(t=>{if(e.__preventObserver__)return;if(t.length===1){e.emit(`observerUpdate`,t[0]);return}let n=function(){e.emit(`observerUpdate`,t[0])};window.requestAnimationFrame?window.requestAnimationFrame(n):window.setTimeout(n,0)});a.observe(t,{attributes:n.attributes===void 0||n.attributes,childList:e.isElement||n.childList===void 0||n.childList,characterData:n.characterData===void 0||n.characterData}),r.push(a)};t({observer:!1,observeParents:!1,observeSlideChildren:!1}),n(`init`,()=>{if(e.params.observer){if(e.params.observeParents){let t=fd(e.hostEl);for(let e=0;e<t.length;e+=1)i(t[e])}i(e.hostEl,{childList:e.params.observeSlideChildren}),i(e.wrapperEl,{attributes:!1})}}),n(`destroy`,()=>{r.forEach(e=>{e.disconnect()}),r.splice(0,r.length)})},cf=({swiper:e,on:t,emit:n})=>{let r=null,i=null,a=()=>{e&&!e.destroyed&&e.initialized&&(n(`beforeResize`),n(`resize`))},o=()=>{if(!e||e.destroyed||!e.initialized)return;let t=e.width,n=e.height;r=new ResizeObserver(r=>{i=window.requestAnimationFrame(()=>{let i=t,o=n;r.forEach(({contentBoxSize:t,contentRect:n,target:r})=>{if(r&&r!==e.el)return;let a=Array.isArray(t)?t[0]:t;i=n?n.width:a.inlineSize,o=n?n.height:a.blockSize}),(i!==t||o!==n)&&(t=i,n=o,a())})}),r.observe(e.el)},s=()=>{i&&window.cancelAnimationFrame(i),r&&r.unobserve&&e.el&&(r.unobserve(e.el),r=null)},c=()=>{e&&!e.destroyed&&e.initialized&&n(`orientationchange`)};t(`init`,()=>{e.params.resizeObserver&&window.ResizeObserver!==void 0?o():(window.addEventListener(`resize`,a),window.addEventListener(`orientationchange`,c))}),t(`destroy`,()=>{s(),window.removeEventListener(`resize`,a),window.removeEventListener(`orientationchange`,c)})};function lf(e,t=!0,n){let r=this,{enabled:i,params:a,animating:o}=r;if(!i||r.destroyed)return r;e===void 0&&(e=r.params.speed);let s=a.slidesPerGroup;a.slidesPerView===`auto`&&a.slidesPerGroup===1&&a.slidesPerGroupAuto&&(s=Math.max(r.slidesPerViewDynamic(`current`,!0),1));let c=r.activeIndex<a.slidesPerGroupSkip?1:s,l=r.virtual&&a.virtual?.enabled;if(a.loop){if(o&&!l&&a.loopPreventsSliding)return!1;if(r.loopFix({direction:`next`}),r._clientLeft=r.wrapperEl.clientLeft,r.activeIndex===r.slides.length-1&&a.cssMode)return requestAnimationFrame(()=>{r.slideTo(r.activeIndex+c,e,t,n)}),!0}return a.rewind&&r.isEnd?r.slideTo(0,e,t,n):r.slideTo(r.activeIndex+c,e,t,n)}function uf(e,t=!0,n){let r=this,{params:i,snapGrid:a,slidesGrid:o,rtlTranslate:s,enabled:c,animating:l}=r;if(!c||r.destroyed)return r;e===void 0&&(e=r.params.speed);let u=r.virtual&&i.virtual?.enabled;if(i.loop){if(l&&!u&&i.loopPreventsSliding)return!1;r.loopFix({direction:`prev`}),r._clientLeft=r.wrapperEl.clientLeft}let d=s?r.translate:-r.translate;function f(e){return e<0?-Math.floor(Math.abs(e)):Math.floor(e)}let p=f(d),m=a.map(e=>f(e)),h=i.freeMode&&i.freeMode.enabled,g=a[m.indexOf(p)-1];if(g===void 0&&(i.cssMode||h)){let e;a.forEach((t,n)=>{p>=t&&(e=n)}),e!==void 0&&(g=h?a[e]:a[e>0?e-1:e])}let _=0;if(g!==void 0&&(_=o.indexOf(g),_<0&&(_=r.activeIndex-1),i.slidesPerView===`auto`&&i.slidesPerGroup===1&&i.slidesPerGroupAuto&&(_=_-r.slidesPerViewDynamic(`previous`,!0)+1,_=Math.max(_,0))),i.rewind&&r.isBeginning){let i=r.params.virtual?.enabled&&r.virtual?r.virtual.slides.length-1:r.slides.length-1;return r.slideTo(i,e,t,n)}return i.loop&&r.activeIndex===0&&i.cssMode?(requestAnimationFrame(()=>{r.slideTo(_,e,t,n)}),!0):r.slideTo(_,e,t,n)}function df(e,t=!0,n){let r=this;if(!r.destroyed)return e===void 0&&(e=r.params.speed),r.slideTo(r.activeIndex,e,t,n)}function ff(e=0,t,n=!0,r,i){typeof e==`string`&&(e=parseInt(e,10));let a=this,o=e;o<0&&(o=0);let{params:s,snapGrid:c,slidesGrid:l,previousIndex:u,activeIndex:d,rtlTranslate:f,wrapperEl:p,enabled:m}=a;if(!m&&!r&&!i||a.destroyed||a.animating&&s.preventInteractionOnTransition)return!1;t===void 0&&(t=a.params.speed);let h=Math.min(a.params.slidesPerGroupSkip,o),g=h+Math.floor((o-h)/a.params.slidesPerGroup);g>=c.length&&(g=c.length-1);let _=-c[g];if(s.normalizeSlideIndex)for(let e=0;e<l.length;e+=1){let t=-Math.floor(_*100),n=Math.floor(l[e]*100),r=Math.floor(l[e+1]*100);l[e+1]===void 0?t>=n&&(o=e):t>=n&&t<r-(r-n)/2?o=e:t>=n&&t<r&&(o=e+1)}if(a.initialized&&o!==d&&(!a.allowSlideNext&&(f?_>a.translate&&_>a.minTranslate():_<a.translate&&_<a.minTranslate())||!a.allowSlidePrev&&_>a.translate&&_>a.maxTranslate()&&(d||0)!==o))return!1;o!==(u||0)&&n&&a.emit(`beforeSlideChangeStart`),a.updateProgress(_);let v;v=o>d?`next`:o<d?`prev`:`reset`;let y=a.virtual&&a.params.virtual?.enabled;if(!(y&&i)&&(f&&-_===a.translate||!f&&_===a.translate))return a.updateActiveIndex(o),s.autoHeight&&a.updateAutoHeight(),a.updateSlidesClasses(),s.effect!==`slide`&&a.setTranslate(_),v!==`reset`&&(a.transitionStart(n,v),a.transitionEnd(n,v)),!1;if(s.cssMode){let e=a.isHorizontal(),n=f?_:-_;return t===0?(y&&(a.wrapperEl.style.scrollSnapType=`none`,a._immediateVirtual=!0),y&&!a._cssModeVirtualInitialSet&&(a.params.initialSlide??0)>0?(a._cssModeVirtualInitialSet=!0,requestAnimationFrame(()=>{p[e?`scrollLeft`:`scrollTop`]=n})):p[e?`scrollLeft`:`scrollTop`]=n,y&&requestAnimationFrame(()=>{a.wrapperEl.style.scrollSnapType=``,a._immediateVirtual=!1})):p.scrollTo({[e?`left`:`top`]:n,behavior:`smooth`}),!0}let b=Sd().isSafari;return y&&!i&&b&&a.isElement&&a.virtual.update(!1,!1,o),a.setTransition(t),a.setTranslate(_),a.updateActiveIndex(o),a.updateSlidesClasses(),a.emit(`beforeTransitionStart`,t,r),a.transitionStart(n,v),t===0?a.transitionEnd(n,v):a.animating||(a.animating=!0,a.onSlideToWrapperTransitionEnd||=function(e){a&&!a.destroyed&&e.target===this&&(a.wrapperEl.removeEventListener(`transitionend`,a.onSlideToWrapperTransitionEnd),a.onSlideToWrapperTransitionEnd=null,delete a.onSlideToWrapperTransitionEnd,a.transitionEnd(n,v))},a.wrapperEl.addEventListener(`transitionend`,a.onSlideToWrapperTransitionEnd)),!0}function pf(){let e=this;if(e.destroyed)return;let{params:t,slidesEl:n,clickedSlide:r,clickedIndex:i}=e;if(r===void 0||i===void 0)return;let a=t.slidesPerView===`auto`?e.slidesPerViewDynamic():t.slidesPerView,o=e.getSlideIndexWhenGrid(i),s,c=e.isElement?`swiper-slide`:`.${t.slideClass}`,l=e.grid&&e.params.grid&&e.params.grid.rows>1;if(t.loop){if(e.animating)return;s=parseInt(r.getAttribute(`data-swiper-slide-index`),10),t.centeredSlides?e.slideToLoop(s):o>(l?(e.slides.length-a)/2-(e.params.grid.rows-1):e.slides.length-a)?(e.loopFix(),o=e.getSlideIndex(rd(n,`${c}[data-swiper-slide-index="${s}"]`)[0]),Yu(()=>{e.slideTo(o)})):e.slideTo(o)}else e.slideTo(o)}function mf(e,t=!0,n,r=.5){let i=this;if(i.destroyed)return;e===void 0&&(e=i.params.speed);let a=i.activeIndex,o=Math.min(i.params.slidesPerGroupSkip,a),s=o+Math.floor((a-o)/i.params.slidesPerGroup),c=i.rtlTranslate?i.translate:-i.translate;if(c>=i.snapGrid[s]){let e=i.snapGrid[s],t=i.snapGrid[s+1];c-e>(t-e)*r&&(a+=i.params.slidesPerGroup)}else{let e=i.snapGrid[s-1],t=i.snapGrid[s];c-e<=(t-e)*r&&(a-=i.params.slidesPerGroup)}return a=Math.max(a,0),a=Math.min(a,i.slidesGrid.length-1),i.slideTo(a,e,t,n)}function hf(e=0,t,n=!0,r){typeof e==`string`&&(e=parseInt(e,10));let i=this;if(i.destroyed)return;t===void 0&&(t=i.params.speed);let a=i.grid&&i.params.grid&&i.params.grid.rows>1,o=e;if(i.params.loop){if(i.virtual&&i.params.virtual?.enabled)o+=i.virtual.slidesBefore??0;else{let e;if(a){let t=o*i.params.grid.rows;e=i.slides.find(e=>Number(e.getAttribute(`data-swiper-slide-index`))===t)?.column??0}else e=i.getSlideIndexByData(o);let t=a?Math.ceil(i.slides.length/i.params.grid.rows):i.slides.length,{centeredSlides:n,slidesOffsetBefore:s,slidesOffsetAfter:c}=i.params,l=n||!!s||!!c,u;i.params.slidesPerView===`auto`?u=i.slidesPerViewDynamic():(u=Math.ceil(parseFloat(String(i.params.slidesPerView))),l&&u%2==0&&(u+=1));let d=t-e<u;if(l&&(d||=e<Math.ceil(u/2)),r&&l&&i.params.slidesPerView!==`auto`&&!a&&(d=!1),d){let n=l?e<i.activeIndex?`prev`:`next`:e-i.activeIndex-1<i.params.slidesPerView?`next`:`prev`;i.loopFix({direction:n,slideTo:!0,activeSlideIndex:n===`next`?e+1:e-t+1,slideRealIndex:n===`next`?i.realIndex:void 0})}if(a){let e=o*i.params.grid.rows;o=i.slides.find(t=>Number(t.getAttribute(`data-swiper-slide-index`))===e)?.column??0}else o=i.getSlideIndexByData(o)}}return requestAnimationFrame(()=>{i.slideTo(o,t,n,r)}),i}var gf={slideTo:ff,slideToLoop:hf,slideNext:lf,slidePrev:uf,slideReset:df,slideToClosest:mf,slideToClickedSlide:pf};function _f(e,t){let n=this;n.params.cssMode||(n.wrapperEl.style.transitionDuration=`${e}ms`,n.wrapperEl.style.transitionDelay=e===0?`0ms`:``),n.emit(`setTransition`,e,t)}function vf({swiper:e,runCallbacks:t,direction:n,step:r}){let{activeIndex:i,previousIndex:a}=e,o=n;o||=i>a?`next`:i<a?`prev`:`reset`,e.emit(`transition${r}`),t&&o===`reset`?e.emit(`slideResetTransition${r}`):t&&i!==a&&(e.emit(`slideChangeTransition${r}`),o===`next`?e.emit(`slideNextTransition${r}`):e.emit(`slidePrevTransition${r}`))}function yf(e=!0,t){let n=this,{params:r}=n;n.animating=!1,r.cssMode||(n.setTransition(0),vf({swiper:n,runCallbacks:e,direction:t,step:`End`}))}function bf(e=!0,t){let n=this,{params:r}=n;r.cssMode||(r.autoHeight&&n.updateAutoHeight(),vf({swiper:n,runCallbacks:e,direction:t,step:`Start`}))}var xf={setTransition:_f,transitionStart:bf,transitionEnd:yf};function Sf(e=this.isHorizontal()?`x`:`y`){let t=this,{params:n,rtlTranslate:r,translate:i,wrapperEl:a}=t;if(n.virtualTranslate)return r?-i:i;if(n.cssMode)return i;let o=Qu(a,e);return o+=t.cssOverflowAdjustment(),r&&(o=-o),o||0}function Cf(){return-this.snapGrid[this.snapGrid.length-1]}function wf(){return-this.snapGrid[0]}function Tf(e,t){let n=this,{rtlTranslate:r,params:i,wrapperEl:a,progress:o}=n,s=0,c=0;n.isHorizontal()?s=r?-e:e:c=e,i.roundLengths&&(s=Math.floor(s),c=Math.floor(c)),n.previousTranslate=n.translate,n.translate=n.isHorizontal()?s:c,i.cssMode?a[n.isHorizontal()?`scrollLeft`:`scrollTop`]=n.isHorizontal()?-s:-c:i.virtualTranslate||(n.isHorizontal()?s-=n.cssOverflowAdjustment():c-=n.cssOverflowAdjustment(),a.style.transform=`translate3d(${s}px, ${c}px, 0px)`);let l,u=n.maxTranslate()-n.minTranslate();l=u===0?0:(e-n.minTranslate())/u,l!==o&&n.updateProgress(e),n.emit(`setTranslate`,n.translate,t)}function Ef(e=0,t=this.params.speed,n=!0,r=!0,i){let a=this,{params:o,wrapperEl:s}=a;if(a.animating&&o.preventInteractionOnTransition)return!1;let c=a.minTranslate(),l=a.maxTranslate(),u;if(u=r&&e>c?c:r&&e<l?l:e,a.updateProgress(u),o.cssMode){let e=a.isHorizontal();return t===0?s[e?`scrollLeft`:`scrollTop`]=-u:s.scrollTo({[e?`left`:`top`]:-u,behavior:`smooth`}),!0}return t===0?(a.setTransition(0),a.setTranslate(u),n&&(a.emit(`beforeTransitionStart`,t,i),a.emit(`transitionEnd`))):(a.setTransition(t),a.setTranslate(u),n&&(a.emit(`beforeTransitionStart`,t,i),a.emit(`transitionStart`)),a.animating||(a.animating=!0,a.onTranslateToWrapperTransitionEnd||=function(e){a&&!a.destroyed&&e.target===this&&(a.wrapperEl.removeEventListener(`transitionend`,a.onTranslateToWrapperTransitionEnd),a.onTranslateToWrapperTransitionEnd=null,delete a.onTranslateToWrapperTransitionEnd,a.animating=!1,n&&a.emit(`transitionEnd`))},a.wrapperEl.addEventListener(`transitionend`,a.onTranslateToWrapperTransitionEnd))),!0}var Df={getTranslate:Sf,setTranslate:Tf,minTranslate:wf,maxTranslate:Cf,translateTo:Ef};function Of(e){let{slidesGrid:t,params:n}=e,r=e.rtlTranslate?e.translate:-e.translate,i;for(let e=0;e<t.length;e+=1)t[e+1]===void 0?r>=t[e]&&(i=e):r>=t[e]&&r<t[e+1]-(t[e+1]-t[e])/2?i=e:r>=t[e]&&r<t[e+1]&&(i=e+1);return n.normalizeSlideIndex&&(i<0||i===void 0)&&(i=0),i}function kf(e){let t=this,n=t.rtlTranslate?t.translate:-t.translate,{snapGrid:r,params:i,activeIndex:a,realIndex:o,snapIndex:s}=t,c=e,l,u=e=>{let n=t.virtual.slides,r=e-(t.virtual.slidesBefore??0);return r<0&&(r=n.length+r),r>=n.length&&(r-=n.length),r};if(c===void 0&&(c=Of(t)),r.indexOf(n)>=0)l=r.indexOf(n);else{let e=Math.min(i.slidesPerGroupSkip,c);l=e+Math.floor((c-e)/i.slidesPerGroup)}if(l>=r.length&&(l=r.length-1),c===a&&!t.params.loop){l!==s&&(t.snapIndex=l,t.emit(`snapIndexChange`));return}if(c===a&&t.params.loop&&t.virtual&&t.params.virtual?.enabled){t.realIndex=u(c);return}let d=t.grid&&i.grid&&i.grid.rows>1,f;if(t.virtual&&i.virtual?.enabled)f=i.loop?u(c):c;else if(d){let e=t.slides.find(e=>e.column===c),n=parseInt(e.getAttribute(`data-swiper-slide-index`),10);Number.isNaN(n)&&(n=Math.max(t.slides.indexOf(e),0)),f=Math.floor(n/i.grid.rows)}else if(t.slides[c]){let e=t.slides[c].getAttribute(`data-swiper-slide-index`);f=e?parseInt(e,10):c}else f=c;Object.assign(t,{previousSnapIndex:s,snapIndex:l,previousRealIndex:o,realIndex:f,previousIndex:a,activeIndex:c}),t.initialized&&Td(t),t.__loopFixInProgress__||(t.emit(`activeIndexChange`),t.emit(`snapIndexChange`),(t.initialized||t.params.runCallbacksOnInit)&&((t.__lastEmittedRealIndex__??o)!==f&&t.emit(`realIndexChange`),t.emit(`slideChange`)),t.__lastEmittedRealIndex__=f)}function Af(e){let t=this,n=[],r=t.virtual&&t.params.virtual?.enabled,i=0,a;typeof e==`number`?t.setTransition(e):e===!0&&t.setTransition(t.params.speed);let o=e=>r?t.slides[t.getSlideIndexByData(e)]:t.slides[e];if(t.params.slidesPerView!==`auto`&&t.params.slidesPerView>1){if(t.params.centeredSlides)(t.visibleSlides||[]).forEach(e=>{n.push(e)});else for(a=0;a<Math.ceil(t.params.slidesPerView);a+=1){let e=t.activeIndex+a;if(e>t.slides.length&&!r)break;let i=o(e);i&&n.push(i)}}else{let e=o(t.activeIndex);e&&n.push(e)}for(a=0;a<n.length;a+=1)if(n[a]!==void 0){let e=n[a].offsetHeight;i=e>i?e:i}(i||i===0)&&(t.wrapperEl.style.height=`${i}px`)}function jf(e,t){let n=this,r=n.params,i=e.closest(`.${r.slideClass}, swiper-slide`);!i&&n.isElement&&t&&t.length>1&&t.includes(e)&&[...t.slice(t.indexOf(e)+1,t.length)].forEach(e=>{!i&&e.matches&&e.matches(`.${r.slideClass}, swiper-slide`)&&(i=e)});let a=!1,o;if(i){for(let e=0;e<n.slides.length;e+=1)if(n.slides[e]===i){a=!0,o=e;break}}if(i&&a)n.clickedSlide=i,n.clickedIndex=n.virtual&&n.params.virtual?.enabled?parseInt(i.getAttribute(`data-swiper-slide-index`),10):o;else{n.clickedSlide=void 0,n.clickedIndex=void 0;return}r.slideToClickedSlide&&n.clickedIndex!==void 0&&n.clickedIndex!==n.activeIndex&&n.slideToClickedSlide()}function Mf(e){let t=this;if(e===void 0){let n=t.rtlTranslate?-1:1;e=t&&t.translate&&t.translate*n||0}let n=t.params,r=t.maxTranslate()-t.minTranslate(),{progress:i,isBeginning:a,isEnd:o}=t,s=t.progressLoop,c=a,l=o;if(r===0)i=0,a=!0,o=!0;else{i=(e-t.minTranslate())/r;let n=Math.abs(e-t.minTranslate())<1,s=Math.abs(e-t.maxTranslate())<1;a=n||i<=0,o=s||i>=1,n&&(i=0),s&&(i=1)}if(n.loop){let n=t.getSlideIndexByData(0),r=t.getSlideIndexByData(t.slides.length-1),i=t.slidesGrid[n],a=t.slidesGrid[r],o=t.slidesGrid[t.slidesGrid.length-1],c=Math.abs(e);s=c>=i?(c-i)/o:(c+o-a)/o,s>1&&--s}Object.assign(t,{progress:i,progressLoop:s,isBeginning:a,isEnd:o}),(n.watchSlidesProgress||n.centeredSlides&&n.autoHeight)&&t.updateSlidesProgress(e),a&&!c&&t.emit(`reachBeginning toEdge`),o&&!l&&t.emit(`reachEnd toEdge`),(c&&!a||l&&!o)&&t.emit(`fromEdge`),t.emit(`progress`,i)}function Nf(){let e=this,t,n,r=e.el;t=e.params.width!==void 0&&e.params.width!==null?e.params.width:r.clientWidth,n=e.params.height!==void 0&&e.params.height!==null?e.params.height:r.clientHeight,t===0&&e.isHorizontal()||n===0&&e.isVertical()||(t=t-parseInt(ud(r,`padding-left`)||`0`,10)-parseInt(ud(r,`padding-right`)||`0`,10),n=n-parseInt(ud(r,`padding-top`)||`0`,10)-parseInt(ud(r,`padding-bottom`)||`0`,10),Number.isNaN(t)&&(t=0),Number.isNaN(n)&&(n=0),Object.assign(e,{width:t,height:n,size:e.isHorizontal()?t:n}))}function Pf(){let e=this;function t(t,n){return parseFloat(t.getPropertyValue(e.getDirectionLabel(n))||`0`)}let n=e.params,{wrapperEl:r,slidesEl:i,rtlTranslate:a,wrongRTL:o}=e,s=!!(e.virtual&&n.virtual?.enabled),c=s?e.virtual.slides.length:e.slides.length,l=rd(i,`.${e.params.slideClass}, swiper-slide`),u=s?e.virtual.slides.length:l.length,d=[],f=[],p=[],m=t=>typeof t==`function`?t.call(e):t,h=m(n.slidesOffsetBefore),g=m(n.slidesOffsetAfter),_=e.snapGrid.length,v=e.slidesGrid.length,y=e.size-h-g,b=n.spaceBetween,x=-h,S=0,C=0;if(y===void 0)return;typeof b==`string`&&b.indexOf(`%`)>=0?b=parseFloat(b.replace(`%`,``))/100*y:typeof b==`string`&&(b=parseFloat(b)),e.virtualSize=-b-h-g,l.forEach(e=>{a?e.style.marginLeft=``:e.style.marginRight=``,e.style.marginBottom=``,e.style.marginTop=``}),n.centeredSlides&&n.cssMode&&(nd(r,`--swiper-centered-offset-before`,``),nd(r,`--swiper-centered-offset-after`,``)),n.cssMode&&(nd(r,`--swiper-slides-offset-before`,`${h}px`),nd(r,`--swiper-slides-offset-after`,`${g}px`));let w=n.grid&&n.grid.rows>1&&e.grid;w?e.grid.initSlides(l):e.grid&&e.grid.unsetSlides();let T=0,E=n.slidesPerView===`auto`&&n.breakpoints&&Object.keys(n.breakpoints).filter(e=>n.breakpoints[e]?.slidesPerView!==void 0).length>0;for(let r=0;r<u;r+=1){T=0;let i=l[r];if(!(i&&(w&&e.grid.updateSlide(r,i,l),ud(i,`display`)===`none`))){if(s&&n.slidesPerView===`auto`)n.virtual?.slidesPerViewAutoSlideSize&&(T=n.virtual.slidesPerViewAutoSlideSize),T&&i&&(n.roundLengths&&(T=Math.floor(T)),i.style[e.getDirectionLabel(`width`)]=`${T}px`);else if(n.slidesPerView===`auto`){E&&(i.style[e.getDirectionLabel(`width`)]=``);let r=getComputedStyle(i),a=i.style.transform,o=i.style.webkitTransform;if(a&&(i.style.transform=`none`),o&&(i.style.webkitTransform=`none`),n.roundLengths)T=e.isHorizontal()?pd(i,`width`):pd(i,`height`);else{let e=t(r,`width`),n=t(r,`padding-left`),a=t(r,`padding-right`),o=t(r,`margin-left`),s=t(r,`margin-right`),c=r.getPropertyValue(`box-sizing`);if(c&&c===`border-box`)T=e+o+s;else{let{clientWidth:t,offsetWidth:r}=i;T=e+n+a+o+s+(r-t)}}a&&(i.style.transform=a),o&&(i.style.webkitTransform=o),n.roundLengths&&(T=Math.floor(T))}else T=(y-(n.slidesPerView-1)*b)/n.slidesPerView,n.roundLengths&&(T=Math.floor(T)),i&&(i.style[e.getDirectionLabel(`width`)]=`${T}px`);i&&(i.swiperSlideSize=T),p.push(T),n.centeredSlides?(x=x+T/2+S/2+b,S===0&&r!==0&&(x=x-y/2-b),r===0&&(x=x-y/2-b),Math.abs(x)<1/1e3&&(x=0),n.roundLengths&&(x=Math.floor(x)),C%n.slidesPerGroup===0&&d.push(x),f.push(x)):(n.roundLengths&&(x=Math.floor(x)),(C-Math.min(e.params.slidesPerGroupSkip,C))%e.params.slidesPerGroup===0&&d.push(x),f.push(x),x=x+T+b),e.virtualSize+=T+b,S=T,C+=1}}if(e.virtualSize=Math.max(e.virtualSize,y)+g,a&&o&&(n.effect===`slide`||n.effect===`coverflow`)&&(r.style.width=`${e.virtualSize+b}px`),n.setWrapperSize&&(r.style[e.getDirectionLabel(`width`)]=`${e.virtualSize+b}px`),w&&e.grid.updateWrapperSize(T,d),!n.centeredSlides){let t=n.slidesPerView!==`auto`&&n.slidesPerView%1!=0,r=n.snapToSlideEdge&&!n.loop&&(n.slidesPerView===`auto`||t),i=d.length;if(r){let e;if(n.slidesPerView===`auto`){e=1;let t=0;for(let n=p.length-1;n>=0&&(t+=p[n]+(n<p.length-1?b:0),t<=y);--n)e=p.length-n}else e=Math.floor(n.slidesPerView);i=Math.max(u-e,0)}let a=[];for(let t=0;t<d.length;t+=1){let o=d[t];n.roundLengths&&(o=Math.floor(o)),r?t<=i&&a.push(o):d[t]<=e.virtualSize-y&&a.push(o)}d=a,Math.floor(e.virtualSize-y)-Math.floor(d[d.length-1])>1&&(r||d.push(e.virtualSize-y))}if(s&&n.loop){let t=p[0]+b,r=(e.virtual.slidesBefore??0)+(e.virtual.slidesAfter??0);if(n.slidesPerGroup>1){let e=Math.ceil(r/n.slidesPerGroup),i=t*n.slidesPerGroup;for(let t=0;t<e;t+=1)d.push(d[d.length-1]+i)}for(let i=0;i<r;i+=1)n.slidesPerGroup===1&&d.push(d[d.length-1]+t),f.push(f[f.length-1]+t),e.virtualSize+=t}if(d.length===0&&(d=[0]),b!==0){let t=e.isHorizontal()&&a?`marginLeft`:e.getDirectionLabel(`marginRight`);l.filter((e,t)=>!n.cssMode||n.loop?!0:t!==l.length-1).forEach(e=>{e.style[t]=`${b}px`})}if(n.centeredSlides&&n.centeredSlidesBounds){let e=0;p.forEach(t=>{e+=t+(b||0)}),e-=b;let t=e>y?e-y:0;d=d.map(e=>e<=0?-h:e>t?t+g:e)}if(n.centerInsufficientSlides){let e=0;if(p.forEach(t=>{e+=t+(b||0)}),e-=b,e<y){let t=(y-e)/2;d.forEach((e,n)=>{d[n]=e-t}),f.forEach((e,n)=>{f[n]=e+t})}}if(Object.assign(e,{slides:l,snapGrid:d,slidesGrid:f,slidesSizesGrid:p}),n.centeredSlides&&n.cssMode&&!n.centeredSlidesBounds){nd(r,`--swiper-centered-offset-before`,`${-d[0]}px`),nd(r,`--swiper-centered-offset-after`,`${e.size/2-p[p.length-1]/2}px`);let t=-e.snapGrid[0],n=-e.slidesGrid[0];e.snapGrid=e.snapGrid.map(e=>e+t),e.slidesGrid=e.slidesGrid.map(e=>e+n)}if(u!==c&&e.emit(`slidesLengthChange`),d.length!==_&&(e.params.watchOverflow&&e.checkOverflow(),e.emit(`snapGridLengthChange`)),f.length!==v&&e.emit(`slidesGridLengthChange`),n.watchSlidesProgress&&e.updateSlidesOffset(),e.emit(`slidesUpdated`),!s&&!n.cssMode&&(n.effect===`slide`||n.effect===`fade`)){let t=`${n.containerModifierClass}backface-hidden`,r=e.el.classList.contains(t);u<=n.maxBackfaceHiddenSlides?r||e.el.classList.add(t):r&&e.el.classList.remove(t)}}var Ff=(e,t,n)=>{t&&!e.classList.contains(n)?e.classList.add(n):!t&&e.classList.contains(n)&&e.classList.remove(n)};function If(){let e=this,{slides:t,params:n,slidesEl:r,activeIndex:i}=e,a=!!(e.virtual&&n.virtual?.enabled),o=e.grid&&n.grid&&n.grid.rows>1,s=e=>rd(r,`.${n.slideClass}${e}, swiper-slide${e}`)[0],c,l,u;if(a){if(n.loop){let t=e.virtual.slides,n=i-(e.virtual.slidesBefore??0);n<0&&(n=t.length+n),n>=t.length&&(n-=t.length),c=s(`[data-swiper-slide-index="${n}"]`)}else c=s(`[data-swiper-slide-index="${i}"]`)}else o?(c=t.find(e=>e.column===i),u=t.find(e=>e.column===i+1),l=t.find(e=>e.column===i-1)):c=t[i];c&&(o||(u=ld(c,`.${n.slideClass}, swiper-slide`)[0],n.loop&&!u&&(u=t[0]),l=cd(c,`.${n.slideClass}, swiper-slide`)[0],n.loop)),t.forEach(e=>{Ff(e,e===c,n.slideActiveClass),Ff(e,e===u,n.slideNextClass),Ff(e,e===l,n.slidePrevClass)}),e.emitSlidesClasses()}function Lf(){let e=this,t=e.slides,n=e.isElement?e.isHorizontal()?e.wrapperEl.offsetLeft:e.wrapperEl.offsetTop:0;for(let r=0;r<t.length;r+=1)t[r].swiperSlideOffset=(e.isHorizontal()?t[r].offsetLeft:t[r].offsetTop)-n-e.cssOverflowAdjustment()}var Rf=(e,t,n)=>{t&&!e.classList.contains(n)?e.classList.add(n):!t&&e.classList.contains(n)&&e.classList.remove(n)};function zf(e=this&&this.translate||0){let t=this,n=t.params,{slides:r,rtlTranslate:i,snapGrid:a}=t;if(r.length===0)return;r[0].swiperSlideOffset===void 0&&t.updateSlidesOffset();let o=-e;i&&(o=e),t.visibleSlidesIndexes=[],t.visibleSlides=[];let s=n.spaceBetween;typeof s==`string`&&s.indexOf(`%`)>=0?s=parseFloat(s.replace(`%`,``))/100*t.size:typeof s==`string`&&(s=parseFloat(s));for(let e=0;e<r.length;e+=1){let c=r[e],l=c.swiperSlideOffset??0;n.cssMode&&n.centeredSlides&&(l-=r[0].swiperSlideOffset??0);let u=c.swiperSlideSize??0,d=(o+(n.centeredSlides?t.minTranslate():0)-l)/(u+s),f=(o-a[0]+(n.centeredSlides?t.minTranslate():0)-l)/(u+s),p=-(o-l),m=p+t.slidesSizesGrid[e],h=p>=0&&p<=t.size-t.slidesSizesGrid[e],g=p>=0&&p<t.size-1||m>1&&m<=t.size||p<=0&&m>=t.size;g&&(t.visibleSlides.push(c),t.visibleSlidesIndexes.push(e)),Rf(c,g,n.slideVisibleClass),Rf(c,h,n.slideFullyVisibleClass),c.progress=i?-d:d,c.originalProgress=i?-f:f}}var Bf={eventsEmitter:Ld,update:{updateSize:Nf,updateSlides:Pf,updateAutoHeight:Af,updateSlidesOffset:Lf,updateSlidesProgress:zf,updateProgress:Mf,updateSlidesClasses:If,updateActiveIndex:kf,updateClickedSlide:jf},translate:Df,transition:xf,slide:gf,loop:af,grabCursor:ef,events:Zd,breakpoints:kd,checkOverflow:jd,classes:Fd},Vf={},Hf=class e{static extendedDefaults;static defaults;constructor(...t){let n,r;if(t.length===1&&t[0]!==null&&typeof t[0]==`object`&&Object.prototype.toString.call(t[0]).slice(8,-1)===`Object`?r=t[0]:[n,r]=t,r||={},r=td({},r),n&&!r.el&&(r.el=n),r.el&&typeof r.el==`string`&&typeof document<`u`&&document.querySelectorAll(r.el).length>1){let t=[];return document.querySelectorAll(r.el).forEach(n=>{let i=td({},r,{el:n});t.push(new e(i))}),t}let i=this;i.__swiper__=!0,i.support=gd(),i.device=yd({userAgent:r.userAgent??void 0}),i.browser=Sd(),i.eventsListeners={},i.eventsAnyListeners=[],i.modules=[...i.__modules__||[]],r.modules&&Array.isArray(r.modules)&&r.modules.forEach(e=>{let t=e;typeof t==`function`&&i.modules.indexOf(t)<0&&i.modules.push(t)});let a={};if(i.modules.forEach(e=>{e({params:r,swiper:i,extendParams:of(r,a),on:i.on.bind(i),once:i.once.bind(i),off:i.off.bind(i),emit:i.emit.bind(i)})}),i.params=td({},td({},Id,a),Vf,r),i.originalParams=td({},i.params),i.passedParams=td({},r),i.params&&i.params.on){let e=i.params.on;Object.keys(e).forEach(t=>{let n=e[t];n&&i.on(t,n)})}return i.params&&i.params.onAny&&i.onAny(i.params.onAny),Object.assign(i,{enabled:i.params.enabled,el:n,classNames:[],slides:[],slidesGrid:[],snapGrid:[],slidesSizesGrid:[],isHorizontal(){return i.params.direction===`horizontal`},isVertical(){return i.params.direction===`vertical`},activeIndex:0,realIndex:0,isBeginning:!0,isEnd:!1,translate:0,previousTranslate:0,progress:0,velocity:0,animating:!1,cssOverflowAdjustment(){return Math.trunc(this.translate/2**23)*2**23},allowSlideNext:i.params.allowSlideNext,allowSlidePrev:i.params.allowSlidePrev,touchEventsData:{isTouched:void 0,isMoved:void 0,allowTouchCallbacks:void 0,touchStartTime:void 0,isScrolling:void 0,currentTranslate:void 0,startTranslate:void 0,allowThresholdMove:void 0,focusableElements:i.params.focusableElements,lastClickTime:0,clickTimeout:void 0,velocities:[],allowMomentumBounce:void 0,startMoving:void 0,pointerId:null,touchId:null},allowClick:!0,allowTouchMove:i.params.allowTouchMove,touches:{startX:0,startY:0,currentX:0,currentY:0,diff:0},imagesToLoad:[],imagesLoaded:0}),i.emit(`_swiper`),i.params.init&&i.init(),i}getDirectionLabel(e){return this.isHorizontal()?e:{width:`height`,"margin-top":`margin-left`,"margin-bottom ":`margin-right`,"margin-left":`margin-top`,"margin-right":`margin-bottom`,"padding-left":`padding-top`,"padding-right":`padding-bottom`,marginRight:`marginBottom`}[e]}isHorizontal(){return this.params.direction===`horizontal`}isVertical(){return this.params.direction===`vertical`}cssOverflowAdjustment(){return Math.trunc(this.translate/2**23)*2**23}getSlideIndex(e){let{slidesEl:t,params:n}=this,r=dd(rd(t,`.${n.slideClass}, swiper-slide`)[0]);return dd(e)-(r??0)}getSlideIndexByData(e){return this.getSlideIndex(this.slides.find(t=>Number(t.getAttribute(`data-swiper-slide-index`))===e))}getSlideIndexWhenGrid(e){return this.grid&&this.params.grid&&this.params.grid.rows>1&&(this.params.grid.fill===`column`?e=Math.floor(e/this.params.grid.rows):this.params.grid.fill===`row`&&(e%=Math.ceil(this.slides.length/this.params.grid.rows))),e}recalcSlides(){let{slidesEl:e,params:t}=this;this.slides=rd(e,`.${t.slideClass}, swiper-slide`)}enable(){this.enabled||(this.enabled=!0,this.params.grabCursor&&this.setGrabCursor(),this.emit(`enable`))}disable(){this.enabled&&(this.enabled=!1,this.params.grabCursor&&this.unsetGrabCursor(),this.emit(`disable`))}setProgress(e,t){e=Math.min(Math.max(e,0),1);let n=this.minTranslate(),r=(this.maxTranslate()-n)*e+n;this.translateTo(r,t===void 0?0:t),this.updateActiveIndex(),this.updateSlidesClasses()}emitContainerClasses(){if(!this.params._emitClasses||!this.el)return;let e=this.el.className.split(` `).filter(e=>e.indexOf(`swiper`)===0||e.indexOf(this.params.containerModifierClass)===0);this.emit(`_containerClasses`,e.join(` `))}getSlideClasses(e){return this.destroyed?``:e.className.split(` `).filter(e=>e.indexOf(`swiper-slide`)===0||e.indexOf(this.params.slideClass)===0).join(` `)}emitSlidesClasses(){if(!this.params._emitClasses||!this.el)return;let e=[];this.slides.forEach(t=>{let n=this.getSlideClasses(t);e.push({slideEl:t,classNames:n}),this.emit(`_slideClass`,t,n)}),this.emit(`_slideClasses`,e)}slidesPerViewDynamic(e=`current`,t=!1){let{params:n,slides:r,slidesGrid:i,slidesSizesGrid:a,size:o,activeIndex:s}=this,c=1;if(typeof n.slidesPerView==`number`)return n.slidesPerView;if(!o)return c;if(n.centeredSlides){let e=r[s]?Math.ceil(r[s].swiperSlideSize??0):0,t=!1;for(let n=s+1;n<r.length;n+=1)r[n]&&!t&&(e+=Math.ceil(r[n].swiperSlideSize??0),c+=1,e>o&&(t=!0));for(let n=s-1;n>=0;--n)r[n]&&!t&&(e+=r[n].swiperSlideSize??0,c+=1,e>o&&(t=!0))}else if(e===`current`)for(let e=s+1;e<r.length;e+=1)(t?i[e]+a[e]-i[s]<o:i[e]-i[s]<o)&&(c+=1);else for(let e=s-1;e>=0;--e)i[s]-i[e]<o&&(c+=1);return c}update(){let e=this;if(!e||e.destroyed)return;let{snapGrid:t,params:n}=e;n.breakpoints&&e.setBreakpoint(),n.lazyPreload&&[...e.el.querySelectorAll(`[loading="lazy"]`)].forEach(t=>{t.complete&&Cd(e,t)}),e.updateSize(),e.updateSlides(),e.updateProgress(),e.updateSlidesClasses();function r(){let t=e.rtlTranslate?e.translate*-1:e.translate,n=Math.min(Math.max(t,e.maxTranslate()),e.minTranslate());e.setTranslate(n),e.updateActiveIndex(),e.updateSlidesClasses()}let i;if(n.freeMode?.enabled&&!n.cssMode)r(),n.autoHeight&&e.updateAutoHeight();else{if((n.slidesPerView===`auto`||n.slidesPerView>1)&&e.isEnd&&!n.centeredSlides){let t=e.virtual&&n.virtual?.enabled?e.virtual.slides.length:e.slides.length;i=e.slideTo(t-1,0,!1,!0)}else i=e.slideTo(e.activeIndex,0,!1,!0);i||r()}n.watchOverflow&&t!==e.snapGrid&&e.checkOverflow(),e.emit(`update`)}changeDirection(e,t=!0){let n=this,r=n.params.direction;return e||=r===`horizontal`?`vertical`:`horizontal`,e===r||e!==`horizontal`&&e!==`vertical`||(n.el.classList.remove(`${n.params.containerModifierClass}${r}`),n.el.classList.add(`${n.params.containerModifierClass}${e}`),n.emitContainerClasses(),n.params.direction=e,n.rtlTranslate=e===`horizontal`&&n.rtl,n.slides.forEach(t=>{e===`vertical`?t.style.width=``:t.style.height=``}),n.emit(`changeDirection`),t&&n.update()),n}changeLanguageDirection(e){let t=this;t.rtl&&e===`rtl`||!t.rtl&&e===`ltr`||(t.rtl=e===`rtl`,t.rtlTranslate=t.params.direction===`horizontal`&&t.rtl,t.rtl?(t.el.classList.add(`${t.params.containerModifierClass}rtl`),t.el.dir=`rtl`):(t.el.classList.remove(`${t.params.containerModifierClass}rtl`),t.el.dir=`ltr`),t.update())}mount(e){let t=this;if(t.mounted)return!0;if(typeof document>`u`)return!1;let n=e??t.params.el,r=null;if(typeof n==`string`?r=document.querySelector(n):n instanceof HTMLElement&&(r=n),!r)return!1;r.swiper=t;let i=r.parentNode;i&&i.host&&i.host.nodeName===t.params.swiperElementNodeName.toUpperCase()&&(t.isElement=!0);let a=()=>`.${(t.params.wrapperClass||``).trim().split(` `).join(`.`)}`,o=r&&r.shadowRoot?r.shadowRoot.querySelector(a()):rd(r,a())[0];!o&&t.params.createElements&&(o=sd(`div`,t.params.wrapperClass),r.append(o),rd(r,`.${t.params.slideClass}`).forEach(e=>{o.append(e)}));let s=t.isElement?r.parentNode.host:null;return Object.assign(t,{el:r,wrapperEl:o,slidesEl:t.isElement&&!s.slideSlots?s:o,hostEl:t.isElement?s:r,mounted:!0,rtl:r.dir.toLowerCase()===`rtl`||ud(r,`direction`)===`rtl`,rtlTranslate:t.params.direction===`horizontal`&&(r.dir.toLowerCase()===`rtl`||ud(r,`direction`)===`rtl`),wrongRTL:ud(o,`display`)===`-webkit-box`}),!0}init(e){let t=this;if(t.initialized||t.mount(e)===!1)return t;if(t.emit(`beforeInit`),t.params.breakpoints&&t.setBreakpoint(),t.addClasses(),t.updateSize(),t.updateSlides(),t.params.watchOverflow&&t.checkOverflow(),t.params.grabCursor&&t.enabled&&t.setGrabCursor(),t.params.loop&&t.virtual&&t.params.virtual?.enabled?t.slideTo((t.params.initialSlide??0)+(t.virtual.slidesBefore??0),0,t.params.runCallbacksOnInit,!1,!0):t.slideTo(t.params.initialSlide,0,t.params.runCallbacksOnInit,!1,!0),t.params.loop&&t.loopCreate(void 0,!0),t.attachEvents(),t.params.lazyPreload){let e=[...t.el.querySelectorAll(`[loading="lazy"]`)];t.isElement&&e.push(...t.hostEl.querySelectorAll(`[loading="lazy"]`)),e.forEach(e=>{e.complete&&Cd(t,e)})}return t.initialized=!0,Td(t),t.emit(`init`),t.emit(`afterInit`),t}destroy(e=!0,t=!0){let n=this,{params:r,el:i,wrapperEl:a,slides:o}=n;return n.params===void 0||n.destroyed||(n.emit(`beforeDestroy`),n.initialized=!1,n.detachEvents(),r.loop&&n.loopDestroy(),t&&(n.removeClasses(),i&&typeof i!=`string`&&i.removeAttribute(`style`),a&&a.removeAttribute(`style`),o&&o.length&&o.forEach(e=>{e.classList.remove(r.slideVisibleClass,r.slideFullyVisibleClass,r.slideActiveClass,r.slideNextClass,r.slidePrevClass),e.removeAttribute(`style`),e.removeAttribute(`data-swiper-slide-index`)})),n.emit(`destroy`),Object.keys(n.eventsListeners).forEach(e=>{n.off(e)}),e!==!1&&(n.el&&typeof n.el!=`string`&&(n.el.swiper=null),Ju(n)),n.destroyed=!0),null}static extendDefaults(e){td(Vf,e)}static installModule(t){e.prototype.__modules__||(e.prototype.__modules__=[]);let n=e.prototype.__modules__;typeof t==`function`&&n.indexOf(t)<0&&n.push(t)}static use(t){return Array.isArray(t)?(t.forEach(t=>e.installModule(t)),e):(e.installModule(t),e)}};Object.defineProperty(Hf,"extendedDefaults",{get(){return Vf}}),Object.defineProperty(Hf,"defaults",{get(){return Id}});var Uf=Bf,Wf=Hf.prototype;Object.keys(Uf).forEach(e=>{let t=Uf[e];Object.keys(t).forEach(e=>{Wf[e]=t[e]})}),Hf.use([cf,sf]);function Gf(e,t,n){let r=document.createElement(e);return r.className=t,n&&(r.textContent=n),r}function Kf(e,t){if(e.replaceChildren(),e.hidden=!t.credit,!t.credit)return;let n=Gf(`a`,``,t.credit);n.href=t.source;let r=Gf(`a`,``,`CC BY-SA 4.0`);r.href=t.licenseUrl;for(let e of[n,r])e.target=`_blank`,e.rel=`noopener noreferrer`;e.append(`Fotografía de `,n,` · `,r)}function qf(){return matchMedia(`(prefers-reduced-motion: reduce)`).matches||document.documentElement.classList.contains(`motion-paused`)}var Jf=new Intl.NumberFormat(`es-AR`,{maximumFractionDigits:2});function Yf(e){return typeof e==`boolean`?e?`Sí`:`No`:typeof e==`number`&&Number.isFinite(e)?Jf.format(e):typeof e==`string`?e.trim():``}function Xf(e,t){return Number.isFinite(e)&&e>=0?Jf.format(e)+` `+t:``}function Zf(e){let t=Gf(`dl`,`vd-facts`);for(let[n,r]of e){let e=Yf(r);if(!e)continue;let i=Gf(`div`,`vd-fact`);i.append(Gf(`dt`,``,n),Gf(`dd`,``,e)),t.append(i)}return t}function Qf(e){if(typeof e!=`string`||!e.trim())return null;try{let t=new URL(e);return t.protocol===`https:`&&!t.username&&!t.password?t.href:null}catch{return null}}function $f(e,t){e.replaceChildren();let n=[];t.demo&&n.push([`Unidad de ejemplo`,[[`Año`,String(t.year)],[`Kilometraje`,Xf(t.mileage,`km`)]]]),t.condition===`used`&&n.push([`Estado e historial`,[[`Año`,t.year?.toString()],[`Kilometraje`,Xf(t.mileage,`km`)],[`Estado de la unidad`,t.unitState],[`Mantenimiento`,t.maintenance],[`Services registrados`,t.serviceRecords],[`Único dueño`,t.singleOwner],[`Garantía`,t.warranty]]]),n.push([`Especificaciones`,[[`Carrocería`,t.category],[t.condition?`Color`:`Color de la imagen`,t.color],[`Combustible`,t.fuel],[`Motor`,t.engine],[`Potencia`,Xf(t.power,`CV`)],[`Transmisión`,t.transmission],[`Tracción`,t.drive],[`Control de tracción`,t.tractionControl],[`Dirección`,t.steering],[`Torque`,t.torque],[`Consumo`,t.consumption],[`Puertas`,t.doors],[`Plazas`,t.seats]]]);for(let[e,r]of[[`Rendimiento`,`performance`],[`Equipamiento exterior`,`exterior`],[`Equipamiento interior`,`interior`],[`Seguridad`,`safety`],[`Tecnología`,`technology`],[`Dimensiones`,`dimensions`]])Array.isArray(t[r])&&n.push([e,t[r].map(e=>[e.label,e.value])]);n.push([`Información comercial`,[[`Año`,t.condition===`new`?t.year?.toString():null],[`Garantía`,t.condition===`new`?t.warranty:null],[`Disponibilidad`,t.availabilityLabel],[`Sucursal`,t.location],[`Financiación`,t.financing],[`Entrega inmediata`,t.immediate]]]);for(let[t,r]of n){let n=Zf(r);if(!n.childElementCount)continue;let i=Gf(`section`,`vd-spec-group`);i.append(Gf(`h2`,``,t),n),e.append(i)}if(t.source){let n=Gf(`a`,`vd-source text-link`,`Ver documentación del fabricante`);n.href=t.source,n.target=`_blank`,n.rel=`noopener noreferrer`,n.insertAdjacentHTML(`beforeend`,au(`arrow-up-right`)),e.append(n)}}function ep(e,{back:t,contact:n}){e.innerHTML=`
+    </div></div>`;let h=t=>e.querySelector(t),g=Wu(h(`.cfg-art`),r,()=>o),_=qu(h(`.cfg-price`),r);h(`.cfg-back`).href=`#autos/ficha/`+encodeURIComponent(t.id),h(`h1`).textContent=[t.name,t.version].filter(Boolean).join(` `),h(`.cfg-maker`).textContent=t.brandName||Nl.find(e=>e.id===t.brand)?.name||t.brand;let v=h(`.cfg-notice`),y=h(`.cfg-nav`),b=h(`.cfg-options`);for(let e of[y,b])e.addEventListener(`wheel`,t=>{t.ctrlKey||t.shiftKey||t.deltaX||e.scrollWidth<=e.clientWidth||(t.preventDefault(),e.scrollLeft+=t.deltaY)},{passive:!1});let x=h(`.cfg-summary`),S=h(`.cfg-sources`);h(`.cfg-info`).onclick=()=>S.showModal();let C=e=>Gl(e,a.currency);function w(e,t,n=`Reintentar`){if(v.replaceChildren(),v.hidden=!e,e&&(v.append(document.createTextNode(e+` `)),t)){let e=Ju(`button`,`text-link`,n);e.type=`button`,e.onclick=t,v.append(e)}}function T(){let e=x.querySelector(`.cfg-contact`);if(!e)return;let t=d?.whatsappUrl&&/^https:\/\/wa\.me\/\d+\?text=/.test(d.whatsappUrl),n=Ju(`a`,`pill-button button-dark`,`Consultar por WhatsApp`);if(t){let e=new URL(d.whatsappUrl);if(location.protocol===`https:`&&!/^(localhost|127\.|\[::1\]|192\.168\.|10\.|172\.(1[6-9]|2\d|3[01])\.)/.test(location.hostname)){let t=new URL(h(`.cfg-back`).hash,location.origin+location.pathname);e.searchParams.set(`text`,e.searchParams.get(`text`)+`
+`+t.href)}n.href=e.href,n.target=`_blank`,n.rel=`noopener noreferrer`}let r=d?`WhatsApp no disponible`:`Calculando…`;e.replaceChildren(t?n:Ju(`p`,`cfg-unavailable`,r)),Yl(e)}async function E(e=!1){f?.abort();let t=new AbortController;f=t,d=null,w(``),_.pending(),T();try{if(n){let e=await fetch(`/api/public/`+i+`/quote`,{method:`POST`,credentials:`omit`,cache:`no-store`,signal:t.signal,headers:{"Content-Type":`application/json`},body:JSON.stringify({revision:s,selected:l})});if(t.signal.aborted)return;if(!e.ok){if(e.status===409||e.status===404){_.unavailable(),w(`La publicación cambió. Actualizá sus opciones para continuar.`,M,`Actualizar`);return}throw Error(`No se pudo validar la cotización.`)}let n=await e.json();if(t.signal.aborted)return;d=n}else d=gu(a,l);_.confirm(d,e),u===c.length&&O(d),T()}catch{t.signal.aborted||(_.unavailable(),w(`No se pudo validar la cotización.`,E))}}function D(e){return e.kind===`colors`?`Pintura`:{"Modelo y versión":`Versión`,"Pintura exterior":`Pintura`,"Llantas y neumáticos":`Llantas`,Iluminación:`Luces`,Equipamiento:`Equipo`}[e.title]??e.title}function O(e){x.replaceChildren();let t=Ju(`div`,`cfg-breakdown`),r=a.stages.find(e=>e.kind===`colors`)?.options.find(t=>e.lines.some(e=>e.optionId===t.id));for(let[n,i]of c.entries()){let s=e.lines.filter(e=>e.stageId===i.id);if(!s.length)continue;let c=i.options.some(e=>!e.standard&&e.available!==!1),l=Ju(c?`button`:`div`,`cfg-review`),u=D(i);l.append(Ju(`span`,`cfg-review-heading`,u));let d=i.options.find(e=>e.id===s[0]?.optionId),f=Gu(a,i,d,r?.swatch,o);f&&l.append(f);for(let e of s){let t=Ju(`span`,`cfg-review-line`,e.label);e.price&&t.append(Ju(`small`,``,`+ `+C(e.price))),l.append(t)}c&&(l.type=`button`,l.setAttribute(`aria-label`,`Editar `+i.title),l.onclick=()=>k(n)),t.append(l)}t.classList.toggle(`cfg-scroll`,t.childElementCount>5||!!t.querySelector(`.cfg-review-line + .cfg-review-line`));let i=Ju(`dl`,`cfg-bill`),s=e.extras?[[`Precio base`,e.basePrice],[`Adicionales`,e.extras]]:[];s.push([e.estimated?`Total estimado`:`Total`,e.total]);for(let[e,t]of s){let r=Ju(`div`);r.append(Ju(`dt`,``,e),Ju(`dd`,``,d||!n?C(t):`Calculando…`)),i.append(r)}let l=Ju(`div`,`cfg-finish`);l.append(i,Ju(`div`,`cfg-contact`)),t.childElementCount&&x.append(t),x.append(l),T()}function k(t){S.open&&S.close(),u=Math.max(0,Math.min(t,c.length)),j(!0),(u===c.length?y.children[u]:h(`#cfg-stage-title`)).focus({preventScroll:!0}),e.getBoundingClientRect().top<-40&&e.scrollIntoView({block:`start`,behavior:r()?`instant`:`smooth`})}h(`.cfg-prev`).onclick=()=>u?k(u-1):h(`.cfg-back`).click(),h(`.cfg-next`).onclick=()=>k(u+1);function A(e,t,n){let r=e.kind===`model`&&Ku(t.facts);if(r){b.append(r);return}let i=Gu(a,e,t,n?.swatch,o);i&&b.append(i);let s=Ju(`div`,`cfg-included`);s.insertAdjacentHTML(`beforeend`,ou(`check`)),s.append(`Incluido de serie`),b.append(s)}function j(t=!1){let n=c[u],i=d||gu(a,l);Array.from(y.children).forEach((e,t)=>t===u?e.setAttribute(`aria-current`,`step`):e.removeAttribute(`aria-current`));let s=y.children[u];s&&y.scrollWidth>y.clientWidth&&y.scrollTo({left:s.offsetLeft-y.offsetLeft-(y.clientWidth-s.offsetWidth)/2,behavior:r()?`instant`:`smooth`});let f=[`interior`,`equipment`,`packages`],p=f.includes(e.dataset.kind)||f.includes(n?.kind);e.dataset.kind=n?.kind||`summary`;let _=a.stages.find(e=>e.kind===`colors`)?.options.find(e=>i.lines.some(t=>t.optionId===e.id));e.style.setProperty(`--cfg-paint`,_?.swatch||`#dde0db`);let v=n?.options.find(e=>i.lines.some(t=>t.optionId===e.id)),S=n?.mode===`single`,w=n?.kind===`model`,k=f.includes(n?.kind)&&n.options.every(e=>e.standard),M=w?h(`.cfg-maker`).textContent:n?D(n):`Resumen`;h(`.cfg-index`).textContent=k?M+` · De serie`:M,h(`#cfg-stage-title`).textContent=n?S&&v?v.label:n.title:`Tu configuración`,h(`.cfg-description`).textContent=w?[a.market,a.year,`0 km`].join(` · `):S&&v?v.description:``,n?.kind===`equipment`&&k&&o?.equipment?.caption&&!a.visuals.equipment?.length&&!a.visuals.rig&&(h(`.cfg-description`).textContent=o.equipment.caption);let N=h(`.cfg-prev`);N.setAttribute(`aria-label`,u?`Etapa anterior`:`Volver a la ficha`),N.hidden=!u;let P=h(`.cfg-next`);P.replaceChildren(u===c.length-1?`Ver resumen`:`Continuar`),P.insertAdjacentHTML(`beforeend`,ou(`arrow-right`)),Yl(h(`.cfg-controls`)),h(`.cfg-dock`).hidden=!n,h(`.cfg-info`).hidden=!n,x.replaceChildren(),b.replaceChildren(),b.classList.toggle(`cfg-strip`,!!n&&(n.options.length>7||n.options.length>1&&n.kind!==`colors`)),b.classList.toggle(`cfg-many`,!!n&&n.options.length>1&&n.kind!==`colors`),x.hidden=!!n;let F=h(`.cfg-sources ul`),ee=h(`.cfg-specs`);if(ee.replaceChildren(),F.replaceChildren(),!n)O(i);else{let e=new Set(Object.values(a.visuals).filter(Array.isArray).flat().map(e=>e.sourceId));for(let t of a.stages.filter(e=>!c.includes(e)))for(let n of t.options.filter(e=>e.standard)){n.sources.forEach(t=>e.add(t));let t=Ju(`div`,`cfg-option-facts`);t.append(Ju(`strong`,``,n.label));for(let e of[n.description,...n.facts||[]].filter(Boolean))t.append(Ju(`p`,``,e));ee.append(t)}for(let t of n.options){t.sources.forEach(t=>e.add(t));let s=i.lines.some(e=>e.optionId===t.id),c=Ju(`button`,`cfg-option`);c.type=`button`,c.dataset.option=t.id,c.setAttribute(`aria-pressed`,String(s));let u=i.lines.find(e=>e.optionId===t.id)?.included&&!t.standard,f=t.standard?`De serie`:u?`Incluido en el paquete`:t.price?`+ `+C(t.price):`Sin adicional`,p;try{if(t.available===!1)throw Error(`Sin disponibilidad`);if(u&&!l.includes(t.id))throw Error(`Incluido en el paquete`);p=_u(a,l,n,t)}catch(e){c.disabled=!0,f=e.message}let m=S&&n.options.length===1;if(c.setAttribute(`aria-label`,t.label+` · `+f),t.swatch&&n.kind===`colors`)c.classList.add(`cfg-color`),c.style.setProperty(`--swatch`,t.swatch),c.title=t.label+` · `+f,c.innerHTML=`<span class="cfg-swatch"></span>`,s&&(h(`.cfg-description`).textContent=[f,t.description].filter(Boolean).join(` · `));else{let e=Uu(a,n,t);if(e)c.append(e);else if(t.swatch||o?.wheelFinishes?.[t.id]){let e=Gu(a,n,t,_?.swatch,o);e&&c.append(e)}c.append(Ju(`strong`,``,t.label),Ju(`small`,``,f))}if(c.disabled&&!s&&(c.title=f),s&&(t.description||t.facts?.length)){let e=Ju(`div`,`cfg-option-facts`);e.append(Ju(`strong`,``,t.label)),t.description&&e.append(Ju(`p`,``,t.description));for(let n of t.facts||[])e.append(Ju(`p`,``,n));ee.append(e)}c.onclick=()=>{if(!p||n.mode===`single`&&s)return;l=p,d=null;let e=b.scrollLeft;j(),r()||X.fromTo(h(`.cfg-caption`),{opacity:.4,y:4},{opacity:1,y:0,duration:.32,overwrite:!0}),b.scrollLeft=e,Array.from(b.children).find(e=>e.dataset.option===t.id)?.focus({preventScroll:!0}),E(!0)},k||(m?A(n,t,_):b.append(c))}if(o?.reference){let e=Ju(`a`,``,`Créditos, cambios y licencias de las fotografías`);e.href=`./media/configurator/creditos.txt`,e.target=`_blank`,e.rel=`noopener noreferrer`;let t=Ju(`li`);t.append(e),F.append(t)}for(let t of a.sources.filter(t=>e.has(t.id))){let e=Ju(`a`,``,t.title);e.href=t.url,e.target=`_blank`,e.rel=`noopener noreferrer`;let n=Ju(`li`);n.append(e,` · `+t.market+` · `+t.consulted),F.append(n)}}b.hidden=!b.childElementCount,t&&(b.scrollLeft=0),g.show(a,n,i),T(),m?.progress(1).kill(),t&&n&&!r()&&(m=X.fromTo([h(`.cfg-caption`),b],{y:12,opacity:0},{y:0,opacity:1,delay:p?.46:.18,duration:.47,ease:`power3.out`,clearProps:`transform,opacity`}))}async function M(){p?.abort(),f?.abort();let r=new AbortController;p=r,d=null,_.pending(),T(),a||(h(`.cfg-work`).hidden=!0),a||w(`Cargando configuración…`);try{let d=n?await Vl(i,r.signal):{revision:1,definition:Fl(t.id)};if(!d?.definition)throw Error(`Configuración inexistente.`);if(r.signal.aborted)return;if(a&&s===d.revision){E();return}let f=a,p=new Set(l),m=c[u]?.id;if(a=d.definition,o=Mu(t,a),n&&o?.reference&&!Object.values(a.visuals).some(e=>Array.isArray(e)?e.length:e)){let e=Fl(t.id);if(e&&Mu(t,e)===o){let t=new Set(a.stages.flatMap(e=>e.options.map(e=>e.id))),n=Object.fromEntries(Object.entries(e.visuals).filter(([,e])=>Array.isArray(e)).map(([e,n])=>[e,n.filter(e=>e.match.every(e=>t.has(e)))])),r=e.sources.filter(e=>Object.values(n).flat().some(t=>t.sourceId===e.id));a={...a,visuals:n,sources:[...a.sources,...r.filter(e=>!a.sources.some(t=>t.id===e.id))]}}}if(c=a.stages.filter(e=>e.kind!==`model`||e.options.some(e=>!e.standard&&e.available!==!1)),s=d.revision,l=mu(a),f){for(let e of a.stages)for(let t of e.options)if(p.has(t.id)&&!l.includes(t.id))try{l=_u(a,l,e,t)}catch{}u=m?Math.max(0,c.findIndex(e=>e.id===m)):c.length}h(`.cfg-edition`).textContent=[a.market,a.year,`0 km`].join(` · `);let g=c.length>6||c.some((e,t)=>c.findIndex(t=>e.kind===t.kind)!==t);e.classList.toggle(`cfg-extended`,g),h(`.cfg-maker`).textContent=[t.brandName||Nl.find(e=>e.id===t.brand)?.name||t.brand,a.market,a.year].join(` · `),y.replaceChildren(...[...c.map(e=>e.title),`Resumen`].map((e,t)=>{let n=Ju(`button`,``,c[t]?D(c[t]):e);return n.setAttribute(`aria-label`,e),n.type=`button`,n.onclick=()=>k(t),n})),h(`.cfg-work`).hidden=!1,j(),E()}catch(e){if(r.signal.aborted)return;_.unavailable(),w(e.status===404?`Esta configuración dejó de estar disponible.`:`No se pudo cargar la configuración.`,M)}}return Yl(e),M(),{refresh:M,destroy(){f?.abort(),p?.abort(),m?.kill(),_.destroy(),S.open&&S.close(),g.destroy(),e.replaceChildren()}}}function Xu(e=``){return e.trim().split(` `).filter(e=>!!e.trim())}function Zu(e){Object.keys(e).forEach(t=>{try{e[t]=null}catch{}try{delete e[t]}catch{}})}function Qu(e,t=0){return setTimeout(e,t)}function $u(){return Date.now()}function ed(e){return window.getComputedStyle(e,null)}function td(e,t=`x`){let n=ed(e),r=n.transform||n.webkitTransform;if(!r||r===`none`)return 0;let i=new DOMMatrixReadOnly(r);return t===`x`?i.m41:i.m42}function nd(e){return typeof e==`object`&&!!e&&!!e.constructor&&Object.prototype.toString.call(e).slice(8,-1)===`Object`}function rd(e){return typeof HTMLElement<`u`&&e instanceof HTMLElement||!!e&&typeof e==`object`&&(e.nodeType===1||e.nodeType===11)}function id(e,...t){let n=Object(e);for(let e=0;e<t.length;e+=1){let r=t[e];if(r==null||rd(r))continue;let i=r,a=Object.keys(Object(i));for(let e=0,t=a.length;e<t;e+=1){let t=a[e];if(t===`__proto__`||t===`constructor`||t===`prototype`)continue;let r=Object.getOwnPropertyDescriptor(i,t);if(!r||!r.enumerable)continue;let o=i[t];nd(n[t])&&nd(o)?o.__swiper__?n[t]=o:id(n[t],o):!nd(n[t])&&nd(o)?(n[t]={},o.__swiper__?n[t]=o:id(n[t],o)):n[t]=o}}return n}function ad(e,t,n){e.style.setProperty(t,n)}function od(e,t=``){let n=[...e.children];return e instanceof HTMLSlotElement&&n.push(...e.assignedElements()),t?n.filter(e=>e.matches(t)):n}function sd(e,t){let n=[t];for(;n.length>0;){let t=n.shift();if(e===t)return!0;n.push(...t.children,...t.shadowRoot?t.shadowRoot.children:[],...t.assignedElements?t.assignedElements():[])}return!1}function cd(e,t){let n=t.contains(e);return!n&&t instanceof HTMLSlotElement&&(n=[...t.assignedElements()].includes(e),n||=sd(e,t)),n}function ld(e){try{console.warn(e)}catch{}}function ud(e,t=[]){let n=document.createElement(e);return n.classList.add(...Array.isArray(t)?t:Xu(t)),n}function dd(e,t){let n=[],r=e.previousElementSibling;for(;r;)(!t||r.matches(t))&&n.push(r),r=r.previousElementSibling;return n}function fd(e,t){let n=[],r=e.nextElementSibling;for(;r;)(!t||r.matches(t))&&n.push(r),r=r.nextElementSibling;return n}function pd(e,t){return window.getComputedStyle(e,null).getPropertyValue(t)}function md(e){if(e&&e.parentNode)return[...e.parentNode.children].indexOf(e)}function hd(e,t){let n=[],r=e.parentElement;for(;r;)(!t||r.matches(t))&&n.push(r),r=r.parentElement;return n}function gd(e,t,n){{let n=window.getComputedStyle(e,null);return e[t===`width`?`offsetWidth`:`offsetHeight`]+parseFloat(n.getPropertyValue(t===`width`?`margin-right`:`margin-top`))+parseFloat(n.getPropertyValue(t===`width`?`margin-left`:`margin-bottom`))}}var _d;function vd(){return typeof window>`u`?{touch:!1}:{touch:`ontouchstart`in window||navigator.maxTouchPoints>0}}function yd(){return _d||=vd(),_d}var bd;function xd({userAgent:e}={}){if(typeof window>`u`)return{ios:!1,android:!1};let t=yd(),n=navigator.platform,r=e||navigator.userAgent,i={ios:!1,android:!1},a=/(Android);?[\s/]+([\d.]+)?/.test(r),o=/(iPhone\sOS|iOS|iPod)/.test(r),s=/iPad/.test(r),c=n===`MacIntel`&&t.touch&&navigator.maxTouchPoints>1,l=s||c;return a&&n!==`Win32`&&(i.os=`android`,i.android=!0),(l||o)&&(i.os=`ios`,i.ios=!0),i}function Sd(e={}){return bd||=xd(e),bd}var Cd;function wd(){if(typeof window>`u`)return{isSafari:!1,isWebView:!1,need3dFix:!1};let e=Sd(),t=navigator.userAgent,n=t.toLowerCase(),r=n.includes(`safari`)&&!n.includes(`chrome`)&&!n.includes(`android`),i=/(iPhone|iPod|iPad).*AppleWebKit(?!.*Safari)/i.test(t);return{isSafari:r,isWebView:i,need3dFix:r||i&&e.ios}}function Td(){return Cd||=wd(),Cd}var Ed=(e,t)=>{if(!e||e.destroyed||!e.params||!e.params.lazyPreload)return;let n=t.closest(e.isElement?`swiper-slide`:`.${e.params.slideClass}`);if(n){let t=n.querySelector(`.${e.params.lazyPreloaderClass}`);!t&&e.isElement&&(n.shadowRoot?t=n.shadowRoot.querySelector(`.${e.params.lazyPreloaderClass}`):requestAnimationFrame(()=>{if(n.shadowRoot){let t=n.shadowRoot.querySelector(`.${e.params.lazyPreloaderClass}`);t&&!t.lazyPreloaderManaged&&t.remove()}})),t&&!t.lazyPreloaderManaged&&t.remove()}},Dd=(e,t)=>{if(!e.slides[t])return;let n=e.slides[t].querySelector(`[loading="lazy"]`);n&&n.removeAttribute(`loading`)},Od=e=>{if(!e||e.destroyed||!e.params||!e.params.lazyPreload)return;let t=e.params.lazyPreloadPrevNext,n=e.slides.length;if(!n||!t||t<0)return;t=Math.min(t,n);let r=e.params.slidesPerView===`auto`?e.slidesPerViewDynamic():Math.ceil(e.params.slidesPerView),i=e.activeIndex;if(e.params.grid&&(e.params.grid.rows??1)>1){let n=i,a=[n-t];a.push(...Array.from({length:t}).map((e,t)=>n+r+t)),e.slides.forEach((t,n)=>{t.column!==void 0&&a.includes(t.column)&&Dd(e,n)});return}let a=i+r-1;if(e.params.rewind||e.params.loop)for(let r=i-t;r<=a+t;r+=1){let t=(r%n+n)%n;(t<i||t>a)&&Dd(e,t)}else for(let r=Math.max(i-t,0);r<=Math.min(a+t,n-1);r+=1)r!==i&&(r>a||r<i)&&Dd(e,r)};function kd(e,t=`window`,n){if(!e||t===`container`&&!n)return;let r=!1,i=t===`window`?window.innerHeight:n.clientHeight,a=Object.keys(e).map(e=>{if(typeof e==`string`&&e.indexOf(`@`)===0){let t=parseFloat(e.substr(1));return{value:i*t,point:e}}return{value:e,point:e}});a.sort((e,t)=>parseInt(String(e.value),10)-parseInt(String(t.value),10));for(let e=0;e<a.length;e+=1){let{point:i,value:o}=a[e];t===`window`?window.matchMedia(`(min-width: ${o}px)`).matches&&(r=i):o<=n.clientWidth&&(r=i)}return r||`max`}var Ad=(e,t)=>!!(e.grid&&t.grid&&t.grid.rows>1);function jd(){let e=this,{realIndex:t,initialized:n,params:r,el:i}=e,a=r.breakpoints;if(!a||a&&Object.keys(a).length===0)return;let o=r.breakpointsBase===`window`||!r.breakpointsBase?r.breakpointsBase:`container`,s=[`window`,`container`].includes(r.breakpointsBase)||!r.breakpointsBase?e.el:document.querySelector(r.breakpointsBase),c=e.getBreakpoint(a,o,s);if(!c||e.currentBreakpoint===c)return;let l=a,u=(c in l?l[c]:void 0)||e.originalParams,d=Ad(e,r),f=Ad(e,u),p=e.params.grabCursor,m=u.grabCursor,h=r.enabled;d&&!f?(i.classList.remove(`${r.containerModifierClass}grid`,`${r.containerModifierClass}grid-column`),e.emitContainerClasses()):!d&&f&&(i.classList.add(`${r.containerModifierClass}grid`),(u.grid.fill&&u.grid.fill===`column`||!u.grid.fill&&r.grid.fill===`column`)&&i.classList.add(`${r.containerModifierClass}grid-column`),e.emitContainerClasses()),p&&!m?e.unsetGrabCursor():!p&&m&&e.setGrabCursor();let g=(e,t)=>e[t];[`navigation`,`pagination`,`scrollbar`].forEach(t=>{let n=g(u,t);if(n===void 0)return;let i=g(r,t),a=typeof i==`object`&&!!i&&i.enabled,o=typeof n==`object`&&!!n&&n.enabled,s=e[t];a&&!o&&s?.disable?.(),!a&&o&&s?.enable?.()});let _=u.direction&&u.direction!==r.direction,v=r.loop&&(u.slidesPerView!==r.slidesPerView||_),y=r.loop;_&&n&&e.changeDirection(),id(e.params,u);let b=e.params.enabled,x=e.params.loop;Object.assign(e,{allowTouchMove:e.params.allowTouchMove,allowSlideNext:e.params.allowSlideNext,allowSlidePrev:e.params.allowSlidePrev}),h&&!b?e.disable():!h&&b&&e.enable(),e.currentBreakpoint=c,e.emit(`_beforeBreakpoint`,u),n&&(v?(e.loopDestroy(),e.updateSlides(),e.loopCreate(t)):!y&&x?(e.updateSlides(),e.loopCreate(t)):y&&!x&&e.loopDestroy()),e.emit(`breakpoint`,u)}var Md={setBreakpoint:jd,getBreakpoint:kd};function Nd(){let e=this,{isLocked:t,params:n}=e,{slidesOffsetBefore:r}=n;if(r){let t=e.slides.length-1,n=e.slidesGrid[t]+e.slidesSizesGrid[t]+r*2;e.isLocked=e.size>n}else e.isLocked=e.snapGrid.length===1;n.allowSlideNext===!0&&(e.allowSlideNext=!e.isLocked),n.allowSlidePrev===!0&&(e.allowSlidePrev=!e.isLocked),t&&t!==e.isLocked&&(e.isEnd=!1),t!==e.isLocked&&e.emit(e.isLocked?`lock`:`unlock`)}var Pd={checkOverflow:Nd};function Fd(e,t){let n=[];return e.forEach(e=>{typeof e==`object`?Object.keys(e).forEach(r=>{e[r]&&n.push(t+r)}):typeof e==`string`&&n.push(t+e)}),n}function Id(){let e=this,{classNames:t,params:n,rtl:r,el:i,device:a}=e,o=Fd([`initialized`,n.direction,{"free-mode":e.params.freeMode&&n.freeMode.enabled},{autoheight:n.autoHeight},{rtl:r},{grid:n.grid&&n.grid.rows>1},{"grid-column":n.grid&&n.grid.rows>1&&n.grid.fill===`column`},{android:a.android},{ios:a.ios},{"css-mode":n.cssMode},{centered:n.cssMode&&n.centeredSlides},{"watch-progress":n.watchSlidesProgress}],n.containerModifierClass);t.push(...o),i.classList.add(...t),e.emitContainerClasses()}function Ld(){let e=this,{el:t,classNames:n}=e;t&&typeof t!=`string`&&(t.classList.remove(...n),e.emitContainerClasses())}var Rd={addClasses:Id,removeClasses:Ld},zd={init:!0,direction:`horizontal`,oneWayMovement:!1,swiperElementNodeName:`SWIPER-CONTAINER`,touchEventsTarget:`wrapper`,initialSlide:0,speed:300,cssMode:!1,updateOnWindowResize:!0,resizeObserver:!0,nested:!1,createElements:!1,eventsPrefix:`swiper`,enabled:!0,focusableElements:`input, select, option, textarea, button, video, label`,width:null,height:null,preventInteractionOnTransition:!1,userAgent:null,url:null,edgeSwipeDetection:!1,edgeSwipeThreshold:20,autoHeight:!1,setWrapperSize:!1,virtualTranslate:!1,effect:`slide`,breakpoints:void 0,breakpointsBase:`window`,spaceBetween:0,slidesPerView:1,slidesPerGroup:1,slidesPerGroupSkip:0,slidesPerGroupAuto:!1,centeredSlides:!1,centeredSlidesBounds:!1,slidesOffsetBefore:0,slidesOffsetAfter:0,normalizeSlideIndex:!0,centerInsufficientSlides:!1,snapToSlideEdge:!1,watchOverflow:!0,roundLengths:!1,touchRatio:1,touchAngle:45,simulateTouch:!0,shortSwipes:!0,longSwipes:!0,longSwipesRatio:.5,longSwipesMs:300,followFinger:!0,allowTouchMove:!0,threshold:5,touchMoveStopPropagation:!1,touchStartPreventDefault:!0,touchStartForcePreventDefault:!1,touchReleaseOnEdges:!1,uniqueNavElements:!0,resistance:!0,resistanceRatio:.85,watchSlidesProgress:!1,grabCursor:!1,preventClicks:!0,preventClicksPropagation:!0,slideToClickedSlide:!1,loop:!1,loopAddBlankSlides:!0,loopAdditionalSlides:0,loopPreventsSliding:!0,rewind:!1,allowSlidePrev:!0,allowSlideNext:!0,swipeHandler:null,noSwiping:!0,noSwipingClass:`swiper-no-swiping`,noSwipingSelector:null,passiveListeners:!0,maxBackfaceHiddenSlides:10,containerModifierClass:`swiper-`,slideClass:`swiper-slide`,slideBlankClass:`swiper-slide-blank`,slideActiveClass:`swiper-slide-active`,slideVisibleClass:`swiper-slide-visible`,slideFullyVisibleClass:`swiper-slide-fully-visible`,slideNextClass:`swiper-slide-next`,slidePrevClass:`swiper-slide-prev`,wrapperClass:`swiper-wrapper`,lazyPreload:!0,lazyPreloaderClass:`swiper-lazy-preloader`,lazyPreloadPrevNext:0,runCallbacksOnInit:!0,_emitClasses:!1},Bd={on(e,t,n){let r=this;if(!r.eventsListeners||r.destroyed||typeof t!=`function`)return r;let i=n?`unshift`:`push`;return e.split(` `).forEach(e=>{r.eventsListeners[e]||(r.eventsListeners[e]=[]),r.eventsListeners[e][i](t)}),r},once(e,t,n){let r=this;if(!r.eventsListeners||r.destroyed||typeof t!=`function`)return r;let i=function(...n){r.off(e,i),i.__emitterProxy&&delete i.__emitterProxy,t.apply(r,n)};return i.__emitterProxy=t,r.on(e,i,n)},onAny(e,t){let n=this;if(!n.eventsListeners||n.destroyed||typeof e!=`function`)return n;let r=t?`unshift`:`push`;return n.eventsAnyListeners.indexOf(e)<0&&n.eventsAnyListeners[r](e),n},offAny(e){let t=this;if(!t.eventsListeners||t.destroyed||!t.eventsAnyListeners)return t;let n=t.eventsAnyListeners.indexOf(e);return n>=0&&t.eventsAnyListeners.splice(n,1),t},off(e,t){let n=this;return!n.eventsListeners||n.destroyed||!n.eventsListeners||e.split(` `).forEach(e=>{t===void 0?n.eventsListeners[e]=[]:n.eventsListeners[e]&&n.eventsListeners[e].forEach((r,i)=>{(r===t||r.__emitterProxy&&r.__emitterProxy===t)&&n.eventsListeners[e].splice(i,1)})}),n},emit(...e){let t=this;if(!t.eventsListeners||t.destroyed||!t.eventsListeners)return t;let n,r,i;if(typeof e[0]==`string`||Array.isArray(e[0]))n=e[0],r=e.slice(1,e.length),i=t;else{let a=e[0];n=a.events,r=a.data??[],i=a.context||t}return r.unshift(i),(Array.isArray(n)?n:n.split(` `)).forEach(e=>{t.eventsAnyListeners&&t.eventsAnyListeners.length&&t.eventsAnyListeners.forEach(t=>{t.apply(i,[e,...r])}),t.eventsListeners&&t.eventsListeners[e]&&t.eventsListeners[e].forEach(e=>{e.apply(i,r)})}),t}};function Vd(e){let t=this;t.destroyed||t.enabled&&(t.allowClick||(t.params.preventClicks&&e.preventDefault(),t.params.preventClicksPropagation&&t.animating&&(e.stopPropagation(),e.stopImmediatePropagation())))}function Hd(){let e=this;e.destroyed||e.documentTouchHandlerProceeded||(e.documentTouchHandlerProceeded=!0,e.params.touchReleaseOnEdges&&(e.el.style.touchAction=`auto`))}function Ud(e){let t=this;t.destroyed||(Ed(t,e.target),e.type===`error`||t.params.cssMode||t.params.slidesPerView!==`auto`&&!t.params.autoHeight||t.update())}function Wd(){let e=this,{params:t,el:n}=e;if(n&&n.offsetWidth===0)return;t.breakpoints&&e.setBreakpoint();let{allowSlideNext:r,allowSlidePrev:i,snapGrid:a}=e,o=e.virtual&&e.params.virtual?.enabled;e.allowSlideNext=!0,e.allowSlidePrev=!0,e.updateSize(),e.updateSlides(),e.updateSlidesClasses();let s=o&&t.loop;if((t.slidesPerView===`auto`||t.slidesPerView>1)&&e.isEnd&&!e.isBeginning&&!e.params.centeredSlides&&!s){let t=o?e.virtual.slides.length:e.slides.length;e.slideTo(t-1,0,!1,!0)}else e.params.loop&&!o?e.slideToLoop(e.realIndex,0,!1,!0):e.slideTo(e.activeIndex,0,!1,!0);if(e.autoplay&&e.autoplay.running&&e.autoplay.paused){let t=e.autoplay;clearTimeout(t.resizeTimeout),t.resizeTimeout=setTimeout(()=>{e.autoplay&&e.autoplay.running&&e.autoplay.paused&&e.autoplay.resume()},500)}e.allowSlidePrev=i,e.allowSlideNext=r,e.params.watchOverflow&&a!==e.snapGrid&&e.checkOverflow()}function Gd(){let e=this;if(e.destroyed)return;let{wrapperEl:t,rtlTranslate:n,enabled:r}=e;if(!r)return;e.previousTranslate=e.translate,e.translate=e.isHorizontal()?-t.scrollLeft:-t.scrollTop,e.translate===0&&(e.translate=0),e.updateActiveIndex(),e.updateSlidesClasses();let i,a=e.maxTranslate()-e.minTranslate();i=a===0?0:(e.translate-e.minTranslate())/a,i!==e.progress&&e.updateProgress(n?-e.translate:e.translate),e.emit(`setTranslate`,e.translate,!1)}function Kd(e){let t=this;if(t.destroyed)return;let n=t.touchEventsData,r=e.originalEvent??e;if(r.type!==`touchend`&&r.type!==`touchcancel`){if(n.touchId!==null||r.pointerId!==n.pointerId)return}else{let e=[...r.changedTouches].find(e=>e.identifier===n.touchId);if(!e||e.identifier!==n.touchId)return}if([`pointercancel`,`pointerout`,`pointerleave`,`contextmenu`].includes(r.type)&&!([`pointercancel`,`contextmenu`].includes(r.type)&&(t.browser.isSafari||t.browser.isWebView)))return;n.pointerId=null,n.touchId=null,n.startEventPath=void 0,n.lastMoveEvent=void 0;let{params:i,touches:a,rtlTranslate:o,slidesGrid:s,enabled:c}=t;if(!c||!i.simulateTouch&&r.pointerType===`mouse`)return;if(n.allowTouchCallbacks&&t.emit(`touchEnd`,r),n.allowTouchCallbacks=!1,!n.isTouched){n.isMoved&&i.grabCursor&&t.setGrabCursor(!1),n.isMoved=!1,n.startMoving=!1;return}i.grabCursor&&n.isMoved&&n.isTouched&&(t.allowSlideNext===!0||t.allowSlidePrev===!0)&&t.setGrabCursor(!1);let l=$u(),u=l-n.touchStartTime;if(t.allowClick){let e=r.path??(r.composedPath&&r.composedPath());t.updateClickedSlide(e&&e[0],e),t.emit(`tap click`,r),u<300&&l-n.lastClickTime<300&&t.emit(`doubleTap doubleClick`,r)}if(n.lastClickTime=$u(),Qu(()=>{t.destroyed||(t.allowClick=!0)}),!n.isTouched||!n.isMoved||!t.swipeDirection||a.diff===0&&!n.loopSwapReset||n.currentTranslate===n.startTranslate&&!n.loopSwapReset){n.isTouched=!1,n.isMoved=!1,n.startMoving=!1;return}n.isTouched=!1,n.isMoved=!1,n.startMoving=!1;let d;if(d=i.followFinger?o?t.translate:-t.translate:-(n.currentTranslate??0),i.cssMode)return;if(i.freeMode&&i.freeMode.enabled){t.freeMode.onTouchEnd({currentPos:d});return}let f=d>=-t.maxTranslate()&&!t.params.loop,p=0,m=t.slidesSizesGrid[0];for(let e=0;e<s.length;e+=e<i.slidesPerGroupSkip?1:i.slidesPerGroup){let t=e<i.slidesPerGroupSkip-1?1:i.slidesPerGroup;s[e+t]===void 0?(f||d>=s[e])&&(p=e,m=s[s.length-1]-s[s.length-2]):(f||d>=s[e]&&d<s[e+t])&&(p=e,m=s[e+t]-s[e])}let h=null,g=null;i.rewind&&(t.isBeginning?g=i.virtual?.enabled&&t.virtual?t.virtual.slides.length-1:t.slides.length-1:t.isEnd&&(h=0));let _=(d-s[p])/m,v=p<i.slidesPerGroupSkip-1?1:i.slidesPerGroup;if(u>i.longSwipesMs){if(!i.longSwipes){t.slideTo(t.activeIndex);return}t.swipeDirection===`next`&&(_>=i.longSwipesRatio?t.slideTo(i.rewind&&t.isEnd?h:p+v):t.slideTo(p)),t.swipeDirection===`prev`&&(_>1-i.longSwipesRatio?t.slideTo(p+v):g!==null&&_<0&&Math.abs(_)>i.longSwipesRatio?t.slideTo(g):t.slideTo(p))}else{if(!i.shortSwipes){t.slideTo(t.activeIndex);return}!t.navigation||r.target!==t.navigation.nextEl&&r.target!==t.navigation.prevEl?(t.swipeDirection===`next`&&t.slideTo(h===null?p+v:h),t.swipeDirection===`prev`&&t.slideTo(g===null?p:g)):r.target===t.navigation.nextEl?t.slideTo(p+v):t.slideTo(p)}}function qd(e){let t=this;if(t.destroyed)return;let n=t.touchEventsData,{params:r,touches:i,rtlTranslate:a,enabled:o}=t;if(!o||!r.simulateTouch&&e.pointerType===`mouse`)return;let s=e,c=s.originalEvent??s;if(c.type===`pointermove`&&(n.touchId!==null||c.pointerId!==n.pointerId))return;let l;if(c.type===`touchmove`){let e=[...c.changedTouches].find(e=>e.identifier===n.touchId);if(!e||e.identifier!==n.touchId)return;l=e}else l=c;if(!n.isTouched){n.startMoving&&n.isScrolling&&t.emit(`touchMoveOpposite`,c);return}if(n.lastMoveEvent===c)return;n.lastMoveEvent=c;for(let r of n.startEventPath??[]){if(r===t.el)break;let n=r.swiper;n&&n!==t&&!n.destroyed&&n.params.nested&&n.touchEventsData.isTouched&&n.onTouchMove(e)}let u=l.pageX,d=l.pageY;if(c.preventedByNestedSwiper){i.startX=u,i.startY=d;return}if(!t.allowTouchMove){c.target.matches(n.focusableElements)||(t.allowClick=!1),n.isTouched&&(Object.assign(i,{startX:u,startY:d,currentX:u,currentY:d}),n.touchStartTime=$u());return}if(r.touchReleaseOnEdges&&!r.loop){if(t.isVertical()){if(d<i.startY&&t.translate<=t.maxTranslate()||d>i.startY&&t.translate>=t.minTranslate()){n.isTouched=!1,n.isMoved=!1;return}}else if(a&&(u>i.startX&&-t.translate<=t.maxTranslate()||u<i.startX&&-t.translate>=t.minTranslate()))return;else if(!a&&(u<i.startX&&t.translate<=t.maxTranslate()||u>i.startX&&t.translate>=t.minTranslate()))return}if(document.activeElement&&document.activeElement.matches(n.focusableElements)&&document.activeElement!==c.target&&c.pointerType!==`mouse`&&document.activeElement.blur(),document.activeElement&&c.target===document.activeElement&&c.target.matches(n.focusableElements)){n.isMoved=!0,t.allowClick=!1;return}n.allowTouchCallbacks&&t.emit(`touchMove`,c),i.previousX=i.currentX,i.previousY=i.currentY,i.currentX=u,i.currentY=d;let f=i.currentX-i.startX,p=i.currentY-i.startY;if(t.params.threshold&&Math.sqrt(f**2+p**2)<t.params.threshold)return;if(n.isScrolling===void 0){let e;t.isHorizontal()&&i.currentY===i.startY||t.isVertical()&&i.currentX===i.startX?n.isScrolling=!1:f*f+p*p>=25&&(e=Math.atan2(Math.abs(p),Math.abs(f))*180/Math.PI,n.isScrolling=t.isHorizontal()?e>r.touchAngle:90-e>r.touchAngle)}if(n.isScrolling&&t.emit(`touchMoveOpposite`,c),n.startMoving===void 0&&(i.currentX!==i.startX||i.currentY!==i.startY)&&(n.startMoving=!0),n.isScrolling||c.type===`touchmove`&&n.preventTouchMoveFromPointerMove){n.isTouched=!1;return}if(!n.startMoving)return;t.allowClick=!1,!r.cssMode&&c.cancelable&&c.preventDefault(),r.touchMoveStopPropagation&&!r.nested&&c.stopPropagation();let m=t.isHorizontal()?f:p,h=t.isHorizontal()?i.currentX-i.previousX:i.currentY-i.previousY;r.oneWayMovement&&(m=Math.abs(m)*(a?1:-1),h=Math.abs(h)*(a?1:-1)),i.diff=m,m*=r.touchRatio,a&&(m=-m,h=-h);let g=t.touchesDirection;t.swipeDirection=m>0?`prev`:`next`,t.touchesDirection=h>0?`prev`:`next`;let _=t.params.loop&&!r.cssMode,v=t.touchesDirection===`next`&&t.allowSlideNext||t.touchesDirection===`prev`&&t.allowSlidePrev;if(!n.isMoved){if(_&&v&&t.loopFix({direction:t.swipeDirection}),n.startTranslate=t.getTranslate(),t.setTransition(0),t.animating){let e=new window.CustomEvent(`transitionend`,{bubbles:!0,cancelable:!0,detail:{bySwiperTouchMove:!0}});t.wrapperEl.dispatchEvent(e)}n.allowMomentumBounce=!1,r.grabCursor&&(t.allowSlideNext===!0||t.allowSlidePrev===!0)&&t.setGrabCursor(!0),t.emit(`sliderFirstMove`,c)}if(new Date().getTime(),r._loopSwapReset!==!1&&n.isMoved&&n.allowThresholdMove&&g!==t.touchesDirection&&_&&v&&Math.abs(m)>=1){Object.assign(i,{startX:u,startY:d,currentX:u,currentY:d,startTranslate:n.currentTranslate}),n.loopSwapReset=!0,n.startTranslate=n.currentTranslate;return}t.emit(`sliderMove`,c),n.isMoved=!0;let y=n.startTranslate??0;n.currentTranslate=m+y;let b=!0,x=r.resistanceRatio;if(r.touchReleaseOnEdges&&(x=0),m>0?(_&&v&&n.allowThresholdMove&&n.currentTranslate>(r.centeredSlides?t.minTranslate()-t.slidesSizesGrid[t.activeIndex+1]-(r.slidesPerView!==`auto`&&t.slides.length-r.slidesPerView>=2?t.slidesSizesGrid[t.activeIndex+1]+t.params.spaceBetween:0)-t.params.spaceBetween:t.minTranslate())&&t.loopFix({direction:`prev`,setTranslate:!0,activeSlideIndex:0}),n.currentTranslate>t.minTranslate()&&(b=!1,r.resistance&&(n.currentTranslate=t.minTranslate()-1+(-t.minTranslate()+y+m)**x))):m<0&&(_&&v&&n.allowThresholdMove&&n.currentTranslate<(r.centeredSlides?t.maxTranslate()+t.slidesSizesGrid[t.slidesSizesGrid.length-1]+t.params.spaceBetween+(r.slidesPerView!==`auto`&&t.slides.length-r.slidesPerView>=2?t.slidesSizesGrid[t.slidesSizesGrid.length-1]+t.params.spaceBetween:0):t.maxTranslate())&&t.loopFix({direction:`next`,setTranslate:!0,activeSlideIndex:t.slides.length-(r.slidesPerView===`auto`?t.slidesPerViewDynamic():Math.ceil(parseFloat(String(r.slidesPerView))))}),n.currentTranslate<t.maxTranslate()&&(b=!1,r.resistance&&(n.currentTranslate=t.maxTranslate()+1-(t.maxTranslate()-y-m)**x))),b&&(c.preventedByNestedSwiper=!0),!t.allowSlideNext&&t.swipeDirection===`next`&&(n.currentTranslate??0)<y&&(n.currentTranslate=y),!t.allowSlidePrev&&t.swipeDirection===`prev`&&(n.currentTranslate??0)>y&&(n.currentTranslate=y),!t.allowSlidePrev&&!t.allowSlideNext&&(n.currentTranslate=y),r.threshold>0){if(Math.abs(m)>r.threshold||n.allowThresholdMove){if(!n.allowThresholdMove){n.allowThresholdMove=!0,i.startX=i.currentX,i.startY=i.currentY,n.currentTranslate=n.startTranslate,i.diff=t.isHorizontal()?i.currentX-i.startX:i.currentY-i.startY;return}}else{n.currentTranslate=n.startTranslate;return}}r.followFinger&&!r.cssMode&&((r.freeMode&&r.freeMode.enabled&&t.freeMode||r.watchSlidesProgress)&&(t.updateActiveIndex(),t.updateSlidesClasses()),r.freeMode&&r.freeMode.enabled&&t.freeMode&&t.freeMode.onTouchMove(),t.updateProgress(n.currentTranslate),t.setTranslate(n.currentTranslate??0))}function Jd(e,t){function n(t){if(!t||t===document||t===window)return null;let r=t;r.assignedSlot&&(r=r.assignedSlot);let i=r.closest(e);if(!i&&!r.getRootNode)return null;let a=r.getRootNode();return i||n(a.host)}return n(t)}function Yd(e,t,n){let{params:r}=e,i=r.edgeSwipeDetection,a=r.edgeSwipeThreshold;return i&&(n<=a||n>=window.innerWidth-a)?i===`prevent`&&(t.preventDefault(),!0):!0}function Xd(e){let t=this;if(t.destroyed)return;let n=e.originalEvent??e,r=t.touchEventsData;if(n.type===`pointerdown`){let e=n;if(r.pointerId!==null&&r.pointerId!==e.pointerId)return;r.pointerId=e.pointerId}else n.type===`touchstart`&&n.targetTouches.length===1&&(r.touchId=n.targetTouches[0].identifier);if(n.type===`touchstart`){Yd(t,n,n.targetTouches[0].pageX);return}let{params:i,touches:a,enabled:o}=t;if(!o||!i.simulateTouch&&n.pointerType===`mouse`||t.animating&&i.preventInteractionOnTransition)return;!t.animating&&i.cssMode&&i.loop&&t.loopFix();let s=n.target;if(i.touchEventsTarget===`wrapper`&&!cd(s,t.wrapperEl))return;let c=n;if(typeof c.which==`number`&&c.which===3||typeof c.button==`number`&&c.button>0||r.isTouched&&r.isMoved)return;let l=!!i.noSwipingClass&&i.noSwipingClass!==``,u=n.composedPath?n.composedPath():n.path;l&&n.target&&n.target.shadowRoot&&u&&(s=u[0]);let d=i.noSwipingSelector?i.noSwipingSelector:`.${i.noSwipingClass}`,f=!!(n.target&&n.target.shadowRoot);if(i.noSwiping&&(f?Jd(d,s):s.closest(d))){t.allowClick=!0;return}if(i.swipeHandler&&typeof i.swipeHandler==`string`&&!s.closest(i.swipeHandler))return;let p=n;a.currentX=p.pageX,a.currentY=p.pageY;let m=a.currentX,h=a.currentY;if(!Yd(t,n,m))return;Object.assign(r,{isTouched:!0,isMoved:!1,allowTouchCallbacks:!0,isScrolling:void 0,startMoving:void 0}),a.startX=m,a.startY=h,r.touchStartTime=$u(),r.startEventPath=u,t.allowClick=!0,t.updateSize(),t.swipeDirection=void 0,i.threshold>0&&(r.allowThresholdMove=!1);let g=!0;s.matches(r.focusableElements)&&(g=!1,s.nodeName===`SELECT`&&(r.isTouched=!1)),document.activeElement&&document.activeElement.matches(r.focusableElements)&&document.activeElement!==s&&(p.pointerType===`mouse`||p.pointerType!==`mouse`&&!s.matches(r.focusableElements))&&document.activeElement.blur();let _=g&&t.allowTouchMove&&i.touchStartPreventDefault;(i.touchStartForcePreventDefault||_)&&!s.isContentEditable&&n.preventDefault(),i.freeMode&&i.freeMode.enabled&&t.freeMode&&t.animating&&!i.cssMode&&t.freeMode.onTouchStart(),t.emit(`touchStart`,n)}var Zd=(e,t)=>{let{params:n,el:r,wrapperEl:i,device:a}=e,o=!!n.nested,s=t===`on`?`addEventListener`:`removeEventListener`,c=t;if(!r||typeof r==`string`)return;document[s](`touchstart`,e.onDocumentTouchStart,{passive:!1,capture:o}),r[s](`touchstart`,e.onTouchStart,{passive:!1}),r[s](`pointerdown`,e.onTouchStart,{passive:!1}),document[s](`touchmove`,e.onTouchMove,{passive:!1,capture:o}),document[s](`pointermove`,e.onTouchMove,{passive:!1,capture:o}),document[s](`touchend`,e.onTouchEnd,{passive:!0}),document[s](`pointerup`,e.onTouchEnd,{passive:!0}),document[s](`pointercancel`,e.onTouchEnd,{passive:!0}),document[s](`touchcancel`,e.onTouchEnd,{passive:!0}),document[s](`pointerout`,e.onTouchEnd,{passive:!0}),document[s](`pointerleave`,e.onTouchEnd,{passive:!0}),document[s](`contextmenu`,e.onTouchEnd,{passive:!0}),(n.preventClicks||n.preventClicksPropagation)&&r[s](`click`,e.onClick,!0),n.cssMode&&i[s](`scroll`,e.onScroll);let l=t=>{e[c](t,Wd,!0)};n.updateOnWindowResize?l(a.ios||a.android?`resize orientationchange observerUpdate`:`resize observerUpdate`):l(`observerUpdate`),n.lazyPreload&&(r[s](`load`,e.onLoad,{capture:!0}),r[s](`error`,e.onLoad,{capture:!0}))};function Qd(){let e=this,{params:t}=e;e.onTouchStart=Xd.bind(e),e.onTouchMove=qd.bind(e),e.onTouchEnd=Kd.bind(e),e.onDocumentTouchStart=Hd.bind(e),t.cssMode&&(e.onScroll=Gd.bind(e)),e.onClick=Vd.bind(e),e.onLoad=Ud.bind(e),Zd(e,`on`)}function $d(){Zd(this,`off`)}var ef={attachEvents:Qd,detachEvents:$d};function tf(e){let t=this;if(!t.params.simulateTouch||t.params.watchOverflow&&t.isLocked||t.params.cssMode)return;let n=t.params.touchEventsTarget===`container`?t.el:t.wrapperEl;t.isElement&&(t.__preventObserver__=!0),n.style.cursor=`move`,n.style.cursor=e?`grabbing`:`grab`,t.isElement&&requestAnimationFrame(()=>{t.__preventObserver__=!1})}function nf(){let e=this;e.params.watchOverflow&&e.isLocked||e.params.cssMode||(e.isElement&&(e.__preventObserver__=!0),e[e.params.touchEventsTarget===`container`?`el`:`wrapperEl`].style.cursor=``,e.isElement&&requestAnimationFrame(()=>{e.__preventObserver__=!1}))}var rf={setGrabCursor:tf,unsetGrabCursor:nf};function af(e,t){let n=this,{params:r,slidesEl:i}=n;if(!r.loop||n.virtual&&n.params.virtual?.enabled)return;let a=()=>{od(i,`.${r.slideClass}, swiper-slide`).forEach((e,t)=>{e.setAttribute(`data-swiper-slide-index`,String(t))})},o=()=>{let e=od(i,`.${r.slideBlankClass}`);e.forEach(e=>{e.remove()}),e.length>0&&(n.recalcSlides(),n.updateSlides())},s=n.grid&&r.grid&&r.grid.rows>1;r.loopAddBlankSlides&&(r.slidesPerGroup>1||s)&&o();let c=r.slidesPerGroup*(s?r.grid.rows:1),l=n.slides.length%c!==0,u=s&&n.slides.length%r.grid.rows!==0,d=e=>{for(let t=0;t<e;t+=1){let e=n.isElement?ud(`swiper-slide`,[r.slideBlankClass]):ud(`div`,[r.slideClass,r.slideBlankClass]);n.slidesEl.append(e)}};l?(r.loopAddBlankSlides?(d(c-n.slides.length%c),n.recalcSlides(),n.updateSlides()):ld(`Swiper Loop Warning: The number of slides is not even to slidesPerGroup, loop mode may not function properly. You need to add more slides (or make duplicates, or empty slides)`),a()):(u&&(r.loopAddBlankSlides?(d(r.grid.rows-n.slides.length%r.grid.rows),n.recalcSlides(),n.updateSlides()):ld(`Swiper Loop Warning: The number of slides is not even to grid.rows, loop mode may not function properly. You need to add more slides (or make duplicates, or empty slides)`)),a());let f=r.centeredSlides||!!r.slidesOffsetBefore||!!r.slidesOffsetAfter;n.loopFix({slideRealIndex:e,direction:f?void 0:`next`,initial:t})}function of(){let e=this,{params:t,slidesEl:n}=e;if(!t.loop||!n||e.virtual&&e.params.virtual?.enabled)return;e.recalcSlides();let r=[];e.slides.forEach(e=>{let t=e,n=t.swiperSlideIndex===void 0?Number(e.getAttribute(`data-swiper-slide-index`)):t.swiperSlideIndex;r[n]=e}),e.slides.forEach(e=>{e.removeAttribute(`data-swiper-slide-index`)}),r.forEach(e=>{n.append(e)}),e.recalcSlides(),e.slideTo(e.realIndex,0)}function sf(e={}){let{slideRealIndex:t,slideTo:n=!0,direction:r,setTranslate:i,activeSlideIndex:a,initial:o,byController:s,byMousewheel:c}=e,l=a,u=this;if(!u.params.loop||u.params.watchOverflow&&u.isLocked)return;u.emit(`beforeLoopFix`),u.__loopFixInProgress__=!0;let{slides:d,allowSlidePrev:f,allowSlideNext:p,slidesEl:m,params:h}=u,{centeredSlides:g,slidesOffsetBefore:_,slidesOffsetAfter:v,initialSlide:y}=h,b=g||!!_||!!v;if(u.allowSlidePrev=!0,u.allowSlideNext=!0,u.virtual&&h.virtual?.enabled){if(n){let e=u.virtual.slides.length,t=u.virtual.slidesBefore??0;!b&&u.snapIndex===0?u.slideTo(e,0,!1,!0):b&&u.snapIndex<h.slidesPerView?u.slideTo(e+u.snapIndex,0,!1,!0):u.snapIndex===u.snapGrid.length-1&&u.slideTo(t,0,!1,!0)}u.allowSlidePrev=f,u.allowSlideNext=p,u.__loopFixInProgress__=!1,u.emit(`loopFix`);return}let x=h.slidesPerView;x===`auto`?x=u.slidesPerViewDynamic():(x=Math.ceil(parseFloat(String(h.slidesPerView))),b&&x%2==0&&(x+=1));let S=h.slidesPerGroupAuto?x:h.slidesPerGroup,C=e=>(typeof e==`function`?e.call(u):e)||0,w=u.slidesGrid.length>1?(u.slidesGrid[u.slidesGrid.length-1]-u.slidesGrid[0])/(u.slidesGrid.length-1):u.size,T=w>0?C(_)/w:0,E=w>0?C(v)/w:0,D=b?Math.max(S,(g?Math.ceil(x/2):0)+Math.ceil(Math.max(T,E))):S;D%S!==0&&(D+=S-D%S),D+=h.loopAdditionalSlides,u.loopedSlides=D;let O=u.grid&&h.grid&&h.grid.rows>1;d.length<x+D||u.params.effect===`cards`&&d.length<x+D*2?ld(`Swiper Loop Warning: The number of slides is not enough for loop mode, it will be disabled or not function properly. You need to add more slides (or make duplicates) or lower the values of slidesPerView and slidesPerGroup parameters`):O&&h.grid.fill===`row`&&ld("Swiper Loop Warning: Loop mode is not compatible with grid.fill = `row`");let k=[],A=[],j=O?Math.ceil(d.length/h.grid.rows):d.length,M=o&&j-y<x&&!b,N=M?y:u.activeIndex;l===void 0?l=u.getSlideIndex(d.find(e=>e.classList.contains(h.slideActiveClass))):N=l;let P=r===`next`||!r,F=r===`prev`||!r,ee=0,I=0,L=(O?d[l].column??0:l)+(b&&i===void 0?(g?-x/2+.5:0)-T:0);if(L<D){ee=Math.max(D-L,S);for(let e=0;e<D-L;e+=1){let t=e-Math.floor(e/j)*j;if(O){let e=j-t-1;for(let t=d.length-1;t>=0;--t)d[t].column===e&&k.push(t)}else k.push(j-t-1)}}else if(L+x>j-D){I=Math.max(L-(j-D*2),S),M&&(I=Math.max(I,x-j+y+1));for(let e=0;e<I;e+=1){let t=e-Math.floor(e/j)*j;O?d.forEach((e,n)=>{e.column===t&&A.push(n)}):A.push(t)}}if(u.__preventObserver__=!0,requestAnimationFrame(()=>{u.__preventObserver__=!1}),u.params.effect===`cards`&&d.length<x+D*2&&(A.includes(l)&&A.splice(A.indexOf(l),1),k.includes(l)&&k.splice(k.indexOf(l),1)),F&&k.forEach(e=>{let t=d[e];t.swiperLoopMoveDOM=!0,m.prepend(t),t.swiperLoopMoveDOM=!1}),P&&A.forEach(e=>{let t=d[e];t.swiperLoopMoveDOM=!0,m.append(t),t.swiperLoopMoveDOM=!1}),u.recalcSlides(),h.slidesPerView===`auto`?u.updateSlides():O&&(k.length>0&&F||A.length>0&&P)&&u.slides.forEach((e,t)=>{u.grid.updateSlide(t,e,u.slides)}),h.watchSlidesProgress&&u.updateSlidesOffset(),n){if(k.length>0&&F){if(t===void 0){let e=u.slidesGrid[N],t=u.slidesGrid[N+ee]-e;c?u.setTranslate(u.translate-t):(u.slideTo(N+Math.ceil(ee),0,!1,!0),i&&(u.touchEventsData.startTranslate=u.touchEventsData.startTranslate-t,u.touchEventsData.currentTranslate=u.touchEventsData.currentTranslate-t))}else if(i){let e=O?k.length/h.grid.rows:k.length;u.slideTo(u.activeIndex+e,0,!1,!0),u.touchEventsData.currentTranslate=u.translate}}else if(A.length>0&&P){if(t===void 0){let e=u.slidesGrid[N],t=u.slidesGrid[N-I]-e;c?u.setTranslate(u.translate-t):(u.slideTo(N-I,0,!1,!0),i&&(u.touchEventsData.startTranslate=u.touchEventsData.startTranslate-t,u.touchEventsData.currentTranslate=u.touchEventsData.currentTranslate-t))}else{let e=O?A.length/h.grid.rows:A.length;u.slideTo(u.activeIndex-e,0,!1,!0)}}}u.allowSlidePrev=f,u.allowSlideNext=p;let R=u.controller?.control;if(R&&!s){let e={slideRealIndex:t,direction:r,setTranslate:i,activeSlideIndex:l,byController:!0};Array.isArray(R)?R.forEach(t=>{!t.destroyed&&t.params.loop&&t.loopFix({...e,slideTo:t.params.slidesPerView===h.slidesPerView&&n})}):R instanceof u.constructor&&R.params.loop&&R.loopFix({...e,slideTo:R.params.slidesPerView===h.slidesPerView&&n})}u.__loopFixInProgress__=!1,u.emit(`loopFix`)}var cf={loopCreate:af,loopFix:sf,loopDestroy:of};function lf(e,t){return function(n={}){let r=Object.keys(n)[0],i=n[r];typeof i!=`object`||!i||(e[r]===!0&&(e[r]={enabled:!0}),r===`navigation`&&e[r]&&e[r].enabled&&!e[r].prevEl&&!e[r].nextEl&&(e[r].auto=!0),[`pagination`,`scrollbar`].indexOf(r)>=0&&e[r]&&e[r].enabled&&!e[r].el&&(e[r].auto=!0),r in e&&`enabled`in i&&(typeof e[r]==`object`&&!(`enabled`in e[r])&&(e[r].enabled=!0),e[r]||(e[r]={enabled:!1}))),id(t,n)}}var uf=({swiper:e,extendParams:t,on:n})=>{let r=[],i=(t,n={})=>{let i=window.MutationObserver||window.WebkitMutationObserver;if(!i)return;let a=new i(t=>{if(e.__preventObserver__)return;if(t.length===1){e.emit(`observerUpdate`,t[0]);return}let n=function(){e.emit(`observerUpdate`,t[0])};window.requestAnimationFrame?window.requestAnimationFrame(n):window.setTimeout(n,0)});a.observe(t,{attributes:n.attributes===void 0||n.attributes,childList:e.isElement||n.childList===void 0||n.childList,characterData:n.characterData===void 0||n.characterData}),r.push(a)};t({observer:!1,observeParents:!1,observeSlideChildren:!1}),n(`init`,()=>{if(e.params.observer){if(e.params.observeParents){let t=hd(e.hostEl);for(let e=0;e<t.length;e+=1)i(t[e])}i(e.hostEl,{childList:e.params.observeSlideChildren}),i(e.wrapperEl,{attributes:!1})}}),n(`destroy`,()=>{r.forEach(e=>{e.disconnect()}),r.splice(0,r.length)})},df=({swiper:e,on:t,emit:n})=>{let r=null,i=null,a=()=>{e&&!e.destroyed&&e.initialized&&(n(`beforeResize`),n(`resize`))},o=()=>{if(!e||e.destroyed||!e.initialized)return;let t=e.width,n=e.height;r=new ResizeObserver(r=>{i=window.requestAnimationFrame(()=>{let i=t,o=n;r.forEach(({contentBoxSize:t,contentRect:n,target:r})=>{if(r&&r!==e.el)return;let a=Array.isArray(t)?t[0]:t;i=n?n.width:a.inlineSize,o=n?n.height:a.blockSize}),(i!==t||o!==n)&&(t=i,n=o,a())})}),r.observe(e.el)},s=()=>{i&&window.cancelAnimationFrame(i),r&&r.unobserve&&e.el&&(r.unobserve(e.el),r=null)},c=()=>{e&&!e.destroyed&&e.initialized&&n(`orientationchange`)};t(`init`,()=>{e.params.resizeObserver&&window.ResizeObserver!==void 0?o():(window.addEventListener(`resize`,a),window.addEventListener(`orientationchange`,c))}),t(`destroy`,()=>{s(),window.removeEventListener(`resize`,a),window.removeEventListener(`orientationchange`,c)})};function ff(e,t=!0,n){let r=this,{enabled:i,params:a,animating:o}=r;if(!i||r.destroyed)return r;e===void 0&&(e=r.params.speed);let s=a.slidesPerGroup;a.slidesPerView===`auto`&&a.slidesPerGroup===1&&a.slidesPerGroupAuto&&(s=Math.max(r.slidesPerViewDynamic(`current`,!0),1));let c=r.activeIndex<a.slidesPerGroupSkip?1:s,l=r.virtual&&a.virtual?.enabled;if(a.loop){if(o&&!l&&a.loopPreventsSliding)return!1;if(r.loopFix({direction:`next`}),r._clientLeft=r.wrapperEl.clientLeft,r.activeIndex===r.slides.length-1&&a.cssMode)return requestAnimationFrame(()=>{r.slideTo(r.activeIndex+c,e,t,n)}),!0}return a.rewind&&r.isEnd?r.slideTo(0,e,t,n):r.slideTo(r.activeIndex+c,e,t,n)}function pf(e,t=!0,n){let r=this,{params:i,snapGrid:a,slidesGrid:o,rtlTranslate:s,enabled:c,animating:l}=r;if(!c||r.destroyed)return r;e===void 0&&(e=r.params.speed);let u=r.virtual&&i.virtual?.enabled;if(i.loop){if(l&&!u&&i.loopPreventsSliding)return!1;r.loopFix({direction:`prev`}),r._clientLeft=r.wrapperEl.clientLeft}let d=s?r.translate:-r.translate;function f(e){return e<0?-Math.floor(Math.abs(e)):Math.floor(e)}let p=f(d),m=a.map(e=>f(e)),h=i.freeMode&&i.freeMode.enabled,g=a[m.indexOf(p)-1];if(g===void 0&&(i.cssMode||h)){let e;a.forEach((t,n)=>{p>=t&&(e=n)}),e!==void 0&&(g=h?a[e]:a[e>0?e-1:e])}let _=0;if(g!==void 0&&(_=o.indexOf(g),_<0&&(_=r.activeIndex-1),i.slidesPerView===`auto`&&i.slidesPerGroup===1&&i.slidesPerGroupAuto&&(_=_-r.slidesPerViewDynamic(`previous`,!0)+1,_=Math.max(_,0))),i.rewind&&r.isBeginning){let i=r.params.virtual?.enabled&&r.virtual?r.virtual.slides.length-1:r.slides.length-1;return r.slideTo(i,e,t,n)}return i.loop&&r.activeIndex===0&&i.cssMode?(requestAnimationFrame(()=>{r.slideTo(_,e,t,n)}),!0):r.slideTo(_,e,t,n)}function mf(e,t=!0,n){let r=this;if(!r.destroyed)return e===void 0&&(e=r.params.speed),r.slideTo(r.activeIndex,e,t,n)}function hf(e=0,t,n=!0,r,i){typeof e==`string`&&(e=parseInt(e,10));let a=this,o=e;o<0&&(o=0);let{params:s,snapGrid:c,slidesGrid:l,previousIndex:u,activeIndex:d,rtlTranslate:f,wrapperEl:p,enabled:m}=a;if(!m&&!r&&!i||a.destroyed||a.animating&&s.preventInteractionOnTransition)return!1;t===void 0&&(t=a.params.speed);let h=Math.min(a.params.slidesPerGroupSkip,o),g=h+Math.floor((o-h)/a.params.slidesPerGroup);g>=c.length&&(g=c.length-1);let _=-c[g];if(s.normalizeSlideIndex)for(let e=0;e<l.length;e+=1){let t=-Math.floor(_*100),n=Math.floor(l[e]*100),r=Math.floor(l[e+1]*100);l[e+1]===void 0?t>=n&&(o=e):t>=n&&t<r-(r-n)/2?o=e:t>=n&&t<r&&(o=e+1)}if(a.initialized&&o!==d&&(!a.allowSlideNext&&(f?_>a.translate&&_>a.minTranslate():_<a.translate&&_<a.minTranslate())||!a.allowSlidePrev&&_>a.translate&&_>a.maxTranslate()&&(d||0)!==o))return!1;o!==(u||0)&&n&&a.emit(`beforeSlideChangeStart`),a.updateProgress(_);let v;v=o>d?`next`:o<d?`prev`:`reset`;let y=a.virtual&&a.params.virtual?.enabled;if(!(y&&i)&&(f&&-_===a.translate||!f&&_===a.translate))return a.updateActiveIndex(o),s.autoHeight&&a.updateAutoHeight(),a.updateSlidesClasses(),s.effect!==`slide`&&a.setTranslate(_),v!==`reset`&&(a.transitionStart(n,v),a.transitionEnd(n,v)),!1;if(s.cssMode){let e=a.isHorizontal(),n=f?_:-_;return t===0?(y&&(a.wrapperEl.style.scrollSnapType=`none`,a._immediateVirtual=!0),y&&!a._cssModeVirtualInitialSet&&(a.params.initialSlide??0)>0?(a._cssModeVirtualInitialSet=!0,requestAnimationFrame(()=>{p[e?`scrollLeft`:`scrollTop`]=n})):p[e?`scrollLeft`:`scrollTop`]=n,y&&requestAnimationFrame(()=>{a.wrapperEl.style.scrollSnapType=``,a._immediateVirtual=!1})):p.scrollTo({[e?`left`:`top`]:n,behavior:`smooth`}),!0}let b=Td().isSafari;return y&&!i&&b&&a.isElement&&a.virtual.update(!1,!1,o),a.setTransition(t),a.setTranslate(_),a.updateActiveIndex(o),a.updateSlidesClasses(),a.emit(`beforeTransitionStart`,t,r),a.transitionStart(n,v),t===0?a.transitionEnd(n,v):a.animating||(a.animating=!0,a.onSlideToWrapperTransitionEnd||=function(e){a&&!a.destroyed&&e.target===this&&(a.wrapperEl.removeEventListener(`transitionend`,a.onSlideToWrapperTransitionEnd),a.onSlideToWrapperTransitionEnd=null,delete a.onSlideToWrapperTransitionEnd,a.transitionEnd(n,v))},a.wrapperEl.addEventListener(`transitionend`,a.onSlideToWrapperTransitionEnd)),!0}function gf(){let e=this;if(e.destroyed)return;let{params:t,slidesEl:n,clickedSlide:r,clickedIndex:i}=e;if(r===void 0||i===void 0)return;let a=t.slidesPerView===`auto`?e.slidesPerViewDynamic():t.slidesPerView,o=e.getSlideIndexWhenGrid(i),s,c=e.isElement?`swiper-slide`:`.${t.slideClass}`,l=e.grid&&e.params.grid&&e.params.grid.rows>1;if(t.loop){if(e.animating)return;s=parseInt(r.getAttribute(`data-swiper-slide-index`),10),t.centeredSlides?e.slideToLoop(s):o>(l?(e.slides.length-a)/2-(e.params.grid.rows-1):e.slides.length-a)?(e.loopFix(),o=e.getSlideIndex(od(n,`${c}[data-swiper-slide-index="${s}"]`)[0]),Qu(()=>{e.slideTo(o)})):e.slideTo(o)}else e.slideTo(o)}function _f(e,t=!0,n,r=.5){let i=this;if(i.destroyed)return;e===void 0&&(e=i.params.speed);let a=i.activeIndex,o=Math.min(i.params.slidesPerGroupSkip,a),s=o+Math.floor((a-o)/i.params.slidesPerGroup),c=i.rtlTranslate?i.translate:-i.translate;if(c>=i.snapGrid[s]){let e=i.snapGrid[s],t=i.snapGrid[s+1];c-e>(t-e)*r&&(a+=i.params.slidesPerGroup)}else{let e=i.snapGrid[s-1],t=i.snapGrid[s];c-e<=(t-e)*r&&(a-=i.params.slidesPerGroup)}return a=Math.max(a,0),a=Math.min(a,i.slidesGrid.length-1),i.slideTo(a,e,t,n)}function vf(e=0,t,n=!0,r){typeof e==`string`&&(e=parseInt(e,10));let i=this;if(i.destroyed)return;t===void 0&&(t=i.params.speed);let a=i.grid&&i.params.grid&&i.params.grid.rows>1,o=e;if(i.params.loop){if(i.virtual&&i.params.virtual?.enabled)o+=i.virtual.slidesBefore??0;else{let e;if(a){let t=o*i.params.grid.rows;e=i.slides.find(e=>Number(e.getAttribute(`data-swiper-slide-index`))===t)?.column??0}else e=i.getSlideIndexByData(o);let t=a?Math.ceil(i.slides.length/i.params.grid.rows):i.slides.length,{centeredSlides:n,slidesOffsetBefore:s,slidesOffsetAfter:c}=i.params,l=n||!!s||!!c,u;i.params.slidesPerView===`auto`?u=i.slidesPerViewDynamic():(u=Math.ceil(parseFloat(String(i.params.slidesPerView))),l&&u%2==0&&(u+=1));let d=t-e<u;if(l&&(d||=e<Math.ceil(u/2)),r&&l&&i.params.slidesPerView!==`auto`&&!a&&(d=!1),d){let n=l?e<i.activeIndex?`prev`:`next`:e-i.activeIndex-1<i.params.slidesPerView?`next`:`prev`;i.loopFix({direction:n,slideTo:!0,activeSlideIndex:n===`next`?e+1:e-t+1,slideRealIndex:n===`next`?i.realIndex:void 0})}if(a){let e=o*i.params.grid.rows;o=i.slides.find(t=>Number(t.getAttribute(`data-swiper-slide-index`))===e)?.column??0}else o=i.getSlideIndexByData(o)}}return requestAnimationFrame(()=>{i.slideTo(o,t,n,r)}),i}var yf={slideTo:hf,slideToLoop:vf,slideNext:ff,slidePrev:pf,slideReset:mf,slideToClosest:_f,slideToClickedSlide:gf};function bf(e,t){let n=this;n.params.cssMode||(n.wrapperEl.style.transitionDuration=`${e}ms`,n.wrapperEl.style.transitionDelay=e===0?`0ms`:``),n.emit(`setTransition`,e,t)}function xf({swiper:e,runCallbacks:t,direction:n,step:r}){let{activeIndex:i,previousIndex:a}=e,o=n;o||=i>a?`next`:i<a?`prev`:`reset`,e.emit(`transition${r}`),t&&o===`reset`?e.emit(`slideResetTransition${r}`):t&&i!==a&&(e.emit(`slideChangeTransition${r}`),o===`next`?e.emit(`slideNextTransition${r}`):e.emit(`slidePrevTransition${r}`))}function Sf(e=!0,t){let n=this,{params:r}=n;n.animating=!1,r.cssMode||(n.setTransition(0),xf({swiper:n,runCallbacks:e,direction:t,step:`End`}))}function Cf(e=!0,t){let n=this,{params:r}=n;r.cssMode||(r.autoHeight&&n.updateAutoHeight(),xf({swiper:n,runCallbacks:e,direction:t,step:`Start`}))}var wf={setTransition:bf,transitionStart:Cf,transitionEnd:Sf};function Tf(e=this.isHorizontal()?`x`:`y`){let t=this,{params:n,rtlTranslate:r,translate:i,wrapperEl:a}=t;if(n.virtualTranslate)return r?-i:i;if(n.cssMode)return i;let o=td(a,e);return o+=t.cssOverflowAdjustment(),r&&(o=-o),o||0}function Ef(){return-this.snapGrid[this.snapGrid.length-1]}function Df(){return-this.snapGrid[0]}function Of(e,t){let n=this,{rtlTranslate:r,params:i,wrapperEl:a,progress:o}=n,s=0,c=0;n.isHorizontal()?s=r?-e:e:c=e,i.roundLengths&&(s=Math.floor(s),c=Math.floor(c)),n.previousTranslate=n.translate,n.translate=n.isHorizontal()?s:c,i.cssMode?a[n.isHorizontal()?`scrollLeft`:`scrollTop`]=n.isHorizontal()?-s:-c:i.virtualTranslate||(n.isHorizontal()?s-=n.cssOverflowAdjustment():c-=n.cssOverflowAdjustment(),a.style.transform=`translate3d(${s}px, ${c}px, 0px)`);let l,u=n.maxTranslate()-n.minTranslate();l=u===0?0:(e-n.minTranslate())/u,l!==o&&n.updateProgress(e),n.emit(`setTranslate`,n.translate,t)}function kf(e=0,t=this.params.speed,n=!0,r=!0,i){let a=this,{params:o,wrapperEl:s}=a;if(a.animating&&o.preventInteractionOnTransition)return!1;let c=a.minTranslate(),l=a.maxTranslate(),u;if(u=r&&e>c?c:r&&e<l?l:e,a.updateProgress(u),o.cssMode){let e=a.isHorizontal();return t===0?s[e?`scrollLeft`:`scrollTop`]=-u:s.scrollTo({[e?`left`:`top`]:-u,behavior:`smooth`}),!0}return t===0?(a.setTransition(0),a.setTranslate(u),n&&(a.emit(`beforeTransitionStart`,t,i),a.emit(`transitionEnd`))):(a.setTransition(t),a.setTranslate(u),n&&(a.emit(`beforeTransitionStart`,t,i),a.emit(`transitionStart`)),a.animating||(a.animating=!0,a.onTranslateToWrapperTransitionEnd||=function(e){a&&!a.destroyed&&e.target===this&&(a.wrapperEl.removeEventListener(`transitionend`,a.onTranslateToWrapperTransitionEnd),a.onTranslateToWrapperTransitionEnd=null,delete a.onTranslateToWrapperTransitionEnd,a.animating=!1,n&&a.emit(`transitionEnd`))},a.wrapperEl.addEventListener(`transitionend`,a.onTranslateToWrapperTransitionEnd))),!0}var Af={getTranslate:Tf,setTranslate:Of,minTranslate:Df,maxTranslate:Ef,translateTo:kf};function jf(e){let{slidesGrid:t,params:n}=e,r=e.rtlTranslate?e.translate:-e.translate,i;for(let e=0;e<t.length;e+=1)t[e+1]===void 0?r>=t[e]&&(i=e):r>=t[e]&&r<t[e+1]-(t[e+1]-t[e])/2?i=e:r>=t[e]&&r<t[e+1]&&(i=e+1);return n.normalizeSlideIndex&&(i<0||i===void 0)&&(i=0),i}function Mf(e){let t=this,n=t.rtlTranslate?t.translate:-t.translate,{snapGrid:r,params:i,activeIndex:a,realIndex:o,snapIndex:s}=t,c=e,l,u=e=>{let n=t.virtual.slides,r=e-(t.virtual.slidesBefore??0);return r<0&&(r=n.length+r),r>=n.length&&(r-=n.length),r};if(c===void 0&&(c=jf(t)),r.indexOf(n)>=0)l=r.indexOf(n);else{let e=Math.min(i.slidesPerGroupSkip,c);l=e+Math.floor((c-e)/i.slidesPerGroup)}if(l>=r.length&&(l=r.length-1),c===a&&!t.params.loop){l!==s&&(t.snapIndex=l,t.emit(`snapIndexChange`));return}if(c===a&&t.params.loop&&t.virtual&&t.params.virtual?.enabled){t.realIndex=u(c);return}let d=t.grid&&i.grid&&i.grid.rows>1,f;if(t.virtual&&i.virtual?.enabled)f=i.loop?u(c):c;else if(d){let e=t.slides.find(e=>e.column===c),n=parseInt(e.getAttribute(`data-swiper-slide-index`),10);Number.isNaN(n)&&(n=Math.max(t.slides.indexOf(e),0)),f=Math.floor(n/i.grid.rows)}else if(t.slides[c]){let e=t.slides[c].getAttribute(`data-swiper-slide-index`);f=e?parseInt(e,10):c}else f=c;Object.assign(t,{previousSnapIndex:s,snapIndex:l,previousRealIndex:o,realIndex:f,previousIndex:a,activeIndex:c}),t.initialized&&Od(t),t.__loopFixInProgress__||(t.emit(`activeIndexChange`),t.emit(`snapIndexChange`),(t.initialized||t.params.runCallbacksOnInit)&&((t.__lastEmittedRealIndex__??o)!==f&&t.emit(`realIndexChange`),t.emit(`slideChange`)),t.__lastEmittedRealIndex__=f)}function Nf(e){let t=this,n=[],r=t.virtual&&t.params.virtual?.enabled,i=0,a;typeof e==`number`?t.setTransition(e):e===!0&&t.setTransition(t.params.speed);let o=e=>r?t.slides[t.getSlideIndexByData(e)]:t.slides[e];if(t.params.slidesPerView!==`auto`&&t.params.slidesPerView>1){if(t.params.centeredSlides)(t.visibleSlides||[]).forEach(e=>{n.push(e)});else for(a=0;a<Math.ceil(t.params.slidesPerView);a+=1){let e=t.activeIndex+a;if(e>t.slides.length&&!r)break;let i=o(e);i&&n.push(i)}}else{let e=o(t.activeIndex);e&&n.push(e)}for(a=0;a<n.length;a+=1)if(n[a]!==void 0){let e=n[a].offsetHeight;i=e>i?e:i}(i||i===0)&&(t.wrapperEl.style.height=`${i}px`)}function Pf(e,t){let n=this,r=n.params,i=e.closest(`.${r.slideClass}, swiper-slide`);!i&&n.isElement&&t&&t.length>1&&t.includes(e)&&[...t.slice(t.indexOf(e)+1,t.length)].forEach(e=>{!i&&e.matches&&e.matches(`.${r.slideClass}, swiper-slide`)&&(i=e)});let a=!1,o;if(i){for(let e=0;e<n.slides.length;e+=1)if(n.slides[e]===i){a=!0,o=e;break}}if(i&&a)n.clickedSlide=i,n.clickedIndex=n.virtual&&n.params.virtual?.enabled?parseInt(i.getAttribute(`data-swiper-slide-index`),10):o;else{n.clickedSlide=void 0,n.clickedIndex=void 0;return}r.slideToClickedSlide&&n.clickedIndex!==void 0&&n.clickedIndex!==n.activeIndex&&n.slideToClickedSlide()}function Ff(e){let t=this;if(e===void 0){let n=t.rtlTranslate?-1:1;e=t&&t.translate&&t.translate*n||0}let n=t.params,r=t.maxTranslate()-t.minTranslate(),{progress:i,isBeginning:a,isEnd:o}=t,s=t.progressLoop,c=a,l=o;if(r===0)i=0,a=!0,o=!0;else{i=(e-t.minTranslate())/r;let n=Math.abs(e-t.minTranslate())<1,s=Math.abs(e-t.maxTranslate())<1;a=n||i<=0,o=s||i>=1,n&&(i=0),s&&(i=1)}if(n.loop){let n=t.getSlideIndexByData(0),r=t.getSlideIndexByData(t.slides.length-1),i=t.slidesGrid[n],a=t.slidesGrid[r],o=t.slidesGrid[t.slidesGrid.length-1],c=Math.abs(e);s=c>=i?(c-i)/o:(c+o-a)/o,s>1&&--s}Object.assign(t,{progress:i,progressLoop:s,isBeginning:a,isEnd:o}),(n.watchSlidesProgress||n.centeredSlides&&n.autoHeight)&&t.updateSlidesProgress(e),a&&!c&&t.emit(`reachBeginning toEdge`),o&&!l&&t.emit(`reachEnd toEdge`),(c&&!a||l&&!o)&&t.emit(`fromEdge`),t.emit(`progress`,i)}function If(){let e=this,t,n,r=e.el;t=e.params.width!==void 0&&e.params.width!==null?e.params.width:r.clientWidth,n=e.params.height!==void 0&&e.params.height!==null?e.params.height:r.clientHeight,t===0&&e.isHorizontal()||n===0&&e.isVertical()||(t=t-parseInt(pd(r,`padding-left`)||`0`,10)-parseInt(pd(r,`padding-right`)||`0`,10),n=n-parseInt(pd(r,`padding-top`)||`0`,10)-parseInt(pd(r,`padding-bottom`)||`0`,10),Number.isNaN(t)&&(t=0),Number.isNaN(n)&&(n=0),Object.assign(e,{width:t,height:n,size:e.isHorizontal()?t:n}))}function Lf(){let e=this;function t(t,n){return parseFloat(t.getPropertyValue(e.getDirectionLabel(n))||`0`)}let n=e.params,{wrapperEl:r,slidesEl:i,rtlTranslate:a,wrongRTL:o}=e,s=!!(e.virtual&&n.virtual?.enabled),c=s?e.virtual.slides.length:e.slides.length,l=od(i,`.${e.params.slideClass}, swiper-slide`),u=s?e.virtual.slides.length:l.length,d=[],f=[],p=[],m=t=>typeof t==`function`?t.call(e):t,h=m(n.slidesOffsetBefore),g=m(n.slidesOffsetAfter),_=e.snapGrid.length,v=e.slidesGrid.length,y=e.size-h-g,b=n.spaceBetween,x=-h,S=0,C=0;if(y===void 0)return;typeof b==`string`&&b.indexOf(`%`)>=0?b=parseFloat(b.replace(`%`,``))/100*y:typeof b==`string`&&(b=parseFloat(b)),e.virtualSize=-b-h-g,l.forEach(e=>{a?e.style.marginLeft=``:e.style.marginRight=``,e.style.marginBottom=``,e.style.marginTop=``}),n.centeredSlides&&n.cssMode&&(ad(r,`--swiper-centered-offset-before`,``),ad(r,`--swiper-centered-offset-after`,``)),n.cssMode&&(ad(r,`--swiper-slides-offset-before`,`${h}px`),ad(r,`--swiper-slides-offset-after`,`${g}px`));let w=n.grid&&n.grid.rows>1&&e.grid;w?e.grid.initSlides(l):e.grid&&e.grid.unsetSlides();let T=0,E=n.slidesPerView===`auto`&&n.breakpoints&&Object.keys(n.breakpoints).filter(e=>n.breakpoints[e]?.slidesPerView!==void 0).length>0;for(let r=0;r<u;r+=1){T=0;let i=l[r];if(!(i&&(w&&e.grid.updateSlide(r,i,l),pd(i,`display`)===`none`))){if(s&&n.slidesPerView===`auto`)n.virtual?.slidesPerViewAutoSlideSize&&(T=n.virtual.slidesPerViewAutoSlideSize),T&&i&&(n.roundLengths&&(T=Math.floor(T)),i.style[e.getDirectionLabel(`width`)]=`${T}px`);else if(n.slidesPerView===`auto`){E&&(i.style[e.getDirectionLabel(`width`)]=``);let r=getComputedStyle(i),a=i.style.transform,o=i.style.webkitTransform;if(a&&(i.style.transform=`none`),o&&(i.style.webkitTransform=`none`),n.roundLengths)T=e.isHorizontal()?gd(i,`width`):gd(i,`height`);else{let e=t(r,`width`),n=t(r,`padding-left`),a=t(r,`padding-right`),o=t(r,`margin-left`),s=t(r,`margin-right`),c=r.getPropertyValue(`box-sizing`);if(c&&c===`border-box`)T=e+o+s;else{let{clientWidth:t,offsetWidth:r}=i;T=e+n+a+o+s+(r-t)}}a&&(i.style.transform=a),o&&(i.style.webkitTransform=o),n.roundLengths&&(T=Math.floor(T))}else T=(y-(n.slidesPerView-1)*b)/n.slidesPerView,n.roundLengths&&(T=Math.floor(T)),i&&(i.style[e.getDirectionLabel(`width`)]=`${T}px`);i&&(i.swiperSlideSize=T),p.push(T),n.centeredSlides?(x=x+T/2+S/2+b,S===0&&r!==0&&(x=x-y/2-b),r===0&&(x=x-y/2-b),Math.abs(x)<1/1e3&&(x=0),n.roundLengths&&(x=Math.floor(x)),C%n.slidesPerGroup===0&&d.push(x),f.push(x)):(n.roundLengths&&(x=Math.floor(x)),(C-Math.min(e.params.slidesPerGroupSkip,C))%e.params.slidesPerGroup===0&&d.push(x),f.push(x),x=x+T+b),e.virtualSize+=T+b,S=T,C+=1}}if(e.virtualSize=Math.max(e.virtualSize,y)+g,a&&o&&(n.effect===`slide`||n.effect===`coverflow`)&&(r.style.width=`${e.virtualSize+b}px`),n.setWrapperSize&&(r.style[e.getDirectionLabel(`width`)]=`${e.virtualSize+b}px`),w&&e.grid.updateWrapperSize(T,d),!n.centeredSlides){let t=n.slidesPerView!==`auto`&&n.slidesPerView%1!=0,r=n.snapToSlideEdge&&!n.loop&&(n.slidesPerView===`auto`||t),i=d.length;if(r){let e;if(n.slidesPerView===`auto`){e=1;let t=0;for(let n=p.length-1;n>=0&&(t+=p[n]+(n<p.length-1?b:0),t<=y);--n)e=p.length-n}else e=Math.floor(n.slidesPerView);i=Math.max(u-e,0)}let a=[];for(let t=0;t<d.length;t+=1){let o=d[t];n.roundLengths&&(o=Math.floor(o)),r?t<=i&&a.push(o):d[t]<=e.virtualSize-y&&a.push(o)}d=a,Math.floor(e.virtualSize-y)-Math.floor(d[d.length-1])>1&&(r||d.push(e.virtualSize-y))}if(s&&n.loop){let t=p[0]+b,r=(e.virtual.slidesBefore??0)+(e.virtual.slidesAfter??0);if(n.slidesPerGroup>1){let e=Math.ceil(r/n.slidesPerGroup),i=t*n.slidesPerGroup;for(let t=0;t<e;t+=1)d.push(d[d.length-1]+i)}for(let i=0;i<r;i+=1)n.slidesPerGroup===1&&d.push(d[d.length-1]+t),f.push(f[f.length-1]+t),e.virtualSize+=t}if(d.length===0&&(d=[0]),b!==0){let t=e.isHorizontal()&&a?`marginLeft`:e.getDirectionLabel(`marginRight`);l.filter((e,t)=>!n.cssMode||n.loop?!0:t!==l.length-1).forEach(e=>{e.style[t]=`${b}px`})}if(n.centeredSlides&&n.centeredSlidesBounds){let e=0;p.forEach(t=>{e+=t+(b||0)}),e-=b;let t=e>y?e-y:0;d=d.map(e=>e<=0?-h:e>t?t+g:e)}if(n.centerInsufficientSlides){let e=0;if(p.forEach(t=>{e+=t+(b||0)}),e-=b,e<y){let t=(y-e)/2;d.forEach((e,n)=>{d[n]=e-t}),f.forEach((e,n)=>{f[n]=e+t})}}if(Object.assign(e,{slides:l,snapGrid:d,slidesGrid:f,slidesSizesGrid:p}),n.centeredSlides&&n.cssMode&&!n.centeredSlidesBounds){ad(r,`--swiper-centered-offset-before`,`${-d[0]}px`),ad(r,`--swiper-centered-offset-after`,`${e.size/2-p[p.length-1]/2}px`);let t=-e.snapGrid[0],n=-e.slidesGrid[0];e.snapGrid=e.snapGrid.map(e=>e+t),e.slidesGrid=e.slidesGrid.map(e=>e+n)}if(u!==c&&e.emit(`slidesLengthChange`),d.length!==_&&(e.params.watchOverflow&&e.checkOverflow(),e.emit(`snapGridLengthChange`)),f.length!==v&&e.emit(`slidesGridLengthChange`),n.watchSlidesProgress&&e.updateSlidesOffset(),e.emit(`slidesUpdated`),!s&&!n.cssMode&&(n.effect===`slide`||n.effect===`fade`)){let t=`${n.containerModifierClass}backface-hidden`,r=e.el.classList.contains(t);u<=n.maxBackfaceHiddenSlides?r||e.el.classList.add(t):r&&e.el.classList.remove(t)}}var Rf=(e,t,n)=>{t&&!e.classList.contains(n)?e.classList.add(n):!t&&e.classList.contains(n)&&e.classList.remove(n)};function zf(){let e=this,{slides:t,params:n,slidesEl:r,activeIndex:i}=e,a=!!(e.virtual&&n.virtual?.enabled),o=e.grid&&n.grid&&n.grid.rows>1,s=e=>od(r,`.${n.slideClass}${e}, swiper-slide${e}`)[0],c,l,u;if(a){if(n.loop){let t=e.virtual.slides,n=i-(e.virtual.slidesBefore??0);n<0&&(n=t.length+n),n>=t.length&&(n-=t.length),c=s(`[data-swiper-slide-index="${n}"]`)}else c=s(`[data-swiper-slide-index="${i}"]`)}else o?(c=t.find(e=>e.column===i),u=t.find(e=>e.column===i+1),l=t.find(e=>e.column===i-1)):c=t[i];c&&(o||(u=fd(c,`.${n.slideClass}, swiper-slide`)[0],n.loop&&!u&&(u=t[0]),l=dd(c,`.${n.slideClass}, swiper-slide`)[0],n.loop)),t.forEach(e=>{Rf(e,e===c,n.slideActiveClass),Rf(e,e===u,n.slideNextClass),Rf(e,e===l,n.slidePrevClass)}),e.emitSlidesClasses()}function Bf(){let e=this,t=e.slides,n=e.isElement?e.isHorizontal()?e.wrapperEl.offsetLeft:e.wrapperEl.offsetTop:0;for(let r=0;r<t.length;r+=1)t[r].swiperSlideOffset=(e.isHorizontal()?t[r].offsetLeft:t[r].offsetTop)-n-e.cssOverflowAdjustment()}var Vf=(e,t,n)=>{t&&!e.classList.contains(n)?e.classList.add(n):!t&&e.classList.contains(n)&&e.classList.remove(n)};function Hf(e=this&&this.translate||0){let t=this,n=t.params,{slides:r,rtlTranslate:i,snapGrid:a}=t;if(r.length===0)return;r[0].swiperSlideOffset===void 0&&t.updateSlidesOffset();let o=-e;i&&(o=e),t.visibleSlidesIndexes=[],t.visibleSlides=[];let s=n.spaceBetween;typeof s==`string`&&s.indexOf(`%`)>=0?s=parseFloat(s.replace(`%`,``))/100*t.size:typeof s==`string`&&(s=parseFloat(s));for(let e=0;e<r.length;e+=1){let c=r[e],l=c.swiperSlideOffset??0;n.cssMode&&n.centeredSlides&&(l-=r[0].swiperSlideOffset??0);let u=c.swiperSlideSize??0,d=(o+(n.centeredSlides?t.minTranslate():0)-l)/(u+s),f=(o-a[0]+(n.centeredSlides?t.minTranslate():0)-l)/(u+s),p=-(o-l),m=p+t.slidesSizesGrid[e],h=p>=0&&p<=t.size-t.slidesSizesGrid[e],g=p>=0&&p<t.size-1||m>1&&m<=t.size||p<=0&&m>=t.size;g&&(t.visibleSlides.push(c),t.visibleSlidesIndexes.push(e)),Vf(c,g,n.slideVisibleClass),Vf(c,h,n.slideFullyVisibleClass),c.progress=i?-d:d,c.originalProgress=i?-f:f}}var Uf={eventsEmitter:Bd,update:{updateSize:If,updateSlides:Lf,updateAutoHeight:Nf,updateSlidesOffset:Bf,updateSlidesProgress:Hf,updateProgress:Ff,updateSlidesClasses:zf,updateActiveIndex:Mf,updateClickedSlide:Pf},translate:Af,transition:wf,slide:yf,loop:cf,grabCursor:rf,events:ef,breakpoints:Md,checkOverflow:Pd,classes:Rd},Wf={},Gf=class e{static extendedDefaults;static defaults;constructor(...t){let n,r;if(t.length===1&&t[0]!==null&&typeof t[0]==`object`&&Object.prototype.toString.call(t[0]).slice(8,-1)===`Object`?r=t[0]:[n,r]=t,r||={},r=id({},r),n&&!r.el&&(r.el=n),r.el&&typeof r.el==`string`&&typeof document<`u`&&document.querySelectorAll(r.el).length>1){let t=[];return document.querySelectorAll(r.el).forEach(n=>{let i=id({},r,{el:n});t.push(new e(i))}),t}let i=this;i.__swiper__=!0,i.support=yd(),i.device=Sd({userAgent:r.userAgent??void 0}),i.browser=Td(),i.eventsListeners={},i.eventsAnyListeners=[],i.modules=[...i.__modules__||[]],r.modules&&Array.isArray(r.modules)&&r.modules.forEach(e=>{let t=e;typeof t==`function`&&i.modules.indexOf(t)<0&&i.modules.push(t)});let a={};if(i.modules.forEach(e=>{e({params:r,swiper:i,extendParams:lf(r,a),on:i.on.bind(i),once:i.once.bind(i),off:i.off.bind(i),emit:i.emit.bind(i)})}),i.params=id({},id({},zd,a),Wf,r),i.originalParams=id({},i.params),i.passedParams=id({},r),i.params&&i.params.on){let e=i.params.on;Object.keys(e).forEach(t=>{let n=e[t];n&&i.on(t,n)})}return i.params&&i.params.onAny&&i.onAny(i.params.onAny),Object.assign(i,{enabled:i.params.enabled,el:n,classNames:[],slides:[],slidesGrid:[],snapGrid:[],slidesSizesGrid:[],isHorizontal(){return i.params.direction===`horizontal`},isVertical(){return i.params.direction===`vertical`},activeIndex:0,realIndex:0,isBeginning:!0,isEnd:!1,translate:0,previousTranslate:0,progress:0,velocity:0,animating:!1,cssOverflowAdjustment(){return Math.trunc(this.translate/2**23)*2**23},allowSlideNext:i.params.allowSlideNext,allowSlidePrev:i.params.allowSlidePrev,touchEventsData:{isTouched:void 0,isMoved:void 0,allowTouchCallbacks:void 0,touchStartTime:void 0,isScrolling:void 0,currentTranslate:void 0,startTranslate:void 0,allowThresholdMove:void 0,focusableElements:i.params.focusableElements,lastClickTime:0,clickTimeout:void 0,velocities:[],allowMomentumBounce:void 0,startMoving:void 0,pointerId:null,touchId:null},allowClick:!0,allowTouchMove:i.params.allowTouchMove,touches:{startX:0,startY:0,currentX:0,currentY:0,diff:0},imagesToLoad:[],imagesLoaded:0}),i.emit(`_swiper`),i.params.init&&i.init(),i}getDirectionLabel(e){return this.isHorizontal()?e:{width:`height`,"margin-top":`margin-left`,"margin-bottom ":`margin-right`,"margin-left":`margin-top`,"margin-right":`margin-bottom`,"padding-left":`padding-top`,"padding-right":`padding-bottom`,marginRight:`marginBottom`}[e]}isHorizontal(){return this.params.direction===`horizontal`}isVertical(){return this.params.direction===`vertical`}cssOverflowAdjustment(){return Math.trunc(this.translate/2**23)*2**23}getSlideIndex(e){let{slidesEl:t,params:n}=this,r=md(od(t,`.${n.slideClass}, swiper-slide`)[0]);return md(e)-(r??0)}getSlideIndexByData(e){return this.getSlideIndex(this.slides.find(t=>Number(t.getAttribute(`data-swiper-slide-index`))===e))}getSlideIndexWhenGrid(e){return this.grid&&this.params.grid&&this.params.grid.rows>1&&(this.params.grid.fill===`column`?e=Math.floor(e/this.params.grid.rows):this.params.grid.fill===`row`&&(e%=Math.ceil(this.slides.length/this.params.grid.rows))),e}recalcSlides(){let{slidesEl:e,params:t}=this;this.slides=od(e,`.${t.slideClass}, swiper-slide`)}enable(){this.enabled||(this.enabled=!0,this.params.grabCursor&&this.setGrabCursor(),this.emit(`enable`))}disable(){this.enabled&&(this.enabled=!1,this.params.grabCursor&&this.unsetGrabCursor(),this.emit(`disable`))}setProgress(e,t){e=Math.min(Math.max(e,0),1);let n=this.minTranslate(),r=(this.maxTranslate()-n)*e+n;this.translateTo(r,t===void 0?0:t),this.updateActiveIndex(),this.updateSlidesClasses()}emitContainerClasses(){if(!this.params._emitClasses||!this.el)return;let e=this.el.className.split(` `).filter(e=>e.indexOf(`swiper`)===0||e.indexOf(this.params.containerModifierClass)===0);this.emit(`_containerClasses`,e.join(` `))}getSlideClasses(e){return this.destroyed?``:e.className.split(` `).filter(e=>e.indexOf(`swiper-slide`)===0||e.indexOf(this.params.slideClass)===0).join(` `)}emitSlidesClasses(){if(!this.params._emitClasses||!this.el)return;let e=[];this.slides.forEach(t=>{let n=this.getSlideClasses(t);e.push({slideEl:t,classNames:n}),this.emit(`_slideClass`,t,n)}),this.emit(`_slideClasses`,e)}slidesPerViewDynamic(e=`current`,t=!1){let{params:n,slides:r,slidesGrid:i,slidesSizesGrid:a,size:o,activeIndex:s}=this,c=1;if(typeof n.slidesPerView==`number`)return n.slidesPerView;if(!o)return c;if(n.centeredSlides){let e=r[s]?Math.ceil(r[s].swiperSlideSize??0):0,t=!1;for(let n=s+1;n<r.length;n+=1)r[n]&&!t&&(e+=Math.ceil(r[n].swiperSlideSize??0),c+=1,e>o&&(t=!0));for(let n=s-1;n>=0;--n)r[n]&&!t&&(e+=r[n].swiperSlideSize??0,c+=1,e>o&&(t=!0))}else if(e===`current`)for(let e=s+1;e<r.length;e+=1)(t?i[e]+a[e]-i[s]<o:i[e]-i[s]<o)&&(c+=1);else for(let e=s-1;e>=0;--e)i[s]-i[e]<o&&(c+=1);return c}update(){let e=this;if(!e||e.destroyed)return;let{snapGrid:t,params:n}=e;n.breakpoints&&e.setBreakpoint(),n.lazyPreload&&[...e.el.querySelectorAll(`[loading="lazy"]`)].forEach(t=>{t.complete&&Ed(e,t)}),e.updateSize(),e.updateSlides(),e.updateProgress(),e.updateSlidesClasses();function r(){let t=e.rtlTranslate?e.translate*-1:e.translate,n=Math.min(Math.max(t,e.maxTranslate()),e.minTranslate());e.setTranslate(n),e.updateActiveIndex(),e.updateSlidesClasses()}let i;if(n.freeMode?.enabled&&!n.cssMode)r(),n.autoHeight&&e.updateAutoHeight();else{if((n.slidesPerView===`auto`||n.slidesPerView>1)&&e.isEnd&&!n.centeredSlides){let t=e.virtual&&n.virtual?.enabled?e.virtual.slides.length:e.slides.length;i=e.slideTo(t-1,0,!1,!0)}else i=e.slideTo(e.activeIndex,0,!1,!0);i||r()}n.watchOverflow&&t!==e.snapGrid&&e.checkOverflow(),e.emit(`update`)}changeDirection(e,t=!0){let n=this,r=n.params.direction;return e||=r===`horizontal`?`vertical`:`horizontal`,e===r||e!==`horizontal`&&e!==`vertical`||(n.el.classList.remove(`${n.params.containerModifierClass}${r}`),n.el.classList.add(`${n.params.containerModifierClass}${e}`),n.emitContainerClasses(),n.params.direction=e,n.rtlTranslate=e===`horizontal`&&n.rtl,n.slides.forEach(t=>{e===`vertical`?t.style.width=``:t.style.height=``}),n.emit(`changeDirection`),t&&n.update()),n}changeLanguageDirection(e){let t=this;t.rtl&&e===`rtl`||!t.rtl&&e===`ltr`||(t.rtl=e===`rtl`,t.rtlTranslate=t.params.direction===`horizontal`&&t.rtl,t.rtl?(t.el.classList.add(`${t.params.containerModifierClass}rtl`),t.el.dir=`rtl`):(t.el.classList.remove(`${t.params.containerModifierClass}rtl`),t.el.dir=`ltr`),t.update())}mount(e){let t=this;if(t.mounted)return!0;if(typeof document>`u`)return!1;let n=e??t.params.el,r=null;if(typeof n==`string`?r=document.querySelector(n):n instanceof HTMLElement&&(r=n),!r)return!1;r.swiper=t;let i=r.parentNode;i&&i.host&&i.host.nodeName===t.params.swiperElementNodeName.toUpperCase()&&(t.isElement=!0);let a=()=>`.${(t.params.wrapperClass||``).trim().split(` `).join(`.`)}`,o=r&&r.shadowRoot?r.shadowRoot.querySelector(a()):od(r,a())[0];!o&&t.params.createElements&&(o=ud(`div`,t.params.wrapperClass),r.append(o),od(r,`.${t.params.slideClass}`).forEach(e=>{o.append(e)}));let s=t.isElement?r.parentNode.host:null;return Object.assign(t,{el:r,wrapperEl:o,slidesEl:t.isElement&&!s.slideSlots?s:o,hostEl:t.isElement?s:r,mounted:!0,rtl:r.dir.toLowerCase()===`rtl`||pd(r,`direction`)===`rtl`,rtlTranslate:t.params.direction===`horizontal`&&(r.dir.toLowerCase()===`rtl`||pd(r,`direction`)===`rtl`),wrongRTL:pd(o,`display`)===`-webkit-box`}),!0}init(e){let t=this;if(t.initialized||t.mount(e)===!1)return t;if(t.emit(`beforeInit`),t.params.breakpoints&&t.setBreakpoint(),t.addClasses(),t.updateSize(),t.updateSlides(),t.params.watchOverflow&&t.checkOverflow(),t.params.grabCursor&&t.enabled&&t.setGrabCursor(),t.params.loop&&t.virtual&&t.params.virtual?.enabled?t.slideTo((t.params.initialSlide??0)+(t.virtual.slidesBefore??0),0,t.params.runCallbacksOnInit,!1,!0):t.slideTo(t.params.initialSlide,0,t.params.runCallbacksOnInit,!1,!0),t.params.loop&&t.loopCreate(void 0,!0),t.attachEvents(),t.params.lazyPreload){let e=[...t.el.querySelectorAll(`[loading="lazy"]`)];t.isElement&&e.push(...t.hostEl.querySelectorAll(`[loading="lazy"]`)),e.forEach(e=>{e.complete&&Ed(t,e)})}return t.initialized=!0,Od(t),t.emit(`init`),t.emit(`afterInit`),t}destroy(e=!0,t=!0){let n=this,{params:r,el:i,wrapperEl:a,slides:o}=n;return n.params===void 0||n.destroyed||(n.emit(`beforeDestroy`),n.initialized=!1,n.detachEvents(),r.loop&&n.loopDestroy(),t&&(n.removeClasses(),i&&typeof i!=`string`&&i.removeAttribute(`style`),a&&a.removeAttribute(`style`),o&&o.length&&o.forEach(e=>{e.classList.remove(r.slideVisibleClass,r.slideFullyVisibleClass,r.slideActiveClass,r.slideNextClass,r.slidePrevClass),e.removeAttribute(`style`),e.removeAttribute(`data-swiper-slide-index`)})),n.emit(`destroy`),Object.keys(n.eventsListeners).forEach(e=>{n.off(e)}),e!==!1&&(n.el&&typeof n.el!=`string`&&(n.el.swiper=null),Zu(n)),n.destroyed=!0),null}static extendDefaults(e){id(Wf,e)}static installModule(t){e.prototype.__modules__||(e.prototype.__modules__=[]);let n=e.prototype.__modules__;typeof t==`function`&&n.indexOf(t)<0&&n.push(t)}static use(t){return Array.isArray(t)?(t.forEach(t=>e.installModule(t)),e):(e.installModule(t),e)}};Object.defineProperty(Gf,"extendedDefaults",{get(){return Wf}}),Object.defineProperty(Gf,"defaults",{get(){return zd}});var Kf=Uf,qf=Gf.prototype;Object.keys(Kf).forEach(e=>{let t=Kf[e];Object.keys(t).forEach(e=>{qf[e]=t[e]})}),Gf.use([df,uf]);function Jf(e,t,n){let r=document.createElement(e);return r.className=t,n&&(r.textContent=n),r}function Yf(e,t){if(e.replaceChildren(),e.hidden=!t.credit,!t.credit)return;let n=Jf(`a`,``,t.credit);n.href=t.source;let r=Jf(`a`,``,`CC BY-SA 4.0`);r.href=t.licenseUrl;for(let e of[n,r])e.target=`_blank`,e.rel=`noopener noreferrer`;e.append(`Fotografía de `,n,` · `,r)}function Xf(){return matchMedia(`(prefers-reduced-motion: reduce)`).matches||document.documentElement.classList.contains(`motion-paused`)}var Zf=new Intl.NumberFormat(`es-AR`,{maximumFractionDigits:2});function Qf(e){return typeof e==`boolean`?e?`Sí`:`No`:typeof e==`number`&&Number.isFinite(e)?Zf.format(e):typeof e==`string`?e.trim():``}function $f(e,t){return Number.isFinite(e)&&e>=0?Zf.format(e)+` `+t:``}function ep(e){let t=Jf(`dl`,`vd-facts`);for(let[n,r]of e){let e=Qf(r);if(!e)continue;let i=Jf(`div`,`vd-fact`);i.append(Jf(`dt`,``,n),Jf(`dd`,``,e)),t.append(i)}return t}function tp(e){if(typeof e!=`string`||!e.trim())return null;try{let t=new URL(e);return t.protocol===`https:`&&!t.username&&!t.password?t.href:null}catch{return null}}function np(e,t){e.replaceChildren();let n=[];t.demo&&n.push([`Unidad de ejemplo`,[[`Año`,String(t.year)],[`Kilometraje`,$f(t.mileage,`km`)]]]),t.condition===`used`&&n.push([`Estado e historial`,[[`Año`,t.year?.toString()],[`Kilometraje`,$f(t.mileage,`km`)],[`Estado de la unidad`,t.unitState],[`Mantenimiento`,t.maintenance],[`Services registrados`,t.serviceRecords],[`Único dueño`,t.singleOwner],[`Garantía`,t.warranty]]]),n.push([`Especificaciones`,[[`Carrocería`,t.category],[t.condition?`Color`:`Color de la imagen`,t.color],[`Combustible`,t.fuel],[`Motor`,t.engine],[`Potencia`,$f(t.power,`CV`)],[`Transmisión`,t.transmission],[`Tracción`,t.drive],[`Control de tracción`,t.tractionControl],[`Dirección`,t.steering],[`Torque`,t.torque],[`Consumo`,t.consumption],[`Puertas`,t.doors],[`Plazas`,t.seats]]]);for(let[e,r]of[[`Rendimiento`,`performance`],[`Equipamiento exterior`,`exterior`],[`Equipamiento interior`,`interior`],[`Seguridad`,`safety`],[`Tecnología`,`technology`],[`Dimensiones`,`dimensions`]])Array.isArray(t[r])&&n.push([e,t[r].map(e=>[e.label,e.value])]);n.push([`Información comercial`,[[`Año`,t.condition===`new`?t.year?.toString():null],[`Garantía`,t.condition===`new`?t.warranty:null],[`Disponibilidad`,t.availabilityLabel],[`Sucursal`,t.location],[`Financiación`,t.financing],[`Entrega inmediata`,t.immediate]]]);for(let[t,r]of n){let n=ep(r);if(!n.childElementCount)continue;let i=Jf(`section`,`vd-spec-group`);i.append(Jf(`h2`,``,t),n),e.append(i)}if(t.source){let n=Jf(`a`,`vd-source text-link`,`Ver documentación del fabricante`);n.href=t.source,n.target=`_blank`,n.rel=`noopener noreferrer`,n.insertAdjacentHTML(`beforeend`,ou(`arrow-up-right`)),e.append(n)}}function rp(e,{back:t,contact:n}){e.innerHTML=`
     <div class="vd-shell">
       <div class="vd-nav">
-        <a class="vd-back" href="#autos">${au(`arrow-left`)}<span class="motion-underline">Volver a Autos</span></a>
+        <a class="vd-back" href="#autos">${ou(`arrow-left`)}<span class="motion-underline">Volver a Autos</span></a>
       </div>
       <div class="vd-layout">
         <h1 class="vd-heading" tabindex="-1"><span class="vd-maker"><img alt=""><span></span></span><span class="vd-name"></span><span class="vd-version"></span></h1>
@@ -6397,14 +5298,14 @@
             <div class="swiper vd-slider" tabindex="0" aria-label="Galería del modelo">
               <div class="swiper-wrapper"></div>
             </div>
-            <button type="button" class="vd-expand vd-icon" data-motion-round aria-label="Ampliar fotografía">${au(`expand`)}</button>
+            <button type="button" class="vd-expand vd-icon" data-motion-round aria-label="Ampliar fotografía">${ou(`expand`)}</button>
           </div>
           <div class="vd-strip">
             <div class="vd-thumbs" aria-label="Seleccionar fotografía" role="group"></div>
             <div class="vd-page-controls">
-              <button class="vd-icon vd-prev" type="button" aria-label="Fotografía anterior">${au(`chevron-left`)}</button>
+              <button class="vd-icon vd-prev" type="button" aria-label="Fotografía anterior">${ou(`chevron-left`)}</button>
               <span class="vd-counter" aria-live="polite" aria-atomic="true"></span>
-              <button class="vd-icon vd-next" type="button" aria-label="Fotografía siguiente">${au(`chevron-right`)}</button>
+              <button class="vd-icon vd-next" type="button" aria-label="Fotografía siguiente">${ou(`chevron-right`)}</button>
             </div>
           </div>
           <small class="vd-credit"></small>
@@ -6422,17 +5323,17 @@
     <dialog class="vd-lightbox" aria-labelledby="vd-view-title">
       <div class="vd-light-inner">
         <div class="vd-light-bar"><h2 id="vd-view-title"></h2>
-          <button class="vd-icon vd-close" type="button" aria-label="Cerrar fotografía">${au(`x`)}</button>
+          <button class="vd-icon vd-close" type="button" aria-label="Cerrar fotografía">${ou(`x`)}</button>
         </div>
         <img class="vd-light-photo" alt=""/>
         <div class="vd-light-bottom">
           <small class="vd-light-credit"></small>
           <div class="vd-light-controls">
-            <button type="button" class="vd-icon vd-light-prev" aria-label="Fotografía anterior">${au(`chevron-left`)}</button>
+            <button type="button" class="vd-icon vd-light-prev" aria-label="Fotografía anterior">${ou(`chevron-left`)}</button>
             <span class="vd-light-counter" aria-live="polite"></span>
-            <button type="button" class="vd-icon vd-light-next" aria-label="Fotografía siguiente">${au(`chevron-right`)}</button>
+            <button type="button" class="vd-icon vd-light-next" aria-label="Fotografía siguiente">${ou(`chevron-right`)}</button>
           </div>
         </div>
       </div>
-    </dialog>`;let r=t=>e.querySelector(t),i=r(`.vd-lightbox`),a=r(`.swiper-wrapper`),o=r(`.vd-thumbs`),s=r(`.vd-expand`),c,l,u;function d(e){let t=c.images[e],n=`${e+1} / ${c.images.length}`;r(`.vd-counter`).textContent=n,Array.from(o.children).forEach((t,n)=>t.setAttribute(`aria-pressed`,String(n===e))),Kf(r(`.vd-credit`),t),i.open&&(r(`.vd-light-photo`).src=t.src,r(`.vd-light-photo`).alt=t.alt,r(`.vd-light-counter`).textContent=n,Kf(r(`.vd-light-credit`),t))}function f(e){if(!l)return;let t=c.images.length;l.slideTo((e+t)%t,qf()?0:320)}o.addEventListener(`click`,e=>{let t=e.target.closest(`button`);t&&f(Number(t.dataset.index))});for(let e of[`.vd-prev`,`.vd-light-prev`])r(e).onclick=()=>f(l.activeIndex-1);for(let e of[`.vd-next`,`.vd-light-next`])r(e).onclick=()=>f(l.activeIndex+1);for(let e of[r(`.vd-gallery`),i])e.addEventListener(`keydown`,e=>{(e.key===`ArrowLeft`||e.key===`ArrowRight`)&&(e.preventDefault(),f(l.activeIndex+(e.key===`ArrowRight`?1:-1)))});s.onclick=()=>{i.showModal(),d(l.activeIndex),r(`.vd-close`).focus({preventScroll:!0})},r(`.vd-close`).onclick=()=>i.close(),r(`.vd-back`).onclick=e=>{e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||(e.preventDefault(),t())};function p(){u?.kill(),i.open&&i.close(),l?.destroy(!0,!0),l=void 0,c=void 0}function m(t,i){p(),c=t;let s=i.find(e=>e.id===c.brand),f=t.brandName||s?.name||t.brand;r(`.vd-maker img`).hidden=!s?.logo,s?.logo&&(r(`.vd-maker img`).src=s.logo),r(`.vd-maker span`).textContent=f,r(`.vd-name`).textContent=c.name,r(`#vd-view-title`).textContent=f+` `+c.name;let m=c.condition===`new`,h=c.condition===`used`,g=m||h,_=c.reference||c.version;r(`.vd-version`).textContent=_||``,r(`.vd-version`).hidden=!_,r(`.vd-condition`).textContent=g?[m?`Nuevo`:`Usado`,c.availabilityLabel].filter(Boolean).join(` · `):`Modelo de referencia`;let v=r(`.vd-price`);if(v.hidden=!((c.demo||g)&&Number.isFinite(c.price)&&c.price>=0&&[`ARS`,`USD`].includes(c.currency)),!v.hidden){let e=v.querySelector(`strong`),n=e=>t.currency+` `+Jf.format(e),r=n(t.price);if(v.querySelector(`.vd-price-label`).textContent=c.demo||c.priceIllustrative?`Precio de ejemplo`:m?`Precio base`:`Precio`,v.querySelector(`.sr-only`).textContent=r,e.textContent=r,!qf()){let i={value:0};e.textContent=n(0),u=X.to(i,{value:t.price,duration:.82,ease:`power3.out`,onUpdate(){qf()?(e.textContent=r,this.kill()):e.textContent=n(Math.round(i.value))},onComplete(){e.textContent=r}})}}let y=r(`.vd-offer`);if(y.hidden=!c.offer,y.textContent=Ul(c),c.offer&&!v.hidden&&c.previousPrice>c.price){let e=Gf(`del`,``,Wl(c.previousPrice,c.currency));y.append(` · Antes `,e)}let b=r(`.vd-description`);b.textContent=c.description||(g?``:`La imagen presenta el modelo. Consultá por unidades, precios y disponibilidad.`),b.hidden=!b.textContent;let x=r(`.vd-actions`);x.replaceChildren();function S(e,t){let n=Qf(t);if(!n)return!1;let r=Gf(`a`,x.childElementCount?`vd-secondary text-link`:`pill-button button-dark`,e);return r.href=n,r.insertAdjacentHTML(`beforeend`,au(`arrow-up-right`)),x.append(r),!0}let C=Qf(c.actions?.consult);if(m&&c.configuratorUrl){let e=Gf(`a`,`pill-button button-dark`,`Configurar vehículo`);e.href=`#autos/ficha/`+encodeURIComponent(c.id)+`/configurar`,e.insertAdjacentHTML(`beforeend`,au(`arrow-right`)),x.append(e)}else if(m&&c.configurations?.length){let e=document.createElement(`select`),t=Gf(`label`,`vd-configuration`,`Configurar vehículo`);e.add(new Option(`Elegí una combinación`,``));for(let t of c.configurations)e.add(new Option(t,t));t.append(e),x.append(t),e.onchange=()=>{if(!C)return;let t=new URL(C);e.value&&t.searchParams.set(`text`,(t.searchParams.get(`text`)||``)+`
-Configuración: `+e.value),x.querySelector(`a`).href=t.href}}if(C)S(`Consultar por WhatsApp`,C);else if(g)x.append(Gf(`p`,`vd-contact-status`,`WhatsApp sin configurar.`));else{let e=Gf(`button`,`vd-contact pill-button button-dark`,`Consultar por este modelo`);e.type=`button`,e.insertAdjacentHTML(`beforeend`,au(`arrow-right`)),e.onclick=()=>n(e,c),x.append(e)}$f(r(`.vd-specs`),c),Jl(e),a.replaceChildren(),o.replaceChildren();let w=!!c.images?.length;if(r(`.vd-gallery`).hidden=!w,r(`.vd-photo-empty`).hidden=w,r(`.vd-layout`).classList.toggle(`vd-text-only`,!w),!w)return;let T=c.images.length>1;r(`.vd-strip`).hidden=!T,r(`.vd-light-controls`).hidden=!T,r(`.vd-slider`).tabIndex=T?0:-1,c.images.forEach((e,t)=>{let n=Gf(`img`,`vd-photo`);n.src=e.src,n.alt=e.alt,n.decoding=`async`,e.width&&e.height&&(n.width=e.width,n.height=e.height);let r=Gf(`div`,`swiper-slide`);if(r.setAttribute(`role`,`group`),r.setAttribute(`aria-label`,`Fotografía ${t+1} de ${c.images.length}`),r.append(n),a.append(r),!T)return;let i=Gf(`button`,`vd-thumb`);i.type=`button`,i.dataset.index=t,i.setAttribute(`aria-label`,`Mostrar fotografía `+(t+1));let s=Gf(`img`,``);s.alt=``,s.src=e.small||e.src,s.style.objectPosition=e.position||`center`,i.append(s),o.append(i)}),l=new Hf(r(`.vd-slider`),{slidesPerView:1,speed:qf()?0:320,grabCursor:T,allowTouchMove:T,watchOverflow:!0,on:{touchStart(e){e.params.speed=qf()?0:320},slideChange(e){d(e.activeIndex)}}}),d(0)}function h(){p(),e.replaceChildren()}return{show:m,hide:p,destroy:h}}function tp({signal:e,closeOverlays:t,contact:n,reduced:r,refreshHome:i}){let a=document.querySelector(`#home-content`),o=document.querySelector(`#autos-catalogo`),s=document.querySelector(`#auto-ficha`),c=document.querySelector(`#auto-configurador`),l=[a,o,s,c],u,d=document.title,f=document.querySelector(`.skip-link`),p=document.querySelectorAll(`.navigation a, .menu-primary a`),m,h,g=a,_,v,y,b,x=!1,S=document.createElement(`section`);S.className=`inventory-status`,S.setAttribute(`role`,`status`),S.hidden=!0,o.before(S);let C=e=>e&&e!==`all`?`#autos/`+e:`#autos`;function w(e){location.hash!==e&&(history.replaceState({...history.state,viewScroll:scrollY},``),history.pushState({fromCatalog:g===o},``,e)),E()}function T(e){let t=C(e);location.hash!==t&&history.pushState({},``,t)}async function E({initial:e=!1,restore:C=!1,update:D=!1}={}){let[,O,k,A]=location.hash.split(`/`),j=/^#autos(?:\/|$)/.test(location.hash);v?.abort(),v=new AbortController;let M=v.signal,N=Ml,P=Il,F,ee;x=j;let I=j&&O===`referencia`,L=j&&(O===`ficha`||I),R=L&&!I&&A===`configurar`,z=R?c:L?s:j?o:a,B=D&&z===g&&!z.hidden&&S.hidden;if(B||(S.hidden=!0),e&&z===a)return;if(u&&(z!==c||!B)&&(u.destroy(),u=null),B||t(),g===o&&z!==o&&m?.hide(),g===s&&z!==s&&h?.hide?.(),B||_?.revert(),zl&&j&&!I){if(!B){for(let e of l)e.hidden=!0;S.hidden=!1,S.textContent=`Cargando `+(L?`la ficha…`:`los vehículos…`)}try{let[e,t]=await Promise.all([Vl(M),L?Bl(`vehicles/`+encodeURIComponent(k||``),M):Hl(M)]);if(M.aborted)return;if(N=e,L){F=t;let e=JSON.stringify([N,F]);if(B&&e===b&&!R)return;b=e}else{P=t;let e=JSON.stringify([N,P]);if(B&&e===y)return;e!==y&&(ee=m?.getState(),m?.destroy(),m=void 0),y=e}}catch(e){if(M.aborted)return;let t=e.status===404&&L;if(B&&!t)return;u?.destroy(),u=null;for(let e of l)e.hidden=!0;S.hidden=!1,S.textContent=t?`Esta publicación ya no está disponible. `:`No se pudo conectar con el inventario. `;let n=document.createElement(t?`a`:`button`);n.textContent=t?`Volver a Autos`:`Reintentar`,t?n.href=`#autos`:n.onclick=()=>E(),S.append(n),g=z,document.title=`Inventario | CarsMotion`,window.scrollTo({top:0,behavior:`instant`});return}S.hidden=!0}else if(L&&(F=P.find(e=>e.id===k),I&&F&&(F={...F,demo:!1,condition:null,configuratorUrl:null,year:null,mileage:null,price:null}),!F))return history.replaceState({},``,`#autos`),E();for(let e of l)e.hidden=e!==z;let te=d;if(z===o)m??=fu(o,{navigateBrand:T,brands:N,vehicles:P,connected:zl,initialState:ee}),m.show(N.some(e=>e.id===O)?O:`all`,g===a&&!C),te=`Autos | CarsMotion`;else if(z===c){if(F?.condition!==`new`||!F.configuratorUrl)return history.replaceState(history.state,``,`#autos/ficha/`+encodeURIComponent(F.id)),E();if(B&&u){u.refresh();return}u=Ku(c,F,{connected:zl,reduced:r}),te=`Configurar `+F.name+` `+(F.version||``)+` | CarsMotion`}else z===s?(h??=ep(s,{back:()=>history.state?.fromCatalog?history.back():w(`#autos`),contact:n}),h.show(F,N),te=(F.brandName||N.find(e=>e.id===F.brand)?.name||F.brand)+` `+F.name+` | CarsMotion`):i();if(document.title=te,p.forEach(e=>{(z===a?e.hash===`#inicio`:e.hash===`#autos`)?e.setAttribute(`aria-current`,`page`):e.removeAttribute(`aria-current`)}),f.href=z===a?`#seleccion`:`#`+z.id,f.textContent=z===a?`Saltar a la selección`:`Saltar al contenido`,z!==a&&z!==g&&!C&&!r()){let e=z.querySelector(`h1`);e&&(_=ql(e,{clearProps:`opacity,transform`}))}g=z,B||(e||(z.querySelector(`h1[tabindex="-1"]`)||z).focus({preventScroll:!0}),window.scrollTo({top:C&&history.state?.viewScroll||0,behavior:`instant`}))}if(document.addEventListener(`click`,e=>{if(e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;let t=e.target.closest(`a[href^="#"]`);t&&(t===f&&g!==a?(e.preventDefault(),g.focus()):t.matches(`.footer-up`)&&g!==a?(e.preventDefault(),g.focus({preventScroll:!0}),window.scrollTo({top:0,behavior:r()?`instant`:`smooth`})):(t.hash.startsWith(`#autos`)||t.hash===`#inicio`&&(g!==a||x))&&(e.preventDefault(),w(t.hash)))},{signal:e}),window.addEventListener(`hashchange`,()=>{(x||g!==a||location.hash.startsWith(`#autos`))&&E({restore:!0})},{signal:e}),zl&&typeof BroadcastChannel==`function`){let t=new BroadcastChannel(`carsmotion-inventory`);t.addEventListener(`message`,e=>{e.data===`updated`&&(/^#autos(?:\/|$)/.test(location.hash)?E({update:!0}):i())},{signal:e}),e.addEventListener(`abort`,()=>t.close(),{once:!0})}e.addEventListener(`abort`,()=>{v?.abort(),u?.destroy(),S.remove(),_?.kill(),m?.destroy(),h?.destroy()},{once:!0}),E({initial:!0})}function np({gsap:e,reduced:t,signal:n}){let r=document.querySelector(`.hero-car-stage`),i=r?.querySelector(`.hero-car`),a=r?.querySelector(`.hero-car-image`),o=[...r?.querySelectorAll(`.hero-wheel-rotor`)??[]],s=[a,...o].filter(Boolean),c=r?.querySelector(`.hero-fallback`);if(!r||!i||!a)return{refreshMotion(){},dispose(){},readyPromise:Promise.resolve(!1)};let l=new AbortController,u=!1,d=!1,f=!1,p=null,m=null,h=null,g=0;r.dataset.carReady=`loading`;function _(){let e=r.getBoundingClientRect();return e.bottom>0&&e.top<window.innerHeight}function v(){p?.revert(),p=null,m=null}function y(){if(u||!d)return;if(document.hidden){m&&v();return}let n=r.clientWidth,a=h!==null&&Math.abs(n-h)>.5;h=n;let s=t();if((s||a||!_())&&v(),!n||!s&&!_()||(r.dataset.carReady=`true`,c?.setAttribute(`aria-hidden`,`true`),f)||(f=!0,s))return;let l=n+40,g=o.map(e=>({rotor:e,radius:e.closest(`.hero-wheel`).getBoundingClientRect().width/2}));p=e.context(()=>{m=Pu(e,i,g,l,window.innerWidth<=900?1.45:1.8,()=>{m=null})},r)}function b(){g||=requestAnimationFrame(()=>{g=0,y()})}function x(){u||(u=!0,l.abort(),S.disconnect(),n?.removeEventListener(`abort`,x),cancelAnimationFrame(g),v(),delete r.dataset.carReady,c?.removeAttribute(`aria-hidden`))}window.addEventListener(`resize`,b,{passive:!0,signal:l.signal}),document.addEventListener(`visibilitychange`,y,{signal:l.signal});let S=new IntersectionObserver(y);S.observe(r),n?.addEventListener(`abort`,x,{once:!0});let C=new Promise(e=>{let t=!1,n=!1;function i(n){t||(t=!0,s.forEach(e=>e.removeEventListener(`load`,o)),l.signal.removeEventListener(`abort`,a),e(n))}function a(){u||(d=!1,r.dataset.carReady=`false`,c?.removeAttribute(`aria-hidden`),v()),i(!1)}async function o(){if(!(t||n||u)&&s.every(e=>e.complete&&e.naturalWidth>0)){n=!0;try{if(await Promise.all(s.map(e=>typeof e.decode==`function`?e.decode():void 0)),u||l.signal.aborted)return i(!1);if(s.some(e=>!e.naturalWidth))return a();d=!0,y(),i(!0)}catch{a()}}}s.forEach(e=>{e.addEventListener(`load`,o,{signal:l.signal}),e.addEventListener(`error`,a,{signal:l.signal})}),l.signal.addEventListener(`abort`,a,{once:!0}),s.some(e=>e.complete&&!e.naturalWidth)?a():o()});return n?.aborted&&x(),{refreshMotion:y,dispose:x,readyPromise:C}}X.registerPlugin($,gl),Jl();var rp={nosotros:{title:`Nuestra historia, muy pronto.`,description:`Estamos preparando un espacio para que conozcas más de CarsMotion y de nuestra pasión por los automóviles.`,href:null},financiacion:{title:`Financiación`,description:`Próximamente vas a poder consultar acá las opciones de financiación.`,href:null},contacto:{title:`Pronto vamos a estar más cerca.`,description:`Nuestro espacio de contacto está en camino. Muy pronto vas a poder conversar con CarsMotion.`,href:null}},ip=e=>document.querySelector(e),ap=e=>[...document.querySelectorAll(e)],op=matchMedia(`(prefers-reduced-motion: reduce)`),sp=new AbortController,cp=(e,t,n,r={})=>e.addEventListener(t,n,{...r,signal:sp.signal}),lp=!1,up,dp,fp,pp=!1,mp=!1,hp=()=>op.matches||lp,gp=ip(`#motion-toggle`),_p=np({gsap:X,reduced:hp,signal:sp.signal});function vp(){dp?.progress(1).kill(),dp=null,up?.revert(),up=null,fp=null,_p.refreshMotion(),document.documentElement.classList.toggle(`motion-paused`,hp()),gp.setAttribute(`aria-pressed`,String(hp())),gp.disabled=op.matches,gp.title=op.matches?`El movimiento reducido está activado en tu dispositivo.`:``,gp.innerHTML=op.matches?`Movimiento reducido del sistema <span aria-hidden="true">Ⅱ</span>`:`<span class="motion-underline">${lp?`Activar animaciones`:`Pausar animaciones`}</span> <span aria-hidden="true">${lp?`▷`:`Ⅱ`}</span>`,hp()||(up=X.context(()=>{!mp&&!document.hidden&&ip(`.hero`).getBoundingClientRect().bottom>0&&(X.timeline({defaults:{ease:`power3.out`}}).fromTo(`.title-line>span`,{yPercent:110},{yPercent:0,duration:1.2,stagger:.15},.2).from(`.hero-in`,{y:22,opacity:0,duration:.9,stagger:.1},.55),mp=!0),ap(`[data-reveal]`).forEach(e=>{ql(e,{scrollTrigger:{trigger:e,start:`top 91%`,toggleActions:`play none none reverse`}})}),X.fromTo(`.photo-back`,{y:90,rotation:-13},{y:-16,rotation:-6,ease:`none`,scrollTrigger:{trigger:`.experience`,start:`top 92%`,end:`bottom 30%`,scrub:1}}),X.fromTo(`.photo-front`,{y:150,rotation:12},{y:-28,rotation:6,ease:`none`,scrollTrigger:{trigger:`.experience`,start:`top 92%`,end:`bottom 30%`,scrub:1.2}}),pp||(fp=X.from(`.vehicle-tile`,{y:65,opacity:0,scale:.97,duration:.85,stagger:.11,ease:`power3.out`,clearProps:`transform`,onComplete:()=>{pp=!0},scrollTrigger:{trigger:`.vehicle-grid`,start:`top 88%`,once:!0}})),X.from(`.value-card`,{y:e=>70+e*26,opacity:0,duration:.9,stagger:.13,ease:`power3.out`,scrollTrigger:{trigger:`.values-grid`,start:`top 88%`,toggleActions:`play none none reverse`}}),X.from(`.closing-panel`,{y:55,scale:.96,duration:1,ease:`power3.out`,scrollTrigger:{trigger:`.closing`,start:`top 88%`,toggleActions:`play none none reverse`}}),X.to(`.closing-image`,{yPercent:8,ease:`none`,scrollTrigger:{trigger:`.closing`,start:`top bottom`,end:`bottom top`,scrub:1}})}),$.refresh())}cp(gp,`click`,()=>{op.matches||(lp=!lp,vp())}),cp(op,`change`,vp),cp(document,`visibilitychange`,()=>{!document.hidden&&!mp&&vp()}),vp();var yp=()=>{$.refresh()};document.fonts.ready.then(yp),ap(`img`).forEach(e=>cp(e,`load`,yp,{once:!0}));var bp=!1,xp=ip(`.scroll-progress span`),Sp=ip(`.header`);function Cp(){let e=document.documentElement.scrollHeight-innerHeight;xp.style.transform=`scaleX(${e>0?scrollY/e:0})`,Sp.classList.toggle(`has-scrolled`,scrollY>30),bp=!1}cp(window,`scroll`,()=>{bp||(bp=!0,requestAnimationFrame(Cp))},{passive:!0}),cp(window,`resize`,Cp),Cp();var wp=ip(`.mobile-navigation`),Tp=ip(`.menu-toggle`),Ep=ip(`#menu-brands`);for(let e of Ml.filter(e=>e.logo)){let t=e.id,n=document.createElement(`a`);n.href=`#autos/`+t,n.dataset.page=t;let r=document.createElement(`span`);r.className=`motion-underline`,r.textContent=e.name,n.append(r),Ep.append(n)}wp.hidden=!1;var Dp=!1,Op=``;function kp(e,t=!0){e!==Dp&&(Dp=e,wp.inert=!e,Tp.setAttribute(`aria-expanded`,String(e)),Tp.setAttribute(`aria-label`,e?`Cerrar menú`:`Abrir menú`),Sp.classList.toggle(`menu-open`,e),wp.classList.toggle(`is-open`,e),ap(`main`).forEach(t=>{t.inert=e}),ip(`.footer`).inert=e,ip(`.skip-link`).inert=e,e?(wp.scrollTop=0,Op=document.body.style.overflow,document.body.style.overflow=`hidden`,Tp.focus({preventScroll:!0})):(document.body.style.overflow=Op,t&&Tp.focus({preventScroll:!0})))}cp(Tp,`click`,()=>kp(!Dp)),cp(wp.querySelector(`a`),`click`,()=>kp(!1)),cp(ip(`.header .logo-link`),`click`,()=>kp(!1,!1)),cp(matchMedia(`(width > 1024px)`),`change`,e=>{e.matches&&Dp&&(kp(!1,!1),ip(`.header .logo-link`).focus({preventScroll:!0}))}),cp(document,`keydown`,e=>{if(Dp){if(e.key===`Escape`)e.preventDefault(),kp(!1);else if(e.key===`Tab`){let t=[ip(`.header .logo-link`),Tp,...wp.querySelectorAll(`a,button`)];e.shiftKey&&document.activeElement===t[0]?(e.preventDefault(),t.at(-1).focus()):!e.shiftKey&&document.activeElement===t.at(-1)&&(e.preventDefault(),t[0].focus())}}});var Ap=new WeakMap;function jp(e,t){if(e.open)return;let n=ip(`dialog[open]`);n&&Np(n),Ap.set(e,{origin:t,overflow:document.body.style.overflow}),document.body.style.overflow=`hidden`,e.showModal(),e.querySelector(`.dialog-close`).focus({preventScroll:!0})}function Mp(e){let t=Ap.get(e);t&&(Ap.delete(e),document.body.style.overflow=t.overflow,t.origin?.isConnected&&!t.origin.closest(`[hidden]`)&&t.origin.focus({preventScroll:!0}))}function Np(e){e.open&&(e.close(),Mp(e))}ap(`dialog`).forEach(e=>{cp(e.querySelector(`.dialog-close`),`click`,()=>Np(e)),cp(e,`cancel`,t=>{t.preventDefault(),Np(e)}),cp(e,`close`,()=>Mp(e)),cp(e,`click`,t=>{if(t.target!==e)return;let n=e.getBoundingClientRect();(t.clientX<n.left||t.clientX>n.right||t.clientY<n.top||t.clientY>n.bottom)&&Np(e)})});var Pp=ip(`.future-dialog`),Fp=ip(`#brand-track`),Ip=()=>[...Fp.children],Lp=ip(`.brand-prev`),Rp=ip(`.brand-next`);function zp(){let e=Fp.scrollWidth-Fp.clientWidth;for(let[t,n]of[[Lp,Fp.scrollLeft>1],[Rp,Fp.scrollLeft<e-1]])t.setAttribute(`aria-disabled`,String(!n)),t.tabIndex=n?0:-1}function Bp(e){Fp.scrollBy({left:e*Fp.clientWidth,behavior:hp()?`instant`:`smooth`})}var Vp=Kl(Fp,sp.signal,zp);zl||Vp(Ml),cp(Lp,`click`,()=>Bp(-1)),cp(Rp,`click`,()=>Bp(1)),cp(Fp,`scroll`,zp,{passive:!0}),cp(window,`resize`,zp),zp(),cp(Fp,`keydown`,e=>{let t=Ip(),n=t.indexOf(e.target);if(n===-1)return;let r={ArrowLeft:n-1,ArrowRight:n+1,Home:0,End:t.length-1};if(!Object.hasOwn(r,e.key))return;e.preventDefault();let i=t[Math.max(0,Math.min(t.length-1,r[e.key]))];i.focus({preventScroll:!0}),i.scrollIntoView({behavior:hp()?`instant`:`smooth`,block:`nearest`,inline:`nearest`})});async function Hp(e,t,n){let r=rp[e];if(!r)return;let i=wp.contains(t)?Tp:t;if(kp(!1,!1),zl&&e===`contacto`){let e=`WhatsApp todavía no está configurado.`;try{let e=await qp.contact();if(e){location.assign(e);return}}catch{e=`No se pudo cargar el contacto. Volvé a intentarlo.`}ip(`#future-title`).textContent=`Contacto`,ip(`#future-description`).textContent=e,jp(Pp,i)}else ip(`#future-title`).textContent=r.title,ip(`#future-description`).textContent=n?`Próximamente vas a poder consultarnos por el `+n+`.`:r.description,jp(Pp,i)}ap(`button[data-page]`).forEach(e=>cp(e,`click`,()=>Hp(e.dataset.page,e))),cp(ip(`.future-back`),`click`,()=>Np(Pp));var Up=ap(`.vehicle-tile`);ap(`.filter`).forEach(e=>cp(e,`click`,()=>{if(e.getAttribute(`aria-pressed`)===`true`)return;fp?.progress(1),fp?.scrollTrigger?.kill(),fp?.kill(),fp=null,pp=!0,dp?.progress(1).kill(),dp=null;let t=e.dataset.filter,n=gl.getState(Up.filter(e=>!e.hidden));ap(`.filter`).forEach(t=>{t.classList.toggle(`active`,t===e),t.setAttribute(`aria-pressed`,String(t===e))}),Up.forEach(e=>{e.hidden=t!==`all`&&e.dataset.category!==t});let r=Up.filter(e=>!e.hidden);X.set(r,{opacity:1,clearProps:`transform`}),hp()||(dp=gl.from(n,{targets:r,duration:.5,ease:`power2.inOut`,absolute:!1,onComplete:yp})),ip(`#filter-status`).textContent=`${r.length} ${r.length===1?`imagen`:`imágenes`} en ${e.textContent}.`,$.refresh()}));var Wp=ip(`.image-dialog`),Gp=0;function Kp(e){Gp=(e+Up.length)%Up.length;let t=Up[Gp],n=t.querySelector(`img`);ip(`#image-title`).textContent=t.querySelector(`.tile-caption>span`).textContent,ip(`#expanded-image`).src=`./media/${t.dataset.vehicle}-1600.webp`,ip(`#expanded-image`).alt=n.alt}Up.forEach((e,t)=>cp(e,`click`,()=>{Kp(t),jp(Wp,e)})),cp(ip(`#image-next`),`click`,()=>Kp(Gp+1)),cp(Wp,`keydown`,e=>{e.key===`ArrowRight`&&(e.preventDefault(),Kp(Gp+1)),e.key===`ArrowLeft`&&(e.preventDefault(),Kp(Gp-1))}),ip(`#year`).textContent=String(new Date().getFullYear());var qp=zl?Gl(sp.signal,yp,Vp):null;qp?.refresh(),tp({signal:sp.signal,closeOverlays(){kp(!1,!1),ap(`dialog[open]`).forEach(Np)},contact:(e,t)=>Hp(`contacto`,e,t.name),reduced:hp,refreshHome(){qp?.refresh(),zp(),yp()}});
+    </dialog>`;let r=t=>e.querySelector(t),i=r(`.vd-lightbox`),a=r(`.swiper-wrapper`),o=r(`.vd-thumbs`),s=r(`.vd-expand`),c,l,u;function d(e){let t=c.images[e],n=`${e+1} / ${c.images.length}`;r(`.vd-counter`).textContent=n,Array.from(o.children).forEach((t,n)=>t.setAttribute(`aria-pressed`,String(n===e))),Yf(r(`.vd-credit`),t),i.open&&(r(`.vd-light-photo`).src=t.src,r(`.vd-light-photo`).alt=t.alt,r(`.vd-light-counter`).textContent=n,Yf(r(`.vd-light-credit`),t))}function f(e){if(!l)return;let t=c.images.length;l.slideTo((e+t)%t,Xf()?0:320)}o.addEventListener(`click`,e=>{let t=e.target.closest(`button`);t&&f(Number(t.dataset.index))});for(let e of[`.vd-prev`,`.vd-light-prev`])r(e).onclick=()=>f(l.activeIndex-1);for(let e of[`.vd-next`,`.vd-light-next`])r(e).onclick=()=>f(l.activeIndex+1);for(let e of[r(`.vd-gallery`),i])e.addEventListener(`keydown`,e=>{(e.key===`ArrowLeft`||e.key===`ArrowRight`)&&(e.preventDefault(),f(l.activeIndex+(e.key===`ArrowRight`?1:-1)))});s.onclick=()=>{i.showModal(),d(l.activeIndex),r(`.vd-close`).focus({preventScroll:!0})},r(`.vd-close`).onclick=()=>i.close(),r(`.vd-back`).onclick=e=>{e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||(e.preventDefault(),t())};function p(){u?.kill(),i.open&&i.close(),l?.destroy(!0,!0),l=void 0,c=void 0}function m(t,i){p(),c=t;let s=i.find(e=>e.id===c.brand),f=t.brandName||s?.name||t.brand;r(`.vd-maker img`).hidden=!s?.logo,s?.logo&&(r(`.vd-maker img`).src=s.logo),r(`.vd-maker span`).textContent=f,r(`.vd-name`).textContent=c.name,r(`#vd-view-title`).textContent=f+` `+c.name;let m=c.condition===`new`,h=c.condition===`used`,g=m||h,_=c.reference||c.version;r(`.vd-version`).textContent=_||``,r(`.vd-version`).hidden=!_,r(`.vd-condition`).textContent=g?[m?`Nuevo`:`Usado`,c.availabilityLabel].filter(Boolean).join(` · `):`Modelo de referencia`;let v=r(`.vd-price`);if(v.hidden=!((c.demo||g)&&Number.isFinite(c.price)&&c.price>=0&&[`ARS`,`USD`].includes(c.currency)),!v.hidden){let e=v.querySelector(`strong`),n=e=>t.currency+` `+Zf.format(e),r=n(t.price);if(v.querySelector(`.vd-price-label`).textContent=c.demo||c.priceIllustrative?`Precio de ejemplo`:m?`Precio base`:`Precio`,v.querySelector(`.sr-only`).textContent=r,e.textContent=r,!Xf()){let i={value:0};e.textContent=n(0),u=X.to(i,{value:t.price,duration:.82,ease:`power3.out`,onUpdate(){Xf()?(e.textContent=r,this.kill()):e.textContent=n(Math.round(i.value))},onComplete(){e.textContent=r}})}}let y=r(`.vd-offer`);if(y.hidden=!c.offer,y.textContent=Wl(c),c.offer&&!v.hidden&&c.previousPrice>c.price){let e=Jf(`del`,``,Gl(c.previousPrice,c.currency));y.append(` · Antes `,e)}let b=r(`.vd-description`);b.textContent=c.description||(g?``:`La imagen presenta el modelo. Consultá por unidades, precios y disponibilidad.`),b.hidden=!b.textContent;let x=r(`.vd-actions`);x.replaceChildren();function S(e,t){let n=tp(t);if(!n)return!1;let r=Jf(`a`,x.childElementCount?`vd-secondary text-link`:`pill-button button-dark`,e);return r.href=n,r.insertAdjacentHTML(`beforeend`,ou(`arrow-up-right`)),x.append(r),!0}let C=tp(c.actions?.consult);if(m&&c.configuratorUrl){let e=Jf(`a`,`pill-button button-dark`,`Configurar vehículo`);e.href=`#autos/ficha/`+encodeURIComponent(c.id)+`/configurar`,e.insertAdjacentHTML(`beforeend`,ou(`arrow-right`)),x.append(e)}else if(m&&c.configurations?.length){let e=document.createElement(`select`),t=Jf(`label`,`vd-configuration`,`Configurar vehículo`);e.add(new Option(`Elegí una combinación`,``));for(let t of c.configurations)e.add(new Option(t,t));t.append(e),x.append(t),e.onchange=()=>{if(!C)return;let t=new URL(C);e.value&&t.searchParams.set(`text`,(t.searchParams.get(`text`)||``)+`
+Configuración: `+e.value),x.querySelector(`a`).href=t.href}}if(C)S(`Consultar por WhatsApp`,C);else if(g)x.append(Jf(`p`,`vd-contact-status`,`WhatsApp sin configurar.`));else{let e=Jf(`button`,`vd-contact pill-button button-dark`,`Consultar por este modelo`);e.type=`button`,e.insertAdjacentHTML(`beforeend`,ou(`arrow-right`)),e.onclick=()=>n(e,c),x.append(e)}np(r(`.vd-specs`),c),Yl(e),a.replaceChildren(),o.replaceChildren();let w=!!c.images?.length;if(r(`.vd-gallery`).hidden=!w,r(`.vd-photo-empty`).hidden=w,r(`.vd-layout`).classList.toggle(`vd-text-only`,!w),!w)return;let T=c.images.length>1;r(`.vd-strip`).hidden=!T,r(`.vd-light-controls`).hidden=!T,r(`.vd-slider`).tabIndex=T?0:-1,c.images.forEach((e,t)=>{let n=Jf(`img`,`vd-photo`);n.src=e.src,n.alt=e.alt,n.decoding=`async`,e.width&&e.height&&(n.width=e.width,n.height=e.height);let r=Jf(`div`,`swiper-slide`);if(r.setAttribute(`role`,`group`),r.setAttribute(`aria-label`,`Fotografía ${t+1} de ${c.images.length}`),r.append(n),a.append(r),!T)return;let i=Jf(`button`,`vd-thumb`);i.type=`button`,i.dataset.index=t,i.setAttribute(`aria-label`,`Mostrar fotografía `+(t+1));let s=Jf(`img`,``);s.alt=``,s.src=e.small||e.src,s.style.objectPosition=e.position||`center`,i.append(s),o.append(i)}),l=new Gf(r(`.vd-slider`),{slidesPerView:1,speed:Xf()?0:320,grabCursor:T,allowTouchMove:T,watchOverflow:!0,on:{touchStart(e){e.params.speed=Xf()?0:320},slideChange(e){d(e.activeIndex)}}}),d(0)}function h(){p(),e.replaceChildren()}return{show:m,hide:p,destroy:h}}function ip({signal:e,closeOverlays:t,contact:n,reduced:r,refreshHome:i}){let a=document.querySelector(`#home-content`),o=document.querySelector(`#autos-catalogo`),s=document.querySelector(`#auto-ficha`),c=document.querySelector(`#auto-configurador`),l=[a,o,s,c],u,d=document.title,f=document.querySelector(`.skip-link`),p=document.querySelectorAll(`.navigation a, .menu-primary a`),m,h,g=a,_,v,y,b,x=!1,S=document.createElement(`section`);S.className=`inventory-status`,S.setAttribute(`role`,`status`),S.hidden=!0,o.before(S);let C=e=>e&&e!==`all`?`#autos/`+e:`#autos`;function w(e){location.hash!==e&&(history.replaceState({...history.state,viewScroll:scrollY},``),history.pushState({fromCatalog:g===o},``,e)),E()}function T(e){let t=C(e);location.hash!==t&&history.pushState({},``,t)}async function E({initial:e=!1,restore:C=!1,update:D=!1}={}){let[,O,k,A]=location.hash.split(`/`),j=/^#autos(?:\/|$)/.test(location.hash);v?.abort(),v=new AbortController;let M=v.signal,N=Nl,P=Ll,F,ee;x=j;let I=j&&O===`referencia`,L=j&&(O===`ficha`||I),R=L&&!I&&A===`configurar`,z=R?c:L?s:j?o:a,B=D&&z===g&&!z.hidden&&S.hidden;if(B||(S.hidden=!0),e&&z===a)return;if(u&&(z!==c||!B)&&(u.destroy(),u=null),B||t(),g===o&&z!==o&&m?.hide(),g===s&&z!==s&&h?.hide?.(),B||_?.revert(),Bl&&j&&!I){if(!B){for(let e of l)e.hidden=!0;S.hidden=!1,S.textContent=`Cargando `+(L?`la ficha…`:`los vehículos…`)}try{let[e,t]=await Promise.all([Hl(M),L?Vl(`vehicles/`+encodeURIComponent(k||``),M):Ul(M)]);if(M.aborted)return;if(N=e,L){F=t;let e=JSON.stringify([N,F]);if(B&&e===b&&!R)return;b=e}else{P=t;let e=JSON.stringify([N,P]);if(B&&e===y)return;e!==y&&(ee=m?.getState(),m?.destroy(),m=void 0),y=e}}catch(e){if(M.aborted)return;let t=e.status===404&&L;if(B&&!t)return;u?.destroy(),u=null;for(let e of l)e.hidden=!0;S.hidden=!1,S.textContent=t?`Esta publicación ya no está disponible. `:`No se pudo conectar con el inventario. `;let n=document.createElement(t?`a`:`button`);n.textContent=t?`Volver a Autos`:`Reintentar`,t?n.href=`#autos`:n.onclick=()=>E(),S.append(n),g=z,document.title=`Inventario | CarsMotion`,window.scrollTo({top:0,behavior:`instant`});return}S.hidden=!0}else if(L&&(F=P.find(e=>e.id===k),I&&F&&(F={...F,demo:!1,condition:null,configuratorUrl:null,year:null,mileage:null,price:null}),!F))return history.replaceState({},``,`#autos`),E();for(let e of l)e.hidden=e!==z;let te=d;if(z===o)m??=pu(o,{navigateBrand:T,brands:N,vehicles:P,connected:Bl,initialState:ee}),m.show(N.some(e=>e.id===O)?O:`all`,g===a&&!C),te=`Autos | CarsMotion`;else if(z===c){if(F?.condition!==`new`||!F.configuratorUrl)return history.replaceState(history.state,``,`#autos/ficha/`+encodeURIComponent(F.id)),E();if(B&&u){u.refresh();return}u=Yu(c,F,{connected:Bl,reduced:r}),te=`Configurar `+F.name+` `+(F.version||``)+` | CarsMotion`}else z===s?(h??=rp(s,{back:()=>history.state?.fromCatalog?history.back():w(`#autos`),contact:n}),h.show(F,N),te=(F.brandName||N.find(e=>e.id===F.brand)?.name||F.brand)+` `+F.name+` | CarsMotion`):i();if(document.title=te,p.forEach(e=>{(z===a?e.hash===`#inicio`:e.hash===`#autos`)?e.setAttribute(`aria-current`,`page`):e.removeAttribute(`aria-current`)}),f.href=z===a?`#seleccion`:`#`+z.id,f.textContent=z===a?`Saltar a la selección`:`Saltar al contenido`,z!==a&&z!==g&&!C&&!r()){let e=z.querySelector(`h1`);e&&(_=Jl(e,{clearProps:`opacity,transform`}))}g=z,B||(e||(z.querySelector(`h1[tabindex="-1"]`)||z).focus({preventScroll:!0}),window.scrollTo({top:C&&history.state?.viewScroll||0,behavior:`instant`}))}if(document.addEventListener(`click`,e=>{if(e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;let t=e.target.closest(`a[href^="#"]`);t&&(t===f&&g!==a?(e.preventDefault(),g.focus()):t.matches(`.footer-up`)&&g!==a?(e.preventDefault(),g.focus({preventScroll:!0}),window.scrollTo({top:0,behavior:r()?`instant`:`smooth`})):(t.hash.startsWith(`#autos`)||t.hash===`#inicio`&&(g!==a||x))&&(e.preventDefault(),w(t.hash)))},{signal:e}),window.addEventListener(`hashchange`,()=>{(x||g!==a||location.hash.startsWith(`#autos`))&&E({restore:!0})},{signal:e}),Bl&&typeof BroadcastChannel==`function`){let t=new BroadcastChannel(`carsmotion-inventory`);t.addEventListener(`message`,e=>{e.data===`updated`&&(/^#autos(?:\/|$)/.test(location.hash)?E({update:!0}):i())},{signal:e}),e.addEventListener(`abort`,()=>t.close(),{once:!0})}e.addEventListener(`abort`,()=>{v?.abort(),u?.destroy(),S.remove(),_?.kill(),m?.destroy(),h?.destroy()},{once:!0}),E({initial:!0})}function ap({gsap:e,reduced:t,signal:n}){let r=document.querySelector(`.hero-car-stage`),i=r?.querySelector(`.hero-car`),a=r?.querySelector(`.hero-car-image`),o=[...r?.querySelectorAll(`.hero-wheel-rotor`)??[]],s=[a,...o].filter(Boolean),c=r?.querySelector(`.hero-fallback`);if(!r||!i||!a)return{refreshMotion(){},dispose(){},readyPromise:Promise.resolve(!1)};let l=new AbortController,u=!1,d=!1,f=!1,p=null,m=null,h=null,g=0;r.dataset.carReady=`loading`;function _(){let e=r.getBoundingClientRect();return e.bottom>0&&e.top<window.innerHeight}function v(){p?.revert(),p=null,m=null}function y(){if(u||!d)return;if(document.hidden){m&&v();return}let n=r.clientWidth,a=h!==null&&Math.abs(n-h)>.5;h=n;let s=t();if((s||a||!_())&&v(),!n||!s&&!_()||(r.dataset.carReady=`true`,c?.setAttribute(`aria-hidden`,`true`),f)||(f=!0,s))return;let l=n+40,g=o.map(e=>({rotor:e,radius:e.closest(`.hero-wheel`).getBoundingClientRect().width/2}));p=e.context(()=>{m=Lu(e,i,g,l,window.innerWidth<=900?1.45:1.8,()=>{m=null})},r)}function b(){g||=requestAnimationFrame(()=>{g=0,y()})}function x(){u||(u=!0,l.abort(),S.disconnect(),n?.removeEventListener(`abort`,x),cancelAnimationFrame(g),v(),delete r.dataset.carReady,c?.removeAttribute(`aria-hidden`))}window.addEventListener(`resize`,b,{passive:!0,signal:l.signal}),document.addEventListener(`visibilitychange`,y,{signal:l.signal});let S=new IntersectionObserver(y);S.observe(r),n?.addEventListener(`abort`,x,{once:!0});let C=new Promise(e=>{let t=!1,n=!1;function i(n){t||(t=!0,s.forEach(e=>e.removeEventListener(`load`,o)),l.signal.removeEventListener(`abort`,a),e(n))}function a(){u||(d=!1,r.dataset.carReady=`false`,c?.removeAttribute(`aria-hidden`),v()),i(!1)}async function o(){if(!(t||n||u)&&s.every(e=>e.complete&&e.naturalWidth>0)){n=!0;try{if(await Promise.all(s.map(e=>typeof e.decode==`function`?e.decode():void 0)),u||l.signal.aborted)return i(!1);if(s.some(e=>!e.naturalWidth))return a();d=!0,y(),i(!0)}catch{a()}}}s.forEach(e=>{e.addEventListener(`load`,o,{signal:l.signal}),e.addEventListener(`error`,a,{signal:l.signal})}),l.signal.addEventListener(`abort`,a,{once:!0}),s.some(e=>e.complete&&!e.naturalWidth)?a():o()});return n?.aborted&&x(),{refreshMotion:y,dispose:x,readyPromise:C}}X.registerPlugin($,gl),Yl();var op={nosotros:{title:`Nuestra historia, muy pronto.`,description:`Estamos preparando un espacio para que conozcas más de CarsMotion y de nuestra pasión por los automóviles.`,href:null},financiacion:{title:`Financiación`,description:`Próximamente vas a poder consultar acá las opciones de financiación.`,href:null},contacto:{title:`Pronto vamos a estar más cerca.`,description:`Nuestro espacio de contacto está en camino. Muy pronto vas a poder conversar con CarsMotion.`,href:null}},sp=e=>document.querySelector(e),cp=e=>[...document.querySelectorAll(e)],lp=matchMedia(`(prefers-reduced-motion: reduce)`),up=new AbortController,dp=(e,t,n,r={})=>e.addEventListener(t,n,{...r,signal:up.signal}),fp=!1,pp,mp,hp,gp=!1,_p=!1,vp=()=>lp.matches||fp,yp=sp(`#motion-toggle`),bp=ap({gsap:X,reduced:vp,signal:up.signal});function xp(){mp?.progress(1).kill(),mp=null,pp?.revert(),pp=null,hp=null,bp.refreshMotion(),document.documentElement.classList.toggle(`motion-paused`,vp()),yp.setAttribute(`aria-pressed`,String(vp())),yp.disabled=lp.matches,yp.title=lp.matches?`El movimiento reducido está activado en tu dispositivo.`:``,yp.innerHTML=lp.matches?`Movimiento reducido del sistema <span aria-hidden="true">Ⅱ</span>`:`<span class="motion-underline">${fp?`Activar animaciones`:`Pausar animaciones`}</span> <span aria-hidden="true">${fp?`▷`:`Ⅱ`}</span>`,vp()||(pp=X.context(()=>{!_p&&!document.hidden&&sp(`.hero`).getBoundingClientRect().bottom>0&&(X.timeline({defaults:{ease:`power3.out`}}).fromTo(`.title-line>span`,{yPercent:110},{yPercent:0,duration:1.2,stagger:.15},.2).from(`.hero-in`,{y:22,opacity:0,duration:.9,stagger:.1},.55),_p=!0),cp(`[data-reveal]`).forEach(e=>{Jl(e,{scrollTrigger:{trigger:e,start:`top 91%`,toggleActions:`play none none reverse`}})}),X.fromTo(`.photo-back`,{y:90,rotation:-13},{y:-16,rotation:-6,ease:`none`,scrollTrigger:{trigger:`.experience`,start:`top 92%`,end:`bottom 30%`,scrub:1}}),X.fromTo(`.photo-front`,{y:150,rotation:12},{y:-28,rotation:6,ease:`none`,scrollTrigger:{trigger:`.experience`,start:`top 92%`,end:`bottom 30%`,scrub:1.2}}),gp||(hp=X.from(`.vehicle-tile`,{y:65,opacity:0,scale:.97,duration:.85,stagger:.11,ease:`power3.out`,clearProps:`transform`,onComplete:()=>{gp=!0},scrollTrigger:{trigger:`.vehicle-grid`,start:`top 88%`,once:!0}})),X.from(`.value-card`,{y:e=>70+e*26,opacity:0,duration:.9,stagger:.13,ease:`power3.out`,scrollTrigger:{trigger:`.values-grid`,start:`top 88%`,toggleActions:`play none none reverse`}}),X.from(`.closing-panel`,{y:55,scale:.96,duration:1,ease:`power3.out`,scrollTrigger:{trigger:`.closing`,start:`top 88%`,toggleActions:`play none none reverse`}}),X.to(`.closing-image`,{yPercent:8,ease:`none`,scrollTrigger:{trigger:`.closing`,start:`top bottom`,end:`bottom top`,scrub:1}})}),$.refresh())}dp(yp,`click`,()=>{lp.matches||(fp=!fp,xp())}),dp(lp,`change`,xp),dp(document,`visibilitychange`,()=>{!document.hidden&&!_p&&xp()}),xp();var Sp=()=>{$.refresh()};document.fonts.ready.then(Sp),cp(`img`).forEach(e=>dp(e,`load`,Sp,{once:!0}));var Cp=!1,wp=sp(`.scroll-progress span`),Tp=sp(`.header`);function Ep(){let e=document.documentElement.scrollHeight-innerHeight;wp.style.transform=`scaleX(${e>0?scrollY/e:0})`,Tp.classList.toggle(`has-scrolled`,scrollY>30),Cp=!1}dp(window,`scroll`,()=>{Cp||(Cp=!0,requestAnimationFrame(Ep))},{passive:!0}),dp(window,`resize`,Ep),Ep();var Dp=sp(`.mobile-navigation`),Op=sp(`.menu-toggle`),kp=sp(`#menu-brands`);for(let e of Nl.filter(e=>e.logo)){let t=e.id,n=document.createElement(`a`);n.href=`#autos/`+t,n.dataset.page=t;let r=document.createElement(`span`);r.className=`motion-underline`,r.textContent=e.name,n.append(r),kp.append(n)}Dp.hidden=!1;var Ap=!1,jp=``;function Mp(e,t=!0){e!==Ap&&(Ap=e,Dp.inert=!e,Op.setAttribute(`aria-expanded`,String(e)),Op.setAttribute(`aria-label`,e?`Cerrar menú`:`Abrir menú`),Tp.classList.toggle(`menu-open`,e),Dp.classList.toggle(`is-open`,e),cp(`main`).forEach(t=>{t.inert=e}),sp(`.footer`).inert=e,sp(`.skip-link`).inert=e,e?(Dp.scrollTop=0,jp=document.body.style.overflow,document.body.style.overflow=`hidden`,Op.focus({preventScroll:!0})):(document.body.style.overflow=jp,t&&Op.focus({preventScroll:!0})))}dp(Op,`click`,()=>Mp(!Ap)),dp(Dp.querySelector(`a`),`click`,()=>Mp(!1)),dp(sp(`.header .logo-link`),`click`,()=>Mp(!1,!1)),dp(matchMedia(`(width > 1024px)`),`change`,e=>{e.matches&&Ap&&(Mp(!1,!1),sp(`.header .logo-link`).focus({preventScroll:!0}))}),dp(document,`keydown`,e=>{if(Ap){if(e.key===`Escape`)e.preventDefault(),Mp(!1);else if(e.key===`Tab`){let t=[sp(`.header .logo-link`),Op,...Dp.querySelectorAll(`a,button`)];e.shiftKey&&document.activeElement===t[0]?(e.preventDefault(),t.at(-1).focus()):!e.shiftKey&&document.activeElement===t.at(-1)&&(e.preventDefault(),t[0].focus())}}});var Np=new WeakMap;function Pp(e,t){if(e.open)return;let n=sp(`dialog[open]`);n&&Ip(n),Np.set(e,{origin:t,overflow:document.body.style.overflow}),document.body.style.overflow=`hidden`,e.showModal(),e.querySelector(`.dialog-close`).focus({preventScroll:!0})}function Fp(e){let t=Np.get(e);t&&(Np.delete(e),document.body.style.overflow=t.overflow,t.origin?.isConnected&&!t.origin.closest(`[hidden]`)&&t.origin.focus({preventScroll:!0}))}function Ip(e){e.open&&(e.close(),Fp(e))}cp(`dialog`).forEach(e=>{dp(e.querySelector(`.dialog-close`),`click`,()=>Ip(e)),dp(e,`cancel`,t=>{t.preventDefault(),Ip(e)}),dp(e,`close`,()=>Fp(e)),dp(e,`click`,t=>{if(t.target!==e)return;let n=e.getBoundingClientRect();(t.clientX<n.left||t.clientX>n.right||t.clientY<n.top||t.clientY>n.bottom)&&Ip(e)})});var Lp=sp(`.future-dialog`),Rp=sp(`#brand-track`),zp=()=>[...Rp.children],Bp=sp(`.brand-prev`),Vp=sp(`.brand-next`);function Hp(){let e=Rp.scrollWidth-Rp.clientWidth;for(let[t,n]of[[Bp,Rp.scrollLeft>1],[Vp,Rp.scrollLeft<e-1]])t.setAttribute(`aria-disabled`,String(!n)),t.tabIndex=n?0:-1}function Up(e){Rp.scrollBy({left:e*Rp.clientWidth,behavior:vp()?`instant`:`smooth`})}var Wp=ql(Rp,up.signal,Hp);Bl||Wp(Nl),dp(Bp,`click`,()=>Up(-1)),dp(Vp,`click`,()=>Up(1)),dp(Rp,`scroll`,Hp,{passive:!0}),dp(window,`resize`,Hp),Hp(),dp(Rp,`keydown`,e=>{let t=zp(),n=t.indexOf(e.target);if(n===-1)return;let r={ArrowLeft:n-1,ArrowRight:n+1,Home:0,End:t.length-1};if(!Object.hasOwn(r,e.key))return;e.preventDefault();let i=t[Math.max(0,Math.min(t.length-1,r[e.key]))];i.focus({preventScroll:!0}),i.scrollIntoView({behavior:vp()?`instant`:`smooth`,block:`nearest`,inline:`nearest`})});async function Gp(e,t,n){let r=op[e];if(!r)return;let i=Dp.contains(t)?Op:t;if(Mp(!1,!1),Bl&&e===`contacto`){let e=`WhatsApp todavía no está configurado.`;try{let e=await Xp.contact();if(e){location.assign(e);return}}catch{e=`No se pudo cargar el contacto. Volvé a intentarlo.`}sp(`#future-title`).textContent=`Contacto`,sp(`#future-description`).textContent=e,Pp(Lp,i)}else sp(`#future-title`).textContent=r.title,sp(`#future-description`).textContent=n?`Próximamente vas a poder consultarnos por el `+n+`.`:r.description,Pp(Lp,i)}cp(`button[data-page]`).forEach(e=>dp(e,`click`,()=>Gp(e.dataset.page,e))),dp(sp(`.future-back`),`click`,()=>Ip(Lp));var Kp=cp(`.vehicle-tile`);cp(`.filter`).forEach(e=>dp(e,`click`,()=>{if(e.getAttribute(`aria-pressed`)===`true`)return;hp?.progress(1),hp?.scrollTrigger?.kill(),hp?.kill(),hp=null,gp=!0,mp?.progress(1).kill(),mp=null;let t=e.dataset.filter,n=gl.getState(Kp.filter(e=>!e.hidden));cp(`.filter`).forEach(t=>{t.classList.toggle(`active`,t===e),t.setAttribute(`aria-pressed`,String(t===e))}),Kp.forEach(e=>{e.hidden=t!==`all`&&e.dataset.category!==t});let r=Kp.filter(e=>!e.hidden);X.set(r,{opacity:1,clearProps:`transform`}),vp()||(mp=gl.from(n,{targets:r,duration:.5,ease:`power2.inOut`,absolute:!1,onComplete:Sp})),sp(`#filter-status`).textContent=`${r.length} ${r.length===1?`imagen`:`imágenes`} en ${e.textContent}.`,$.refresh()}));var qp=sp(`.image-dialog`),Jp=0;function Yp(e){Jp=(e+Kp.length)%Kp.length;let t=Kp[Jp],n=t.querySelector(`img`);sp(`#image-title`).textContent=t.querySelector(`.tile-caption>span`).textContent,sp(`#expanded-image`).src=`./media/${t.dataset.vehicle}-1600.webp`,sp(`#expanded-image`).alt=n.alt}Kp.forEach((e,t)=>dp(e,`click`,()=>{Yp(t),Pp(qp,e)})),dp(sp(`#image-next`),`click`,()=>Yp(Jp+1)),dp(qp,`keydown`,e=>{e.key===`ArrowRight`&&(e.preventDefault(),Yp(Jp+1)),e.key===`ArrowLeft`&&(e.preventDefault(),Yp(Jp-1))}),sp(`#year`).textContent=String(new Date().getFullYear());var Xp=Bl?Kl(up.signal,Sp,Wp):null;Xp?.refresh(),ip({signal:up.signal,closeOverlays(){Mp(!1,!1),cp(`dialog[open]`).forEach(Ip)},contact:(e,t)=>Gp(`contacto`,e,t.name),reduced:vp,refreshHome(){Xp?.refresh(),Hp(),Sp()}});

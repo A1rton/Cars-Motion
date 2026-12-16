@@ -6,11 +6,11 @@ Revisión del 16 de diciembre de 2026 sobre el inventario de demostración de `d
 
 ## Qué se puede comprobar en el prototipo
 
-La auditoría encontró un recorrido fotográfico previo para el A 200 de 2023 y nueve perfiles que dibujaban la carrocería, las ruedas y los tapizados. El segundo grupo carecía de fotografías en `visuals`. Las definiciones de fábrica, dependencias, precios y fuentes se mantienen. El configurador recurre ahora a las fotos de cada edición y a una ficha de la selección cuando faltan. [Créditos, fuentes y licencias de las adaptaciones](../../public/media/configurator/creditos.txt).
+En la versión inicial, la auditoría encontró un recorrido fotográfico previo para el A 200 de 2023 y nueve perfiles que dibujaban la carrocería, las ruedas y los tapizados. El segundo grupo carecía de fotografías en `visuals`. La referencia del Carrera se sustituyó por la del GT3 Touring para corresponder a Inicio. El configurador recurre ahora a las fotos de cada edición y a una ficha de la selección cuando faltan. [Créditos, fuentes y licencias de las adaptaciones](../../public/media/configurator/creditos.txt).
 
 | Unidad | Vista disponible en la rama | Límites comprobados |
 | --- | --- | --- |
-| 911 Carrera | Foto lateral, simulación de pintura, acercamiento RS Spyder, rueda Carrera, óptica trasera e insignia 911 | Las dos tomas proceden de EE. UU. El perfil muestra RS Spyder incluso cuando se elige otra rueda. La ficha de cada pieza distingue las tomas disponibles. Queda pendiente documentar la unidad alemana y fotografiar la totalidad de las combinaciones. |
+| 911 GT3 Touring | Imagen de Inicio, pintura, cinco acabados de llanta, acercamiento al faro y resumen lateral | La imagen de Dllu es una referencia del 992.1 adaptada con asistencia generativa. La foto no acredita el año ni el pedido alemán. Faltan interior, ópticas opcionales y vista desde arriba. |
 | Audi RS 3 | Tres cuartos delantero con máscara y dos ruedas calibradas. [Original de Alexander-93](https://commons.wikimedia.org/wiki/File:Audi_RS3_8Y_Sedan_1X7A7297.jpg) | Esslingen, abril de 2023. La fecha de captura y el equipo visible no acreditan año modelo ni el código de pedido. |
 | BMW 118i | [Toma trasera de Calreyn88](https://commons.wikimedia.org/wiki/File:2020_BMW_118i_M_Sport.jpg) del F40 de 2020 con máscara | La foto, tomada en 2021, oculta los bujes. Se anima el acercamiento en su propio eje. Falta verificar la caja. |
 | DS 4 | [Tres cuartos delantero](https://commons.wikimedia.org/wiki/Special:Redirect/page/143807263), [llanta y óptica traseras](https://commons.wikimedia.org/wiki/Special:Redirect/page/143807260) de Maxi-Napo-99, Argentina, 2023 | El cordón oculta el extremo inferior de los neumáticos. |
@@ -25,25 +25,11 @@ Para incorporar un nuevo perfil, describir la toma en `shared/configurators` con
 
 Las capturas de Edge muestran las diez configuraciones públicas de prueba en [escritorio a 1366 × 768](capturas/configuradores-escritorio.jpg) y [móvil a 390 × 844](capturas/configuradores-movil.jpg). Cada fila reúne el estado inicial, pintura, ruedas, iluminación, interior, equipo y resumen. Si la plantilla tiene un único acabado, la segunda captura conserva ese acabado. Las fotos incluidas en las capturas conservan [sus créditos y licencias](../../public/media/configurator/creditos.txt) y la [atribución de la cabina del A 200](../../licencias/A200-interior-CC-BY-SA-4.0.txt).
 
-[Carrera en escritorio](capturas/911-escritorio.jpg) · [Carrera en móvil](capturas/911-movil.jpg). Recorte y pintura a partir de la toma de Kidfly182 bajo [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+[GT3 Touring en escritorio](capturas/911-escritorio.jpg) · [GT3 Touring en móvil](capturas/911-movil.jpg). Adaptación de la fotografía de Dllu bajo [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Consultá los [créditos de Inicio](../../public/media/hero/credits.txt).
 
-## Primera unidad a documentar
+## Porsche 911 GT3 Touring · Alemania · 2022
 
-### Porsche 911 Carrera Coupé PDK · 992.1 · Alemania · 2022
-
-Tomar como referencia el Carrera de 385 CV. El recorte del catálogo muestra pinzas rojas y pintura plateada. La selección inicial documentada lleva pinzas negras y pintura blanca. Las fotos del Carrera S, del Carrera T o del 992.2 no acreditan la carrocería y el equipo de este pedido. Consultar las páginas 48 a 53 del [catálogo alemán](https://files.porsche.com/filestore/download/germany/de/modelseries-911carrera992-downloads-catalogue/default/3448ffe0-cdea-11eb-80d7-005056bbdc38/911-Carrera-Brosch%C3%BCre.pdf) y la [matriz de fuentes por opción](porsche-911.md).
-
-| Rueda | Identificadores que debe cubrir la sesión |
-| --- | --- |
-| Carrera de 19 y 20 pulgadas | `carrera-19-20` |
-| Carrera S de 20 y 21 pulgadas, acabado original y Negro Jet | `carrera-s`, `carrera-s-jet` |
-| Carrera Classic y RS Spyder Design | `carrera-classic`, `rs-spyder` |
-| Carrera Exclusive Design y acabado Aurum | `carrera-exclusive`, `exclusive-aurum` |
-| Turbo de 20 y 21 pulgadas | `turbo-20-21` |
-
-Pedir tomas perpendiculares de ambos ejes de cada variante, con centro de buje y radio medidos por separado. Registrar los frenos detrás de las llantas. Documentar los faros LED, PDLS Plus y Matrix con sus acabados, ópticas traseras, techos, SportDesign, Aerokit, alerones, espejos, escapes, cuatro tipos de asiento, cuero y Sport-Tex, volante, tablero, molduras y Sport Chrono. Validar cada combinación con la guía de pedido por fecha de producción.
-
-Se cotejaron los radios dobles de la llanta Carrera y las bifurcaciones de la RS Spyder con las [páginas 4 y 5 del certificado técnico 51/21 de Porsche](https://static.nhtsa.gov/odi/tsbs/2021/MC-10199859-0001.pdf#page=4). La [toma de Kidfly182](https://commons.wikimedia.org/wiki/File:Porsche_911_Carrera_May_2022.jpg) acredita un Carrera fotografiado en mayo de 2022. La [foto de Charles](<https://commons.wikimedia.org/wiki/File:Porsche_911_Carrera_(992,_2022)_(54871262887).jpg>) acredita el modelo y el año según su autor. Se usa para detalles de la rueda, luz trasera e inscripción. Ninguna identifica el pedido alemán. El [Porsche de Inicio](../../public/media/hero/credits.txt) es un GT3 Touring con retoque asistido.
+La [revisión de opciones](porsche-911.md) detalla el cambio de versión. Se conservan las fuentes del [Carrera anterior](porsche-911-carrera.md) para instalaciones con cambios del administrador. Para completar el GT3 faltan una vista cenital real, detalles de las luces PDLS y Matrix, fotografías de los tres asientos, el volante, el tablero con y sin Chrono y los frenos. No se reutilizan las llantas del Carrera.
 
 ## Otras publicaciones
 
