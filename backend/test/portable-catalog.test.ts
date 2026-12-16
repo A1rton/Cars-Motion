@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { randomBytes } from 'node:crypto';
 import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
-import { join } from 'node:path';
+import { join, resolve } from 'node:path';
 import test from 'node:test';
 import { buildApp } from '../src/app.js';
 import { bootstrap } from '../src/auth.js';
@@ -16,6 +16,8 @@ const original = 'mercedes-a200-progressive';
 test('demo portable: plantillas del inventario, precios, control de revisión y contacto', async () => {
   const context = await fixture();
   const { db, config } = context;
+  // Saving a published profile verifies its images against the downloadable site.
+  config.PUBLIC_DIST = resolve(process.env.CM_PUBLIC_DIST || join(repo, 'dist'));
   const app = await buildApp(db, config);
   try {
     const seed = await portableSeed(config.STORAGE_DIR);
@@ -136,5 +138,92 @@ test('plantillas portables: cada opción disponible se puede elegir y cotizar en
       assert.ok(quote.lines.some(line => line.optionId === option.id), context);
       assert.deepEqual(quote, previewQuote(definition, selected), context);
     }
+  }
+});
+
+
+test('911 GT3 Touring: actualiza una sola vez la demo y respeta cambios y fotos del administrador', async () => {
+  const context = await fixture();
+  const {db, config} = context;
+  try {
+    const seed = await portableSeed(config.STORAGE_DIR);
+    const install = () => seed(db,repo,config.STORAGE_DIR);
+    await install();
+    const id = 'porsche-911';
+    const status = async () => (await db.query(`SELECT v.revision, v.color, ver.name, c.revision AS template,
+      c.definition, p.storage_key FROM vehicles v JOIN versions ver ON ver.id=v.version_id
+      JOIN photos p ON p.vehicle_id=v.id JOIN vehicle_configurators c ON c.vehicle_id=v.id WHERE v.id=$1`,[id])).rows[0];
+    const first = await status();
+    const photo = (key:string) => join(config.STORAGE_DIR, key+'.webp');
+    const hero = await readFile(join(repo,'dist/media/hero/porsche-911.webp'));
+    assert.equal(first.name,'GT3 Touring');
+    assert.ok(hero.equals(await readFile(photo(first.storage_key))));
+    // Simulate the version of the example in an older download.
+    const old = 'old-911-test';
+    await db.query('INSERT INTO versions (id,model_id,name) SELECT $1,model_id,$2 FROM vehicles WHERE id=$3',[old,'Carrera',id]);
+    await db.query("UPDATE vehicles SET version_id=$1,color='Plateado' WHERE id=$2",[old,id]);
+    await db.query("UPDATE photos SET alt='911, imagen de referencia' WHERE vehicle_id=$1",[id]);
+    await db.query('UPDATE vehicle_configurators SET version_id=$1,definition=$2,revision=3 WHERE vehicle_id=$3',
+      [old,JSON.stringify({version:'Carrera'}),id]);
+    const rerun = async () => {
+      await db.query("DELETE FROM portable_seeds WHERE id='demo-911-gt3-touring-v1'");
+      await install();
+    };
+    const previous = await readFile(join(repo,'dist/media/catalog/studio/porsche-911-1600.webp'));
+    await writeFile(photo(first.storage_key),previous);
+    await rerun();
+    assert.equal((await status()).template,3);
+    await db.query('UPDATE vehicle_configurators SET revision=1 WHERE vehicle_id=$1',[id]);
+    await writeFile(photo(first.storage_key),'foto personalizada');
+    await rerun();
+    assert.equal((await status()).name,'Carrera');
+    await writeFile(photo(first.storage_key),previous);
+    await rerun();
+    const after = await status();
+    assert.equal(after.name,'GT3 Touring');
+    assert.equal(after.color,'Blanco');
+    assert.equal(after.revision,2);
+    assert.equal(after.template,2);
+    assert.equal(JSON.parse(after.definition).version,'GT3 Touring');
+    assert.notEqual(after.storage_key,first.storage_key);
+    assert.ok(hero.equals(await readFile(photo(after.storage_key))));
+    await install();
+    assert.deepEqual(await status(),after);
+  } finally {
+    await context.close();
+  }
+});
+
+
+test('GT3 Touring: solo la plantilla original recibe los nuevos opcionales', async () => {
+  const context = await fixture();
+  const {db,config} = context;
+  try {
+    const seed = await portableSeed(config.STORAGE_DIR);
+    const install = () => seed(db,repo,config.STORAGE_DIR);
+    await install();
+    const id = 'porsche-911';
+    const read = async () => (await db.query('SELECT revision,definition FROM vehicle_configurators WHERE vehicle_id=$1',[id])).rows[0];
+    const first = await read();
+    const old = parseConfigurator(JSON.parse(first.definition));
+    old.sources = old.sources.filter(s => !['gt3-36','basel'].includes(s.id));
+    old.stages = old.stages.filter(s => !['exterior','acabados'].includes(s.id));
+    for (const stage of old.stages) {
+      stage.options = stage.options.filter(o => !['gt3-neodyme','bose','park-assist'].includes(o.id));
+      if (stage.id === 'equipo') stage.options[0].description = 'Alerón trasero retráctil, marcos laterales y salidas de escape en plata.';
+    }
+    for (const edited of [true,false]) {
+      await db.query("DELETE FROM portable_seeds WHERE id='demo-911-gt3-options-v1'");
+      const definition = JSON.stringify(edited ? {...old,basePrice:199000} : old);
+      await db.query('UPDATE vehicle_configurators SET definition=$1,revision=2 WHERE vehicle_id=$2',[definition,id]);
+      await install();
+      const after = await read();
+      assert.equal(after.revision,edited ? 2 : 3);
+      assert.equal(after.definition,edited ? definition : first.definition);
+      await install();
+      assert.deepEqual(await read(),after);
+    }
+  } finally {
+    await context.close();
   }
 });

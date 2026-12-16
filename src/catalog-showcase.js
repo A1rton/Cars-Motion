@@ -7,7 +7,7 @@ import './showroom.css'
 const selection = ['mercedes-a200-progressive', 'porsche-911', 'ford-mustang']
 const caption = {
   'mercedes-a200': 'El carácter del Clase A, en formato compacto.',
-  'porsche-911': 'La silueta del Carrera. El carácter de un bóxer.',
+  'porsche-911': 'La línea del 911. El bóxer del GT3.',
   'ford-mustang': 'La presencia de un gran turismo americano.',
 }
 
@@ -26,7 +26,7 @@ function showroomSlides(vehicles, maker, connected) {
     return {
       photo: v.images?.[0], configurator: v.condition === 'new' && v.configuratorUrl,
       cutout: example, brand, model: [v.name, v.version].filter(Boolean).join(' '),
-      text: caption[v.id] || v.category || '',
+      text: (v.id === 'porsche-911' && v.version !== 'GT3 Touring' ? '' : caption[v.id]) || v.category || '',
       href: '#autos/' + (connected && example ? 'referencia/' : 'ficha/') + encodeURIComponent(v.id),
       specs: [['Potencia', v.power ? v.power + ' CV' : ''], ['Tracción', v.drive],
         ['Transmisión', v.transmission?.includes('7G-DCT') ? '7G-DCT' : v.transmission], ['Carrocería', v.category], ['Puertas', v.doors]]

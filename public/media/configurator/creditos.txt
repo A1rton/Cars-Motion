@@ -1,0 +1,53 @@
+CarsMotion · Fotografías de referencia para el configurador
+
+Porsche 911 GT3 Touring
+../hero/porsche-911.webp y ../hero/porsche-911-960.webp
+Dllu, Porsche 992 GT3 Touring parked in San Jose dllu.jpg
+https://commons.wikimedia.org/wiki/File:Porsche_992_GT3_Touring_parked_in_San_Jose_dllu.jpg
+CC BY-SA 4.0 · https://creativecommons.org/licenses/by-sa/4.0/
+Mismo recorte adaptado de Inicio, documentado en ../hero/credits.txt.
+El fondo se eliminó con asistencia generativa. Sobre la fotografía adaptada
+se simulan pintura y acabados de llantas, giro de ruedas y acercamientos.
+No se emplea la capa reconstruida porsche-wheel.webp en el configurador.
+
+Porsche 911 Carrera · versiones anteriores conservadas por el administrador
+992-carrera-profile.webp
+Kidfly182, Porsche 911 Carrera May 2022.jpg
+https://commons.wikimedia.org/wiki/File:Porsche_911_Carrera_May_2022.jpg
+CC BY-SA 4.0 · https://creativecommons.org/licenses/by-sa/4.0/
+Recorte de fondo, ajuste de tamaño, WebP, máscara de pintura y movimiento de ruedas.
+
+992-carrera-wheel.webp, 992-carrera-rear-light.webp, 992-carrera-911.webp
+Charles, Porsche 911 Carrera (992, 2022) (54871262887).jpg
+https://commons.wikimedia.org/wiki/File:Porsche_911_Carrera_(992,_2022)_(54871262887).jpg
+CC0 1.0 · https://creativecommons.org/publicdomain/zero/1.0/
+Recortes de la llanta, la luz trasera y la inscripción. Reducción y conversión a WebP.
+
+Audi RS 3 Sedán
+rs3-sedan.webp
+Alexander-93, Audi RS3 8Y Sedan 1X7A7297.jpg
+https://commons.wikimedia.org/wiki/File:Audi_RS3_8Y_Sedan_1X7A7297.jpg
+CC BY-SA 4.0 · https://creativecommons.org/licenses/by-sa/4.0/
+Recorte de fondo, ajuste de tamaño, WebP, máscara de pintura y movimiento de ruedas.
+
+BMW Serie 1
+bmw-118i.webp
+Calreyn88, 2020 BMW 118i M Sport.jpg
+https://commons.wikimedia.org/wiki/File:2020_BMW_118i_M_Sport.jpg
+CC BY-SA 4.0 · https://creativecommons.org/licenses/by-sa/4.0/
+Recorte, nivelación, cobertura de matrícula, WebP y máscara de pintura.
+
+DS 4 Performance Line
+Maxi-Napo-99, Villa Devoto, Argentina, 20 de diciembre de 2023
+ds4-performance-line.webp
+https://commons.wikimedia.org/wiki/Special:Redirect/page/143807263
+Recorte de fondo, ajuste de tamaño, WebP, máscara de pintura y movimiento de ruedas.
+ds4-performance-line-wheel.webp y ds4-performance-line-led.webp
+https://commons.wikimedia.org/wiki/Special:Redirect/page/143807260
+Recortes de la llanta y de la luz trasera. Ajuste de tamaño y WebP.
+CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/
+
+Cada adaptación fotográfica se distribuye con la licencia indicada para su original.
+Las pinturas se simulan en pantalla. El equipo visible en las tomas de referencia
+puede diferir del seleccionado. Las fotografías y sus adaptaciones no implican
+afiliación ni aval de los autores o las marcas.

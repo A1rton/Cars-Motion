@@ -27,6 +27,20 @@
       "url": "https://www.media.stellantis.com/uploads/ar/attachment/01enerodslistadeprecios-63bd5ea720d73.pdf#page=2",
       "market": "Argentina",
       "consulted": "2026-12-15"
+    },
+    {
+      "id": "foto-ds",
+      "title": "Maxi-Napo-99 · DS 4 Performance Line, Villa Devoto · Recorte y simulación de pintura · CC BY 4.0",
+      "url": "https://commons.wikimedia.org/wiki/Special:Redirect/page/143807263",
+      "market": "Argentina",
+      "consulted": "2026-12-16"
+    },
+    {
+      "id": "foto-ds-atras",
+      "title": "Maxi-Napo-99 · DS 4 Performance Line · Detalles de llanta y óptica traseras · CC BY 4.0",
+      "url": "https://commons.wikimedia.org/wiki/Special:Redirect/page/143807260",
+      "market": "Argentina",
+      "consulted": "2026-12-16"
     }
   ],
   "stages": [
@@ -234,5 +248,39 @@
       ]
     }
   ],
-  "visuals": {}
+  "visuals": {
+    "exterior": [
+      {
+        "src": "media/configurator/ds4-performance-line.webp",
+        "alt": "DS 4 Performance Line 2023, vista de tres cuartos delantera",
+        "sourceId": "foto-ds",
+        "rights": "Maxi-Napo-99 · Recorte y color · CC BY 4.0",
+        "match": [
+          "performance-line"
+        ]
+      }
+    ],
+    "wheels": [
+      {
+        "src": "media/configurator/ds4-performance-line-wheel.webp",
+        "alt": "Llanta trasera del DS 4 Performance Line",
+        "sourceId": "foto-ds-atras",
+        "rights": "Maxi-Napo-99 · Recorte · CC BY 4.0",
+        "match": [
+          "aleacion-18"
+        ]
+      }
+    ],
+    "lighting": [
+      {
+        "src": "media/configurator/ds4-performance-line-led.webp",
+        "alt": "Óptica trasera LED 3D del DS 4 Performance Line",
+        "sourceId": "foto-ds-atras",
+        "rights": "Maxi-Napo-99 · Recorte · CC BY 4.0",
+        "match": [
+          "led-3d"
+        ]
+      }
+    ]
+  }
 }

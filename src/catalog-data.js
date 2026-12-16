@@ -1,4 +1,4 @@
-import { referenceVehicles } from './reference-vehicles.js'
+import { referenceVehicles, referencePhoto } from './reference-vehicles.js'
 
 // Paths remain relative in both the HTTP preview and the portable offline copy.
 export const imageUrl = path => `${import.meta.env.BASE_URL}media/${path}`
@@ -33,10 +33,11 @@ const configure = id => '#autos/ficha/' + encodeURIComponent(id) + '/configurar'
 
 export const vehicles = referenceVehicles.map(vehicle => {
   const { id, brand, name } = vehicle
+  const photo = referencePhoto(id)
   return { ...vehicle,
   condition:'new', mileage:0, configuratorUrl:byId.has(id) ? configure(id) : null,
-  images: [{ src: imageUrl('catalog/studio/' + id + '-1600.webp'), small: imageUrl('catalog/studio/' + id + '-800.webp'),
-    width: 1600, height: 800, alt: brands.find(item => item.id === brand).name + ' ' + name + ', vista de tres cuartos.' }],
+  images: [{ src: imageUrl(photo.src), small: imageUrl(photo.small),
+    width: photo.width, height: photo.height, alt: photo.alt || brands.find(item => item.id === brand).name + ' ' + name + ', vista de tres cuartos.' }],
   }
 })
 

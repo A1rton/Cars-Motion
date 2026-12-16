@@ -19,7 +19,7 @@ La [lista de precios de Audi Sport GmbH, copia archivada](https://www.auto-preis
 
 ## Recursos, pruebas y pendientes
 
-El plano de la página 93 especifica 4.542 × 1.851 × 1.412 mm y batalla de 2.631 mm, con 914 mm por delante y 997 mm por detrás. El diseño técnico y los tonos son orientativos. La vista de tres cuartos del catálogo es una referencia. Quedan pendientes fotografías o renders de la misma unidad autorizados para edición, exhibición comercial y distribución, incluyendo perfil, cenital, máscaras de carrocería, llantas y frenos por acabado, iluminación, cabina, costuras, volante, tablero y accesorios. El PDF de consulta y sus imágenes quedan fuera de la distribución.
+El plano de la página 93 especifica 4.542 × 1.851 × 1.412 mm y batalla de 2.631 mm, con 914 mm por delante y 997 mm por detrás. Los tonos de la [prueba fotográfica](AUDITORIA-FOTOGRAFICA.md) son orientativos. La vista de tres cuartos del catálogo es una referencia. Quedan pendientes fotografías o renders de la misma unidad autorizados para edición, exhibición comercial y distribución, incluyendo perfil, cenital, máscaras de carrocería, llantas y frenos por acabado, iluminación, cabina, costuras, volante, tablero y accesorios. El PDF de consulta y sus imágenes quedan fuera de la distribución.
 
 Se comprobaron los 94 registros distribuidos en 20 etapas, la selección de serie, los precios y la paridad entre cálculo local y servidor. Se probaron H0L sin 52W, el conflicto de 7B9 con 9JD, PCE con navegación preseleccionada y su retirada, y PA3 con frenos ya elegidos. El seguimiento común detalla las pruebas de interfaz.
 

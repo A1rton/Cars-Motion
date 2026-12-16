@@ -1,13 +1,13 @@
 // Specifications describe the named factory derivative, independently of any unit's commercial history.
 export const europeSpecs = {
   'porsche-911': {
-    reference: '911 Carrera Coupé PDK (992.1)',
-    source: 'https://newsroom.porsche.com/en_AU/2019/products/porsche-911-carrera-coupe-cabriolet-eighth-generation-18248.html',
-    description: 'El seis cilindros bóxer va detrás del eje trasero. En este Carrera, dos turbos lo llevan a 385 CV y la caja PDK reparte sus ocho marchas entre aceleraciones cortas y cruceros de ruta.',
-    engine: '3.0 bóxer biturbo de seis cilindros', fuel: 'Nafta', power: 385,
-    transmission: 'Automática PDK de 8 marchas', drive: 'Trasera',
-    performance: [{ label: 'Par máximo', value: '450 Nm entre 1.950 y 5.000 rpm' }],
-    technology: [{ label: 'Pantalla central', value: 'Táctil de 10,9 pulgadas' }, { label: 'Asistencia en piso mojado', value: 'Porsche Wet Mode' }],
+    reference: '911 GT3 con paquete Touring · PDK (992.1)',
+    source: 'https://newsroom.porsche.com/de/2021/produkte/porsche-911-gt3-touring-paket-premiere-24791.html',
+    description: 'El 911 GT3 Touring lleva un bóxer atmosférico de cuatro litros detrás del eje trasero. Su alerón se despliega automáticamente y deja intacta la línea del techo cuando está guardado.',
+    engine: '4.0 bóxer atmosférico de seis cilindros', fuel: 'Nafta', power: 510,
+    transmission: 'Automática PDK de 7 marchas', drive: 'Trasera',
+    performance: [{ label: 'Par máximo', value: '470 Nm' }, { label: 'Potencia máxima', value: '510 CV a 8.400 rpm' }],
+    technology: [{ label: 'Aerodinámica', value: 'Alerón trasero retráctil' }, { label: 'Llantas', value: 'GT3 forjadas de 20″ delante y 21″ detrás' }],
   },
   'audi-rs3': {
     reference: 'Sedán 2.5 TFSI quattro (8Y)',

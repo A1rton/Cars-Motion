@@ -151,6 +151,13 @@ export function mountConfigurator(root, vehicle, { connected, reduced }) {
       }
     }
   }
+  // Keep the same menu vocabulary on short and extended configurations.
+  // Distinct subgroups (e.g. brake calipers) retain their own names.
+  function stageLabel(stage) {
+    const labels = { 'Modelo y versión':'Versión', 'Pintura exterior':'Pintura',
+      'Llantas y neumáticos':'Llantas', 'Iluminación':'Luces', 'Equipamiento':'Equipo' }
+    return stage.kind === 'colors' ? 'Pintura' : labels[stage.title] ?? stage.title
+  }
   function renderSummary(totals) {
     summary.replaceChildren()
     const grid = element('div', 'cfg-breakdown')
@@ -160,7 +167,7 @@ export function mountConfigurator(root, vehicle, { connected, reduced }) {
       if (!items.length) continue
       const editable = stage.options.some(option => !option.standard && option.available !== false)
       const card = element(editable ? 'button' : 'div', 'cfg-review')
-      const title = root.classList.contains('cfg-extended') ? stage.title : ({model:'Versión',wheels:'Llantas',colors:'Pintura'}[stage.kind]) || stage.title
+      const title = stageLabel(stage)
       card.append(element('span','cfg-review-heading',title))
       const option = stage.options.find(o => o.id === items[0]?.optionId)
       const picture = componentPicture(definition,stage,option,paint?.swatch,art)
@@ -231,9 +238,13 @@ export function mountConfigurator(root, vehicle, { connected, reduced }) {
     const single = stage?.mode === 'single'
     const model = stage?.kind === 'model'
     const includedCabin = cabinStages.includes(stage?.kind) && stage.options.every(option => option.standard)
-    const heading = model ? find('.cfg-maker').textContent : stage?.title || 'Resumen'
+    const heading = model ? find('.cfg-maker').textContent : stage ? stageLabel(stage) : 'Resumen'
     find('.cfg-index').textContent = includedCabin ? heading + ' · De serie' : heading
     find('#cfg-stage-title').textContent = stage ? (single && current ? current.label : stage.title) : 'Tu configuración'
+    if (stage?.mode === 'multiple' && !includedCabin && heading === stage.title) {
+      const count = preview.lines.filter(line => line.stageId === stage.id && !line.included).length
+      find('.cfg-index').textContent = count === 1 ? '1 extra seleccionado' : count ? count + ' extras seleccionados' : 'Opcionales'
+    }
     find('.cfg-description').textContent = model ? [definition.market, definition.year, '0 km'].join(' · ')
       : single && current ? current.description : ''
     if (stage?.kind === 'equipment' && includedCabin && art?.equipment?.caption &&
@@ -260,7 +271,8 @@ export function mountConfigurator(root, vehicle, { connected, reduced }) {
     sourceList.replaceChildren()
     if (!stage) renderSummary(preview)
     else {
-      const usedSources = new Set()
+      const usedSources = new Set(Object.values(definition.visuals).filter(Array.isArray)
+        .flat().map(asset => asset.sourceId))
       // Fixed model data remains accessible without adding a navigation step.
       for (const hidden of definition.stages.filter(section => !stages.includes(section))) {
         for (const item of hidden.options.filter(option => option.standard)) {
@@ -298,7 +310,10 @@ export function mountConfigurator(root, vehicle, { connected, reduced }) {
         } else {
           const previewImage = optionPreview(definition,stage,o)
           if (previewImage) card.append(previewImage)
-          else if (o.swatch) card.append(componentPicture(definition,stage,o))
+          else if (o.swatch || art?.wheelFinishes?.[o.id]) {
+            const thumb = componentPicture(definition,stage,o,paint?.swatch,art)
+            if (thumb) card.append(thumb)
+          }
           card.append(element('strong','',o.label), element('small','',hint))
         }
         if (card.disabled && !chosen) card.title = hint
@@ -323,6 +338,15 @@ export function mountConfigurator(root, vehicle, { connected, reduced }) {
         if (includedCabin) continue
         if (fixed) showIncluded(stage,o,paint)
         else options.append(card)
+      }
+      if (art?.reference) {
+        const attribution = element('a','','Créditos, cambios y licencias de las fotografías')
+        attribution.href = import.meta.env.BASE_URL + 'media/configurator/creditos.txt'
+        attribution.target = '_blank'
+        attribution.rel = 'noopener noreferrer'
+        const li = element('li')
+        li.append(attribution)
+        sourceList.append(li)
       }
       for (const src of definition.sources.filter(s => usedSources.has(s.id))) {
         const link = element('a','',src.title)
@@ -368,6 +392,18 @@ export function mountConfigurator(root, vehicle, { connected, reduced }) {
       const oldStage = stages[index]?.id
       definition = payload.definition
       art = findProfile(vehicle, definition)
+      // Existing demo databases retain their prices and selections. Supplement
+      // only empty media lists of the same edition, without writing to the API.
+      if (connected && art?.reference && !Object.values(definition.visuals).some(v => Array.isArray(v) ? v.length : v)) {
+        const bundled = demoDefinition(vehicle.id)
+        if (bundled && findProfile(vehicle,bundled) === art) {
+          const ids = new Set(definition.stages.flatMap(s => s.options.map(o => o.id)))
+          const visuals = Object.fromEntries(Object.entries(bundled.visuals).filter(([,list]) => Array.isArray(list))
+            .map(([key,list]) => [key,list.filter(asset => asset.match.every(id => ids.has(id)))]))
+          const photos = bundled.sources.filter(src => Object.values(visuals).flat().some(asset => asset.sourceId === src.id))
+          definition = {...definition,visuals,sources:[...definition.sources,...photos.filter(src => !definition.sources.some(s => s.id === src.id))]}
+        }
+      }
       stages = definition.stages.filter(stage =>
         stage.kind !== 'model' || stage.options.some(option => !option.standard && option.available !== false))
       revision = payload.revision
@@ -385,8 +421,7 @@ export function mountConfigurator(root, vehicle, { connected, reduced }) {
       find('.cfg-maker').textContent = [vehicle.brandName || brands.find(b => b.id === vehicle.brand)?.name || vehicle.brand,
         definition.market, definition.year].join(' · ')
       nav.replaceChildren(...[...stages.map(s => s.title),'Resumen'].map((label,i) => {
-        const short = { model:'Versión', colors:'Pintura', wheels:'Llantas', lighting:'Luces', interior:'Interior', equipment:'Equipo', packages:'Paquetes' }
-        const button = element('button','',multi ? label : short[stages[i]?.kind] || label)
+        const button = element('button','',stages[i] ? stageLabel(stages[i]) : label)
         button.setAttribute('aria-label',label)
         button.type = 'button'
         button.onclick = () => go(i)

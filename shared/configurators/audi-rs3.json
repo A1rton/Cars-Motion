@@ -20,6 +20,13 @@
       "url": "https://www.audi.com/en/high-performance-redefined-audi-rs-3-sportback-and-rs-3-sedan-2021-14310/download",
       "market": "Alemania",
       "consulted": "2026-12-15"
+    },
+    {
+      "id": "foto-rs3",
+      "title": "Alexander-93 · Audi RS3 8Y Sedan 1X7A7297, Esslingen · Recorte y simulación de pintura · CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Audi_RS3_8Y_Sedan_1X7A7297.jpg",
+      "market": "Alemania",
+      "consulted": "2026-12-16"
     }
   ],
   "stages": [
@@ -1252,5 +1259,17 @@
       ]
     }
   ],
-  "visuals": {}
+  "visuals": {
+    "exterior": [
+      {
+        "src": "media/configurator/rs3-sedan.webp",
+        "alt": "Audi RS 3 Sedán 8Y de referencia, tres cuartos delantero. Llantas y frenos ilustrativos.",
+        "sourceId": "foto-rs3",
+        "rights": "Alexander-93 · Recorte y color · CC BY-SA 4.0",
+        "match": [
+          "serie"
+        ]
+      }
+    ]
+  }
 }

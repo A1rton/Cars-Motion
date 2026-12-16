@@ -1,4 +1,4 @@
-import { makeProfile } from './configurator-profile.js'
+import { makeProfile, wheelFinish } from './configurator-profile.js'
 import { optionPreview } from './configurator-scene.js'
 
 export function componentPicture(definition, stage, option, color, art) {
@@ -13,16 +13,25 @@ export function componentPicture(definition, stage, option, color, art) {
   if (!option) return
   const custom = optionPreview(definition,stage,option)
   if (custom) { picture.append(custom); return picture }
-  if (!art || (!art.technical && stage.options.length !== 1) || definition.visuals.rig ||
-      definition.visuals[stage.kind === 'model' ? 'exterior' : stage.kind]?.length) return
+  if (!art || (art.reference && !art.details?.includes(option.id)) || (!art.reference && stage.options.length !== 1) || definition.visuals.rig ||
+      (!art.reference && definition.visuals[stage.kind === 'model' ? 'exterior' : stage.kind]?.length)) return
   const view = stage.kind
   const {hubs,headlight,width,height} = art.geometry
   const detail = view === 'wheels' ? hubs[0] : view === 'lighting' ? headlight : null
-  if (art.technical && view === 'wheels' && !Object.hasOwn(art.rims,option.id)) return
   const src = view === 'wheels' ? art.src : art[view]?.src
   picture.dataset.part = view
-  if (view === 'model' || view === 'lighting' || (art.technical && view === 'wheels')) {
-    const profile = makeProfile(art,false,new Set([option.id]))
+  if (view === 'wheels' && art.wheelFinishes?.[option.id]) {
+    const face = document.createElement('span')
+    const d = detail.face * 2
+    face.style.backgroundImage = 'url("' + src + '")'
+    face.style.backgroundPosition = (detail.x-detail.face)/(width-d)*100+'% '+(detail.y-detail.face)/(height-d)*100+'%'
+    face.style.backgroundSize = width/d*100+'% auto'
+    wheelFinish(face,art.wheelFinishes[option.id])
+    picture.append(face)
+    return picture
+  }
+  if (view === 'model' || view === 'lighting') {
+    const profile = makeProfile(art)
     profile.ready.catch(() => picture.remove())
     profile.setPaint(color,true)
     picture.append(profile.plane)

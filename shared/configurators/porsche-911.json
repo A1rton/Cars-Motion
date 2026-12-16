@@ -1,6 +1,6 @@
 {
   "model": "911",
-  "version": "Carrera",
+  "version": "GT3 Touring",
   "year": 2022,
   "market": "Alemania",
   "currency": "USD",
@@ -8,81 +8,81 @@
   "estimated": true,
   "sources": [
     {
-      "id": "der-911",
-      "title": "Porsche AG · Der 911, catálogo WSLC2201000210 DE/WW, vigente desde junio de 2021",
-      "url": "https://files.porsche.com/filestore/download/germany/de/modelseries-911carrera992-downloads-catalogue/default/3448ffe0-cdea-11eb-80d7-005056bbdc38/911-Carrera-Brosch%C3%BCre.pdf",
+      "id": "touring",
+      "title": "Porsche AG · 911 GT3 con paquete Touring, 16 de junio de 2021",
+      "url": "https://newsroom.porsche.com/de/2021/produkte/porsche-911-gt3-touring-paket-premiere-24791.html",
       "market": "Alemania",
-      "consulted": "2026-12-15"
+      "consulted": "2026-12-16"
     },
     {
-      "id": "serie",
-      "title": "Porsche Finder · Carrera 992 I, serie y opcionales, 5 Seen (01/2022)",
-      "url": "https://finder.porsche.com/de/de-DE/details/porsche-911-carrera-gebraucht-243D42",
+      "id": "motor",
+      "title": "Porsche AG · Motor del 911 GT3 de la generación 992.1",
+      "url": "https://newsroom.porsche.com/de/2021/produkte/porsche-911-gt3-technischer-feinschliff-performance-steigerung-24106.html",
       "market": "Alemania",
-      "consulted": "2026-12-15"
+      "consulted": "2026-12-16"
     },
     {
-      "id": "wuppertal",
-      "title": "Porsche Finder · Carrera 992 I, Wuppertal (06/2022)",
-      "url": "https://finder.porsche.com/de/de-DE/details/porsche-911-carrera-gebraucht-7063GD",
+      "id": "gt3",
+      "title": "Porsche AG · Presentación del 911 GT3, febrero de 2021",
+      "url": "https://newsroom.porsche.com/de/2021/produkte/porsche-911-gt3-weltpremiere-livestream-23623.html",
       "market": "Alemania",
-      "consulted": "2026-12-15"
+      "consulted": "2026-12-16"
     },
     {
-      "id": "aschaffenburg",
-      "title": "Porsche Finder · Carrera 992 I, Aschaffenburg (10/2022)",
-      "url": "https://finder.porsche.com/de/de-DE/details/porsche-911-carrera-gebraucht-7N44P4",
+      "id": "gt3-32",
+      "title": "Porsche AG · Die neuen 911 GT3 Modelle · Pinturas",
+      "url": "https://files.porsche.com/filestore/download/germany/de/model-series-911-gt3-downloads-catalogue/default/9ab21601-71ed-11eb-80d3-005056bbdc38/911-GT3-Brosch%C3%BCre.pdf#page=32",
       "market": "Alemania",
-      "consulted": "2026-12-15"
+      "consulted": "2026-12-16"
     },
     {
-      "id": "regensburg",
-      "title": "Porsche Zentrum Regensburg · Carrera 2022, SportDesign, Sport-Tex y Race-Tex",
-      "url": "https://regensburg.porsche.de/de/inventory/porsche/porsche-911-carrera-gebraucht-P0D5VE",
+      "id": "gt3-19",
+      "title": "Porsche AG · Die neuen 911 GT3 Modelle · Llantas y neumáticos",
+      "url": "https://files.porsche.com/filestore/download/germany/de/model-series-911-gt3-downloads-catalogue/default/9ab21601-71ed-11eb-80d3-005056bbdc38/911-GT3-Brosch%C3%BCre.pdf#page=19",
       "market": "Alemania",
-      "consulted": "2026-12-15"
+      "consulted": "2026-12-16"
     },
     {
-      "id": "freiburg",
-      "title": "Porsche Zentrum Freiburg · Carrera modelo 2022, llantas Carrera S y asientos Plus",
-      "url": "https://offenburg.porsche.de/de/inventory/porsche/porsche-911-carrera-gebraucht-82D2DG",
+      "id": "gt3-35",
+      "title": "Porsche AG · Die neuen 911 GT3 Modelle · Exclusive Manufaktur · Touring",
+      "url": "https://files.porsche.com/filestore/download/germany/de/model-series-911-gt3-downloads-catalogue/default/9ab21601-71ed-11eb-80d3-005056bbdc38/911-GT3-Brosch%C3%BCre.pdf#page=35",
       "market": "Alemania",
-      "consulted": "2026-12-15"
+      "consulted": "2026-12-16"
     },
     {
-      "id": "munich",
-      "title": "Porsche Zentrum Olympiapark · Carrera 2022, calefacción y ventilación delanteras",
-      "url": "https://olympiapark.porsche.de/de/inventory/porsche/porsche-911-carrera-gebraucht-4GP95Q",
+      "id": "gt3-24",
+      "title": "Porsche AG · Die neuen 911 GT3 Modelle · Asientos",
+      "url": "https://files.porsche.com/filestore/download/germany/de/model-series-911-gt3-downloads-catalogue/default/9ab21601-71ed-11eb-80d3-005056bbdc38/911-GT3-Brosch%C3%BCre.pdf#page=24",
       "market": "Alemania",
-      "consulted": "2026-12-15"
+      "consulted": "2026-12-16"
     },
     {
-      "id": "aero",
-      "title": "Porsche Exclusive Manufaktur · SportDesign y Aerokit para el 992 Coupé",
-      "url": "https://newsroom.porsche.com/de/2020/produkte/porsche-exclusive-manufaktur-911-aerodynamik-styling-sportdesign-pakete-19952.html",
+      "id": "gt3-18",
+      "title": "Porsche AG · Die neuen 911 GT3 Modelle · Elevación del eje delantero",
+      "url": "https://files.porsche.com/filestore/download/germany/de/model-series-911-gt3-downloads-catalogue/default/9ab21601-71ed-11eb-80d3-005056bbdc38/911-GT3-Brosch%C3%BCre.pdf#page=18",
       "market": "Alemania",
-      "consulted": "2026-12-15"
+      "consulted": "2026-12-16"
     },
     {
-      "id": "pts",
-      "title": "Porsche Exclusive Manufaktur · programa de pinturas históricas",
-      "url": "https://newsroom.porsche.com/de/2021/produkte/porsche-modelle-comeback-historischer-farben-farbe-nach-wahl-optionen-26036.html",
-      "market": "Alemania",
-      "consulted": "2026-12-15"
+      "id": "dllu",
+      "title": "Dllu · Porsche 992 GT3 Touring en San José · CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Porsche_992_GT3_Touring_parked_in_San_Jose_dllu.jpg",
+      "market": "Estados Unidos",
+      "consulted": "2026-12-16"
     },
     {
-      "id": "opciones",
-      "title": "Porsche AG · InnoDrive, Smartlift, iluminación y vidrios para el 992 europeo",
-      "url": "https://newsroom.porsche.com/en/2020/products/porsche-911-carrera-s-4s-models-manual-transmission-20685.html",
+      "id": "gt3-36",
+      "title": "Porsche AG · Exclusive Manufaktur · Acabados y techo",
+      "url": "https://files.porsche.com/filestore/download/germany/de/model-series-911-gt3-downloads-catalogue/default/9ab21601-71ed-11eb-80d3-005056bbdc38/911-GT3-Brosch%C3%BCre.pdf#page=36",
       "market": "Alemania",
-      "consulted": "2026-12-15"
+      "consulted": "2026-12-16"
     },
     {
-      "id": "tequipment",
-      "title": "Porsche Tequipment · catálogo alemán de accesorios para el 911, pp. 46–47",
-      "url": "https://files.porsche.com/filestore/download/germany/none/tequipment-katalog/default/bbb0d676-354e-11eb-80d0-005056bbdc38/Download-Zubeh%C3%B6rkatalog.pdf",
-      "market": "Alemania",
-      "consulted": "2026-12-15"
+      "id": "basel",
+      "title": "Porsche Finder · GT3 Touring 992 I PDK, enero de 2022 · Referencia de equipamiento",
+      "url": "https://finder.porsche.com/ch/de-CH/details/porsche-911-gt3-mit-touringpaket-gebraucht-448L85",
+      "market": "Suiza",
+      "consulted": "2026-12-16"
     }
   ],
   "stages": [
@@ -93,23 +93,19 @@
       "mode": "single",
       "options": [
         {
-          "id": "carrera-992",
-          "label": "911 Carrera Coupé",
-          "description": "992.1 alemán de tracción trasera con caja PDK de ocho marchas. Valores de demostración en USD.",
+          "id": "gt3-touring",
+          "label": "911 GT3 Touring",
+          "description": "Coupé 992.1 con paquete Touring y PDK. Los importes en USD son estimaciones de demostración.",
           "price": 0,
           "standard": true,
           "sources": [
-            "serie",
-            "der-911"
+            "touring",
+            "motor"
           ],
           "facts": [
-            "Bóxer biturbo de seis cilindros y 2.981 cm³",
-            "385 CV y 450 Nm",
-            "4.519 mm de largo, 1.852 mm de ancho y 1.298 mm de alto",
-            "Distancia entre ejes de 2.450 mm",
-            "Frenos con discos de 330 mm y pinzas negras de cuatro pistones en ambos ejes",
-            "Suspensión activa PASM, control de estabilidad PSM y modo Wet",
-            "La disponibilidad de cada combinación requiere confirmación del concesionario."
+            "Bóxer atmosférico de 3.996 cm³ y 510 CV",
+            "470 Nm · Tracción trasera",
+            "PDK de 7 marchas · Alerón retráctil"
           ]
         }
       ]
@@ -123,48 +119,48 @@
         {
           "id": "blanco",
           "label": "Blanco",
-          "description": "Pintura lisa de serie.",
+          "description": "Pintura lisa.",
           "price": 0,
           "standard": true,
           "sources": [
-            "serie",
-            "der-911"
+            "gt3-32",
+            "touring"
           ],
           "swatch": "#f4f4ee"
         },
         {
           "id": "amarillo-racing",
           "label": "Amarillo Racing",
-          "description": "Pintura lisa de serie.",
+          "description": "Pintura lisa.",
           "price": 0,
           "standard": false,
           "sources": [
-            "serie",
-            "der-911"
+            "gt3-32",
+            "touring"
           ],
           "swatch": "#fbd000"
         },
         {
           "id": "rojo-guardia",
           "label": "Rojo Guardia",
-          "description": "Pintura lisa de serie.",
+          "description": "Pintura lisa.",
           "price": 0,
           "standard": false,
           "sources": [
-            "serie",
-            "der-911"
+            "gt3-32",
+            "touring"
           ],
           "swatch": "#c92123"
         },
         {
           "id": "negro",
           "label": "Negro",
-          "description": "Pintura lisa de serie.",
+          "description": "Pintura lisa.",
           "price": 0,
           "standard": false,
           "sources": [
-            "serie",
-            "der-911"
+            "gt3-32",
+            "touring"
           ],
           "swatch": "#161717"
         },
@@ -175,7 +171,8 @@
           "price": 1000,
           "standard": false,
           "sources": [
-            "der-911"
+            "gt3-32",
+            "touring"
           ],
           "swatch": "#e2e4e5"
         },
@@ -186,7 +183,8 @@
           "price": 1000,
           "standard": false,
           "sources": [
-            "der-911"
+            "gt3-32",
+            "touring"
           ],
           "swatch": "#26282b"
         },
@@ -197,7 +195,8 @@
           "price": 1000,
           "standard": false,
           "sources": [
-            "der-911"
+            "gt3-32",
+            "touring"
           ],
           "swatch": "#b6bfc7"
         },
@@ -208,7 +207,8 @@
           "price": 1000,
           "standard": false,
           "sources": [
-            "der-911"
+            "gt3-32",
+            "touring"
           ],
           "swatch": "#979999"
         },
@@ -219,7 +219,8 @@
           "price": 1000,
           "standard": false,
           "sources": [
-            "der-911"
+            "gt3-32",
+            "touring"
           ],
           "swatch": "#575758"
         },
@@ -230,108 +231,58 @@
           "price": 1000,
           "standard": false,
           "sources": [
-            "der-911"
+            "gt3-32",
+            "touring"
           ],
           "swatch": "#264571"
         },
         {
-          "id": "verde-aventurina",
-          "label": "Verde Aventurina metalizado",
-          "description": "Acabado metalizado.",
-          "price": 1000,
-          "standard": false,
-          "sources": [
-            "der-911"
-          ],
-          "swatch": "#617167"
-        },
-        {
           "id": "tiza",
           "label": "Tiza",
-          "description": "Pintura especial de fábrica.",
+          "description": "Color especial.",
           "price": 3200,
           "standard": false,
           "sources": [
-            "der-911"
+            "gt3-32",
+            "touring"
           ],
           "swatch": "#c3c1b8"
         },
         {
           "id": "naranja-lava",
           "label": "Naranja Lava",
-          "description": "Pintura especial de fábrica.",
+          "description": "Color especial.",
           "price": 3200,
           "standard": false,
           "sources": [
-            "der-911"
+            "gt3-32",
+            "touring"
           ],
           "swatch": "#ed552b"
         },
         {
-          "id": "rojo-carmin",
-          "label": "Rojo Carmín",
-          "description": "Pintura especial de fábrica.",
-          "price": 3200,
-          "standard": false,
-          "sources": [
-            "der-911"
-          ],
-          "swatch": "#991a26"
-        },
-        {
           "id": "verde-python",
           "label": "Verde Python",
-          "description": "Pintura especial de fábrica.",
+          "description": "Color especial.",
           "price": 3200,
           "standard": false,
           "sources": [
-            "der-911"
+            "gt3-32",
+            "touring"
           ],
           "swatch": "#68ae48"
         },
         {
           "id": "azul-shark",
           "label": "Azul Shark",
-          "description": "Pintura especial de fábrica.",
+          "description": "Color especial.",
           "price": 3200,
           "standard": false,
           "sources": [
-            "der-911"
+            "gt3-32",
+            "touring"
           ],
           "swatch": "#165caf"
-        },
-        {
-          "id": "azul-maritimo",
-          "label": "Azul Marítimo",
-          "description": "Pintura histórica de Porsche Exclusive Manufaktur.",
-          "price": 12500,
-          "standard": false,
-          "sources": [
-            "pts"
-          ],
-          "swatch": "#153f91"
-        },
-        {
-          "id": "rubystone",
-          "label": "Rubystone",
-          "description": "Pintura histórica de Porsche Exclusive Manufaktur.",
-          "price": 12500,
-          "standard": false,
-          "sources": [
-            "pts"
-          ],
-          "swatch": "#b81e59"
-        },
-        {
-          "id": "verde-menta",
-          "label": "Verde Menta",
-          "description": "Pintura histórica de Porsche Exclusive Manufaktur.",
-          "price": 12500,
-          "standard": false,
-          "sources": [
-            "pts"
-          ],
-          "swatch": "#60c5a4"
         }
       ]
     },
@@ -342,1219 +293,422 @@
       "mode": "single",
       "options": [
         {
-          "id": "carrera-19-20",
-          "label": "Carrera 19/20″",
-          "description": "Aleación de cinco radios dobles. Neumáticos 235/40 ZR19 adelante y 295/35 ZR20 atrás.",
+          "id": "gt3-plata",
+          "label": "Plata",
+          "description": "GT3 forjadas de 20″ y 21″. Acabado de serie.",
           "price": 0,
           "standard": true,
           "sources": [
-            "serie",
-            "der-911"
+            "touring",
+            "gt3-19"
           ],
           "facts": [
-            "Control de presión de neumáticos",
-            "Discos de 330 mm y pinzas fijas negras de cuatro pistones"
+            "Anclaje central · Neumáticos 255/35 ZR 20 delante y 315/30 ZR 21 detrás."
           ]
         },
         {
-          "id": "carrera-s",
-          "label": "Carrera S 20/21″",
-          "description": "Diseño de diez radios. Diámetro delantero de 20″ y trasero de 21″.",
-          "price": 2150,
+          "id": "gt3-darksilver",
+          "label": "Darksilver",
+          "description": "GT3 forjadas de 20″ y 21″. Gris oscuro satinado.",
+          "price": 1250,
           "standard": false,
           "sources": [
-            "der-911",
-            "freiburg"
+            "touring",
+            "gt3-19"
+          ],
+          "facts": [
+            "Anclaje central · Neumáticos 255/35 ZR 20 delante y 315/30 ZR 21 detrás."
           ]
         },
         {
-          "id": "carrera-s-jet",
-          "label": "Carrera S · Negro Jet",
-          "description": "Llantas Carrera S de 20/21″ pintadas en negro metalizado.",
-          "price": 3450,
+          "id": "gt3-negro",
+          "label": "Negro satinado",
+          "description": "GT3 forjadas de 20″ y 21″. Negro satinado.",
+          "price": 1250,
           "standard": false,
           "sources": [
-            "freiburg"
+            "touring",
+            "gt3-35"
+          ],
+          "facts": [
+            "Anclaje central · Neumáticos 255/35 ZR 20 delante y 315/30 ZR 21 detrás."
           ]
         },
         {
-          "id": "carrera-classic",
-          "label": "Carrera Classic 20/21″",
-          "description": "Juego Carrera Classic con diámetros de 20″ adelante y 21″ atrás.",
-          "price": 2800,
+          "id": "gt3-azul",
+          "label": "Negro · Azul Shark",
+          "description": "GT3 forjadas de 20″ y 21″. Aro exterior en Azul Shark.",
+          "price": 1600,
           "standard": false,
           "sources": [
-            "der-911",
-            "serie"
+            "touring",
+            "gt3-19"
+          ],
+          "facts": [
+            "Anclaje central · Neumáticos 255/35 ZR 20 delante y 315/30 ZR 21 detrás."
           ]
         },
         {
-          "id": "rs-spyder",
-          "label": "RS Spyder Design 20/21″",
-          "description": "Diseño RS Spyder para el Carrera de tracción trasera.",
-          "price": 3450,
+          "id": "gt3-rojo",
+          "label": "Negro · Rojo Guardia",
+          "description": "GT3 forjadas de 20″ y 21″. Aro exterior en Rojo Guardia.",
+          "price": 1600,
           "standard": false,
           "sources": [
-            "der-911",
-            "regensburg"
+            "touring",
+            "gt3"
+          ],
+          "facts": [
+            "Anclaje central · Neumáticos 255/35 ZR 20 delante y 315/30 ZR 21 detrás."
           ]
         },
         {
-          "id": "carrera-exclusive",
-          "label": "Carrera Exclusive Design",
-          "description": "Juego de 20/21″ de Porsche Exclusive Manufaktur.",
-          "price": 3700,
+          "id": "gt3-neodyme",
+          "label": "Neodyme satinado",
+          "description": "Acabado bronce satinado sobre la llanta forjada GT3 de 20 y 21 pulgadas.",
+          "price": 1450,
           "standard": false,
           "sources": [
-            "der-911",
-            "tequipment"
-          ]
-        },
-        {
-          "id": "exclusive-aurum",
-          "label": "Exclusive Design · Aurum",
-          "description": "Llantas Carrera Exclusive Design de 20/21″ con acabado Aurum satinado.",
-          "price": 5100,
-          "standard": false,
-          "sources": [
-            "der-911"
-          ]
-        },
-        {
-          "id": "turbo-20-21",
-          "label": "Turbo 20/21″",
-          "description": "Diseño Turbo de 20/21″ documentado en el Carrera Coupé alemán.",
-          "price": 3800,
-          "standard": false,
-          "sources": [
-            "wuppertal"
+            "touring",
+            "gt3-36"
           ]
         }
       ]
     },
     {
-      "id": "faros",
-      "title": "Faros delanteros",
+      "id": "luces",
+      "title": "Luces",
       "kind": "lighting",
       "mode": "single",
       "options": [
         {
-          "id": "led",
-          "label": "Faros LED",
-          "description": "Luz diurna de cuatro puntos y luces traseras LED.",
+          "id": "luces-serie",
+          "label": "Faros de serie",
+          "description": "Vista lateral de la óptica delantera.",
           "price": 0,
           "standard": true,
           "sources": [
-            "serie",
-            "der-911"
+            "touring",
+            "dllu"
           ]
         },
         {
-          "id": "pdls-plus",
-          "label": "LED con PDLS Plus",
-          "description": "Luces de curva y regulación dinámica del alcance.",
+          "id": "led-pdls",
+          "label": "LED con PDLS",
+          "description": "Porsche Dynamic Light System.",
           "price": 1200,
           "standard": false,
           "sources": [
-            "der-911",
-            "wuppertal"
-          ]
-        },
-        {
-          "id": "pdls-negro",
-          "label": "LED en negro con PDLS Plus",
-          "description": "Faros en negro del catálogo Tequipment con iluminación dinámica.",
-          "price": 1750,
-          "standard": false,
-          "sources": [
-            "tequipment"
+            "touring"
           ]
         },
         {
           "id": "matrix-led",
           "label": "LED Matrix con PDLS Plus",
-          "description": "Haz de luz regulado por segmentos con 84 diodos controlados individualmente.",
-          "price": 2800,
-          "standard": false,
-          "sources": [
-            "der-911"
-          ]
-        },
-        {
-          "id": "matrix-negro",
-          "label": "LED Matrix en negro",
-          "description": "Faros LED Matrix con PDLS Plus y acabado negro de Exclusive Manufaktur.",
+          "description": "Faros oscurecidos con Porsche Dynamic Light System Plus.",
           "price": 3500,
           "standard": false,
           "sources": [
-            "der-911"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "carroceria",
-      "title": "Carrocería",
-      "kind": "exterior",
-      "mode": "single",
-      "options": [
-        {
-          "id": "carroceria-serie",
-          "label": "Carrera de serie",
-          "description": "Alerón trasero de despliegue automático.",
-          "price": 0,
-          "standard": true,
-          "sources": [
-            "serie"
-          ]
-        },
-        {
-          "id": "sportdesign",
-          "label": "Paquete SportDesign",
-          "description": "Frente con labio de spoiler y paragolpes trasero con nuevas tomas de aire.",
-          "price": 4900,
-          "standard": false,
-          "sources": [
-            "aero",
-            "regensburg"
-          ]
-        },
-        {
-          "id": "sportdesign-negro",
-          "label": "SportDesign · Negro",
-          "description": "Paquete SportDesign con elementos en negro brillante.",
-          "price": 5500,
-          "standard": false,
-          "sources": [
-            "aero"
-          ]
-        },
-        {
-          "id": "aerokit",
-          "label": "Aerokit",
-          "description": "Sobre la base SportDesign, incorpora spoiler delantero y alerón trasero fijo. Incluye el diseño del paquete en el precio.",
-          "price": 7800,
-          "standard": false,
-          "sources": [
-            "aero"
-          ]
-        },
-        {
-          "id": "aerokit-negro",
-          "label": "Aerokit · Negro",
-          "description": "Conjunto aerodinámico con alerón fijo y elementos en negro brillante.",
-          "price": 8500,
-          "standard": false,
-          "sources": [
-            "aero",
-            "der-911"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "techo",
-      "title": "Techo",
-      "kind": "exterior",
-      "mode": "single",
-      "options": [
-        {
-          "id": "techo-serie",
-          "label": "Techo fijo",
-          "description": "Techo de serie de la carrocería Coupé.",
-          "price": 0,
-          "standard": true,
-          "sources": [
-            "serie",
-            "der-911"
-          ]
-        },
-        {
-          "id": "techo-electrico",
-          "label": "Techo corredizo",
-          "description": "Apertura y elevación eléctricas.",
-          "price": 1700,
-          "standard": false,
-          "sources": [
-            "der-911"
-          ]
-        },
-        {
-          "id": "techo-cristal",
-          "label": "Techo corredizo de vidrio",
-          "description": "Accionamiento eléctrico y cortina parasol eléctrica.",
-          "price": 2350,
-          "standard": false,
-          "sources": [
-            "der-911",
-            "wuppertal"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "insignia",
-      "title": "Insignia trasera",
-      "kind": "exterior",
-      "mode": "single",
-      "options": [
-        {
-          "id": "insignia-serie",
-          "label": "Carrera · Lightsilver",
-          "description": "Denominación del modelo en acabado Lightsilver.",
-          "price": 0,
-          "standard": true,
-          "sources": [
-            "serie"
-          ]
-        },
-        {
-          "id": "sin-insignia",
-          "label": "Sin denominación",
-          "description": "Se omite la identificación del modelo en la parte trasera.",
-          "price": 0,
-          "standard": false,
-          "sources": [
-            "wuppertal",
-            "regensburg"
-          ]
-        },
-        {
-          "id": "insignia-911",
-          "label": "Inscripción 911",
-          "description": "El número 911 sustituye la denominación del modelo.",
-          "price": 200,
-          "standard": false,
-          "sources": [
-            "serie"
-          ]
-        },
-        {
-          "id": "insignia-911-negra",
-          "label": "911 · Negro brillante",
-          "description": "Identificación 911 pintada en negro brillante.",
-          "price": 380,
-          "standard": false,
-          "sources": [
-            "tequipment"
-          ]
-        },
-        {
-          "id": "insignia-carrera-negra",
-          "label": "Carrera · Negro brillante",
-          "description": "Denominación del modelo pintada en negro brillante.",
-          "price": 380,
-          "standard": false,
-          "sources": [
-            "tequipment",
-            "der-911"
+            "touring",
+            "gt3-35"
           ]
         }
       ]
     },
     {
       "id": "exterior",
-      "title": "Detalles exteriores",
       "kind": "exterior",
+      "title": "Exterior",
       "mode": "multiple",
       "options": [
         {
-          "id": "faldones",
-          "label": "Faldones SportDesign",
-          "description": "Revestimientos laterales SportDesign.",
-          "price": 1250,
+          "id": "techo-carbono",
+          "label": "Techo de carbono",
+          "description": "Panel de techo aligerado en fibra de carbono.",
+          "price": 4250,
           "standard": false,
           "sources": [
-            "aero",
-            "aschaffenburg",
-            "regensburg"
+            "gt3-36",
+            "basel"
           ]
         },
         {
-          "id": "espejos-color",
+          "id": "touring-negro",
+          "label": "Touring en negro",
+          "description": "Marcos de ventanillas y salidas de escape en negro satinado. Módulos delanteros oscurecidos.",
+          "price": 0,
+          "standard": false,
+          "sources": [
+            "touring"
+          ]
+        },
+        {
+          "id": "espejos-pintados",
           "label": "Espejos color carrocería",
-          "description": "Retrovisores pintados en el color exterior.",
-          "price": 660,
+          "description": "Carcasas de los retrovisores a juego con la pintura exterior.",
+          "price": 620,
           "standard": false,
           "sources": [
-            "aschaffenburg",
-            "regensburg"
+            "gt3-35"
           ]
         },
         {
-          "id": "espejos-plegables",
-          "label": "Espejos plegables",
-          "description": "Plegado eléctrico e iluminación del entorno de los espejos.",
-          "price": 380,
-          "standard": false,
-          "sources": [
-            "serie",
-            "wuppertal"
-          ]
-        },
-        {
-          "id": "espejos-auto",
-          "label": "Espejos antideslumbrantes",
-          "description": "Retrovisores interior y exteriores con atenuación automática y sensor de lluvia.",
+          "id": "privacy",
+          "label": "Cristales oscurecidos",
+          "description": "Cristales laterales traseros y luneta con mayor privacidad.",
           "price": 650,
           "standard": false,
           "sources": [
-            "serie",
-            "wuppertal"
+            "gt3-35"
           ]
         },
         {
-          "id": "molduras-negras",
-          "label": "Marcos en negro brillante",
-          "description": "Terminación en negro brillante de los perfiles de las ventanillas.",
-          "price": 510,
-          "standard": false,
-          "sources": [
-            "aschaffenburg"
-          ]
-        },
-        {
-          "id": "lamas-color",
-          "label": "Rejilla a tono",
-          "description": "Insertos de la rejilla trasera pintados en color carrocería.",
-          "price": 680,
-          "standard": false,
-          "sources": [
-            "wuppertal",
-            "regensburg"
-          ]
-        },
-        {
-          "id": "letras-negras",
-          "label": "PORSCHE · Negro brillante",
-          "description": "Letras de la marca pintadas en negro brillante en la parte trasera.",
-          "price": 340,
-          "standard": false,
-          "sources": [
-            "regensburg",
-            "tequipment"
-          ]
-        },
-        {
-          "id": "traseras-exclusive",
-          "label": "Luces traseras Exclusive Design",
-          "description": "Conjunto óptico posterior de la línea Exclusive Design.",
-          "price": 1150,
-          "standard": false,
-          "sources": [
-            "regensburg",
-            "tequipment"
-          ]
-        },
-        {
-          "id": "proyectores",
-          "label": "Proyectores de puerta",
-          "description": "Luces de cortesía LED que proyectan la marca.",
-          "price": 290,
-          "standard": false,
-          "sources": [
-            "aschaffenburg"
-          ]
-        },
-        {
-          "id": "parabrisas-gris",
-          "label": "Franja superior gris",
-          "description": "Parabrisas con degradado gris en el borde superior.",
-          "price": 150,
-          "standard": false,
-          "sources": [
-            "serie",
-            "regensburg"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "cristales",
-      "title": "Cristales",
-      "kind": "exterior",
-      "mode": "single",
-      "options": [
-        {
-          "id": "cristales-serie",
-          "label": "Vidrios de serie",
-          "description": "Cristales con protección térmica y tinte verde.",
-          "price": 0,
-          "standard": true,
-          "sources": [
-            "serie"
-          ]
-        },
-        {
-          "id": "cristales-privacy",
-          "label": "Privacy",
-          "description": "Acristalamiento de privacidad.",
-          "price": 640,
-          "standard": false,
-          "sources": [
-            "wuppertal",
-            "regensburg"
-          ]
-        },
-        {
-          "id": "cristales-ligeros",
-          "label": "Vidrios acústicos livianos",
-          "description": "Cristales laminados de menor peso con aislamiento acústico para el Coupé.",
-          "price": 1300,
-          "standard": false,
-          "sources": [
-            "der-911",
-            "opciones"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "asientos",
-      "title": "Asientos",
-      "kind": "interior",
-      "mode": "single",
-      "options": [
-        {
-          "id": "deportivos",
-          "label": "Asientos deportivos",
-          "description": "Respaldo y altura eléctricos con desplazamiento longitudinal manual.",
-          "price": 0,
-          "standard": true,
-          "sources": [
-            "serie"
-          ]
-        },
-        {
-          "id": "deportivos-plus",
-          "label": "Deportivos Plus",
-          "description": "Apoyos laterales más firmes y regulación eléctrica de cuatro vías.",
+          "id": "pilotos-exclusive",
+          "label": "Faros traseros Exclusive Design",
+          "description": "Ópticas traseras Exclusive Design, independientes de los faros delanteros.",
           "price": 980,
           "standard": false,
           "sources": [
-            "der-911",
-            "freiburg"
-          ]
-        },
-        {
-          "id": "electricos-14",
-          "label": "Eléctricos de 14 vías",
-          "description": "Asientos deportivos con memoria, apoyo lumbar y columna de dirección eléctrica.",
-          "price": 2280,
-          "standard": false,
-          "sources": [
-            "der-911",
-            "serie"
-          ]
-        },
-        {
-          "id": "adaptativos-18",
-          "label": "Adaptativos Plus de 18 vías",
-          "description": "Regulación eléctrica de los laterales, memoria y columna de dirección eléctrica.",
-          "price": 3450,
-          "standard": false,
-          "sources": [
-            "der-911",
-            "regensburg"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "tapizados",
-      "title": "Tapizados",
-      "kind": "interior",
-      "mode": "single",
-      "options": [
-        {
-          "id": "negro-serie",
-          "label": "Negro de serie",
-          "description": "Cuero granulado en el centro, laterales y apoyacabezas de los asientos delanteros de serie.",
-          "price": 0,
-          "standard": true,
-          "sources": [
-            "serie"
-          ],
-          "swatch": "#252629"
-        },
-        {
-          "id": "paquete-cuero",
-          "label": "Paquete de cuero negro",
-          "description": "Cuero liso en los asientos delanteros y la parte superior del tablero y las puertas.",
-          "price": 1850,
-          "standard": false,
-          "sources": [
-            "aschaffenburg"
-          ],
-          "swatch": "#252629"
-        },
-        {
-          "id": "cuero-negro",
-          "label": "Cuero negro",
-          "description": "Interior de cuero en negro.",
-          "price": 4200,
-          "standard": false,
-          "sources": [
-            "der-911",
-            "munich"
-          ],
-          "swatch": "#252629"
-        },
-        {
-          "id": "cuero-negro-tiza",
-          "label": "Cuero negro · costuras Tiza",
-          "description": "Contraste en el tablero, los paneles de las puertas y las butacas.",
-          "price": 4650,
-          "standard": false,
-          "sources": [
-            "serie"
-          ],
-          "swatch": "#212226"
-        },
-        {
-          "id": "cuero-pizarra",
-          "label": "Cuero Gris Pizarra",
-          "description": "Interior en cuero gris oscuro.",
-          "price": 4200,
-          "standard": false,
-          "sources": [
-            "der-911"
-          ],
-          "swatch": "#50555b"
-        },
-        {
-          "id": "cuero-grafito",
-          "label": "Cuero Azul Grafito",
-          "description": "Interior en cuero de color azul grafito.",
-          "price": 4200,
-          "standard": false,
-          "sources": [
-            "der-911"
-          ],
-          "swatch": "#343f54"
-        },
-        {
-          "id": "cuero-burdeos",
-          "label": "Cuero Rojo Burdeos",
-          "description": "Interior en cuero de color rojo burdeos.",
-          "price": 4200,
-          "standard": false,
-          "sources": [
-            "der-911"
-          ],
-          "swatch": "#722233"
-        },
-        {
-          "id": "negro-burdeos",
-          "label": "Negro y Rojo Burdeos",
-          "description": "Cuero bicolor con revestimiento de techo y alfombras negros.",
-          "price": 4700,
-          "standard": false,
-          "sources": [
-            "der-911"
-          ],
-          "swatch": "#652435"
-        },
-        {
-          "id": "negro-mojave",
-          "label": "Negro y Beige Mojave",
-          "description": "Cuero bicolor con revestimiento de techo y alfombras negros.",
-          "price": 4700,
-          "standard": false,
-          "sources": [
-            "der-911"
-          ],
-          "swatch": "#b5a48e"
-        },
-        {
-          "id": "pizarra-tiza",
-          "label": "Gris Pizarra y Tiza",
-          "description": "Cuero bicolor con costuras de contraste.",
-          "price": 4700,
-          "standard": false,
-          "sources": [
-            "der-911",
-            "wuppertal"
-          ],
-          "swatch": "#c3bcaf"
-        },
-        {
-          "id": "negro-island",
-          "label": "Negro y Verde Island",
-          "description": "Cuero bicolor con revestimiento de techo y alfombras negros.",
-          "price": 4700,
-          "standard": false,
-          "sources": [
-            "der-911"
-          ],
-          "swatch": "#465f54"
-        },
-        {
-          "id": "sport-tex",
-          "label": "Sport-Tex negro · costuras Tiza",
-          "description": "Paneles centrales de los asientos en Sport-Tex con cuero y costuras en contraste.",
-          "price": 4900,
-          "standard": false,
-          "sources": [
-            "regensburg"
-          ],
-          "swatch": "#292e32"
-        },
-        {
-          "id": "club-trufa",
-          "label": "Cuero Club Marrón Trufa",
-          "description": "Tapizado en cuero Club de color marrón trufa.",
-          "price": 5900,
-          "standard": false,
-          "sources": [
-            "der-911"
-          ],
-          "swatch": "#543e37"
-        },
-        {
-          "id": "club-agave",
-          "label": "Cuero Club Verde Agave",
-          "description": "Tapizado en cuero Club de color verde agave.",
-          "price": 5900,
-          "standard": false,
-          "sources": [
-            "der-911"
-          ],
-          "swatch": "#474c3f"
-        },
-        {
-          "id": "negro-ventilado",
-          "label": "Cuero negro · ventilación",
-          "description": "Combinación documentada en Múnich con butacas deportivas, calefacción y ventilación delanteras.",
-          "standard": false,
-          "price": 5600,
-          "sources": [
-            "munich"
-          ],
-          "includes": [
-            "deportivos",
-            "calefaccion"
-          ],
-          "swatch": "#212226"
-        },
-        {
-          "id": "pizarra-ventilado",
-          "label": "Pizarra y Tiza · ventilación",
-          "description": "Combinación de Wuppertal con asientos eléctricos de 14 vías, calefacción y ventilación delanteras.",
-          "standard": false,
-          "price": 8380,
-          "sources": [
-            "wuppertal"
-          ],
-          "includes": [
-            "electricos-14",
-            "calefaccion"
-          ],
-          "swatch": "#b3b1aa"
-        }
-      ]
-    },
-    {
-      "id": "molduras",
-      "title": "Molduras",
-      "kind": "interior",
-      "mode": "single",
-      "options": [
-        {
-          "id": "diamar",
-          "label": "Diamar Darksilver",
-          "description": "Acabado de serie en tablero, consola central y puertas.",
-          "price": 0,
-          "standard": true,
-          "sources": [
-            "serie"
-          ]
-        },
-        {
-          "id": "aluminio",
-          "label": "Aluminio cepillado",
-          "description": "Paquete de molduras interiores en aluminio cepillado.",
-          "price": 950,
-          "standard": false,
-          "sources": [
-            "der-911",
-            "wuppertal"
-          ]
-        },
-        {
-          "id": "paldao",
-          "label": "Madera Paldao",
-          "description": "Madera oscura de poro abierto. La veta varía en cada pieza.",
-          "price": 1450,
-          "standard": false,
-          "sources": [
-            "der-911"
-          ]
-        },
-        {
-          "id": "carbono",
-          "label": "Carbono mate",
-          "description": "Detalles de habitáculo en fibra de carbono mate.",
-          "price": 1750,
-          "standard": false,
-          "sources": [
-            "der-911"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "volante",
-      "title": "Volante",
-      "kind": "interior",
-      "mode": "single",
-      "options": [
-        {
-          "id": "volante-deportivo",
-          "label": "Deportivo multifunción",
-          "description": "Aro de cuero liso, controles integrados y levas para el cambio PDK.",
-          "price": 0,
-          "standard": true,
-          "sources": [
-            "serie",
-            "der-911"
-          ]
-        },
-        {
-          "id": "volante-calefaccion",
-          "label": "Deportivo calefaccionado",
-          "description": "Volante deportivo multifunción con calefacción.",
-          "price": 350,
-          "standard": false,
-          "sources": [
-            "serie",
-            "wuppertal"
-          ]
-        },
-        {
-          "id": "volante-gt",
-          "label": "GT Sport en cuero",
-          "description": "Diseño GT de cuero con apoyos para los pulgares.",
-          "price": 550,
-          "standard": false,
-          "sources": [
-            "der-911",
-            "aschaffenburg",
-            "munich"
-          ]
-        },
-        {
-          "id": "volante-race-tex",
-          "label": "GT Sport en Race-Tex",
-          "description": "Volante multifunción GT Sport revestido en Race-Tex.",
-          "price": 820,
-          "standard": false,
-          "sources": [
-            "regensburg"
+            "gt3-35"
           ]
         }
       ]
     },
     {
       "id": "interior",
-      "title": "Detalles interiores",
+      "title": "Interior",
       "kind": "interior",
+      "mode": "single",
+      "options": [
+        {
+          "id": "deportivos-plus",
+          "label": "Deportivos Plus",
+          "description": "Laterales de cuero, centros de tela y escudo Porsche en los apoyacabezas.",
+          "price": 0,
+          "standard": true,
+          "sources": [
+            "touring",
+            "gt3-24"
+          ],
+          "facts": [
+            "Altura y respaldo eléctricos. Ajuste longitudinal manual."
+          ]
+        },
+        {
+          "id": "adaptativos-18",
+          "label": "Deportivos Plus adaptativos",
+          "description": "Regulación eléctrica de 18 posiciones.",
+          "price": 3450,
+          "standard": false,
+          "sources": [
+            "touring",
+            "gt3-24"
+          ]
+        },
+        {
+          "id": "baquets",
+          "label": "Butacas de carbono",
+          "description": "Estructura de fibra de carbono y panel central de tela.",
+          "price": 5900,
+          "standard": false,
+          "sources": [
+            "touring",
+            "gt3-24"
+          ],
+          "facts": [
+            "Altura eléctrica y desplazamiento longitudinal manual."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "acabados",
+      "kind": "packages",
+      "title": "Acabados",
       "mode": "multiple",
       "options": [
         {
-          "id": "calefaccion",
-          "label": "Asientos calefaccionados",
-          "description": "Calefacción de los asientos delanteros. Las variantes con ventilación en Tapizados ya la incluyen.",
-          "price": 490,
+          "id": "cuero-ampliado",
+          "label": "Cuero negro ampliado",
+          "description": "Revestimiento extendido de cuero negro en el habitáculo.",
+          "price": 3950,
           "standard": false,
           "sources": [
-            "serie",
-            "regensburg",
-            "munich",
-            "wuppertal"
-          ]
-        },
-        {
-          "id": "luz-ambiental",
-          "label": "Paquete de iluminación",
-          "description": "Iluminación ambiental del habitáculo regulable en siete colores.",
-          "price": 520,
-          "standard": false,
-          "sources": [
-            "wuppertal",
-            "opciones"
-          ]
-        },
-        {
-          "id": "ionizador",
-          "label": "Ionizador",
-          "description": "Ionización del aire de la climatización automática de dos zonas.",
-          "price": 390,
-          "standard": false,
-          "sources": [
-            "der-911"
-          ]
-        },
-        {
-          "id": "portaobjetos",
-          "label": "Paquete portaobjetos",
-          "description": "Espacios de guardado adicionales.",
-          "price": 270,
-          "standard": false,
-          "sources": [
-            "serie",
-            "wuppertal"
-          ]
-        },
-        {
-          "id": "cinturones-tiza",
-          "label": "Cinturones Tiza",
-          "description": "Cinturones de seguridad en color Tiza.",
-          "price": 570,
-          "standard": false,
-          "sources": [
-            "wuppertal"
+            "touring"
           ],
           "excludes": [
-            "cinturones-rojos"
+            "bicolor"
           ]
         },
         {
-          "id": "cinturones-rojos",
-          "label": "Cinturones Rojo Guardia",
-          "description": "Cinturones de seguridad en rojo.",
-          "price": 570,
+          "id": "bicolor",
+          "label": "Cuero negro y rojo Lipstick",
+          "description": "Interior bicolor de Exclusive Manufaktur. Presentado para diciembre de 2021.",
+          "price": 6400,
           "standard": false,
           "sources": [
-            "regensburg"
+            "gt3-35"
           ],
           "excludes": [
-            "cinturones-tiza"
+            "cuero-ampliado"
           ]
         },
         {
-          "id": "tacometro-rojo",
-          "label": "Tacómetro Rojo Guardia",
-          "description": "Esfera del cuentavueltas central en rojo.",
-          "price": 450,
+          "id": "carbono-mate",
+          "label": "Carbono mate ampliado",
+          "description": "Tablero, puertas, consola, volante, umbrales y detalles de los respaldos. Solo con Deportivos Plus.",
+          "price": 4200,
           "standard": false,
           "sources": [
-            "regensburg"
+            "gt3-35"
+          ],
+          "requires": [
+            "deportivos-plus"
           ]
         },
         {
-          "id": "selector-aluminio",
-          "label": "Selector de aluminio",
-          "description": "Selector de la caja PDK en aluminio.",
-          "price": 690,
+          "id": "pedalera",
+          "label": "Pedales de aluminio",
+          "description": "Pedalera y apoyo para el pie izquierdo en aluminio.",
+          "price": 590,
           "standard": false,
           "sources": [
-            "regensburg"
+            "gt3-35"
           ]
         },
         {
-          "id": "pedales-aluminio",
-          "label": "Pedalera de aluminio",
-          "description": "Pedales y reposapié en aluminio.",
-          "price": 520,
+          "id": "viseras",
+          "label": "Parasoles Race-Tex",
+          "description": "Revestimiento en Race-Tex para ambos parasoles.",
+          "price": 480,
           "standard": false,
           "sources": [
-            "regensburg"
+            "gt3-35"
           ]
         },
         {
-          "id": "parasoles-race-tex",
-          "label": "Parasoles en Race-Tex",
-          "description": "Revestimiento de los parasoles en Race-Tex.",
-          "price": 560,
-          "standard": false,
-          "sources": [
-            "regensburg"
-          ]
-        },
-        {
-          "id": "tapa-race-tex",
-          "label": "Tapa de consola en Race-Tex",
-          "description": "Escudo Porsche en la tapa del compartimento de la consola.",
+          "id": "tacometro-blanco",
+          "label": "Tacómetro blanco",
+          "description": "Esfera blanca del cuentavueltas central.",
           "price": 420,
           "standard": false,
           "sources": [
-            "regensburg"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "audio",
-      "title": "Audio",
-      "kind": "equipment",
-      "mode": "single",
-      "options": [
-        {
-          "id": "sound-plus",
-          "label": "Sound Package Plus",
-          "description": "Ocho parlantes y 150 W de potencia total.",
-          "price": 0,
-          "standard": true,
-          "sources": [
-            "serie",
-            "der-911"
-          ],
-          "facts": [
-            "PCM con pantalla táctil de 10,9″, Apple CarPlay y Android Auto",
-            "Tacómetro central y dos pantallas de 7″"
+            "gt3-35"
           ]
         },
         {
-          "id": "bose",
-          "label": "BOSE Surround",
-          "description": "Doce parlantes y 570 W de potencia total.",
-          "price": 1600,
+          "id": "chrono-blanco",
+          "label": "Cronómetro blanco",
+          "description": "Esfera blanca para el cronómetro del paquete Chrono.",
+          "price": 420,
           "standard": false,
           "sources": [
-            "der-911",
-            "wuppertal"
-          ]
-        },
-        {
-          "id": "burmester",
-          "label": "Burmester High-End Surround",
-          "description": "Trece parlantes y 855 W de potencia total.",
-          "price": 5800,
-          "standard": false,
-          "sources": [
-            "der-911"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "escape",
-      "title": "Escape",
-      "kind": "exterior",
-      "mode": "single",
-      "options": [
-        {
-          "id": "escape-serie",
-          "label": "Escape de serie",
-          "description": "Dos salidas individuales con terminación de acero inoxidable.",
-          "price": 0,
-          "standard": true,
-          "sources": [
-            "serie"
-          ]
-        },
-        {
-          "id": "escape-plata",
-          "label": "Escape deportivo · Plata",
-          "description": "Sistema deportivo con salidas plateadas.",
-          "price": 2980,
-          "standard": false,
-          "sources": [
-            "der-911",
-            "aschaffenburg",
-            "tequipment"
-          ]
-        },
-        {
-          "id": "escape-negro",
-          "label": "Escape deportivo · Negro",
-          "description": "Sistema deportivo con salidas negras.",
-          "price": 3100,
-          "standard": false,
-          "sources": [
-            "regensburg",
-            "tequipment"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "rendimiento",
-      "title": "Rendimiento",
-      "kind": "packages",
-      "mode": "multiple",
-      "options": [
-        {
-          "id": "sport-chrono",
-          "label": "Paquete Sport Chrono",
-          "description": "Incluye cronómetro, selector de modos, Launch Control, Sport Response y aplicación Track Precision.",
-          "price": 2900,
-          "standard": false,
-          "sources": [
-            "der-911",
-            "regensburg",
-            "aschaffenburg"
-          ],
-          "facts": [
-            "Aceleración de 0 a 100 km/h en 4,0 s con Launch Control, frente a 4,2 s de serie.",
-            "Incluye indicación de temperatura de neumáticos y modo PSM Sport."
-          ]
-        },
-        {
-          "id": "crono-rojo",
-          "label": "Cronómetro Rojo Guardia",
-          "description": "Esfera roja para el cronómetro del paquete Sport Chrono.",
-          "price": 450,
-          "standard": false,
-          "sources": [
-            "regensburg",
-            "der-911"
+            "gt3-35"
           ],
           "requires": [
             "sport-chrono"
           ]
-        },
-        {
-          "id": "direccion-plus",
-          "label": "Dirección Plus",
-          "description": "Asistencia de dirección Servolenkung Plus.",
-          "price": 340,
-          "standard": false,
-          "sources": [
-            "serie",
-            "wuppertal"
-          ]
-        },
-        {
-          "id": "smartlift",
-          "label": "Elevación delantera Smartlift",
-          "description": "Permite elevar el frente unos 40 mm y memorizar ubicaciones frecuentes.",
-          "price": 3200,
-          "standard": false,
-          "sources": [
-            "der-911",
-            "opciones"
-          ]
-        },
-        {
-          "id": "tanque-90",
-          "label": "Tanque de 90 litros",
-          "description": "El depósito de 90 litros reemplaza al de 64 litros de serie.",
-          "price": 280,
-          "standard": false,
-          "sources": [
-            "serie",
-            "regensburg",
-            "der-911"
-          ]
-        },
-        {
-          "id": "sellador",
-          "label": "Kit para neumáticos",
-          "description": "Sellador de neumáticos con compresor eléctrico.",
-          "price": 120,
-          "standard": false,
-          "sources": [
-            "aschaffenburg"
-          ]
         }
       ]
     },
     {
-      "id": "estacionamiento",
-      "title": "Estacionamiento",
-      "kind": "equipment",
-      "mode": "single",
-      "options": [
-        {
-          "id": "parkassist",
-          "label": "ParkAssist",
-          "description": "Sensores de estacionamiento delanteros y traseros.",
-          "price": 0,
-          "standard": true,
-          "sources": [
-            "serie"
-          ]
-        },
-        {
-          "id": "camara",
-          "label": "ParkAssist con cámara",
-          "description": "Asistencia delantera y trasera con cámara de retroceso.",
-          "price": 870,
-          "standard": false,
-          "sources": [
-            "serie",
-            "der-911"
-          ]
-        },
-        {
-          "id": "surround",
-          "label": "Surround View",
-          "description": "Integra la cámara trasera y otras tres para ofrecer una vista de 360°.",
-          "price": 1750,
-          "standard": false,
-          "sources": [
-            "der-911"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "asistencia",
-      "title": "Asistencias",
+      "id": "equipo",
+      "title": "Equipo",
       "kind": "equipment",
       "mode": "multiple",
       "options": [
         {
-          "id": "crucero-adaptativo",
-          "label": "Crucero adaptativo",
-          "description": "Control de velocidad con regulación de distancia.",
-          "price": 1850,
-          "standard": false,
+          "id": "touring-equipo",
+          "label": "Paquete Touring",
+          "description": "Alerón trasero retráctil. Los marcos y las salidas de escape son plateados salvo con el paquete negro.",
+          "price": 0,
+          "standard": true,
           "sources": [
-            "der-911",
-            "serie"
+            "touring"
           ]
         },
         {
-          "id": "innodrive",
-          "label": "Porsche InnoDrive",
-          "description": "Integra el crucero adaptativo y el guiado activo de carril. Ajusta la marcha según el recorrido.",
-          "price": 3370,
+          "id": "sport-chrono",
+          "label": "Paquete Chrono",
+          "description": "Cronómetro en el tablero.",
+          "price": 2900,
           "standard": false,
           "sources": [
-            "der-911",
-            "opciones"
+            "touring",
+            "gt3-35"
+          ]
+        },
+        {
+          "id": "smartlift",
+          "label": "Elevación delantera",
+          "description": "Eleva el eje delantero unos 40 mm y recuerda ubicaciones.",
+          "price": 3200,
+          "standard": false,
+          "sources": [
+            "touring",
+            "gt3-18"
+          ]
+        },
+        {
+          "id": "pccb",
+          "label": "Frenos PCCB",
+          "description": "Discos cerámicos Porsche Ceramic Composite Brake.",
+          "price": 9200,
+          "standard": false,
+          "sources": [
+            "touring",
+            "gt3-35"
+          ]
+        },
+        {
+          "id": "pccb-negro",
+          "label": "Pinzas PCCB negras",
+          "description": "Terminación en negro brillante para los frenos cerámicos.",
+          "price": 850,
+          "standard": false,
+          "sources": [
+            "gt3-35"
           ],
-          "includes": [
-            "crucero-adaptativo"
+          "requires": [
+            "pccb"
           ]
         },
         {
-          "id": "cambio-carril",
-          "label": "Cambio de carril",
-          "description": "Asistente de cambio de carril con vigilancia del ángulo muerto.",
-          "price": 1120,
+          "id": "bose",
+          "label": "BOSE® Surround",
+          "description": "Sistema de sonido envolvente BOSE.",
+          "price": 1600,
           "standard": false,
           "sources": [
-            "aschaffenburg",
-            "der-911"
+            "touring",
+            "basel"
           ]
         },
         {
-          "id": "mantenimiento-carril",
-          "label": "Mantenimiento de carril",
-          "description": "Asistente de mantenimiento de carril con reconocimiento de señales.",
-          "price": 1200,
+          "id": "park-assist",
+          "label": "ParkAssist con cámara",
+          "description": "Asistencia al estacionar con vista trasera.",
+          "price": 1350,
           "standard": false,
           "sources": [
-            "serie",
-            "der-911"
-          ]
-        },
-        {
-          "id": "vision-nocturna",
-          "label": "Visión nocturna",
-          "description": "Asistencia con cámara infrarroja para detectar peatones y animales grandes.",
-          "price": 2950,
-          "standard": false,
-          "sources": [
-            "der-911"
+            "touring",
+            "basel"
           ]
         }
       ]
     }
   ],
-  "visuals": {}
+  "visuals": {
+    "exterior": [
+      {
+        "src": "media/hero/porsche-911.webp",
+        "alt": "Porsche 911 GT3 Touring 992.1 blanco, de perfil.",
+        "sourceId": "dllu",
+        "rights": "Dllu · Recorte adaptado de Inicio · CC BY-SA 4.0",
+        "match": [
+          "gt3-touring"
+        ]
+      }
+    ]
+  }
 }

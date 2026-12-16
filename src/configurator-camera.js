@@ -58,7 +58,7 @@ export function revealScene(previous, next) {
 }
 
 // Reveal a stationary studio from the right while the car brakes independently.
-export function slideIntoSummary(previous, next, summary, car) {
+export function slideIntoSummary(previous, next, summary, car, side) {
   const frame = document.createElement('div')
   frame.className = 'cfg-summary-slide'
   next.replaceWith(frame)
@@ -75,8 +75,15 @@ export function slideIntoSummary(previous, next, summary, car) {
   }, 0)
   timeline.to(previous, {xPercent:-7, duration:1.04, ease:'power3.inOut'}, 0)
   if (car) {
-    const distance = (frame.clientWidth + car.offsetWidth) / 2 + 16
-    timeline.fromTo(car, {x:distance}, {x:0, duration:1.36, ease:'power2.out'}, .18)
+    const distance = ((frame.clientWidth + car.offsetWidth) / 2 + 16) * (side?.direction === 'right' ? -1 : 1)
+    const scale = car.offsetWidth / (side?.width || 1)
+    if (side && !side.wheels.length) {
+      timeline.fromTo(car,{scale:.88},{scale:1,duration:1.24,ease:'power3.out'},.22)
+    } else timeline.fromTo(car, {x:distance}, {x:0, duration:1.36, ease:'power2.out',onUpdate() {
+      if (!side || !scale) return
+      const x = Number(gsap.getProperty(car, 'x'))
+      for (const wheel of side.wheels) wheel.setRotation?.(x / (wheel.radius * scale) * 180 / Math.PI)
+    }}, .18)
   }
   timeline.fromTo(summary, {x:22,autoAlpha:0}, {
     x:0, autoAlpha:1, duration:.52, ease:'power2.out',

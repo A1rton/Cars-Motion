@@ -7,7 +7,7 @@ const specs = { ...europeSpecs, ...otherSpecs }
 // identify their condition ('new' or 'used') and use unit-specific data.
 // Connected listings and their inquiry links are supplied by the public API.
 export const referenceVehicles = [
-  ["porsche-911", "porsche", "911", "Coupé", "Plateado", "Carrera", 2, 2022, 23800, 178500],
+  ["porsche-911", "porsche", "911", "Coupé", "Blanco", "GT3 Touring", 2, 2022, 0, 178500],
   ["audi-rs3", "audi", "RS 3", "Berlina", "Gris grafito", "Sedán quattro", 4, 2023, 19500, 94500],
   ["mercedes-a200", "mercedes-benz", "A 200", "Compacto", "Blanco", "Progressive", 5, 2021, 38600, 36500],
   ["bmw-x2", "bmw", "X2", "SUV", "Azul", "sDrive20i M Sport", 5, 2020, 49700, 42000],
@@ -22,3 +22,15 @@ export const referenceVehicles = [
   demo: true, year, mileage, price, currency: 'USD',
   ...specs[id],
 }))
+
+
+export function referencePhoto(id) {
+  if (id === 'porsche-911') return {
+    src:'hero/porsche-911.webp', small:'hero/porsche-911-960.webp',
+    width:1935, height:813, alt:'Porsche 911 GT3 Touring, vista lateral.',
+  }
+  return {
+    src:'catalog/studio/' + id + '-1600.webp', small:'catalog/studio/' + id + '-800.webp',
+    width:1600, height:800,
+  }
+}
