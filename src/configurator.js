@@ -387,7 +387,11 @@ export function mountConfigurator(root, vehicle, { connected, reduced }) {
           const visuals = Object.fromEntries(Object.entries(bundled.visuals).filter(([,list]) => Array.isArray(list))
             .map(([key,list]) => [key,list.filter(asset => asset.match.every(id => ids.has(id)))]))
           const photos = bundled.sources.filter(src => Object.values(visuals).flat().some(asset => asset.sourceId === src.id))
-          definition = {...definition,visuals,sources:[...definition.sources,...photos.filter(src => !definition.sources.some(s => s.id === src.id))]}
+          const stages = definition.stages.map(stage =>
+            stage.kind === 'lighting' && stage.title === 'Faros delanteros' && visuals.lighting?.length &&
+            bundled.stages.some(s => s.id === stage.id && s.title === 'Iluminación')
+              ? {...stage,title:'Iluminación'} : stage)
+          definition = {...definition,stages,visuals,sources:[...definition.sources,...photos.filter(src => !definition.sources.some(s => s.id === src.id))]}
         }
       }
       stages = definition.stages.filter(stage =>

@@ -4,7 +4,7 @@ export default {
   identity:['porsche','911','Carrera',2022,'Alemania'],
   label:'Porsche 911 Carrera 992.1',
   src:import.meta.env.BASE_URL + 'media/configurator/992-carrera-profile.webp',
-  reference:'Perfil de referencia · Las piezas pueden variar',
+  reference:'Perfil ilustrativo · Llantas RS Spyder en la foto',
   details:['rs-spyder'],
   closeUps:['media/configurator/992-carrera-911.webp'],
   direction:'right', centerY:258, fit:2.76, standardPaint:'#161717',

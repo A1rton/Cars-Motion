@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { randomBytes } from 'node:crypto';
 import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
-import { join } from 'node:path';
+import { join, resolve } from 'node:path';
 import test from 'node:test';
 import { buildApp } from '../src/app.js';
 import { bootstrap } from '../src/auth.js';
@@ -16,6 +16,8 @@ const original = 'mercedes-a200-progressive';
 test('demo portable: plantillas del inventario, precios, control de revisión y contacto', async () => {
   const context = await fixture();
   const { db, config } = context;
+  // Saving a published profile verifies its images against the downloadable site.
+  config.PUBLIC_DIST = resolve(process.env.CM_PUBLIC_DIST || join(repo, 'dist'));
   const app = await buildApp(db, config);
   try {
     const seed = await portableSeed(config.STORAGE_DIR);

@@ -448,7 +448,7 @@
     },
     {
       "id": "faros",
-      "title": "Faros delanteros",
+      "title": "Iluminación",
       "kind": "lighting",
       "mode": "single",
       "options": [

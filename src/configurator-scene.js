@@ -256,6 +256,7 @@ export function createScene(host, reduced, getProfile = () => null) {
       } else if (reduced()) gsap.set(layer,target)
       else transition = gsap.to(layer,{...target,duration:.82,ease:'power3.inOut'})
       note.textContent = art.reference || 'Representación ilustrativa · ' + art.label
+      if (art.reference && kind === 'colors' && !paint?.swatch) note.textContent = 'Foto de referencia · Tono por confirmar'
       if (art.reference && kind === 'wheels') note.textContent = 'Diseño de referencia · ' + lines[0].label
       entered = true
       return
