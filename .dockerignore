@@ -1,0 +1,15 @@
+**/node_modules
+**/.env
+**/.env.*
+.git
+.github
+.work
+runtime
+dist
+admin/dist
+backend/dist
+backend/storage
+*.zip
+*.rar
+*.cmd
+*.exe
