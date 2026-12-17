@@ -37,7 +37,9 @@ CREATE DATABASE carsmotion_demo CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci
 CREATE USER 'cars_demo'@'127.0.0.1' IDENTIFIED BY '$dbpass';
 GRANT SELECT, INSERT, UPDATE, DELETE, CREATE, REFERENCES, INDEX, ALTER ON carsmotion_demo.* TO 'cars_demo'@'127.0.0.1';
 SQL
-export DATABASE_URL="mysql://cars_demo:$dbpass@127.0.0.1:3306/carsmotion_demo"
+# mysql2 now parses MariaDB JSON metadata by default; the existing seed hashes raw JSON text.
+# Keep the connection's JSON strings intact; db.ts still parses its explicitly named JSON fields.
+export DATABASE_URL="mysql://cars_demo:$dbpass@127.0.0.1:3306/carsmotion_demo?jsonStrings=true"
 cd /app/backend
 # Seed with original portfolio fixtures, not external or production data.
 runuser -u node -- node cloud-demo-init.mjs
