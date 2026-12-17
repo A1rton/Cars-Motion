@@ -1,4 +1,35 @@
-# CarsMotion
+# Cars Motion
+
+Plataforma web automotriz de portafolio: catálogo de vehículos, configurador interactivo y administración del inventario con API y base de datos. Proyecto en desarrollo colaborativo; la muestra usa unidades y precios ilustrativos, no constituye una oferta comercial.
+
+![Inicio de Cars Motion, captura de referencia](docs/captures/inicio-1440.jpg)
+
+## Evaluar el proyecto
+
+| Quiero ver | Dónde |
+| --- | --- |
+| Probar la versión actual | [Descargar y abrir en Windows](#abrir-en-windows) |
+| Preparar la demo online | [Guía de publicación](docs/DEMO-ONLINE.md) |
+| Entender las decisiones del sistema | [Arquitectura y recorrido técnico](docs/ARQUITECTURA.md) |
+| Revisar el contrato HTTP | [Documentación de la API](backend/API.md) |
+| Ver el configurador en escritorio y móvil | [Mercedes A 200: referencia y capturas](docs/memoria/a200-referencia.md) · [Porsche y demás modelos: auditoría visual](docs/configuradores/AUDITORIA-FOTOGRAFICA.md) |
+| Revisar las pruebas de CI | [GitHub Actions](https://github.com/A1rton/Cars-Motion/actions) · [Verificación del ZIP](docs/VERIFICACION-DOWNLOAD-ZIP.md) |
+
+### Stack
+
+| Capa | Tecnologías |
+| --- | --- |
+| Sitio público | HTML, CSS, JavaScript (módulos ES), GSAP, Swiper y Vite |
+| Panel administrativo | TypeScript y Vite |
+| API y persistencia | Node.js 22+, TypeScript, Fastify, Zod, Sharp, MariaDB, mysql2 |
+| Distribución autónoma | Go, Batchfile de Windows, PowerShell y Python para compilación/verificación |
+| Calidad | Pruebas Node.js, Playwright y GitHub Actions |
+
+El [motor del configurador y sus definiciones](docs/ARQUITECTURA.md#configurador) permiten seleccionar opciones, consultar compatibilidades y obtener una cotización. Los límites de cobertura visual y procedencia de los recursos están documentados; no se afirma que todas las configuraciones tengan fotografía exacta.
+
+![Configurador del A 200: captura de referencia](docs/memoria/capturas/escritorio-perfil.jpg)
+
+*Capturas de referencia guardadas en el repositorio; consultá la [fecha, versión y atribuciones](docs/memoria/a200-referencia.md).*
 
 Para colaborar en el proyecto, consultá [AGENTS.md](AGENTS.md) y la [memoria compartida](docs/memoria/README.md).
 
