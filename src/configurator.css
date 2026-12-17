@@ -407,3 +407,34 @@ button.cfg-review:is(:hover,:focus-visible) { background:#e5e8e4; border-color:#
   .cfg-extended:has(.cfg-nav > button:nth-child(8):last-child) .cfg-identity { top:153px; }
   .cfg-extended .cfg-nav:has(> button:nth-child(8):last-child) button { padding:9px 0; font-size:clamp(10px,2.8vw,12px); }
 }
+
+
+/* Let the browser pan horizontal content with a finger and keep normal vertical scrolling. */
+.cfg-strip, .cfg-scroll, .cfg-extended .cfg-nav { touch-action:pan-x pan-y; }
+.cfg-options-row { display:contents; }
+.cfg-color-row {
+  display:grid;
+  grid-column:1/-1;
+  grid-row:1;
+  grid-template-columns:44px minmax(0,1fr) 44px;
+  align-items:center;
+  gap:clamp(2px,1vw,12px);
+  width:100%;
+  max-width:min(100%,884px);
+  min-width:0;
+  justify-self:center;
+}
+.cfg-color-row .cfg-options {
+  grid-column:2;
+  grid-row:1;
+  justify-content:safe center;
+  max-width:100%;
+  max-height:none;
+  padding:8px;
+  overflow-y:hidden;
+  scrollbar-width:none;
+}
+.cfg-color-row .cfg-options::-webkit-scrollbar { display:none; }
+.cfg-color-row .brand-prev { grid-column:1; grid-row:1; }
+.cfg-color-row .brand-next { grid-column:3; grid-row:1; }
+.cfg-color-row .cfg-color { scroll-snap-align:start; }

@@ -50,7 +50,11 @@ export function mountConfigurator(root, vehicle, { connected, reduced }) {
             <p class="cfg-index"></p><h2 id="cfg-stage-title" tabindex="-1"></h2>
             <p class="cfg-description"></p>
           </div>
-          <div class="cfg-options"></div>
+          <div class="cfg-options-row">
+            <button class="brand-arrow brand-prev" type="button" aria-label="Colores anteriores" aria-controls="cfg-options" hidden>${icon('arrow-left')}</button>
+            <div class="cfg-options" id="cfg-options"></div>
+            <button class="brand-arrow brand-next" type="button" aria-label="Colores siguientes" aria-controls="cfg-options" hidden>${icon('arrow-right')}</button>
+          </div>
           <div class="cfg-controls"><button class="cfg-prev" type="button" data-motion-icon aria-label="Etapa anterior">${icon('arrow-left')}</button>
             <button class="cfg-next pill-button button-dark" type="button"></button></div>
         </div>
@@ -72,6 +76,28 @@ export function mountConfigurator(root, vehicle, { connected, reduced }) {
   const notice = find('.cfg-notice')
   const nav = find('.cfg-nav')
   const options = find('.cfg-options')
+  const optionRow = find('.cfg-options-row')
+  const arrows = [find('.cfg-options-row .brand-prev'), find('.cfg-options-row .brand-next')]
+  function updateColorArrows() {
+    const max = options.scrollWidth - options.clientWidth
+    const show = optionRow.classList.contains('cfg-color-row') && max > 1
+    for (const [i, arrow] of arrows.entries()) {
+      const available = show && (i === 0 ? options.scrollLeft > 1 : options.scrollLeft < max - 1)
+      arrow.hidden = !show
+      arrow.setAttribute('aria-disabled', String(!available))
+      arrow.tabIndex = available ? 0 : -1
+    }
+  }
+  arrows.forEach((arrow, i) => {
+    arrow.onclick = () => {
+      if (arrow.getAttribute('aria-disabled') === 'true') return
+      options.scrollBy({left: (i === 0 ? -1 : 1) * options.clientWidth, behavior: reduced() ? 'instant' : 'smooth'})
+    }
+  })
+  options.addEventListener('scroll', updateColorArrows, {passive:true})
+  const optionResize = new ResizeObserver(updateColorArrows)
+  optionResize.observe(options)
+
   // A mouse wheel can pan long option lists and the stage selector.
   for (const strip of [nav, options]) strip.addEventListener('wheel', event => {
     if (event.ctrlKey || event.shiftKey || event.deltaX || strip.scrollWidth <= strip.clientWidth) return
@@ -263,6 +289,7 @@ export function mountConfigurator(root, vehicle, { connected, reduced }) {
     summary.replaceChildren()
     options.replaceChildren()
     options.classList.toggle('cfg-strip', !!stage && (stage.options.length > 7 || (stage.options.length > 1 && stage.kind !== 'colors')))
+    optionRow.classList.toggle('cfg-color-row', stage?.kind === 'colors' && stage.options.length > 7)
     options.classList.toggle('cfg-many',!!stage && stage.options.length > 1 && stage.kind !== 'colors')
     summary.hidden = Boolean(stage)
     const sourceList = find('.cfg-sources ul')
@@ -360,6 +387,7 @@ export function mountConfigurator(root, vehicle, { connected, reduced }) {
     }
     options.hidden = !options.childElementCount
     if (animate) options.scrollLeft = 0
+    updateColorArrows()
     scene.show(definition, stage, preview)
     renderContact()
     motion?.progress(1).kill()
@@ -443,6 +471,7 @@ export function mountConfigurator(root, vehicle, { connected, reduced }) {
     loadRequest?.abort()
     motion?.kill()
     price.destroy()
+    optionResize.disconnect()
     if (info.open) info.close()
     scene.destroy()
     root.replaceChildren()
