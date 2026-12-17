@@ -7,6 +7,7 @@ import { buildApp } from '../src/app.js';
 import { bootstrap } from '../src/auth.js';
 import { calculateQuote, parseConfigurator } from '../src/configurator-model.js';
 import { changeSelection, standardSelection, previewQuote } from '../../src/configurator-selection.js';
+import { migrate } from '../src/db.js';
 import { fixture, login } from './helpers.js';
 
 import { portableSeed, repo } from './portable-fixture.js';
@@ -206,6 +207,7 @@ test('GT3 Touring: solo la plantilla original recibe los nuevos opcionales', asy
     const read = async () => (await db.query('SELECT revision,definition FROM vehicle_configurators WHERE vehicle_id=$1',[id])).rows[0];
     const first = await read();
     const old = parseConfigurator(JSON.parse(first.definition));
+    delete old.visuals.profile; // This release predates persisted calibration.
     old.sources = old.sources.filter(s => !['gt3-36','basel'].includes(s.id));
     old.stages = old.stages.filter(s => !['exterior','acabados'].includes(s.id));
     for (const stage of old.stages) {
@@ -223,6 +225,47 @@ test('GT3 Touring: solo la plantilla original recibe los nuevos opcionales', asy
       await install();
       assert.deepEqual(await read(),after);
     }
+  } finally {
+    await context.close();
+  }
+});
+
+test('migración de perfiles fotográficos sin pérdida de cambios ni restauración de bajas', async () => {
+  const context = await fixture();
+  const { db, config } = context;
+  try {
+    const seed = await portableSeed(config.STORAGE_DIR);
+    const install = () => seed(db, repo, config.STORAGE_DIR);
+    await install();
+    const ids = [original,'porsche-911','audi-rs3','ds-4','bmw-serie-1'];
+    const current = async (id:string) => (await db.query('SELECT revision,definition,enabled FROM vehicle_configurators WHERE vehicle_id=$1',[id])).rows[0];
+    const previous = new Map();
+    for (const id of ids) {
+      const {definition} = await current(id);
+      previous.set(id,parseConfigurator(JSON.parse(definition)));
+      const old = JSON.parse(definition);
+      delete old.visuals.profile;
+      if (id === 'audi-rs3') old.basePrice += 100;
+      await db.query('UPDATE vehicle_configurators SET definition=$1, enabled=$2 WHERE vehicle_id=$3',[JSON.stringify(old),id !== 'ds-4',id]);
+    }
+    await db.query("DELETE FROM vehicles WHERE id='bmw-serie-1'");
+    const rerun = async () => {
+      await db.query("DELETE FROM schema_migrations WHERE name='004_demo_profiles.sql'");
+      await migrate(db);
+      await install();
+    };
+    await rerun();
+    await rerun();
+    for (const id of [original,'porsche-911']) {
+      const row = await current(id);
+      assert.equal(row.revision,2,id);
+      assert.deepEqual(parseConfigurator(JSON.parse(row.definition)),previous.get(id),id);
+    }
+    const edited = await current('audi-rs3');
+    assert.equal(edited.revision,1);
+    assert.equal(JSON.parse(edited.definition).basePrice,previous.get('audi-rs3').basePrice+100);
+    assert.equal((await current('ds-4')).enabled,false);
+    assert.equal(await current('bmw-serie-1'),undefined);
   } finally {
     await context.close();
   }

@@ -151,6 +151,26 @@ try {
   assert.equal(locked.enabled,false)
   assert.equal(locked.revision,3)
   assert.equal(JSON.parse(locked.definition).basePrice,188000)
+  // Re-open the other migrated example, preview it without publishing the edit,
+  // then round-trip its exact camera coordinates and legacy masks through the panel.
+  const a200 = 'mercedes-a200-progressive'
+  const endpoint = '/api/admin/vehicles/'+a200+'/configurator'
+  const before = (await (await page.request.get(base+endpoint)).json()).definition
+  await page.goto(base+'/admin/#vehicles/'+a200+'/configurador')
+  await page.locator('.calibration canvas').waitFor()
+  await byLabel('Precio base').fill('53000')
+  await page.getByRole('button',{name:'Vista previa',exact:true}).click()
+  const studio = page.frameLocator('.config-preview iframe')
+  await studio.locator('.cfg-price strong').filter({hasText:'53.000'}).waitFor()
+  await studio.getByRole('button',{name:'Resumen',exact:true}).click()
+  await studio.locator('.cfg-overhead-plane').waitFor()
+  assert.equal((await (await page.request.get(base+endpoint)).json()).definition.basePrice,52000)
+  await page.getByRole('button',{name:'Cerrar vista previa',exact:true}).click()
+  const edited = await save('Guardar configuración',endpoint)
+  assert.deepEqual(edited.definition.visuals.profile,before.visuals.profile)
+  await shop.goto(base+'/#autos/ficha/'+a200+'/configurar')
+  await expectPrice('USD 53.000')
+  await shop.locator('.cfg-viewport .cfg-profile-wheel').first().waitFor()
   assert.deepEqual(errors,[])
   console.log('Baja confirmada en vivo, sin acceso directo ni por ficha ni catálogo, API 404 y ediciones persistentes después de la inicialización. Sin visitas a servicios externos.')
 } catch(e){

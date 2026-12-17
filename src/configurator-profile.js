@@ -2,13 +2,12 @@ import gsap from 'gsap'
 import { revealTiming } from './configurator-camera.js'
 import './configurator-profile.css'
 
-// Keep calibrated paths in reviewed modules. Never inject a path or markup from an API response.
-const profiles = Object.values(import.meta.glob('./configurator-profiles/*.js', {eager:true, import:'default'}))
-const normalize = value => String(value ?? '').toLowerCase().replace(/[\s-]/g,'')
-
-export function findProfile(vehicle, definition) {
-  const identity = [vehicle.brand, vehicle.name, definition.version, definition.year, definition.market]
-  return profiles.find(profile => profile.identity.every((field,i) => normalize(field) === normalize(identity[i])))
+// No vehicle lookup. Only locally served photos and validated geometric data.
+function vector(parent, tag, attributes) {
+  const node = document.createElementNS('http://www.w3.org/2000/svg',tag)
+  for (const [key,value] of Object.entries(attributes)) node.setAttribute(key,String(value))
+  parent.append(node)
+  return node
 }
 
 let serial = 0
@@ -30,7 +29,7 @@ export function makeProfile(profile, overhead = false) {
   const {width:w,height:h} = overhead ? geometry.overhead : geometry
   const plane = document.createElement('div')
   plane.className = 'cfg-carrier cfg-profile-plane' + (overhead ? ' cfg-overhead-plane' : '')
-  if (profile.reference && !overhead) {
+  if ((profile.reference || profile.paintMask != null || !profile.wheelFace) && !overhead) {
     plane.classList.add('cfg-photo')
     if (profile.shadow) plane.dataset.angle = profile.shadow
     if (profile.ground) plane.style.setProperty('--ground',profile.ground)
@@ -49,35 +48,45 @@ export function makeProfile(profile, overhead = false) {
   overlay.setAttribute('viewBox', '0 0 ' + w + ' ' + h)
   overlay.setAttribute('aria-hidden','true')
   overlay.setAttribute('class','cfg-profile-finish')
-  const maskContent = overhead ? `<image href="${overheadMask}" width="${w}" height="${h}"/>` : `
-      <rect width="${w}" height="${h}" fill="white"/>
-      <path fill="black" d="${exclusions.join(' ')}"/>
-      <path fill="white" d="${inclusions}"/>`
-  const pass = n => `
-    <filter id="${id}-tone-${n}" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%">
-      <feColorMatrix type="saturate" values="0"/>
-      <feComponentTransfer><feFuncR type="table"/><feFuncG type="table"/><feFuncB type="table"/></feComponentTransfer>
-    </filter>`
-  overlay.innerHTML = `<defs>
-    <clipPath id="${id}-outline" clipPathUnits="objectBoundingBox"><path transform="scale(${1/w} ${1/h})" d="${outline || ''}"/></clipPath>
-    <clipPath id="${id}-reveal"><circle cx="${w/2}" cy="${h/2}" r="0"/></clipPath>
-    ${pass(0)}${pass(1)}
-    <mask id="${id}-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="${w}" height="${h}">${maskContent}</mask>
-    </defs>
-    <g mask="url(#${id}-mask)">
-      <image href="${source}" width="${w}" height="${h}"/>
-      <image href="${source}" width="${w}" height="${h}" clip-path="url(#${id}-reveal)"/>
-    </g>`
+  // Build the SVG ourselves. No API field is ever interpreted as markup.
+  const defs = vector(overlay,'defs',{})
+  function clip(name, path) {
+    const clipping = vector(defs,'clipPath',{id:id + '-' + name,clipPathUnits:'objectBoundingBox'})
+    vector(clipping,'path',{transform:'scale(' + 1/w + ' ' + 1/h + ')',d:path})
+    return 'url(#' + id + '-' + name + ')'
+  }
+  if (!overhead && outline) img.style.clipPath = overlay.style.clipPath = clip('outline',outline)
+  const revealClip = vector(defs,'clipPath',{id:id+'-reveal'})
+  const circle = vector(revealClip,'circle',{cx:w/2,cy:h/2,r:0})
+  const bounds = {x:0,y:0,width:w,height:h}
+  const mask = vector(defs,'mask',{id:id+'-mask',maskUnits:'userSpaceOnUse',...bounds})
+  if (overhead) {
+    if (overheadMask) vector(mask,'image',{href:overheadMask,...bounds})
+  } else if (profile.paintMask != null) {
+    if (profile.paintMask) vector(mask,'path',{fill:'white',d:profile.paintMask})
+  } else if (exclusions.length) {
+    vector(mask,'rect',{fill:'white',...bounds})
+    vector(mask,'path',{fill:'black',d:exclusions.join(' ')})
+    if (inclusions) vector(mask,'path',{fill:'white',d:inclusions})
+  }
+  const group = vector(overlay,'g',{mask:'url(#'+id+'-mask)'})
+  const channels = []
+  const images = [0,1].map(n => {
+    const filter = vector(defs,'filter',{id:id+'-tone-'+n,'color-interpolation-filters':'sRGB',x:0,y:0,width:'100%',height:'100%'})
+    vector(filter,'feColorMatrix',{type:'saturate',values:0})
+    const transfer = vector(filter,'feComponentTransfer',{})
+    for (const channel of 'RGB') vector(transfer,'feFunc'+channel,{type:'table'})
+    channels.push(transfer)
+    return vector(group,'image',{href:source,...bounds,...(n ? {'clip-path':'url(#'+id+'-reveal)'} : {})})
+  })
   plane.append(overlay)
-  if (!overhead && outline) img.style.clipPath = overlay.style.clipPath = 'url(#' + id + '-outline)'
-  const images = overlay.querySelectorAll('g image')
-  const surfaces = Object.entries(overhead ? {} : profile.exteriorDetails || {}).map(([option,detail]) => {
-    const clip = id + '-' + option
-    overlay.insertAdjacentHTML('beforeend', `<clipPath id="${clip}"><path d="${detail.path}"/></clipPath>
-      <g clip-path="url(#${clip})" opacity="0"><image href="${source}" width="${w}" height="${h}"
-        filter="brightness(${detail.light || 1})"/>${detail.paint ? '<path d="'+detail.path+'" opacity=".68"/>' : ''}</g>`)
-    if (detail.paint) overlay.lastElementChild.lastElementChild.style.mixBlendMode = 'screen'
-    return {option, node:overlay.lastElementChild}
+  const surfaces = Object.entries(overhead ? {} : profile.exteriorDetails || {}).map(([option,detail],i) => {
+    const name = id + '-surface-' + i
+    vector(vector(defs,'clipPath',{id:name}),'path',{d:detail.path})
+    const node = vector(overlay,'g',{'clip-path':'url(#'+name+')',opacity:0})
+    vector(node,'image',{href:source,...bounds,filter:'brightness('+(detail.light || 1)+')'})
+    if (detail.paint) vector(node,'path',{d:detail.path,opacity:.68}).style.mixBlendMode = 'screen'
+    return {option,node}
   })
   function setDetails(choices, swatch, immediate) {
     for (const {option,node} of surfaces) {
@@ -86,8 +95,6 @@ export function makeProfile(profile, overhead = false) {
       node.style.opacity = choices.has(option) ? '1' : '0'
     }
   }
-  const circle = overlay.querySelector('circle')
-  const channels = overlay.querySelectorAll('feComponentTransfer')
   const wheels = (overhead ? [] : hubs).map(hub => {
     const rotor = document.createElement('span')
     rotor.className = 'cfg-profile-wheel'
@@ -99,7 +106,7 @@ export function makeProfile(profile, overhead = false) {
       backgroundPosition:(hub.x-face)/(width-d)*100+'% '+(hub.y-face)/(height-d)*100+'%',
     })
     plane.append(rotor)
-    if (!hub.ratio) return {rotor, radius:hub.radius}
+    if (!hub.ratio) return {rotor, hub, radius:hub.radius}
     // Conjugate the rotation by the perspective of each wheel face. The
     // unmodified pixels line up with the original photograph when stopped.
     const {ratio, tilt = 0} = hub
@@ -114,12 +121,42 @@ export function makeProfile(profile, overhead = false) {
     })
     rotor.style.clipPath = 'polygon(' + points.join(',') + ')'
     rotor.style.borderRadius = '0'
-    return {rotor, radius:hub.radius, setRotation}
+    return {rotor, hub, radius:hub.radius, setRotation}
   })
+  // An optional selection from the original photo stays fixed above the rotors.
+  const brakes = !overhead && profile.staticMask ? img.cloneNode() : null
+  if (brakes) {
+    brakes.alt = ''
+    brakes.className = 'cfg-static-detail'
+    brakes.style.clipPath = clip('brakes',profile.staticMask)
+    plane.append(brakes)
+  }
+  function setWheels(finish, replacement) {
+    for (const {rotor,hub} of wheels) {
+      wheelFinish(rotor,replacement ? null : finish)
+      const previous = rotor.firstElementChild
+      if (previous?.getAttribute('src') === replacement?.src) continue
+      previous?.remove()
+      if (replacement) {
+        // Project the centered face once, then rotate in the hub's own axes.
+        const face = new Image()
+        face.alt = ''
+        face.src = replacement.src
+        face.style.transform = 'rotate(' + (hub.tilt || 0) + 'deg) scaleX(' + (hub.ratio || 1) + ')'
+        const focus = replacement.focus
+        if (focus) {
+          face.style.objectPosition = focus.x + '% ' + focus.y + '%'
+          face.style.transform += ' scale(' + focus.scale + ') translate(' + (50-focus.x) + '%, ' + (50-focus.y) + '%)'
+        }
+        rotor.append(face)
+      }
+    }
+    if (brakes) brakes.hidden = !!replacement
+  }
   let color, reveal
   function finish(n, swatch) {
     const image = images[n]
-    if (!/^#[a-f0-9]{6}$/i.test(swatch || '') || swatch.toLowerCase() === profile.standardPaint) {
+    if (!/^#[a-f0-9]{6}$/i.test(swatch || '') || swatch.toLowerCase() === profile.standardPaint?.toLowerCase()) {
       image.removeAttribute('filter')
       return
     }
@@ -150,7 +187,7 @@ export function makeProfile(profile, overhead = false) {
     finish(1,color)
     reveal = gsap.fromTo(circle,{attr:{r:0}},{attr:{r:Math.ceil(Math.hypot(w,h)/2)},...revealTiming})
   }
-  return { plane, width, direction:profile.direction, ready:img.decode(), wheels, setPaint, setDetails, settle:() => reveal?.progress(1).kill() }
+  return { plane, width, rotation:profile.rotation, direction:profile.direction, ready:img.decode(), wheels, setWheels, setPaint, setDetails, settle:() => reveal?.progress(1).kill() }
 }
 
 export function profileCamera(viewport, plane, kind, profile) {
@@ -163,18 +200,19 @@ export function profileCamera(viewport, plane, kind, profile) {
   const top = Math.max(header.offsetTop + header.offsetHeight,
     profile.reference && !['wheels','lighting'].includes(kind) ? identity.offsetTop + identity.offsetHeight : 0)
   const available = Math.max(32, controls.offsetTop - top)
-  const wheel = kind === 'wheels', lamp = kind === 'lighting'
-  const point = wheel ? hubs[0] : lamp ? headlight : {x:width/2,y:kind === 'summary' ? height/2 : profile.centerY ?? height/2}
+  const wheel = kind === 'wheels' && hubs.length, lamp = kind === 'lighting' && headlight
+  const focus = kind === 'summary' ? profile.overhead?.focus : profile.focus
+  const point = wheel ? hubs[0] : lamp ? headlight : focus ? {x:focus.x*width/100,y:focus.y*height/100} : {x:width/2,y:kind === 'summary' ? height/2 : profile.centerY ?? height/2}
   const target = wheel ? Math.min(w*.68,available*.73,535) : Math.min(w*.44,available*.33,318)
   const center = top + available * (lamp ? .39 : .5)
   if (!wheel && !lamp) {
     // Also fit tiny landscape phones and the two-row mobile recap. Keep the
     // original frame ratio and account for transparent space around the tires.
     const roof = kind === 'summary' && profile.geometry.overhead
-    const fit = profile.reference ? Math.min(profile.fit ?? width/height, .98 * width / height) : profile.fit ?? 2.48
+    const fit = (profile.reference || !profile.wheelFace) ? Math.min(profile.fit ?? width/height, .98 * width / height) : profile.fit ?? 2.48
     plane.style.maxWidth = available * (roof ? .84*roof.width/roof.height : fit) + 'px'
   }
-  const scale = wheel || lamp ? target / (wheel ? hubs[0].radius*2 : headlight.span ?? 180) * width/plane.offsetWidth : 1
+  const scale = wheel || lamp ? target / (wheel ? hubs[0].radius*2 : headlight.span ?? 180) * width/Math.max(1,plane.offsetWidth) : focus?.scale ?? 1
   return {
     transformOrigin:'50% 50%',scale,
     x:(.5-point.x/width)*plane.offsetWidth*scale - (lamp ? w*.12*(profile.direction === 'right' ? -1 : 1) : 0),

@@ -1,5 +1,5 @@
 import gsap from 'gsap'
-import { makeProfile, profileCamera, wheelFinish } from './configurator-profile.js'
+import { makeProfile, profileCamera } from './configurator-profile.js'
 import { cabinCamera, revealScene, slideIntoSummary, traverse } from './configurator-camera.js'
 import { animateCarArrival } from './car-arrival.js'
 
@@ -26,14 +26,15 @@ function makeImage(asset) {
 }
 
 export function optionPreview(definition, stage, option) {
-  if (!['wheels', 'lighting', 'interior', 'equipment', 'packages'].includes(stage.kind)) return
-  const assets = definition.visuals[shotKind(stage.kind)]
-  const image = assets?.find(a => a.match?.length === 1 && a.match[0] === option.id)
+  if (stage.kind !== 'wheels') return
+  const assets = definition.visuals.wheels
+  const image = option.image || assets?.find(a => a.match?.length === 1 && a.match[0] === option.id)
   if (!image) return
   const img = makeImage(image)
   img.alt = ''
   img.loading = 'lazy'
   img.className = 'cfg-thumbnail'
+  if (image.focus) img.style.objectPosition = image.focus.x + '% ' + image.focus.y + '%'
   img.addEventListener('error', () => img.remove(), { once: true })
   return img
 }
@@ -108,47 +109,66 @@ export function createScene(host, reduced, getProfile = () => null) {
     const view = shotKind(kind)
     const choices = new Set(quote.lines.map(o => o.optionId))
     const lines = stage ? stage.options.filter(o => choices.has(o.id)) : []
-    const paint = definition.stages.find(s => s.kind === 'colors')?.options.find(o => choices.has(o.id))
+    const paintStage = definition.stages.find(s => s.kind === 'colors')
+    const paint = paintStage?.options.find(o => choices.has(o.id))
+    const rimStage = definition.stages.find(s => s.kind === 'wheels')
+    const rim = rimStage?.options.find(o => choices.has(o.id))
+    const descriptive = (group,option) => group?.representation === 'descriptive' || option?.representation === 'descriptive'
+    const artwork = (group,option) => !descriptive(group,option) && option?.image && matches(option.image,choices,[]) ? option.image : null
+    const art = definition.visuals.profile ?? getProfile()
+    const color = !descriptive(paintStage,paint) ? paint?.swatch : null
+    const rimPhoto = rim?.representation === 'visual' && art?.geometry.hubs.length === 2 && artwork(rimStage,rim)
+    const finish = !descriptive(rimStage,rim) && art?.wheelFinishes?.[rim?.id]
+    const activeDetails = new Set(definition.stages.flatMap(s =>
+      s.options.filter(o => choices.has(o.id) && !descriptive(s,o)).map(o => o.id)))
     const isExterior = view === 'exterior'
     const exteriorOptions = relevantOptions(definition, choices, exteriorKinds)
-    const stageOptions = relevantOptions(definition, choices, [kind])
-    const art = getProfile()
+    const stageOptions = lines.map(o => o.id)
     const rig = definition.visuals.rig
     const rigParts = rig ? [rig.body, ...rig.wheels.map(w => w.asset)] : []
     const rigMatch = rigParts.flatMap(asset => asset.match || [])
     const rigReady = rig && matches({match:rigMatch}, choices, exteriorOptions)
     const best = (assets, required) => (assets || []).filter(asset => matches(asset, choices, required))
       .sort((a, b) => (b.match?.length || 0) - (a.match?.length || 0))[0]
-    const overheadShot = kind === 'summary' && best(definition.visuals.overhead, exteriorOptions)
-    // A detail represents its own part only. Never use a badge crop as a full exterior.
-    const parts = definition.visuals.exterior?.filter(a => art?.closeUps?.includes(a.src)) || []
-    const shots = isExterior ? definition.visuals.exterior?.filter(a => !parts.includes(a)) : definition.visuals[view]
-    const part = kind === 'exterior' && lines.length && best(parts, lines.map(o => o.id))
-    let shot = overheadShot || part || best(shots, isExterior ? exteriorOptions : stageOptions)
-    // A calibrated wheel on the complete car permits a genuinely continuous close-up.
-    const useRig = !overheadShot && !part && rigReady && (isExterior || (kind === 'wheels' && !shot))
+    const roof = kind === 'summary' && definition.visuals.overhead
+    const exactRoof = roof && best(roof,exteriorOptions)
+    const overheadShot = exactRoof || (roof && !art?.overhead && best(roof,[]))
+    // An option image is a close-up for its stage. Wheel faces are never
+    // substituted unless an editor explicitly selected visual integration.
+    const descriptiveOnly = descriptive(stage) || lines.some(o => descriptive(stage,o))
+    const optionShot = kind !== 'wheels' && lines.map(o => artwork(stage,o)).find(Boolean)
+    const exactPaint = artwork(paintStage,paint)
+    const shots = definition.visuals[view]?.filter(a => a.src !== art?.src)
+    const required = isExterior ? exteriorOptions : stage?.options.length > 1 ? stageOptions : []
+    const combination = !descriptiveOnly && best(shots,required)
+    let shot = overheadShot || (combination?.match?.length ? combination : optionShot || combination) ||
+      (isExterior && !art?.overhead && kind === 'summary' && exactPaint)
+    const useRig = !shot && rigReady && (isExterior || kind === 'wheels')
     if (useRig) shot = rig.body
-    // Complete admin photos and rigs take priority. A base reference can
-    // illustrate a paint study but cannot stand in for a selected component.
-    const hasReference = art?.reference && definition.visuals.exterior?.some(a =>
-      art.src.endsWith('/' + a.src.replace(/^\//,'')) && a.match?.every(id => choices.has(id)))
-    const illustrated = !shot && art && !rig && (art.reference ? hasReference : !definition.visuals[view]?.length)
-    const profileView = illustrated && (kind === 'colors' || kind === 'summary' ||
-      (kind === 'model' && !stageOptions.length) ||
-      (kind === 'exterior' && (!!art.exteriorDetails || (!stageOptions.length && !art.reference))) ||
-      (['wheels','lighting'].includes(kind) && (art.reference
-        ? lines.length === 1 && art.details?.includes(lines[0].id)
-        : !stageOptions.length)))
-    const cabin = illustrated && art[view]
+    const illustrated = !shot && art
+    const hasHubs = art?.geometry.hubs.length === 2
+    const zoomLight = kind === 'lighting' && art?.geometry.headlight &&
+      (art.details ? art.details.includes(lines[0]?.id) : lines[0]?.standard)
+    const profileView = illustrated && (isExterior || kind === 'wheels' ||
+      (kind === 'lighting' && (zoomLight || descriptiveOnly)))
+    const cabin = illustrated && ['interior','equipment'].includes(view) && art[view]
     if (illustrated && kind === 'lighting' && art.interior && !definition.visuals.interior?.length) preload(art.interior.src)
-    if (cabin && stageOptions.length === 0) {
+    let referenceOnly = (overheadShot && !exactRoof) || (optionShot && shot === optionShot && lines.length > 1 &&
+      lines.some(o => !o.standard && o.image !== optionShot && !optionShot?.match?.includes(o.id)))
+    if (cabin && matches(cabin,choices,[]) && (lines.every(o => o.standard) || descriptiveOnly || lines.length === 1)) {
       shot = cabin
+      referenceOnly = descriptiveOnly || lines.some(o => !o.standard && !cabin.match?.includes(o.id))
       if (kind === 'interior' && art.equipment && !definition.visuals.equipment?.length) preload(art.equipment.src)
       if (kind !== 'interior' && art.overhead) {
         preload(art.overhead.src)
-        preload(art.overhead.mask)
+        if (art.overhead.mask) preload(art.overhead.mask)
       }
     }
+    if (!shot && !profileView) {
+      const reference = shots?.find(a => !a.match?.length) || ((isExterior || kind === 'wheels') && definition.visuals.exterior?.find(a => !a.match?.length))
+      if (reference) { shot = reference; referenceOnly = !!lines.length }
+    }
+    const disclaimer = 'Foto de referencia · La imagen no refleja esta selección'
     const cabinView = !!shot && (view === 'interior' || view === 'equipment')
     const nextStage = stage?.id || 'summary'
     const stageChanged = nextStage !== lastStage
@@ -215,12 +235,9 @@ export function createScene(host, reduced, getProfile = () => null) {
         layer = next
         currentShot = shotKey
       }
-      profile.setPaint(paint?.swatch, reduced())
-      profile.setDetails(choices, paint?.swatch, reduced())
-      if (art.wheelFinishes) {
-        const rim = Object.keys(art.wheelFinishes).find(id => choices.has(id))
-        for (const {rotor} of profile.wheels) wheelFinish(rotor,art.wheelFinishes[rim])
-      }
+      profile.setPaint(color, reduced())
+      profile.setDetails(activeDetails, color, reduced())
+      profile.setWheels(finish, rimPhoto)
       const plane = profile.plane
       cameraTarget = () => profileCamera(viewport, plane, kind, art)
       const target = cameraTarget()
@@ -229,7 +246,7 @@ export function createScene(host, reduced, getProfile = () => null) {
         if (previous && !reduced()) {
           if (kind === 'summary') {
             transition = slideIntoSummary(previous, layer, summary, plane, overhead ? null : profile)
-          } else if (previous.querySelector('.cfg-cabin-plane')) {
+          } else if (kind === 'colors' || previous.querySelector('.cfg-cabin-plane')) {
             transition = revealScene(previous, layer)
           } else {
             // Wipe the whole viewport independently of the car's off-centre pose.
@@ -249,33 +266,47 @@ export function createScene(host, reduced, getProfile = () => null) {
           }
         } else previous?.remove()
         host.classList.remove('cfg-summary-pending')
-        if (!overhead && !entered && !reduced() && !profile.wheels.length) {
+        if (!overhead && !entered && !reduced() && (!profile.wheels.length || art.rotation === false)) {
           arrival = gsap.fromTo(plane,{autoAlpha:0,scale:.88},{autoAlpha:1,scale:1,duration:1.1,ease:'power3.out',
             onComplete:() => host.classList.remove('cfg-arriving')})
         } else if (!overhead && !entered && !reduced() && plane.offsetWidth > 0) {
           const scale = plane.offsetWidth / art.geometry.width
           const wheels = profile.wheels.map(wheel => ({ ...wheel, radius: wheel.radius * scale }))
-          arrival = animateCarArrival(gsap, plane, wheels, ((viewport.clientWidth + plane.offsetWidth)/2+40) * (art.direction === 'right' ? -1 : 1), 1.35,
+          arrival = animateCarArrival(gsap, plane, wheels, ((viewport.clientWidth + plane.offsetWidth)/2+40) * (art.direction === 'right' ? -1 : 1), art.duration ?? 1.35,
             () => host.classList.remove('cfg-arriving'))
         } else host.classList.remove('cfg-arriving')
       } else if (reduced()) gsap.set(layer,target)
       else transition = gsap.to(layer,{...target,duration:.82,ease:'power3.inOut'})
-      note.textContent = art.reference || 'Representación ilustrativa · ' + art.label
-      if (art.exteriorDetails && kind === 'exterior') note.textContent = 'Simulación lateral · Las ópticas traseras y el escape no se previsualizan'
+      note.textContent = art.reference || (art.src.startsWith('/media/') ? art.rights : 'Representación ilustrativa · ' + art.label)
+      if (art.exteriorDetails && kind === 'exterior') note.textContent = 'Simulación lateral · Solo se muestran las superficies calibradas'
       if (art.reference && kind === 'colors' && !paint?.swatch) note.textContent = 'Foto de referencia · Tono por confirmar'
-      if (art.reference && kind === 'wheels') note.textContent = 'Diseño de referencia · ' + lines[0].label
+      if (art.reference && kind === 'wheels' && lines.length && !rimPhoto) note.textContent = 'Diseño de referencia · ' + lines[0].label
+      const mask = overhead ? art.overhead.mask : art.paintMask ?? art.exclusions?.length
+      const paintMissing = paint && (!color || (!mask && color.toLowerCase() !== art.standardPaint?.toLowerCase()))
+      const rimMissing = rim && !finish && !rimPhoto && (descriptive(rimStage,rim) || !rim.standard || !hasHubs)
+      if (descriptiveOnly || (kind === 'summary' && definition.stages.some(s => s.options.some(o => choices.has(o.id) && descriptive(s,o)))) ||
+          (paintMissing && ['summary','colors'].includes(kind)) ||
+          (rimMissing && ['wheels','summary'].includes(kind)) ||
+          (kind === 'exterior' && lines.some(o => !o.standard && !art.exteriorDetails?.[o.id]))) note.textContent = disclaimer
       entered = true
       return
     }
     if (!shot) { entered = true; fallback(); return }
-    const detail = !useRig && !shot.focus && (part || ['wheels','lighting'].includes(kind))
+    const detail = !useRig && ['wheels','lighting'].includes(kind)
     const layout = useRig ? 'rig' : overheadShot ? 'overhead' : cabinView ? 'cabin' : detail ? 'detail' : 'shot'
     const key = (kind === 'summary' ? 'summary:' : '') + layout + ':' + (useRig ? JSON.stringify(rig) : shot.src)
     const framing = !useRig && shot.focus || {x:50,y:50,scale:1}
     const position = {transformOrigin:framing.x + '% ' + framing.y + '%',scale:framing.scale,x:0,y:0}
+    function detailCamera(carrier) {
+      fitDetail(carrier,kind)
+      const image = carrier.firstElementChild
+      image.style.transformOrigin = position.transformOrigin
+      image.style.transform = 'scale(' + framing.scale + ')'
+      return {x:0,y:0,scale:1}
+    }
     const credits = [...new Set((useRig ? rigParts : [shot]).map(a => a.rights))].join(' · ')
     const showCredits = () => {
-      note.textContent = credits
+      note.textContent = referenceOnly ? disclaimer : credits
       for (const [label, url] of shot.credits || []) {
         const link = document.createElement('a')
         link.textContent = label
@@ -290,7 +321,7 @@ export function createScene(host, reduced, getProfile = () => null) {
     if (layer && key === currentShot) {
       cameraPlane = cabinView ? layer.querySelector('img') : layer
       cameraTarget = () => cabinView ? cabinCamera(viewport,cameraPlane,framing)
-        : detail ? fitDetail(layer.firstElementChild,kind) : zoomWheel ? wheelCamera(layer.firstElementChild, rig) : position
+        : detail ? detailCamera(layer.firstElementChild) : zoomWheel ? wheelCamera(layer.firstElementChild, rig) : position
       const target = cameraTarget()
       if (reduced()) gsap.set(cameraPlane,target)
       else transition = gsap.to(cameraPlane,{...target,duration:.76,ease:'power3.inOut'})
@@ -339,7 +370,7 @@ export function createScene(host, reduced, getProfile = () => null) {
     currentShot = key
     viewport.append(next)
     cameraPlane = cabinView ? img : next
-    cameraTarget = () => cabinView ? cabinCamera(viewport,img,framing) : detail ? fitDetail(carrier,kind) : zoomWheel ? wheelCamera(carrier,rig) : position
+    cameraTarget = () => cabinView ? cabinCamera(viewport,img,framing) : detail ? detailCamera(carrier) : zoomWheel ? wheelCamera(carrier,rig) : position
     gsap.set(cameraPlane,cameraTarget())
     if (!reduced() && previous) {
       if (kind === 'summary' && summary) {
@@ -347,7 +378,7 @@ export function createScene(host, reduced, getProfile = () => null) {
       } else if (detail) {
         transition = gsap.timeline().add(revealScene(previous,next),0)
           .fromTo(carrier,{scale:.78},{scale:1,duration:.8,ease:'power3.out'},0)
-      } else if (cabinView || previous.querySelector('.cfg-cabin-plane')) {
+      } else if (kind === 'colors' || cabinView || previous.querySelector('.cfg-cabin-plane')) {
         transition = revealScene(previous, next)
       } else {
         transition = traverse(previous,next,view === 'equipment' ? 1 : -1)

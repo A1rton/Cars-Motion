@@ -75,12 +75,12 @@ async function render() {
   const main = app.querySelector<HTMLElement>('main#workspace')!;
   try {
     if (user.must_change_password || page === 'settings') return passwordForm(main);
-    if (page === 'new-vehicle') await renderEditor(main, null, !!allowed('inventory:write'));
+    if (page === 'new-vehicle') await renderEditor(main, null, !!allowed('inventory:write'), !!allowed('catalog:write'));
     else if (page === 'vehicles') {
       if (id && section === 'configurador') {
         const { renderConfigurator } = await import('./configurator');
         await renderConfigurator(main, id, !!allowed('catalog:write'));
-      } else if (id) await renderEditor(main, id, !!allowed('inventory:write'));
+      } else if (id) await renderEditor(main, id, !!allowed('inventory:write'), !!allowed('catalog:write'));
       else await renderInventory(main, !!allowed('inventory:write'));
     } else if (page === 'contact') await renderWhatsApp(main);
     else if (page === 'users') await renderUsers(main, user.id);

@@ -1,13 +1,15 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { migrate } from '../src/db.js';
+import { readdir } from 'node:fs/promises';
 import { fixture } from './helpers.js';
 
 test('migraciones repetibles, datos iniciales y restricciones reales de MariaDB', async () => {
   const context = await fixture();
   try {
     await migrate(context.db);
-    for (const [table, expected] of [['brands', 12], ['vehicles', 0], ['administrators', 0], ['schema_migrations', 3]] as const) {
+    const migrations = await readdir(new URL('../migrations/', import.meta.url));
+    for (const [table, expected] of [['brands', 12], ['vehicles', 0], ['administrators', 0], ['schema_migrations', migrations.filter(file => file.endsWith('.sql')).length], ['configurator_photos', 0]] as const) {
       assert.equal((await context.db.query('SELECT count(*) AS count FROM ' + table)).rows[0].count, expected);
     }
     await assert.rejects(context.db.query("INSERT INTO branches(id,name,whatsapp) VALUES ('bad','Bad','123')"));

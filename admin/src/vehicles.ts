@@ -38,7 +38,7 @@ export async function renderInventory(main: HTMLElement, writable: boolean) {
 const nullableBoolean: [string,string][] = [['','Sin confirmar'],['true','Sí'],['false','No']];
 const numberField = (name: string, label: string, max?: string): Field => ({name,label,type:'number',min:'0',step:'1',max});
 
-export async function renderEditor(main: HTMLElement, id: string | null, writable: boolean) {
+export async function renderEditor(main: HTMLElement, id: string | null, writable: boolean, catalogWritable: boolean) {
   const creating = id === null;
   const [row,models,versions,categories,brands] = await Promise.all([
     creating ? Promise.resolve({ condition:'new',publication:'draft',availability:'available',specifications:{},images:[] } as Row) : api('admin/vehicles/' + id),
@@ -85,7 +85,6 @@ export async function renderEditor(main: HTMLElement, id: string | null, writabl
         ${creating ? '' : `<p>${escape(row.internal_code)} <span class="status ${escape(row.publication)}">${escape(labels[row.publication])}</span></p>`}
       </div>
       ${!creating ? `<div class="editor-actions">
-        ${row.condition === 'new' ? `<a class="secondary" href="#vehicles/${encodeURIComponent(row.id)}/configurador">Configurar opciones de fábrica</a>` : ''}
         ${row.publication === 'published' ? `<a class="secondary" href="/#autos/ficha/${encodeURIComponent(row.id)}" target="_blank" rel="noopener">Ver ficha pública</a>` : ''}
         ${writable ? '<button id="duplicate" type="button">Duplicar como borrador</button><button id="delete-vehicle" type="button">Eliminar vehículo</button>' : ''}
       </div>` : ''}
@@ -103,6 +102,12 @@ export async function renderEditor(main: HTMLElement, id: string | null, writabl
         <section class="panel editor-section"><h2>Datos técnicos</h2><div class="form-grid editor-details">${specGrid([...basicSpecs,...advancedSpecs])}</div></section>
         ${renderFeatures(row.specifications,writable)}
       </details>
+      <section id="vehicle-configurator" class="panel editor-section" ${row.condition !== 'new' ? 'hidden' : ''}>
+        <h2>Configurador del vehículo</h2>
+        <p>${row.has_configurator ? 'Configurador habilitado.' : 'Opcional para vehículos nuevos con versión y año. Podés publicar la ficha sin configurador.'}</p>
+        ${catalogWritable ? `<button type="button" id="create-configurator" ${creating || row.condition !== 'new' ? '' : 'hidden'}>Guardar y crear configurador</button>` : ''}
+        ${!creating && row.condition === 'new' ? `<a id="open-configurator" class="secondary" href="#vehicles/${encodeURIComponent(row.id)}/configurador">Configurar opciones de fábrica</a>` : ''}
+      </section>
       ${writable ? `<div class="editor-save">${formFooter(creating ? 'Guardar borrador' : 'Guardar cambios', publicationAction)}</div>` : ''}
     </fieldset></form>
     <section class="panel editor-section" id="photos"></section>
@@ -138,11 +143,32 @@ export async function renderEditor(main: HTMLElement, id: string | null, writabl
     for (const key of ['unit_state','single_owner','maintenance','service_records']) values[key] = row[key] ?? null;
     return values;
   }
-  bindForm(form, async event => {
+  const configurator = form.querySelector<HTMLElement>('#vehicle-configurator')!;
+  condition.addEventListener('change', () => { configurator.hidden = condition.value !== 'new'; });
+  function openConfigurator() {
+    return action(async () => {
+      if (busy || !form.reportValidity()) return;
+      for (const [key, title] of [['version','la versión'],['year','el año']]) {
+        const field = form.querySelector<HTMLInputElement>('[name=' + key + ']')!;
+        if (!field.value.trim()) {
+          field.focus();
+          throw new Error('Completá ' + title + ' del vehículo antes de configurar sus opciones.');
+        }
+      }
+      if (!creating && !confirm('¿Guardar los cambios del vehículo antes de abrir el configurador?')) return;
+      await saveVehicle(undefined,true);
+    });
+  }
+  configurator.querySelector('#create-configurator')?.addEventListener('click', openConfigurator);
+  configurator.querySelector('#open-configurator')?.addEventListener('click', event => {
+    if (busy || dirty) event.preventDefault();
+    if (dirty) void openConfigurator();
+  });
+  bindForm(form, event => saveVehicle((event.submitter as HTMLButtonElement | null)?.value));
+  async function saveVehicle(publication?: string, configure = false) {
     if (busy) return;
     const values = vehicleValues();
     if (!values) return;
-    const publication = (event.submitter as HTMLButtonElement | null)?.value;
     if (publication && !confirm(publication === 'published' ? '¿Publicar este vehículo en el catálogo?' : '¿Quitar este vehículo del catálogo?')) return;
     if (!creating) values.revision = row.revision;
     if (publication) values.publication = publication;
@@ -151,10 +177,11 @@ export async function renderEditor(main: HTMLElement, id: string | null, writabl
       const result = await api('admin/vehicles' + (creating ? '' : '/' + id),creating ? 'POST' : 'PUT',values);
       dirty = false;
       notify(publication === 'published' ? 'Vehículo publicado.' : publication === 'archived' ? 'Vehículo retirado del catálogo.' : 'Vehículo guardado.');
-      if (creating) location.hash = '#vehicles/' + result.id;
-      else await renderEditor(main,id,writable);
+      if (configure) location.hash = '#vehicles/' + (id ?? result.id) + '/configurador';
+      else if (creating) location.hash = '#vehicles/' + result.id;
+      else await renderEditor(main,id,writable,catalogWritable);
     } finally { busy = false; }
-  });
+  }
   main.querySelector<HTMLButtonElement>('#duplicate')?.addEventListener('click', () => action(async () => {
     if (busy || !confirm('¿Crear un borrador con un nuevo código y sus datos generales? Luego podés cargar las fotos de la nueva unidad.')) return;
     const result = await api('admin/vehicles/' + id + '/duplicate','POST',{revision:row.revision});
@@ -186,7 +213,7 @@ export async function renderEditor(main: HTMLElement, id: string | null, writabl
       const items = images.map(photo => ({ id:photo.id,cover:photo.cover,alt:photos.querySelector<HTMLInputElement>(`[data-alt="${photo.id}"]`)!.value,real_unit:photos.querySelector<HTMLInputElement>(`[data-real="${photo.id}"]`)!.checked }));
       await api('admin/vehicles/' + id + '/photos','PUT',{revision:row.revision,photos:items});
       notify('Galería actualizada.');
-      await renderEditor(main,id,writable);
+      await renderEditor(main,id,writable,catalogWritable);
     }
     photos.querySelector<HTMLButtonElement>('#save-photos')?.addEventListener('click', () => action(() => savePhotos(row.images)));
     photos.querySelectorAll<HTMLButtonElement>('[data-cover]').forEach(button => { button.onclick = () => action(() => savePhotos(row.images.map((photo: Row,index: number) => ({...photo,cover:index === Number(button.dataset.cover)})))); });
@@ -201,7 +228,7 @@ export async function renderEditor(main: HTMLElement, id: string | null, writabl
       if (!confirm('¿Eliminar esta fotografía?')) return;
       await api('admin/photos/' + button.dataset.delete,'DELETE',{revision:row.revision});
       notify('Fotografía eliminada.');
-      await renderEditor(main,id,writable);
+      await renderEditor(main,id,writable,catalogWritable);
     }); });
     const fileInput = photos.querySelector<HTMLInputElement>('#files')!;
     const progress = photos.querySelector<HTMLElement>('#photo-progress')!;

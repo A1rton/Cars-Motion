@@ -47,7 +47,7 @@ export function input(row: Row, key: string, title: string, spec: Spec = {}) {
       const known = new Set(choices.map(([id]) => id));
       const missing = keys.filter(id => !known.has(id)).map((id): Choice => [id, id + ' · referencia pendiente']);
       select.replaceChildren();
-      if (!spec.multiple) select.append(new Option('Seleccionar', ''));
+      if (!spec.multiple && (!spec.required || !keys.length)) select.append(new Option('Seleccionar', ''));
       for (const [id, text] of [...choices, ...missing]) select.append(new Option(text, id, false, keys.includes(id)));
     }
     refresh();
@@ -75,19 +75,20 @@ export function input(row: Row, key: string, title: string, spec: Spec = {}) {
       if (spec.list) box.setAttribute('list', spec.list);
       box.oninput = () => {
         if (spec.optional && !box.value.trim()) delete row[key];
-        else row[key] = box.type === 'number' && box.value !== '' ? box.valueAsNumber : box.value.trim();
+        else row[key] = ['number','range'].includes(box.type) && box.value !== '' ? box.valueAsNumber : box.value.trim();
       };
     }
     control = box;
   }
   control.required = !!spec.required;
+  control.dataset.key = key;
   label.append(control);
   wrapper.append(label);
   if (spec.help) wrapper.append(el('small', spec.help));
   return wrapper;
 }
 
-export function collection<T>(items: T[], noun: string, create: () => T, caption: (item: T) => string, fields: (item: T) => HTMLElement[], writable: boolean) {
+export function collection<T>(items: T[], noun: string, create: () => T, caption: (item: T) => string, fields: (item: T) => HTMLElement[], writable: boolean, removed?: (item: T) => void) {
   const root = el('div', '', 'config-collection');
   const list = el('div', '', 'config-list');
   root.append(list);
@@ -101,8 +102,10 @@ export function collection<T>(items: T[], noun: string, create: () => T, caption
       content.append(...fields(item));
       opened = true;
     }
+    const updateCaption = () => { summary.textContent = caption(item) || noun; };
+    content.addEventListener('input', updateCaption);
     details.ontoggle = () => {
-      summary.textContent = caption(item) || noun;
+      updateCaption();
       if (details.open) createFields();
     };
     details.append(summary, content);
@@ -121,6 +124,7 @@ export function collection<T>(items: T[], noun: string, create: () => T, caption
         if (!confirm('¿Quitar ' + (caption(item) || noun) + ' de esta configuración?')) return;
         items.splice(items.indexOf(item), 1);
         details.remove();
+        removed?.(item);
       }));
       details.append(actions);
     }
