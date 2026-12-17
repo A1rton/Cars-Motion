@@ -114,7 +114,25 @@ try {
   const descriptive=await option(wheels,'Muestra descriptiva',200)
   await field(descriptive,'representation').selectOption('descriptive')
   await field(descriptive,'size').fill('17 pulgadas')
-  await upload(descriptive,face)
+  // An unrelated edit can redraw the form and detach the in-flight picker.
+  const photoEndpoint = '**/configurator/photos'
+  let requestStarted!: () => void
+  let releaseUpload!: () => void
+  const started = new Promise<void>(resolve => { requestStarted = resolve })
+  const release = new Promise<void>(resolve => { releaseUpload = resolve })
+  await page.route(photoEndpoint,async route => {
+    requestStarted()
+    await release
+    await route.continue()
+  },{times:1})
+  try {
+    await descriptive.locator('.config-option-photo input[type=file]').setInputFiles(face)
+    await started
+    assert.ok(await button(page,'Agregar etapa').isDisabled())
+    assert.ok(await field(page,'market').first().isDisabled())
+  } finally { releaseUpload() }
+  await field(descriptive,'rights').fill(rights)
+  assert.ok(await button(page,'Agregar etapa').isEnabled())
   const visual=await option(wheels,'Recorte de prueba',325)
   await field(visual,'representation').selectOption('visual')
   await upload(visual,face)

@@ -95,14 +95,16 @@ export function mediaEditor(vehicle: Row, definition: Row, endpoint: string, wri
     file.onchange = async () => {
       const image = file.files?.[0];
       file.value = '';
-      if (!image) return;
-      const form = file.form!;
+      const form = file.form;
+      const fields = form?.querySelector('fieldset');
+      if (!image || !form || !fields || fields.disabled) return;
       try {
         if (image.size > 10*1024*1024) throw new Error('La imagen supera los 10 MB.');
         const body = new FormData();
         body.append('file',image);
         block.setAttribute('aria-busy','true');
-        file.disabled = select.disabled = true;
+        // A redraw can detach the picker and lose the association to the uploaded file.
+        fields.disabled = true;
         status.textContent = 'Preparando la imagen…';
         const result = await api(endpoint + '/photos','POST',body);
         if (form.isConnected && file.isConnected) {
@@ -115,7 +117,7 @@ export function mediaEditor(vehicle: Row, definition: Row, endpoint: string, wri
         notify(status.textContent,true);
       } finally {
         block.removeAttribute('aria-busy');
-        file.disabled = select.disabled = false;
+        fields.disabled = false;
       }
     };
     block.append(upload,gallery,status);
