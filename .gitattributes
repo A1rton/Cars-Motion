@@ -8,3 +8,8 @@
 /runtime/** -text -diff -merge -filter -export-ignore
 /licencias -export-ignore
 /licencias/** -filter -export-ignore
+
+# Estadísticas de lenguajes: excluir únicamente artefactos generados.
+"Abrir CarsMotion.cmd" linguist-generated=true
+/dist/** linguist-generated=true
+/runtime/** linguist-generated=true
