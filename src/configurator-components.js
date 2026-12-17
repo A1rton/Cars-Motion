@@ -5,7 +5,7 @@ export function componentPicture(definition, stage, option, color, art) {
   const picture = document.createElement('span')
   picture.className = 'cfg-picture'
   picture.setAttribute('aria-hidden','true')
-  if (option?.swatch) {
+  if (stage.kind === 'colors' && option?.swatch) {
     picture.classList.add('cfg-swatch')
     picture.style.setProperty('--swatch',option.swatch)
     return picture
@@ -13,13 +13,14 @@ export function componentPicture(definition, stage, option, color, art) {
   if (!option) return
   const custom = optionPreview(definition,stage,option)
   if (custom) { picture.append(custom); return picture }
-  if (!art || (art.reference && !art.details?.includes(option.id)) || (!art.reference && stage.options.length !== 1) || definition.visuals.rig ||
+  if (!art || (art.reference && !art.details?.includes(option.id)) || (!art.reference && stage.options.length !== 1 && !(stage.kind === 'wheels' && option.standard)) || definition.visuals.rig ||
       (!art.reference && definition.visuals[stage.kind === 'model' ? 'exterior' : stage.kind]?.length)) return
   const view = stage.kind
   const {hubs,headlight,width,height} = art.geometry
   const detail = view === 'wheels' ? hubs[0] : view === 'lighting' ? headlight : null
   const src = view === 'wheels' ? art.src : art[view]?.src
   picture.dataset.part = view
+  if ((view === 'wheels' || view === 'lighting') && !detail) return
   if (view === 'wheels' && art.wheelFinishes?.[option.id]) {
     const face = document.createElement('span')
     const d = detail.face * 2

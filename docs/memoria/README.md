@@ -7,6 +7,7 @@ Leé este índice al empezar. La documentación recoge decisiones recuperables d
 | [Producto y diseño](producto-y-diseno.md) | Alcance, identidad visual, catálogo, administración y criterios editoriales |
 | [Referencia del A 200](a200-referencia.md) | Animaciones, capturas comparables, diferencias por dispositivo y pruebas |
 | [Arquitectura y operación](arquitectura-y-operacion.md) | Rutas, datos, distribución de Windows, diagnóstico y verificación |
+| [Editor del configurador](../GUIA-CONFIGURADOR.md) | Fotografía, calibración, opciones, borradores y publicación desde el panel |
 | [Registro de decisiones](decisiones.md) | Cambios aprobados, resultados rechazados y pendientes |
 | [AGENTS.md](../../AGENTS.md) | Flujo de trabajo, colaboración y mantenimiento de esta memoria |
 

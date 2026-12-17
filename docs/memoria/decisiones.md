@@ -17,6 +17,10 @@ Esta síntesis registra el criterio disponible y la evidencia que otro integrant
 | Verificado | Una copia local puede coincidir con `main` y seguir mostrando el Carrera si una instancia portable anterior reutiliza el mismo puerto. Reiniciar de forma ordenada y confirmar la publicación en la API permitió ver el GT3 Touring con el inventario conservado. | [Diagnóstico operativo](arquitectura-y-operacion.md#si-la-carpeta-dice-una-cosa-y-el-navegador-muestra-otra) y `scripts/portable/admin-demo.mjs` |
 | Aprobado | El catálogo usa la toma de tres cuartos del GT3 Touring aportada para su tarjeta. La escena del configurador usa la toma lateral calibrada. La paleta se centra y usa flechas cuando hay más muestras, con desplazamiento horizontal táctil también para las marcas de Inicio. | `src/catalog.js`, `src/configurator.js` y `src/style.css` |
 
+## Cambio en revisión del 17 de diciembre de 2026
+
+**Pendiente de aprobación.** El [editor de fotografías y opciones](../GUIA-CONFIGURADOR.md) guarda la escena en la definición de cada unidad. La [migración](../../backend/migrations/004_demo_profiles.sql) evita restaurar o sobrescribir ejemplos modificados. El motor conserva las referencias aprobadas y ofrece correcciones sobre la foto cuando falla la detección local. La vista previa es privada y el servidor confirma los precios de las publicaciones. Ver [evidencia, comparación y límites](arquitectura-y-operacion.md#evidencia-de-la-revisión) y [seguimiento #40](https://github.com/A1rton/Cars-Motion/issues/40).
+
 ## Pendientes verificados
 
 - Conseguir vistas, máscaras y fotos de componentes por variante con permiso para adaptación y distribución. Priorizar los casos de la [auditoría fotográfica](../configuradores/AUDITORIA-FOTOGRAFICA.md). Mantener el estado sin foto hasta contar con una toma compatible.
