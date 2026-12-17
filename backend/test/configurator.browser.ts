@@ -67,6 +67,13 @@ try {
   await shop.goto(base+'/#autos')
   const card=shop.locator('article[data-id="porsche-911"]')
   await card.locator('.cm-card-config').waitFor()
+  const catalogPhoto = card.locator('.cm-photo')
+  await catalogPhoto.scrollIntoViewIfNeeded()
+  assert.match((await catalogPhoto.getAttribute('src'))!, /gt3-touring-frontal-800\.webp$/)
+  assert.ok(await catalogPhoto.evaluate(async (img: HTMLImageElement) => {
+    await img.decode()
+    return img.naturalWidth > 0
+  }))
   await card.locator('.cm-card-link').click()
   await shop.getByRole('link',{name:'Configurar vehículo',exact:true}).click()
   await expectPrice('USD 178.500')

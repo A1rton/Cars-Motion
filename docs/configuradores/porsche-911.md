@@ -20,6 +20,8 @@ La presentación alemana confirma sistemas de sonido y asistencia. [Porsche Basi
 
 ## Foto y límites
 
+La tarjeta del catálogo usa una imagen de tres cuartos del GT3 Touring plateado aportada para el proyecto. Está en `public/media/catalog/studio/porsche-911-gt3-touring-frontal-*.webp`. La toma lateral calibrada sigue siendo la referencia del configurador.
+
 Se reutiliza la [imagen de Inicio](../../public/media/hero/credits.txt) solicitada para toda la publicación. La fotografía de Dllu, adaptada previamente con asistencia generativa para recortar el fondo, muestra un GT3 Touring en Estados Unidos. La toma no acredita el año, el mercado alemán ni el equipamiento de una unidad específica. Cada eje se anima desde la propia imagen del lateral. La máscara simula los acabados sobre la llanta fotografiada. Faltan tomas verificadas del interior, otras ópticas, frenos, tablero, equipamiento y vista cenital.
 
 En el perfil solo se simulan las superficies visibles del techo, los marcos, el espejo y el cristal lateral trasero. La textura del carbono, el escape y el detalle de las ópticas traseras requieren tomas propias.
