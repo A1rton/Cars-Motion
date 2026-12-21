@@ -1,0 +1,30 @@
+name: Demo conectada
+on:
+  push:
+    paths: ['Dockerfile.demo', '.dockerignore', 'deploy/**', 'render.yaml', '.github/workflows/demo-connected.yml', 'backend/**', 'admin/**', 'src/**', 'shared/**', 'public/**', 'package*.json', 'scripts/portable/seed-catalog.mjs', 'index.html']
+  pull_request:
+    paths: ['Dockerfile.demo', '.dockerignore', 'deploy/**', 'render.yaml', '.github/workflows/demo-connected.yml', 'backend/**', 'admin/**', 'src/**', 'shared/**', 'public/**', 'package*.json', 'scripts/portable/seed-catalog.mjs', 'index.html']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  sandbox:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+      - name: Compilar y recorrer la demo aislada
+        run: |
+          docker build -f Dockerfile.demo -t cars-demo-ci .
+          export DEMO_ADMIN_PASSWORD="$(openssl rand -hex 24)"
+          export DEMO_OWNER_PASSWORD="$(openssl rand -hex 24)"
+          docker run -d --name cars-demo-ci --memory=512m -p 127.0.0.1:18081:10000 -e DEMO_ADMIN_PASSWORD -e DEMO_OWNER_PASSWORD -e DEMO_PUBLIC_ORIGIN=https://portfolio.example cars-demo-ci
+          trap 'docker rm -f cars-demo-ci >/dev/null 2>&1 || true' EXIT
+          for attempt in {1..90}; do
+            if curl -fsS http://127.0.0.1:18081/api/health >/dev/null; then break; fi
+            if [ "$(docker inspect -f '{{.State.Running}}' cars-demo-ci)" != true ]; then docker logs cars-demo-ci; exit 1; fi
+            sleep 2
+          done
+          if ! node deploy/smoke-demo.mjs; then docker logs cars-demo-ci; exit 1; fi

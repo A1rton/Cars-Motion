@@ -27,3 +27,5 @@ Esta síntesis registra el criterio disponible y la evidencia que otro integrant
 - Completar la evidencia de combinaciones del Porsche GT3 Touring 2022 para el mercado alemán. Una ficha de otro mercado puede respaldar la existencia del componente, con el alcance indicado en la [ficha del Porsche](../configuradores/porsche-911.md).
 - Confirmar identidad y edición del Lexus antes de asignarle equipamiento o imágenes. [Ficha de investigación](../configuradores/lexus-ls300h.md).
 - Cuando se prepare una publicación comercial, verificar precios, contacto y disponibilidad con la concesionaria y configurar la infraestructura persistente. Las muestras actuales corresponden a una demo.
+
+- Propuesta de despliegue de evaluación (2026-12-17, [issue #43](https://github.com/A1rton/Cars-Motion/issues/43)): separar la demo conectada de la distribución Windows y de producción. Contenedor desechable, datos de referencia y panel con acceso privado de evaluador sin gestión de cuentas. La URL pública no se considera verificada hasta probar el servicio real después de la revisión. Ver [guía](../../deploy/README.md).
