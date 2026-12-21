@@ -90,7 +90,7 @@ export function parseConfigurator(raw: unknown, draft = false): Configurator {
   }
   const active = result.stages.filter(s => s.enabled !== false);
   const activeIds = new Set(active.flatMap(s => s.options.map(o => o.id)));
-  if (!draft && !active.length) invalid('Habilitá al menos una etapa para publicar.');
+  if (!draft && result.stages.length && !active.length) invalid('Habilitá al menos una etapa para publicar.');
   for (const s of result.stages) {
     const publish = !draft && s.enabled !== false;
     if (publish && !s.options.length) invalid('Agregá una opción en ' + s.title + '.');

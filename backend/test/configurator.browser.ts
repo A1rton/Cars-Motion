@@ -4,7 +4,7 @@ import { bootstrap } from '../src/auth.js'
 import { buildApp } from '../src/app.js'
 import { chromium, type Page } from 'playwright'
 import { randomBytes } from 'node:crypto'
-import { mkdir } from 'node:fs/promises'
+import { mkdir, readFile } from 'node:fs/promises'
 import { join, resolve } from 'node:path'
 import assert from 'node:assert/strict'
 
@@ -43,6 +43,10 @@ try {
   await mkdir(snapshots,{recursive:true})
   const seed=await portableSeed(config.STORAGE_DIR)
   await seed(db,repo,config.STORAGE_DIR)
+  // Explicitly supply a dealer-edited configuration for the pricing workflow.
+  const custom = JSON.parse(await readFile(join(repo,'shared/configurators/porsche-911.json'),'utf8'))
+  custom.market='Prueba local'
+  await db.query('UPDATE vehicle_configurators SET definition=$1 WHERE vehicle_id=$2',[JSON.stringify(custom),id])
   await bootstrap(db,{name:'Pruebas de integración',email,password})
   app=await buildApp(db,config)
   await app.listen({host:'127.0.0.1',port})
@@ -77,7 +81,7 @@ try {
   await card.locator('.cm-card-link').click()
   await shop.getByRole('link',{name:'Configurar vehículo',exact:true}).click()
   await expectPrice('USD 178.500')
-  const profile = shop.locator('.cfg-art img[src$="/full"]')
+  const profile = shop.locator('.cfg-art img[src$="gt3-touring-frontal-1600.webp"]')
   await profile.waitFor()
   assert.ok(await profile.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0))
   assert.equal(await shop.locator('[data-option="rojo-guardia"]').count(),0)
@@ -151,7 +155,7 @@ try {
   assert.equal(JSON.parse(locked.definition).basePrice,178500)
   await shop.goto(base+'/#autos/ficha/mercedes-a200-progressive/configurar')
   await shop.locator('.cfg-bill').filter({hasText:'52.000'}).waitFor()
-  await shop.locator('.cfg-art img[src$="a200-profile.webp"]').waitFor()
+  await shop.locator('.cfg-art').getByText('Sin imagen').waitFor()
   assert.equal(await shop.locator('.cfg-nav button').count(),1)
   assert.deepEqual(errors,[])
   console.log('Baja confirmada en vivo, sin acceso directo ni por ficha ni catálogo, API 404 y ediciones persistentes después de la inicialización. Sin visitas a servicios externos.')

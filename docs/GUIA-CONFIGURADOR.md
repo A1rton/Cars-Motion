@@ -1,5 +1,7 @@
 # Cómo configurar un vehículo nuevo
 
+Los configuradores nuevos empiezan sin categorías. En la demo se ocultan los ejemplos originales reconocidos al leerlos. Las configuraciones editadas y los borradores se conservan. La primera imagen es la que aparece en Autos. Sin portada se muestra **Sin imagen**.
+
 1. Entrá en **Vehículos → Agregar vehículo**. Completá marca, modelo, versión, año, precio y moneda. Elegí la foto de portada en la ficha. Si todavía no la tenés, **Guardar y crear configurador** permite agregarla después, desde el mismo editor.
 2. En una unidad ya guardada, abrí **Configurar opciones de fábrica**. Revisá la portada y el precio que vienen de la ficha. Si una imagen se ve poco nítida, reemplazala por el original. Guardá tus cambios antes de volver a la ficha.
 3. Elegí el tipo y pulsá **Agregar categoría**. Poné el nombre que querés mostrar. Dentro de la categoría usá **Agregar opción**. Marcá **De serie** para lo que viene incluido y **Disponible** para lo que ofrecés. En una categoría de elección única debe haber una sola opción de serie. En las de selección múltiple podés ofrecer solo adicionales.
@@ -14,6 +16,8 @@
 | Llantas | Nombre, medida, descripción, adicional y disponibilidad. Para las opcionales elegí una foto de la pieza. La foto de serie es opcional. |
 | Interior, luces, equipo y otras categorías | Nombre, descripción, adicional y disponibilidad. El cliente verá tarjetas de texto. |
 
+Si la foto toca el borde inferior, revisá el archivo original. Cuando ya faltan partes de las ruedas, subí una toma completa con margen.
+
 Se admiten JPG, PNG y WebP de hasta 10 MB. Si la foto es propia dejá **Foto propia**. Para una imagen autorizada indicá autor y permiso. Comprobá que la foto corresponda a la unidad y que puedas publicarla. El sistema no reconoce el modelo ni el color real.
 
 Para llantas, preferí una toma frontal sobre fondo uniforme. El navegador intenta separar y centrar la pieza. Con reflejos o fondos complejos revisá los bordes, arrastrá para centrar y ajustá con **Acercar** o **Alejar**. **Restablecer** vuelve al primer recorte. **Usar foto** sube la vista que aceptaste. Si queda mal, cancelá y elegí otra foto. La llanta solo aparece en la tarjeta.
@@ -21,8 +25,8 @@ Para llantas, preferí una toma frontal sobre fondo uniforme. El navegador inten
 ## Si algo no aparece
 
 - **Foto pendiente** conserva la opción fuera de la oferta. Subí la foto, verificá la muestra si corresponde, activá **Disponible** y volvé a publicar. Revisá también los paquetes que dependan de esa opción.
-- **Mostrar al cliente** permite dejar una categoría sin publicar. El cliente solo recorre categorías con decisiones reales. Si solo hay equipamiento de serie, verá directamente el resumen. El botón **Datos y fuentes** permite revisar los elementos fijos.
-- **Subir**, **Bajar** y **Quitar** se aplican al elemento abierto. Usá **Compatibilidad** solo para indicar requisitos, exclusiones o elementos incluidos en un paquete. Revisá esas relaciones después de quitar opciones.
+- **Mostrar al cliente** permite dejar una categoría sin publicar. Cada categoría visible con opciones disponibles aparece en la vista previa y en el sitio, incluso si solo incluye una opción de serie. Sin categorías visibles se abre el resumen.
+- **Subir** y **Bajar** ordenan categorías. En cada opción queda **Quitar**. Usá **Compatibilidad** solo para indicar requisitos, exclusiones o elementos incluidos en un paquete. Revisá esas relaciones después de quitar opciones.
 - **Guardar borrador** permite seguir más tarde. **Pasar a borrador** retira el configurador activo previa confirmación. La publicación de la ficha es independiente y puede existir sin una foto.
 - Si cambia la moneda, revisá los adicionales y guardá de nuevo. Si cambia el modelo, la versión o el año, verificá que las opciones sigan correspondiendo. Para las consultas configurá **WhatsApp comercial**.
 

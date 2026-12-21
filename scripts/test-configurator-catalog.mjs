@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { mkdir, readdir, readFile } from 'node:fs/promises'
 import { createRequire } from 'node:module'
-import { standardSelection, previewQuote } from '../src/configurator-selection.js'
+import { previewQuote } from '../src/configurator-selection.js'
 
 const { chromium } = createRequire(new URL('../backend/package.json', import.meta.url))('playwright')
 const base = new URL(process.argv[2] || 'http://127.0.0.1:43261/')
@@ -28,27 +28,14 @@ try {
     await page.waitForFunction(expected => document.querySelector('.cfg-back')?.hash === expected, hash(id,false))
     const studio = page.locator('#auto-configurador')
     const photo = studio.locator('.cfg-art img')
-    await photo.waitFor()
-    const total = money(previewQuote(definition,standardSelection(definition)))
+    const noCover = id === 'mercedes-a200-progressive'
+    if (noCover) await studio.locator('.cfg-image-note').filter({hasText:'Sin imagen'}).waitFor()
+    else await photo.waitFor()
+    const total = money(previewQuote({...definition,stages:[]},[]))
     assert.equal(await studio.locator('.cfg-price strong').textContent(), total,id)
     const tabs = studio.locator('.cfg-nav button')
-    const count = await tabs.count()
-    assert.ok(count >= 1,id)
-    for (let i=0;i<count-1;i++) {
-      await tabs.nth(i).click()
-      const choices = studio.locator('.cfg-option')
-      assert.ok(await choices.count() > 0, id)
-      const wheels = definition.stages.filter(s=>s.kind==='wheels').flatMap(s=>s.options.map(o=>o.id))
-      for (const img of await choices.locator('img').all()) {
-        assert.ok(wheels.includes(await img.evaluate(node=>node.closest('button').dataset.option)),id)
-        await img.evaluate(node=>node.decode())
-      }
-      const absent = definition.stages.filter(s => ['colors','wheels'].includes(s.kind) && s.title !== 'Pinzas de freno')
-        .flatMap(s => s.options.filter(o=>!o.standard && !o.image).map(o=>o.id))
-      const shown = await choices.evaluateAll(nodes=>nodes.map(n=>n.dataset.option))
-      assert.ok(shown.every(key=>!absent.includes(key)),id)
-      assert.ok(await photo.isVisible())
-    }
+    assert.equal(await tabs.count(),1,id)
+    assert.equal(await studio.locator('.cfg-option').count(),0,id)
     await tabs.last().click()
     assert.ok((await studio.locator('.cfg-bill').textContent()).includes(total),id)
     for(const [width,height] of [[1440,900],[768,1024],[390,844],[320,568],[844,390]]) {
@@ -57,10 +44,10 @@ try {
       const problem = await studio.evaluate(root=>{
         const box=sel=>root.querySelector(sel).getBoundingClientRect()
         const car=root.querySelector('.cfg-art img')
-        const art=box('.cfg-art img'), top=box('.cfg-top'), summary=box('.cfg-summary')
+        const art=box('.cfg-art'), top=box('.cfg-top'), summary=box('.cfg-summary')
         const nav=box('.cfg-nav'), active=box('.cfg-nav [aria-current]')
-        if (!car.complete || !car.naturalWidth || art.height < 30) return 'foto faltante'
-        if (art.width>car.naturalWidth+1 || Math.abs(art.width/art.height-car.naturalWidth/car.naturalHeight)>.02) return 'escala'
+        if (car && (!car.complete || !car.naturalWidth || car.height < 30)) return 'foto faltante'
+        if (car && (car.width>car.naturalWidth+1 || Math.abs(car.width/car.height-car.naturalWidth/car.naturalHeight)>.04 || car.getBoundingClientRect().bottom >= art.bottom)) return 'escala'
         if (art.y < top.bottom-1 || art.bottom > summary.y+1 || art.x<0 || art.right>innerWidth+1) return 'encuadre'
         if (document.documentElement.scrollWidth>innerWidth+1 || summary.bottom>innerHeight+1) return 'desborde'
         if (active.right>nav.right+1 || active.left<nav.left-1) return 'navegación'
@@ -69,7 +56,7 @@ try {
       assert.equal(problem,null,id+' '+width+' · '+problem)
       if(capture && [390,1440].includes(width)) await page.screenshot({path:capture+'/'+id+'-'+width+'.png'})
     }
-    console.log(id,count-1,'etapas con alternativas y resumen',total)
+    console.log(id,'sin opciones, total',total)
   }
   assert.deepEqual(errors,[])
 } finally { await browser.close() }

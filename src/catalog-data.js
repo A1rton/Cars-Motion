@@ -18,16 +18,10 @@ export const brands = [
   ['volkswagen', 'Volkswagen', 'volkswagen.svg'],
 ].map(([id, name, logo]) => ({ id, name, logo: logo && imageUrl('brands/' + logo) }))
 
-// The Windows launcher cannot import modules from file://. Delay parsing each
-// order sheet and loading its media until the buyer visits that model.
-const sheets = import.meta.glob('../shared/configurators/*.json', {eager:true,query:'?raw',import:'default'})
-const byId = new Map(Object.entries(sheets).map(([file,raw]) => [file.split('/').pop().slice(0,-5),raw]))
+const byId = new Map(__CATALOG_MODELS__)
 export function demoDefinition(id) {
-  const raw = byId.get(id)
-  if (typeof raw !== 'string') return raw
-  const sheet = JSON.parse(raw)
-  byId.set(id, sheet)
-  return sheet
+  const model = byId.get(id)
+  return model && {...model, stages:[], sources:[], visuals:{}}
 }
 const configure = id => '#autos/ficha/' + encodeURIComponent(id) + '/configurar'
 
@@ -50,3 +44,15 @@ vehicles.push({
   description: 'Configuración de demostración del hatchback argentino.',
   configuratorUrl: configure(demoId),
 })
+
+export function catalogCover(vehicle) {
+  const cover = vehicle.images?.[0]
+  // Apply the editorial crop only to the bundled GT3 Touring cover.
+  const demoPorsche = vehicle.id === 'porsche-911' && vehicle.version === 'GT3 Touring' &&
+    (vehicle.demo || vehicle.priceIllustrative || vehicle.internal_code === 'DEMO-' + vehicle.id) && cover?.alt === 'Porsche 911 GT3 Touring, vista lateral.'
+  return demoPorsche ? {
+    src: import.meta.env.BASE_URL + 'media/catalog/studio/porsche-911-gt3-touring-frontal-1600.webp',
+    small: import.meta.env.BASE_URL + 'media/catalog/studio/porsche-911-gt3-touring-frontal-800.webp',
+    alt: 'Porsche 911 GT3 Touring plateado, vista frontal de tres cuartos.',
+  } : cover
+}

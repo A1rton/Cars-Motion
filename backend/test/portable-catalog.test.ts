@@ -34,7 +34,8 @@ test('demo portable: plantillas del inventario, precios, control de revisión y 
     assert.deepEqual(vehicles.filter((v: {configuratorUrl: string}) => v.configuratorUrl)
       .map((v: {id: string}) => v.id).sort(), ids.sort());
     for (const id of ids) {
-      const definition = parseConfigurator(JSON.parse(await readFile(join(source, id+'.json'), 'utf8')));
+      const template = parseConfigurator(JSON.parse(await readFile(join(source, id+'.json'), 'utf8')));
+      const definition = {...template,stages:[],sources:[],visuals:{}};
       const path = '/api/public/vehicles/' + id;
       const vehicle = (await app.inject(path)).json();
       assert.equal(vehicle.condition, 'new');
@@ -42,6 +43,12 @@ test('demo portable: plantillas del inventario, precios, control de revisión y 
       assert.equal(vehicle.price, definition.basePrice);
       const url = path + '/configurator';
       assert.deepEqual((await app.inject(url)).json(), {revision:1,definition:publicDefinition(definition)});
+      const admin = '/api/admin/vehicles/' + id + '/configurator';
+      const legacy = JSON.stringify(template);
+      await db.query('UPDATE vehicle_configurators SET definition=$1 WHERE vehicle_id=$2',[legacy,id]);
+      assert.deepEqual((await app.inject({url:admin,headers})).json().definition.stages,[],id);
+      assert.deepEqual((await app.inject(url)).json().definition.stages,[],id);
+      assert.equal((await db.query('SELECT definition FROM vehicle_configurators WHERE vehicle_id=$1',[id])).rows[0].definition,legacy);
       const selected = standardSelection(definition);
       const result = await app.inject({method:'POST',url:url+'/quote',headers:{origin:config.APP_ORIGIN},payload:{revision:1,selected}});
       assert.equal(result.statusCode, 200, result.body);
@@ -145,7 +152,7 @@ test('plantillas portables: cada opción disponible se puede elegir y cotizar en
 });
 
 
-test('911 GT3 Touring: actualiza una sola vez la demo y respeta cambios y fotos del administrador', async () => {
+test('911 GT3 Touring: respeta las fichas y fotos de descargas anteriores', async () => {
   const context = await fixture();
   const {db, config} = context;
   try {
@@ -183,13 +190,13 @@ test('911 GT3 Touring: actualiza una sola vez la demo y respeta cambios y fotos 
     await writeFile(photo(first.storage_key),previous);
     await rerun();
     const after = await status();
-    assert.equal(after.name,'GT3 Touring');
-    assert.equal(after.color,'Blanco');
-    assert.equal(after.revision,2);
-    assert.equal(after.template,2);
-    assert.equal(JSON.parse(after.definition).version,'GT3 Touring');
-    assert.notEqual(after.storage_key,first.storage_key);
-    assert.ok(hero.equals(await readFile(photo(after.storage_key))));
+    assert.equal(after.name,'Carrera');
+    assert.equal(after.color,'Plateado');
+    assert.equal(after.revision,1);
+    assert.equal(after.template,1);
+    assert.equal(JSON.parse(after.definition).version,'Carrera');
+    assert.equal(after.storage_key,first.storage_key);
+    assert.ok(previous.equals(await readFile(photo(after.storage_key))));
     await install();
     assert.deepEqual(await status(),after);
   } finally {
@@ -198,7 +205,7 @@ test('911 GT3 Touring: actualiza una sola vez la demo y respeta cambios y fotos 
 });
 
 
-test('GT3 Touring: solo la plantilla original recibe los nuevos opcionales', async () => {
+test('GT3 Touring: una actualización no sobrescribe los opcionales guardados', async () => {
   const context = await fixture();
   const {db,config} = context;
   try {
@@ -207,8 +214,7 @@ test('GT3 Touring: solo la plantilla original recibe los nuevos opcionales', asy
     await install();
     const id = 'porsche-911';
     const read = async () => (await db.query('SELECT revision,definition FROM vehicle_configurators WHERE vehicle_id=$1',[id])).rows[0];
-    const first = await read();
-    const old = parseConfigurator(JSON.parse(first.definition));
+    const old = parseConfigurator(JSON.parse(await readFile(join(source,id+'.json'),'utf8')));
     delete old.visuals.profile; // This release predates persisted calibration.
     old.sources = old.sources.filter(s => !['gt3-36','basel'].includes(s.id));
     old.stages = old.stages.filter(s => !['exterior','acabados'].includes(s.id));
@@ -222,8 +228,8 @@ test('GT3 Touring: solo la plantilla original recibe los nuevos opcionales', asy
       await db.query('UPDATE vehicle_configurators SET definition=$1,revision=2 WHERE vehicle_id=$2',[definition,id]);
       await install();
       const after = await read();
-      assert.equal(after.revision,edited ? 2 : 3);
-      assert.equal(after.definition,edited ? definition : first.definition);
+      assert.equal(after.revision,2);
+      assert.equal(after.definition,definition);
       await install();
       assert.deepEqual(await read(),after);
     }
@@ -243,7 +249,7 @@ test('migración de perfiles fotográficos sin pérdida de cambios ni restauraci
     const current = async (id:string) => (await db.query('SELECT revision,definition,enabled FROM vehicle_configurators WHERE vehicle_id=$1',[id])).rows[0];
     const previous = new Map();
     for (const id of ids) {
-      const {definition} = await current(id);
+      const definition = JSON.stringify(parseConfigurator(JSON.parse(await readFile(join(source,id+'.json'),'utf8'))));
       previous.set(id,parseConfigurator(JSON.parse(definition)));
       const old = JSON.parse(definition);
       delete old.visuals.profile;

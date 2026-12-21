@@ -11,7 +11,7 @@ const column = (key: string) => '`' + key + '`';
 export const publicCondition = `v.publication='published' AND b.active AND m.active AND (v.version_id IS NULL OR ver.active)`;
 export const visibleConfigurator = `c.vehicle_id=v.id AND v.\`condition\`='new' AND c.enabled
   AND v.price IS NOT NULL AND v.currency=JSON_UNQUOTE(JSON_EXTRACT(c.definition,'$.currency'))
-  AND (EXISTS(SELECT 1 FROM photos p WHERE p.vehicle_id=v.id)
+  AND (JSON_LENGTH(c.definition,'$.stages')=0 OR EXISTS(SELECT 1 FROM photos p WHERE p.vehicle_id=v.id)
     OR JSON_EXTRACT(c.definition,'$.visuals.profile.src') IS NOT NULL
     OR JSON_EXTRACT(c.definition,'$.visuals.exterior[0].src') IS NOT NULL)
   AND c.model_id=v.model_id AND c.version_id=v.version_id AND c.model_year=v.year

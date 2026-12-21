@@ -17,6 +17,21 @@ export function photoPreview(src:string, wheel=false) {
   img.alt=wheel?'Llanta':'Vista del vehículo';
   img.src=src.startsWith('/') ? src : '/'+src;
   img.onload=()=>{
+    // An opaque run inside a transparent bottom edge can indicate a clipped cutout.
+    if (!wheel && new URL(img.src).origin === location.origin) {
+      const strip = document.createElement('canvas');
+      strip.width = 256;
+      strip.height = 1;
+      const ctx = strip.getContext('2d');
+      if (ctx) {
+        ctx.drawImage(img,0,img.naturalHeight-1,img.naturalWidth,1,0,0,strip.width,1);
+        const pixels = ctx.getImageData(0,0,strip.width,1).data;
+        const solid = pixels.filter((alpha,i) => i%4 === 3 && alpha > 200).length;
+        if (solid >= 5 && solid < 240 && pixels[3] < 20 && pixels.at(-1)! < 20) {
+          box.append(el('small','La foto llega al borde inferior. Revisá si se ven las ruedas completas en el archivo original.'));
+        }
+      }
+    }
     if(Math.max(img.naturalWidth,img.naturalHeight)<(wheel?300:1000)) {
       box.append(el('small','Esta foto puede verse poco nítida. Podés reemplazarla por el original.'));
     }
@@ -77,7 +92,7 @@ export function stagesSection(def:Row, vehicle:Row, writable:boolean, endpoint:s
     }
     const update=()=>{
       const original=!wheel && o.standard && !o.image;
-      const src=o.image?.src || (original && (vehicle.images[0]?.src || def.visuals.exterior?.[0]?.src));
+      const src=o.image?.src || (original && vehicle.images[0]?.src);
       image.replaceChildren(...(src?[photoPreview(src,wheel)]:[]));
       if(original && src) image.append(el('small','Se usa la portada de la ficha.'));
       if(!src) image.append(el('small',wheel && o.standard?'Foto opcional para la llanta de serie.':'Falta la foto.'));

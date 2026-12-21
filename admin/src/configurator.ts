@@ -1,4 +1,3 @@
-import { vehicles, demoDefinition } from '../../src/catalog-data.js';
 import { action, api, bindForm, formFooter, notify, type Row } from './ui';
 import { button, el, grid, input, section } from './configurator-fields';
 import { photoPreview, stagesSection } from './configurator-options';
@@ -7,22 +6,6 @@ import { prepareOptions } from '../../backend/src/commercial-options';
 import './configurator.css';
 
 const normalize = (value: unknown) => String(value ?? '').normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/[^a-z0-9]/g, '');
-const bodyType = (value: unknown) => normalize(value).replace(/^sedan$/, 'berlina').replace(/^hatchback$/, 'compacto');
-
-function matchingTemplates(vehicle: Row) {
-  if (vehicle.condition !== 'new' || !vehicle.version) return [];
-  return vehicles.flatMap((reference: Row) => {
-    const id = reference.id;
-    const template = demoDefinition(id);
-    if (!template || vehicle.brand !== reference.brand ||
-        normalize(vehicle.name) !== normalize(template.model) ||
-        normalize(vehicle.version) !== normalize(template.version) ||
-        Number(vehicle.year) !== template.year ||
-        (vehicle.category && bodyType(vehicle.category) !== bodyType(reference.category))) return [];
-    const title = [vehicle.brand_name,template.model,template.version].join(' ') + ' · ' + template.year + ' · ' + template.market;
-    return [{id,template,title}];
-  });
-}
 
 export async function renderConfigurator(main: HTMLElement, id: string, writable: boolean, canUpload: boolean) {
   const path = 'admin/vehicles/' + encodeURIComponent(id);
@@ -59,25 +42,22 @@ export async function renderConfigurator(main: HTMLElement, id: string, writable
     const error=form.querySelector('.form-error');
     if(error?.textContent) error.textContent='';
   });
-  const matches = matchingTemplates(vehicle);
   const compatible: Row[] = saved.templates || [];
   function templatesBlock(identity: HTMLElement) {
-    if (!writable || (!matches.length && !compatible.length)) return;
+    if (!writable || !compatible.length) return;
     const choices: [string,string][] = [
-      ...matches.map(({id,title}): [string,string] => [id,title]),
       ...compatible.map(({id,title}): [string,string] => ['unit:' + id,'Inventario · ' + title]),
     ];
     const choice = {id:choices[0][0]};
     const select = input(choice,'id','Plantilla compatible',{choices,required:true});
     const load = button('Cargar plantilla',() => action(async () => {
-      const selected = matches.find(item => item.id === choice.id);
       const title = choices.find(([key]) => key === choice.id)![1];
       if (!confirm('¿Confirmás que coinciden el mercado, la generación y la carrocería de esta unidad?\n\n' +
           title + '\n\nSe reemplazarán las opciones. Revisá precios, fotos y permisos antes de publicar.')) return;
       const fields = form.querySelector('fieldset')!;
       fields.disabled = true;
       try {
-        const copy = selected ? structuredClone(selected.template) : (await api(endpoint + '/copy','POST',{id:choice.id.slice(5)})).definition;
+        const copy = (await api(endpoint + '/copy','POST',{id:choice.id.slice(5)})).definition;
         copy.model = vehicle.name;
         copy.version = vehicle.version;
         if (vehicle.currency && vehicle.currency !== copy.currency) throw Error('Elegí una plantilla en la moneda del vehículo.');
@@ -95,7 +75,7 @@ export async function renderConfigurator(main: HTMLElement, id: string, writable
   function draw() {
     const fields = el('fieldset');
     fields.disabled = !writable;
-    const cover = vehicle.images[0]?.src || definition.visuals.exterior?.[0]?.src;
+    const cover = vehicle.images[0]?.src;
     const status = el('div','','config-overview');
     if (cover) status.append(photoPreview(cover));
     const details = el('div');

@@ -26,10 +26,11 @@ for (const id of ['porsche-911','mercedes-a200','mercedes-a200-progressive']) {
   assert.ok(v.configuratorUrl, id);
   if(v.images[0]) await req(v.images[0].src);
   const def = await (await req(path + '/configurator')).json();
-  assert.ok(def.definition.stages.length >= 3);
+  assert.deepEqual(def.definition.stages, []);
+  assert.equal(def.definition.basePrice, v.price);
   const selected = def.definition.stages.flatMap(s => s.options.filter(o => o.standard && o.available !== false).map(o => o.id));
   const quote = await (await req(path + '/configurator/quote',200,'POST',{revision:def.revision,selected})).json();
-  assert.ok(quote.total >= def.definition.basePrice);
+  assert.equal(quote.total, def.definition.basePrice);
   assert.equal(quote.whatsappUrl,null);
 }
 await req('/api/admin/vehicles',401);

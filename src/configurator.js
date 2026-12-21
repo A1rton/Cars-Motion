@@ -1,7 +1,7 @@
 import gsap from 'gsap'
 import { catalogIcon as icon } from './catalog-icons.js'
 import { prepareButtonMotion } from './button-motion.js'
-import { brands, demoDefinition } from './catalog-data.js'
+import { brands, demoDefinition, catalogCover } from './catalog-data.js'
 import { publicData, money } from './public-inventory.js'
 import { standardSelection, changeSelection, previewQuote } from './configurator-selection.js'
 import { customerOptions } from '../backend/src/commercial-options.ts'
@@ -18,6 +18,7 @@ function element(tag, className, value) {
 
 export function mountConfigurator(root, vehicle, { connected, reduced, preview: draft }) {
   const endpoint = 'vehicles/' + encodeURIComponent(vehicle.id) + '/configurator'
+  let paintChosen = false
   let definition, revision, stages = [], selected = [], index = 0, quote, quoteRequest, loadRequest, motion
   root.innerHTML = `<div class="cfg-shell">
     <section class="cfg-art" aria-label="Vista de la configuración">
@@ -244,8 +245,8 @@ export function mountConfigurator(root, vehicle, { connected, reduced, preview: 
     centerTab(animate)
     root.dataset.kind = stage?.kind || 'summary'
     const paint = definition.stages.find(s => s.kind === 'colors')?.options.find(o => preview.lines.some(l => l.optionId === o.id))
-    const cover = vehicle.images?.[0] || definition.visuals.exterior?.[0] || definition.visuals.profile
-    scene.show(paint?.image || cover, [vehicle.name,vehicle.version,paint?.label].filter(Boolean).join(' · '), !stage)
+    const cover = catalogCover(vehicle)
+    scene.show(paintChosen && paint?.image ? paint.image : cover, [vehicle.name,vehicle.version,paint?.label].filter(Boolean).join(' · '), !stage)
     const current = stage?.options.find(o => preview.lines.some(line => line.optionId === o.id))
     const single = stage?.mode === 'single'
     const heading = stage ? stageLabel(stage) : 'Resumen'
@@ -265,7 +266,7 @@ export function mountConfigurator(root, vehicle, { connected, reduced, preview: 
     nextButton.insertAdjacentHTML('beforeend',icon('arrow-right'))
     prepareButtonMotion(find('.cfg-controls'))
     find('.cfg-dock').hidden = !stage
-    find('.cfg-info').hidden = !stage && !!stages.length
+    find('.cfg-info').hidden = !stage && (!!stages.length || !definition.stages.length)
     summary.replaceChildren()
     options.replaceChildren()
     options.classList.add('cfg-strip')
@@ -335,7 +336,8 @@ export function mountConfigurator(root, vehicle, { connected, reduced, preview: 
           specs.append(details)
         }
         card.onclick = () => {
-          if (!next || (stage.mode === 'single' && chosen)) return
+          if (!next || (stage.mode === 'single' && chosen && !(stage.kind === 'colors' && o.image && !paintChosen))) return
+          if (stage.kind === 'colors') paintChosen = true
           selected = next
           quote = null
           const scroll = options.scrollLeft
@@ -408,7 +410,7 @@ export function mountConfigurator(root, vehicle, { connected, reduced, preview: 
       const oldStage = stages[index]?.id
       definition = payload.definition
       if (!connected && !draft) definition = {...definition, stages:customerOptions(definition.stages)}
-      stages = definition.stages.filter(stage => stage.options.some(o => !o.standard && o.available !== false))
+      stages = definition.stages.filter(stage => stage.options.length && (stage.kind !== 'model' || stage.options.some(o => !o.standard)))
       revision = payload.revision
       selected = standardSelection(definition)
       if (previous) {
