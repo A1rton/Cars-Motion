@@ -250,6 +250,8 @@ export async function registerInventory(app: FastifyInstance, db: Database, clea
       await client.query(`INSERT INTO storage_garbage (storage_key,created_at)
         SELECT storage_key,now() FROM photos WHERE vehicle_id=$1
         ON DUPLICATE KEY UPDATE storage_key=storage_garbage.storage_key`, [id]);
+      await client.query(`INSERT IGNORE INTO storage_garbage (storage_key)
+        SELECT storage_key FROM configurator_photos WHERE vehicle_id=$1`, [id]);
       await client.query('DELETE FROM vehicles WHERE id=$1', [id]);
       await audit(client, request.user!.id, 'vehicle.delete', id, before);
     });

@@ -68,7 +68,7 @@ const contact = await contactResponse.json();
 // Renderizá los textos con textContent y conservá item.id para favoritos y enlaces.
 ```
 
-El despliegue público puede servir `/api` y `/media` mediante un reverse proxy hacia este backend y `/admin` desde el mismo servicio. El sitio público actual continúa con `src/catalog-data.js` hasta la integración acordada con frontend.
+El despliegue público puede servir `/api` y `/media` mediante un reverse proxy hacia este backend y `/admin` desde el mismo servicio. El modo conectado consume la API. La muestra autónoma conserva los datos de `src/catalog-data.js`.
 
 ## Sesiones y empleados
 
@@ -159,7 +159,7 @@ Las plantillas aceptan `{marca}`, `{modelo}`, `{version}`, `{anio}`, `{kilometra
 
 Las publicaciones elegibles llevan `configuratorUrl` con el enlace `#autos/ficha/{id}/configurar`. Deshabilitar el configurador, despublicar la unidad o cambiar su identidad retira el acceso y la cotización. Cada consulta calcula los importes en centavos con la definición vigente en MariaDB. Una revisión vencida devuelve 409 y requiere recargar antes de cotizar. Una selección incompatible devuelve 400. La consulta carece de efectos sobre el inventario.
 
-La definición identifica `model`, `version`, `year`, `market`, `basePrice`, `currency` y `estimated`. Un valor `estimated:true` identifica importes de demostración. Cada fuente registra `id,title,url,market,consulted` y cada opción cita al menos una fuente por ID. La correspondencia de la fuente con la generación, motorización, mercado y equipamiento debe revisarse al cargar el catálogo.
+La definición identifica `model`, `version`, `year`, `market`, `basePrice`, `currency` y `estimated`. Un valor `estimated:true` identifica importes de demostración. Cada fuente registra `id,title,market,consulted` y puede agregar `url` HTTP(S) y cada opción cita al menos una fuente por ID. La correspondencia de la fuente con la generación, motorización, mercado y equipamiento debe revisarse al cargar el catálogo.
 
 Cada etapa en `stages` agrupa opciones en modo `single` o `multiple`. En modo único debe haber exactamente una opción de serie. Las opciones de serie de un grupo múltiple participan siempre en la cotización. Cada opción tiene identificador único, nombre comercial, descripción, adicional y disponibilidad. `requires` exige que sus requisitos formen parte de la configuración efectiva. `excludes` prohíbe combinaciones. `includes` incorpora componentes transitivamente y cubre su importe aunque también se hayan elegido expresamente. Los importes de serie son cero.
 
@@ -170,3 +170,39 @@ Los medios en `visuals.exterior,wheels,lighting,interior,equipment,overhead` son
 La publicación de una unidad sigue las reglas del inventario, con fotografías opcionales. Para quitar una foto referenciada por el configurador, primero reemplazala en su editor. La consulta de WhatsApp incluye las opciones efectivas y los importes. En configuraciones extensas se resumen las líneas por su nombre comercial. Las fichas técnicas completas quedan en el configurador.
 
 En el rig, `direction` acepta `left` o `right` e indica hacia dónde apunta el auto. El semieje horizontal opcional `radiusX` permite describir la perspectiva de una rueda. `radius` es el radio vertical que relaciona rodadura y distancia recorrida.
+
+### Editor visual de la unidad
+
+Las operaciones siguientes cuelgan de `/api/admin/vehicles/:id/configurator`. Los POST requieren sesión con permiso `catalog:write`, origen y CSRF. No cambian la revisión de la definición. El PUT sigue siendo la única forma de activarla o guardar una revisión.
+
+| Operación | Entrada y resultado |
+| --- | --- |
+| GET | Incluye `templates` con identificadores y títulos de otras unidades compatibles cuando existen. La definición del editor incluye etapas desactivadas. |
+| POST `/photos` | Un archivo multipart `file`, mismas restricciones y conversión que en la galería. Devuelve `{src,width,height}`. Se almacena fuera de la galería. |
+| POST `/copy` | Recibe `{id}` de origen. Verifica modelo, versión, año y carrocería compatible, duplica las fotos privadas con identificadores propios y devuelve `{definition}`. El administrador debe confirmar el mercado. |
+| POST `/preview` | Recibe `{definition}`, exige identidad y validación de publicación y devuelve la proyección visible en `{definition}` sin guardar. El panel la entrega en memoria al visor del mismo origen, sin enlace público a datos privados. |
+| PUT | Con `enabled:false` admite borradores sin etapas y grupos sin opciones. Mantiene validación de estructura, identidad, referencias y medios. Con `enabled:true` valida además la selección inicial y la posibilidad de cotizarla. Guardar deshabilitado retira la versión anterior. |
+
+La tabla `configurator_photos` vincula cada carga a su vehículo. El límite de almacenamiento es de 300 fotos de estudio por unidad. La recolección de cargas sin asociar o sustituidas tiene un período de gracia de 24 horas. Solo se sirve anónimamente una foto de estudio asociada a la proyección habilitada de una unidad pública y compatible. Una foto de galería sigue las reglas de la ficha. Las rutas son locales y el servidor comprueba existencia y titularidad antes de guardar.
+
+#### Datos de escena
+
+- `stage.enabled` es opcional. El valor falso quita la etapa y sus recursos específicos de la proyección y el cálculo públicos. `stage.representation` admite `auto` o `descriptive`. Cada opción admite además `visual` y los campos opcionales `material`, `color`, `size` e `image` con la misma estructura de recurso que las vistas. La representación descriptiva mantiene el cálculo y evita simular el componente.
+- `visuals.profile` contiene `src,label,sourceId,rights,geometry`. El plano `geometry.width,height` tiene la proporción de la foto. `hubs` se deja vacío o contiene dos centros en píxeles, delantero primero, con `x,y,radius,face` y opcionalmente `ratio,tilt`. `radius` mide el neumático, `face` la región rotatoria. Se admite un radio de cara compartido en `wheelFace`. La superposición de otra llanta requiere ambos bujes y una imagen cuadrada de al menos 128 px por lado. El control humano confirma perspectiva y centro.
+- `geometry.headlight` admite `x,y,span`. `direction` acepta `left` o `right`, `rotation` controla el giro y `duration` la llegada en segundos de 0,5 a 3. `focus` describe punto porcentual y escala. Las vistas `interior`, `equipment` y `overhead` pueden estar calibradas en el perfil. La última requiere dimensiones en `geometry.overhead` y admite una máscara ráster local.
+- `outline` recorta la foto. `paintMask` incluye chapa y reemplaza las exclusiones e inclusiones originales. Vacía deja la fotografía sin recolorar. `staticMask` conserva partes fijas sobre las ruedas originales. `wheelFinishes` y `exteriorDetails` enlazan acabados a los identificadores de opción. El servidor limita longitud, rangos y órdenes geométricas absolutas M/L/H/V/Q/C/Z. El navegador construye las formas con atributos del DOM. No se reciben archivos SVG ni plantillas HTML.
+
+Ejemplo del fragmento opcional para una foto lateral de demostración sin detección aprobada. El identificador de fuente debe existir en la definición.
+
+```json
+{
+  "profile": {
+    "label": "Lateral ilustrativo del A 200", "src": "media/configurator/a200-profile.webp",
+    "sourceId": "clase-a-ar", "rights": "Demostración local",
+    "geometry": {"width": 1774, "height": 887, "hubs": []},
+    "direction": "left", "rotation": false, "duration": 1.35
+  }
+}
+```
+
+El [esquema visual](src/configurator-visuals.ts), las [pruebas del contrato](test/universal-configurator.test.ts) y el [recorrido de alta](test/universal.browser.ts) cubren los casos admitidos.

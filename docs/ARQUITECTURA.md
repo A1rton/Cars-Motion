@@ -50,7 +50,7 @@ sequenceDiagram
     B->>B: Mostrar resumen y consulta comercial
 ```
 
-La previsualización permite interactuar; en modo conectado el servidor es la autoridad del precio y de las opciones compatibles. Los IDs estables y revisiones permiten conservar enlaces y detectar versiones obsoletas. El motor comparte cámaras y transiciones; todavía existen calibraciones por modelo en el código. La transformación hacia un editor visual universal no debe darse por terminada hasta verificarse desde el panel sin cambios de fuente.
+El [panel](GUIA-CONFIGURADOR.md) guarda las calibraciones dentro de cada definición en MariaDB. La vista previa privada y las publicaciones comparten cámaras y transiciones. En modo conectado el servidor confirma precios y combinaciones. Los identificadores estables y las revisiones permiten conservar enlaces y detectar versiones obsoletas. Consultá la [prueba de alta y edición de una marca nueva](../backend/test/universal.browser.ts).
 
 ## Decisiones y compromisos
 
@@ -83,4 +83,4 @@ Para decisiones aprobadas y pendientes consultá [memoria del proyecto](memoria/
 
 ## Alcance
 
-Prototipo de portafolio en evolución. La configuración universal sin cambios de código, la cobertura fotográfica completa y el despliegue comercial deben verificarse antes de considerarlos terminados. No se anuncia un concesionario real, venta online ni una integración oficial con los fabricantes.
+Prototipo de portafolio en evolución. El editor admite nuevas unidades sin modificar el código. Quedan pendientes la cobertura fotográfica completa y la validación comercial. No se anuncia un concesionario real, venta online ni una integración oficial con los fabricantes.

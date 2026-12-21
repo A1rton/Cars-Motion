@@ -16,10 +16,12 @@ export async function buildApp(db: Database, config: Config) {
   const app = Fastify({ bodyLimit: 1024 * 1024, trustProxy: false, logger: false, requestTimeout: 30000 });
   await app.register(cookie);
   await app.register(multipart, { limits: { fileSize: 10 * 1024 * 1024, files: 1, fields: 0, parts: 1 } });
-  app.addHook('onSend', async (_request, reply, payload) => {
+  app.addHook('onSend', async (request, reply, payload) => {
+    // Only the public preview shell can be embedded by the same-origin editor.
+    const preview = request.url === '/?cfg-preview=1';
     reply.header('X-Content-Type-Options', 'nosniff').header('Referrer-Policy', 'no-referrer')
-      .header('X-Frame-Options', 'DENY')
-      .header('Content-Security-Policy', "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' blob:; font-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'");
+      .header('X-Frame-Options', preview ? 'SAMEORIGIN' : 'DENY')
+      .header('Content-Security-Policy', "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' blob:; font-src 'self'; connect-src 'self'; frame-ancestors " + (preview ? "'self'" : "'none'") + "; base-uri 'none'; form-action 'self'");
     if (config.NODE_ENV === 'production') reply.header('Strict-Transport-Security', 'max-age=31536000');
     return payload;
   });

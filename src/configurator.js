@@ -5,7 +5,6 @@ import { brands, demoDefinition } from './catalog-data.js'
 import { publicData, money } from './public-inventory.js'
 import { standardSelection, changeSelection, previewQuote } from './configurator-selection.js'
 import { componentPicture, modelFigures } from './configurator-components.js'
-import { findProfile } from './configurator-profile.js'
 import { createScene, optionPreview } from './configurator-scene.js'
 import { createPriceDisplay } from './configurator-price.js'
 import './configurator.css'
@@ -17,7 +16,7 @@ function element(tag, className, value) {
   return node
 }
 
-export function mountConfigurator(root, vehicle, { connected, reduced }) {
+export function mountConfigurator(root, vehicle, { connected, reduced, preview: draft }) {
   const endpoint = 'vehicles/' + encodeURIComponent(vehicle.id) + '/configurator'
   let definition, art, revision, stages = [], selected = [], index = 0, quote, quoteRequest, loadRequest, motion
   root.innerHTML = `<div class="cfg-shell">
@@ -136,7 +135,7 @@ export function mountConfigurator(root, vehicle, { connected, reduced }) {
       link.target = '_blank'
       link.rel = 'noopener noreferrer'
     }
-    const reason = !quote ? 'Calculando…' : 'WhatsApp no disponible'
+    const reason = draft ? 'Vista previa · Sin envío de consulta' : !quote ? 'Calculando…' : 'WhatsApp no disponible'
     contact.replaceChildren(valid ? link : element('p', 'cfg-unavailable', reason))
     prepareButtonMotion(contact)
   }
@@ -182,7 +181,7 @@ export function mountConfigurator(root, vehicle, { connected, reduced }) {
   function stageLabel(stage) {
     const labels = { 'Modelo y versión':'Versión', 'Pintura exterior':'Pintura',
       'Llantas y neumáticos':'Llantas', 'Iluminación':'Luces', 'Equipamiento':'Equipo' }
-    return stage.kind === 'colors' ? 'Pintura' : labels[stage.title] ?? stage.title
+    return stage.kind === 'colors' && stage.title === 'Pintura exterior' ? 'Pintura' : Object.hasOwn(labels,stage.title) ? labels[stage.title] : stage.title
   }
   function renderSummary(totals) {
     summary.replaceChildren()
@@ -272,7 +271,7 @@ export function mountConfigurator(root, vehicle, { connected, reduced }) {
       find('.cfg-index').textContent = count === 1 ? '1 extra seleccionado' : count ? count + ' extras seleccionados' : 'Opcionales'
     }
     find('.cfg-description').textContent = model ? [definition.market, definition.year, '0 km'].join(' · ')
-      : single && current ? current.description : ''
+      : single && current ? [current.description,current.material,current.color,current.size].filter(Boolean).join(' · ') : ''
     if (stage?.kind === 'equipment' && includedCabin && art?.equipment?.caption &&
         !definition.visuals.equipment?.length && !definition.visuals.rig) {
       find('.cfg-description').textContent = art.equipment.caption
@@ -300,6 +299,9 @@ export function mountConfigurator(root, vehicle, { connected, reduced }) {
     else {
       const usedSources = new Set(Object.values(definition.visuals).filter(Array.isArray)
         .flat().map(asset => asset.sourceId))
+      for (const asset of [art,art?.overhead,art?.interior,art?.equipment,...stage.options.map(o => o.image)]) {
+        if (asset) usedSources.add(asset.sourceId)
+      }
       // Fixed model data remains accessible without adding a navigation step.
       for (const hidden of definition.stages.filter(section => !stages.includes(section))) {
         for (const item of hidden.options.filter(option => option.standard)) {
@@ -337,17 +339,20 @@ export function mountConfigurator(root, vehicle, { connected, reduced }) {
         } else {
           const previewImage = optionPreview(definition,stage,o)
           if (previewImage) card.append(previewImage)
-          else if (o.swatch || art?.wheelFinishes?.[o.id]) {
+          else if (stage.kind === 'wheels' && (o.standard || art?.wheelFinishes?.[o.id])) {
             const thumb = componentPicture(definition,stage,o,paint?.swatch,art)
             if (thumb) card.append(thumb)
           }
-          card.append(element('strong','',o.label), element('small','',hint))
+          card.append(element('strong','',o.label))
+          const excerpt = stage.kind === 'wheels' ? o.size : stage.kind === 'colors' ? '' : o.description
+          if (excerpt) card.append(element('span','cfg-excerpt',excerpt))
+          card.append(element('small','',hint))
         }
         if (card.disabled && !chosen) card.title = hint
         if (chosen && (o.description || o.facts?.length)) {
           const details = element('div', 'cfg-option-facts')
           details.append(element('strong', '', o.label))
-          if (o.description) details.append(element('p', '', o.description))
+          for (const fact of [o.description,o.material,o.color,o.size].filter(Boolean)) details.append(element('p', '', fact))
           for (const fact of o.facts || []) details.append(element('p', '', fact))
           specs.append(details)
         }
@@ -366,7 +371,7 @@ export function mountConfigurator(root, vehicle, { connected, reduced }) {
         if (fixed) showIncluded(stage,o,paint)
         else options.append(card)
       }
-      if (art?.reference) {
+      if (art?.reference && !art.src.startsWith('/media/')) {
         const attribution = element('a','','Créditos, cambios y licencias de las fotografías')
         attribution.href = import.meta.env.BASE_URL + 'media/configurator/creditos.txt'
         attribution.target = '_blank'
@@ -376,10 +381,12 @@ export function mountConfigurator(root, vehicle, { connected, reduced }) {
         sourceList.append(li)
       }
       for (const src of definition.sources.filter(s => usedSources.has(s.id))) {
-        const link = element('a','',src.title)
-        link.href = src.url
-        link.target = '_blank'
-        link.rel = 'noopener noreferrer'
+        const link = element(src.url ? 'a' : 'span','',src.title)
+        if (src.url) {
+          link.href = src.url
+          link.target = '_blank'
+          link.rel = 'noopener noreferrer'
+        }
         const li = element('li')
         li.append(link, ' · ' + src.market + ' · ' + src.consulted)
         sourceList.append(li)
@@ -407,7 +414,7 @@ export function mountConfigurator(root, vehicle, { connected, reduced }) {
     if (!definition) find('.cfg-work').hidden = true
     if (!definition) status('Cargando configuración…')
     try {
-      const payload = connected ? await publicData(endpoint, request.signal)
+      const payload = draft ? {revision:1,definition:draft} : connected ? await publicData(endpoint, request.signal)
         : {revision:1,definition:demoDefinition(vehicle.id)}
       if (!payload?.definition) throw Error('Configuración inexistente.')
       if (request.signal.aborted) return
@@ -419,19 +426,7 @@ export function mountConfigurator(root, vehicle, { connected, reduced }) {
       const oldSelection = new Set(selected)
       const oldStage = stages[index]?.id
       definition = payload.definition
-      art = findProfile(vehicle, definition)
-      // Existing demo databases retain their prices and selections. Supplement
-      // only empty media lists of the same edition, without writing to the API.
-      if (connected && art?.reference && !Object.values(definition.visuals).some(v => Array.isArray(v) ? v.length : v)) {
-        const bundled = demoDefinition(vehicle.id)
-        if (bundled && findProfile(vehicle,bundled) === art) {
-          const ids = new Set(definition.stages.flatMap(s => s.options.map(o => o.id)))
-          const visuals = Object.fromEntries(Object.entries(bundled.visuals).filter(([,list]) => Array.isArray(list))
-            .map(([key,list]) => [key,list.filter(asset => asset.match.every(id => ids.has(id)))]))
-          const photos = bundled.sources.filter(src => Object.values(visuals).flat().some(asset => asset.sourceId === src.id))
-          definition = {...definition,visuals,sources:[...definition.sources,...photos.filter(src => !definition.sources.some(s => s.id === src.id))]}
-        }
-      }
+      art = definition.visuals.profile
       stages = definition.stages.filter(stage =>
         stage.kind !== 'model' || stage.options.some(option => !option.standard && option.available !== false))
       revision = payload.revision

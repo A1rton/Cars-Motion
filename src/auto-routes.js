@@ -12,6 +12,31 @@ export function mountAutoRoutes({ signal, closeOverlays, contact, reduced, refre
   const studio = document.querySelector('#auto-configurador')
   const views = [home, listing, detail, studio]
   let configurator
+  // Preview receives only the server-validated draft from its own admin frame.
+  // It never queries a public vehicle, writes storage or creates a shareable URL.
+  if (window.parent !== window && location.search === '?cfg-preview=1' && location.hash === '#autos/preview') {
+    for (const view of views) view.hidden = view !== studio
+    const origin = location.origin
+    const close = () => window.parent.postMessage({type:'cfg-close'},origin)
+    window.addEventListener('message', event => {
+      if (event.origin !== origin || event.source !== window.parent || event.data?.type !== 'cfg-preview') return
+      const {vehicle,definition} = event.data
+      configurator?.destroy()
+      configurator = mountConfigurator(studio, {...vehicle,brandName:vehicle.brand_name || vehicle.brandName},
+        {connected:false,reduced,preview:definition})
+    }, {signal})
+    studio.addEventListener('click', event => {
+      if (!event.target.closest('.cfg-brand a')) return
+      event.preventDefault()
+      close()
+    }, {signal})
+    window.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && !studio.querySelector('dialog[open]')) close()
+    },{signal})
+    signal.addEventListener('abort', () => configurator?.destroy(), {once:true})
+    window.parent.postMessage({type:'cfg-ready'},origin)
+    return
+  }
   const homeTitle = document.title
   const skip = document.querySelector('.skip-link')
   const navItems = document.querySelectorAll('.navigation a, .menu-primary a')

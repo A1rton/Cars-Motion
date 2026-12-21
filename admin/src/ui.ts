@@ -39,7 +39,7 @@ export async function api(path: string, method = 'GET', body?: unknown) {
     if (response.status === 401 && !path.startsWith('auth/')) window.dispatchEvent(new Event('session-expired'));
     throw new Error(result.details?.length ? result.error + ' ' + result.details.map((item: Row) => item.field + ' · ' + item.message).join(' / ') : result.error || 'No se pudo completar la operación.');
   }
-  if (method !== 'GET' && /^admin\/(vehicles|photos|brands|models|versions|categories|branches|contact)(\/|$)/.test(path)) {
+  if (method !== 'GET' && !/\/configurator\/(preview|copy|photos)$/.test(path) && /^admin\/(vehicles|photos|brands|models|versions|categories|branches|contact)(\/|$)/.test(path)) {
     inventoryUpdates?.postMessage('updated');
   }
   return result;

@@ -1,10 +1,9 @@
 import type { FastifyInstance } from 'fastify';
-import { access } from 'node:fs/promises';
-import { join } from 'node:path';
 import { z } from 'zod';
 import { authorized, permit } from './auth.js';
 import type { Config } from './config.js';
-import { allAssets, calculateQuote, parseConfigurator, selectedOptions, type Configurator } from './configurator-model.js';
+import { copyTemplate, linkPhotos, uploadPhoto, verifyMedia } from './configurator-media.js';
+import { calculateQuote, publicDefinition, parseConfigurator, selectedOptions, type Configurator } from './configurator-model.js';
 import { audit, type Database, type Transaction } from './db.js';
 import { HttpError, requireRevision } from './errors.js';
 import { visibleConfigurator, publicCondition, vehicleFrom } from './inventory.js';
@@ -20,27 +19,34 @@ async function loadPublic(db: Database, id: string) {
     ${vehicleFrom} JOIN vehicle_configurators c ON ${visibleConfigurator}
     CROSS JOIN contact_settings cs WHERE v.id=$1 AND ${publicCondition}`,[id]);
   if (!row) throw new HttpError(404,'El configurador de esta unidad no está disponible.');
-  return {revision:Number(row.revision), definition:readDefinition(row.definition), brand:String(row.brand), whatsapp:row.whatsapp as string | null};
+  return {revision:Number(row.revision), definition:publicDefinition(readDefinition(row.definition)), brand:String(row.brand), whatsapp:row.whatsapp as string | null};
 }
 
-function readDefinition(value: unknown) {
-  return parseConfigurator(typeof value === 'string' ? JSON.parse(value) : value);
+function readDefinition(value: unknown, draft = false) {
+  return parseConfigurator(typeof value === 'string' ? JSON.parse(value) : value,draft);
 }
 
-async function verifyMedia(client: Transaction, config: Config, vehicleId: string, definition: Configurator) {
-  const paths = new Set(allAssets(definition).map(asset => asset.src.replace(/^\//,'')));
-  for (const path of paths) {
-    const photo = /^media\/([^/]+)\/(?:full|thumb)$/.exec(path);
-    if (photo) {
-      if (!(await client.query('SELECT 1 FROM photos WHERE id=$1 AND vehicle_id=$2',[photo[1],vehicleId])).rowCount) {
-        throw new HttpError(400,'Elegí una foto cargada en esta unidad.');
-      }
-    } else {
-      // The schema permits only simple path segments under media/.
-      try { await access(join(config.PUBLIC_DIST,path)); }
-      catch { throw new HttpError(400,'El recurso visual aún no está instalado: ' + path); }
-    }
+const compatible = `${vehicleFrom} JOIN vehicle_configurators c ON ${visibleConfigurator}
+  JOIN vehicles target ON target.id=$1 AND target.id<>v.id AND target.\`condition\`='new'
+    AND target.model_id=v.model_id AND target.version_id=v.version_id AND target.year=v.year
+    AND (target.category_id IS NULL OR v.category_id IS NULL OR target.category_id=v.category_id)`;
+
+async function unit(client:Transaction, id:string) {
+  const {rows:[vehicle]} = await client.query(`SELECT v.model_id,v.version_id,v.year,m.name,ver.name AS version,b.name AS brand
+    ${vehicleFrom} WHERE v.id=$1 AND v.\`condition\`='new' FOR UPDATE`,[id]);
+  if (!vehicle) throw new HttpError(404,'La unidad nueva no existe.');
+  return vehicle;
+}
+
+function validate(vehicle:Awaited<ReturnType<typeof unit>>, raw:unknown, draft=false) {
+  const definition = parseConfigurator(raw,draft);
+  const norm = (s: string) => s.trim().toLocaleLowerCase('es-AR');
+  if (!vehicle.version_id || !vehicle.year || vehicle.year !== definition.year ||
+    norm(vehicle.version) !== norm(definition.version) ||
+    ![vehicle.name, vehicle.brand + ' ' + vehicle.name].some(name => norm(name) === norm(definition.model))) {
+    throw new HttpError(400,'El modelo, la versión y el año deben coincidir con la ficha de esta unidad nueva.');
   }
+  return definition;
 }
 
 export function registerConfigurators(app: FastifyInstance, db: Database, config: Config) {
@@ -65,7 +71,7 @@ export function registerConfigurators(app: FastifyInstance, db: Database, config
       const charge = line.price ? ' (+' + format(line.price) + ')' : '';
       return {
         label: stages.get(line.stageId) + ' · ' + line.label + charge,
-        facts: [item.description,...item.facts].filter(Boolean)
+        facts: [item.size,item.material,item.color,item.description,...item.facts].filter(Boolean)
       };
     });
     const model = definition.model.toLocaleLowerCase().startsWith(brand.toLocaleLowerCase() + ' ') ? definition.model : brand + ' ' + definition.model;
@@ -85,25 +91,42 @@ export function registerConfigurators(app: FastifyInstance, db: Database, config
     const {rows:[row]} = await db.query(`SELECT c.revision,c.enabled,c.definition FROM vehicles v
       LEFT JOIN vehicle_configurators c ON c.vehicle_id=v.id WHERE v.id=$1 AND v.\`condition\`='new'`,[id]);
     if (!row) throw new HttpError(404,'La unidad nueva no existe.');
-    return {revision:row.revision || 0, enabled:!!row.enabled, definition:row.definition ? readDefinition(row.definition) : null};
+    const {rows:templates} = await db.query(`SELECT v.id,
+      CONCAT_WS(' · ',v.internal_code,m.name,ver.name,v.year,JSON_UNQUOTE(JSON_EXTRACT(c.definition,'$.market')),
+        JSON_UNQUOTE(JSON_EXTRACT(c.definition,'$.currency')),JSON_UNQUOTE(JSON_EXTRACT(c.definition,'$.basePrice'))) AS title
+      ${compatible} ORDER BY v.updated_at DESC LIMIT 100`,[id]);
+    return {revision:row.revision || 0, enabled:!!row.enabled, definition:row.definition ? readDefinition(row.definition,!row.enabled) : null,
+      ...(templates.length ? {templates} : {})};
+  });
+  app.post(adminPath + '/photos', request => uploadPhoto(request,db,config,params.parse(request.params).id));
+  app.post(adminPath + '/copy', async request => {
+    const {id} = params.parse(request.params);
+    const {id:source} = params.strict().parse(request.body);
+    return copyTemplate(request,db,config,id,source,async client => {
+      const {rows:[row]} = await client.query(`SELECT c.definition ${compatible} WHERE v.id=$2 FOR UPDATE`,[id,source]);
+      if (!row) throw new HttpError(400,'Elegí una configuración habilitada que coincida con el vehículo.');
+      return readDefinition(row.definition);
+    });
+  });
+  app.post(adminPath + '/preview', async request => {
+    const {id} = params.parse(request.params);
+    const body = z.object({definition:z.unknown()}).strict().parse(request.body);
+    return authorized(db,request,'catalog:write',async client => {
+      const definition = validate(await unit(client,id),body.definition);
+      await verifyMedia(client,config,id,definition);
+      return {definition:publicDefinition(definition)};
+    });
   });
   app.put(adminPath, async request => {
     const {id} = params.parse(request.params);
     const body = update.parse(request.body);
     return authorized(db,request,'catalog:write',async client => {
-      const {rows:[vehicle]} = await client.query(`SELECT v.model_id,v.version_id,v.year,m.name,ver.name AS version,b.name AS brand
-        ${vehicleFrom} WHERE v.id=$1 AND v.\`condition\`='new' FOR UPDATE`,[id]);
-      if (!vehicle) throw new HttpError(404,'La unidad nueva no existe.');
+      const vehicle = await unit(client,id);
       const {rows:[previous]} = await client.query('SELECT revision FROM vehicle_configurators WHERE vehicle_id=$1 FOR UPDATE',[id]);
       requireRevision(previous?.revision || 0,body.revision);
-      const definition = parseConfigurator(body.definition);
-      const norm = (s: string) => s.trim().toLocaleLowerCase('es-AR');
-      if (!vehicle.version_id || !vehicle.year || vehicle.year !== definition.year ||
-        norm(vehicle.version) !== norm(definition.version) ||
-        ![vehicle.name, vehicle.brand + ' ' + vehicle.name].some(name => norm(name) === norm(definition.model))) {
-        throw new HttpError(400,'El modelo, la versión y el año deben coincidir con la ficha de esta unidad nueva.');
-      }
-      await verifyMedia(client,config,id,definition);
+      const definition = validate(vehicle,body.definition,!body.enabled);
+      await linkPhotos(client,id,definition,body.enabled);
+      await verifyMedia(client,config,id,definition,!body.enabled);
       const next = body.revision + 1;
       await client.query(`INSERT INTO vehicle_configurators (vehicle_id,model_id,version_id,model_year,enabled,revision,definition)
         VALUES ($1,$2,$3,$4,$5,$6,$7) ON DUPLICATE KEY UPDATE model_id=VALUES(model_id),version_id=VALUES(version_id),

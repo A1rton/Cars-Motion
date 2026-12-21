@@ -12,3 +12,47 @@
 .config-editor .field.check label { display: inline-flex; flex-direction: row-reverse; align-items: center; gap: 8px; cursor: pointer; }
 .config-editor .field select[multiple] { min-height: 6em; }
 @media (max-width: 600px) { .config-item { padding-inline: 10px; } }
+.config-editor :is(input,select,textarea,button,summary) { scroll-margin-block: 100px 145px; }
+.config-editor .field input[type=color] { padding: 4px; }
+.config-editor .config-item { overflow-wrap: anywhere; }
+.config-editor .config-section { scroll-margin-top: 80px; }
+.config-more { margin-block: 12px; }
+.config-more > summary { cursor: pointer; font-weight: 600; padding-block: 8px; }
+.config-picker, .config-swatch { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(240px,100%),1fr)); align-items: end; gap: 10px; margin-block: 16px; }
+.config-picker :is(select,input) { display: block; margin-top: 6px; }
+.config-picker label { min-width: 0; font-weight: 500; }
+.config-picker small { grid-column: 1/-1; }
+.config-picker small:empty { display: none; }
+.config-swatch { grid-template-columns: 72px minmax(0,1fr); margin: 0; }
+.config-option-photo:not(:empty) { border-block: 1px solid var(--line); padding-block: 16px; margin-block: 16px; }
+.config-mask { width: min(240px,100%); display: block; margin: 10px 0; }
+.config-framing:not(:empty) { margin: 16px 0; }
+.config-framing label { display: flex; align-items: center; gap: 12px; max-width: 420px; }
+.config-framing input[type=range] { flex: 1; min-width: 40px; padding-inline: 0; }
+.config-framing small { margin-top: 8px; }
+.config-frame { width: fit-content; max-width: 100%; position: relative; overflow: hidden; background: #f2f3f1; margin-block: 8px; }
+.config-frame img { max-height: 340px; max-width: 100%; display: block; }
+.config-frame[tabindex] { cursor: crosshair; }
+.config-frame span {
+  position: absolute; transform: translate(-50%,-50%); width: 16px; height: 16px;
+  border-radius: 50%; border: 2px solid white; box-shadow: 0 0 0 2px #171717; pointer-events: none;
+}
+.config-preview { border: 0; margin: 0; padding: 0; width: 100%; max-width: none; height: 100dvh; max-height: none; }
+.config-preview[open] { display: grid; grid-template-rows: auto minmax(0,1fr); }
+.config-preview > div { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 4px 16px; border-bottom: 1px solid var(--line); }
+.config-preview button { min-height: 36px; padding: 6px 14px; }
+.config-preview iframe { width: 100%; height: 100%; display: block; border: 0; }
+body:has(.config-preview[open]) { overflow: hidden; }
+.config-editor .editor-save .form-error { max-height: 20dvh; overflow: auto; overflow-wrap: anywhere; }
+@media (max-width: 600px) {
+  .config-editor .form-actions { gap: 6px; }
+  .config-editor .editor-save { padding: 6px; }
+  .config-editor .editor-save button { width: auto; flex: 1; font-size: 14px; padding: 6px; }
+  .config-editor .config-item .config-item { margin-inline: -5px; }
+  .config-preview > div { font-size: 14px; }
+}
+
+.config-notices { margin-block: 8px; color: #714516; }
+.config-notices > summary { cursor: pointer; font-weight: 600; }
+.config-notices ul { padding-left: 24px; margin-block: 8px; line-height: 1.5; }
+.config-preview .config-notices ul { position: fixed; background: white; right: 10px; left: 10px; top: 52px; max-height: 65dvh; margin: 0; overflow-y: auto; box-shadow: 0 5px 20px #0002; padding: 14px 28px; }

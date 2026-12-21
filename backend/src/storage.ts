@@ -6,20 +6,30 @@ import sharp from 'sharp';
 import { z } from 'zod';
 import type { FastifyInstance, FastifyRequest } from 'fastify';
 import { authenticate, authorized, permit } from './auth.js';
-import { audit, type Database } from './db.js';
+import { audit, transaction, type Database } from './db.js';
 import type { Config } from './config.js';
 import { HttpError, requireRevision } from './errors.js';
-import { lockedVehicle, publicCondition, vehicleFrom } from './inventory.js';
-import { allAssets, parseConfigurator } from './configurator-model.js';
+import { lockedVehicle, publicCondition, vehicleFrom, visibleConfigurator } from './inventory.js';
+import { mediaPaths, parseConfigurator } from './configurator-model.js';
 import { slug } from './validation.js';
 
 // Storage keys are generated here and never come from filenames or URLs.
-function filePaths(directory: string, key: string) {
+export function filePaths(directory: string, key: string) {
   z.uuid().parse(key);
   return [join(directory, key + '.webp'), join(directory, key + '-thumb.webp')];
 }
 
 export async function cleanStorage(db: Database, directory: string) {
+  // Abandoned uploads and replaced pictures have a grace period. Saving a
+  // draft clears unused_since under a row lock, just like publishing.
+  await transaction(db, async client => {
+    const {rows} = await client.query(`SELECT id,storage_key FROM configurator_photos
+      WHERE unused_since < NOW() - INTERVAL 24 HOUR LIMIT 100 FOR UPDATE`);
+    for (const row of rows) {
+      await client.query('INSERT IGNORE INTO storage_garbage (storage_key) VALUES ($1)', [row.storage_key]);
+      await client.query('DELETE FROM configurator_photos WHERE id=$1', [row.id]);
+    }
+  });
   for (const row of (await db.query('SELECT storage_key FROM storage_garbage LIMIT 100')).rows) {
     try {
       for (const path of filePaths(directory, row.storage_key)) {
@@ -30,7 +40,7 @@ export async function cleanStorage(db: Database, directory: string) {
   }
 }
 
-async function receivePhoto(request: FastifyRequest, directory: string) {
+export async function receivePhoto(request: FastifyRequest, directory: string) {
   const part = await request.file();
   if (!part || !['image/jpeg','image/png','image/webp'].includes(part.mimetype)) throw new HttpError(400, 'Elegí una imagen JPEG, PNG o WebP.');
   const buffer = await part.toBuffer();
@@ -50,6 +60,7 @@ async function receivePhoto(request: FastifyRequest, directory: string) {
     return { key, width: full.info.width, height: full.info.height };
   } catch (error) {
     await Promise.all(paths.map(path => unlink(path).catch(() => {})));
+    if (!(error as NodeJS.ErrnoException).code) throw new HttpError(400, 'No se pudo procesar la imagen. Probá otra fotografía.');
     throw error;
   }
 }
@@ -57,9 +68,13 @@ async function receivePhoto(request: FastifyRequest, directory: string) {
 export async function registerStorage(app: FastifyInstance, db: Database, config: Config) {
   app.get('/media/:id/:size', async (request, reply) => {
     const { id, size } = z.object({ id: z.uuid(), size: z.enum(['full','thumb']) }).parse(request.params);
-    const photo = (await db.query('SELECT * FROM photos WHERE id=$1', [id])).rows[0];
+    const photo = (await db.query(`SELECT vehicle_id,brand_id,storage_key,false AS studio FROM photos WHERE id=$1
+      UNION ALL SELECT vehicle_id,NULL,storage_key,true FROM configurator_photos WHERE id=$1`, [id])).rows[0];
     if (!photo) throw new HttpError(404, 'Imagen inexistente.');
-    const published = photo.vehicle_id
+    const published = photo.studio
+      ? (await db.query(`SELECT v.id ${vehicleFrom} JOIN vehicle_configurators c ON ${visibleConfigurator}
+          JOIN configurator_photos p ON p.vehicle_id=v.id AND p.exposed WHERE p.id=$1 AND ${publicCondition}`, [id])).rowCount
+      : photo.vehicle_id
       ? (await db.query('SELECT v.id ' + vehicleFrom + ' WHERE v.id=$1 AND ' + publicCondition, [photo.vehicle_id])).rowCount
       : (await db.query('SELECT id FROM brands WHERE id=$1 AND active', [photo.brand_id])).rowCount;
     if (!published) {
@@ -138,8 +153,8 @@ export async function registerStorage(app: FastifyInstance, db: Database, config
       if (photo.vehicle_id) {
         const {rows:[setup]} = await client.query('SELECT definition FROM vehicle_configurators WHERE vehicle_id=$1',[parent]);
         if (setup) {
-          const definition = parseConfigurator(typeof setup.definition === 'string' ? JSON.parse(setup.definition) : setup.definition);
-          if (allAssets(definition).some(asset => asset.src.replace(/^\//,'').startsWith('media/' + id + '/'))) {
+          const definition = parseConfigurator(typeof setup.definition === 'string' ? JSON.parse(setup.definition) : setup.definition,true);
+          if ([...mediaPaths(definition)].some(path => path.startsWith('media/' + id + '/'))) {
             throw new HttpError(409,'Reemplazá la imagen en el configurador antes de quitarla de la unidad.');
           }
         }

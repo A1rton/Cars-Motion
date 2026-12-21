@@ -19,7 +19,7 @@ En la versión inicial, la auditoría encontró un recorrido fotográfico previo
 
 Las fotos de referencia identifican la carrocería y sirven para comparar tonos aproximados. El resumen conserva el ángulo disponible si falta una toma cenital. Los acercamientos a ruedas y ópticas se habilitan por pieza. Las variantes sin foto conservan la selección y el precio. No se generaron interiores, ruedas ni vistas con IA.
 
-Para incorporar un nuevo perfil, describir la toma en `shared/configurators` con su autor, licencia y opción visible. Incorporar la calibración de ese recorte en `src/configurator-profiles` con identidad exacta, coordenadas de bujes, radios, inclinación, exclusiones y respuesta de la pintura. Las dimensiones documentadas siguen disponibles en las fichas. Las coordenadas de una ilustración anterior no son una calibración válida para una foto. Probar con y sin movimiento, y comparar una cotización de fábrica antes y después de cambiar de vista.
+Para incorporar una toma, registrá autor, licencia y opción visible en [Configurador del vehículo](../GUIA-CONFIGURADOR.md). Calibrá allí bujes, radios, inclinación, máscaras y pintura. La API persiste el resultado en la definición de la unidad. Las dimensiones documentadas siguen disponibles en las fichas. Las coordenadas de una ilustración anterior no son una calibración válida para una foto. Probar con y sin movimiento, y comparar una cotización de fábrica antes y después de cambiar de vista.
 
 ## Evidencia visual
 
