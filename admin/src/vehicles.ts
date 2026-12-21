@@ -5,7 +5,7 @@ export async function renderInventory(main: HTMLElement, writable: boolean) {
   const brands = await api('admin/brands');
   let page = 1;
   const filters: Field[] = [
-    { name:'search',label:'Buscar',type:'search',help:'Marca, modelo o código interno' },
+    { name:'search',label:'Buscar',type:'search',help:'Marca o modelo' },
     { name:'brand',label:'Marca',options:[['','Todas'],...brands.map((brand: Row) => [brand.id,brand.name])] },
     { name:'condition',label:'Condición',options:[['','Todas'],...options('new','used')] },
     { name:'availability',label:'Disponibilidad',options:[['','Todas'],...options('available','out_of_stock')] },
@@ -22,7 +22,7 @@ export async function renderInventory(main: HTMLElement, writable: boolean) {
     const data = await api('admin/vehicles?' + query);
     result.innerHTML = `<p class="result-count">${data.total === 1 ? '1 vehículo encontrado' : data.total + ' vehículos encontrados'}</p>` + table(['Vehículo','Unidad','Precio','Disponibilidad','Publicación',''],data.items.map((row: Row) => [
       `<div class="vehicle-cell">${row.images[0] ? '<img src="' + escape(row.images[0].small) + '" alt="">' : '<span class="photo-empty">Sin imagen</span>'}<div><strong>${escape(row.brand_name)} ${escape(row.name)}</strong><small>${escape(row.version)}</small></div></div>`,
-      escape(row.internal_code) + '<small>' + labels[row.condition] + (row.year ? ' · ' + row.year : '') + '</small>',
+      labels[row.condition] + '<small>' + (row.year || '') + '</small>',
       escape(money(row.price,row.currency)),
       `<span class="status ${row.availability}">${labels[row.availability]}</span>`,
       `<span class="status ${row.publication}">${labels[row.publication]}</span>`,
@@ -82,7 +82,7 @@ export async function renderEditor(main: HTMLElement, id: string | null, writabl
     <header class="page-head">
       <div><a href="#vehicles" class="back">Volver al inventario</a>
         <h1>${creating ? 'Agregar vehículo' : escape(row.brand_name + ' ' + row.name)}</h1>
-        ${creating ? '' : `<p>${escape(row.internal_code)} <span class="status ${escape(row.publication)}">${escape(labels[row.publication])}</span></p>`}
+        ${creating ? '' : `<p><span class="status ${escape(row.publication)}">${escape(labels[row.publication])}</span></p>`}
       </div>
       ${!creating ? `<div class="editor-actions">
         ${row.publication === 'published' ? `<a class="secondary" href="/#autos/ficha/${encodeURIComponent(row.id)}" target="_blank" rel="noopener">Ver ficha pública</a>` : ''}
@@ -140,11 +140,17 @@ export async function renderEditor(main: HTMLElement, id: string | null, writabl
     values.identity = readFields(form,identity);
     const specs = readFields(form,[...basicSpecs,...advancedSpecs].map(specInput));
     values.specifications = { ...Object.fromEntries(Object.entries(specs).map(([key,value]) => [key.slice(5),value])), ...features };
+    if (values.condition === 'new' && row.condition==='used') values.mileage=0;
     for (const key of ['unit_state','single_owner','maintenance','service_records']) values[key] = row[key] ?? null;
     return values;
   }
   const configurator = form.querySelector<HTMLElement>('#vehicle-configurator')!;
-  condition.addEventListener('change', () => { configurator.hidden = condition.value !== 'new'; });
+  const showCondition = () => {
+    configurator.hidden = condition.value !== 'new';
+    form.querySelector<HTMLElement>('[name=mileage]')!.closest<HTMLElement>('.field')!.hidden = condition.value === 'new';
+  };
+  condition.addEventListener('change',showCondition);
+  showCondition();
   function openConfigurator() {
     return action(async () => {
       if (busy || !form.reportValidity()) return;
@@ -205,7 +211,7 @@ export async function renderEditor(main: HTMLElement, id: string | null, writabl
         <p id="used-photo-note" hidden>Al seleccionar fotos de un usado, confirmás que corresponden a esa unidad.</p>
         <label class="drop-zone" id="drop-zone">Elegí o arrastrá fotos<input id="files" type="file" multiple accept="image/jpeg,image/png,image/webp" aria-describedby="used-photo-note"></label>
         <p id="photo-progress" role="status"></p>` : ''}
-      <div class="photo-grid" id="gallery">${row.images.map((photo: Row,index: number) => `<article class="photo-card"><img src="${escape(photo.small)}" alt="${escape(photo.alt)}"><span class="status">${photo.cover ? 'Portada' : 'Fotografía'}</span>${writable ? `<label>Texto alternativo<input data-alt="${photo.id}" value="${escape(photo.alt)}" maxlength="300" required></label><label class="inline-check"><input type="checkbox" data-real="${photo.id}" ${photo.real_unit ? 'checked' : ''}> Foto real de la unidad</label><div class="photo-actions"><button data-cover="${index}" ${photo.cover ? 'disabled' : ''}>Usar de portada</button><button data-move="${index}" ${index === 0 ? 'disabled' : ''}>Mover antes</button><button data-delete="${photo.id}" class="danger">Eliminar</button></div>` : '<p>' + escape(photo.alt) + '</p>'}</article>`).join('')}</div>${writable && row.images.length ? '<button id="save-photos">Guardar textos y procedencia</button>' : ''}`;
+      <div class="photo-grid" id="gallery">${row.images.map((photo: Row,index: number) => `<article class="photo-card"><img src="${escape(photo.small)}" alt="${escape(photo.alt)}"><span class="status">${photo.cover ? 'Portada' : 'Fotografía'}</span>${writable ? `<details><summary>Descripción y procedencia</summary><label>Texto alternativo<input data-alt="${photo.id}" value="${escape(photo.alt)}" maxlength="300" required></label><label class="inline-check"><input type="checkbox" data-real="${photo.id}" ${photo.real_unit ? 'checked' : ''}> Foto real de la unidad</label></details><div class="photo-actions"><button data-cover="${index}" ${photo.cover ? 'disabled' : ''}>Usar de portada</button><button data-move="${index}" ${index === 0 ? 'disabled' : ''}>Mover antes</button><button data-delete="${photo.id}" class="danger">Eliminar</button></div>` : '<p>' + escape(photo.alt) + '</p>'}</article>`).join('')}</div>${writable && row.images.length ? '<button id="save-photos">Guardar textos y procedencia</button>' : ''}`;
     if (!writable) return;
     function checkSaved() { if (busy) throw new Error('Esperá a que termine la operación.'); if (dirty) throw new Error('Guardá los cambios del vehículo antes de modificar fotografías.'); }
     async function savePhotos(images: Row[]) {
@@ -260,7 +266,7 @@ export async function renderEditor(main: HTMLElement, id: string | null, writabl
           progress.textContent = `Subiendo foto ${completed + 1} de ${files.length}…`;
           const body = new FormData();
           body.append('file',file);
-          const alt = file.name.replace(/\.[^.]+$/, '').trim().slice(0,300) || 'Fotografía del vehículo';
+          const alt = ['brand','model','version'].map(name=>form.querySelector<HTMLInputElement>('[name='+name+']')!.value.trim()).filter(Boolean).join(' ').slice(0,300);
           const query = new URLSearchParams({revision:String(revision),alt,real_unit:String(realUnit)});
           await api('admin/vehicles/' + vehicleId + '/photos?' + query,'POST',body);
           revision++;

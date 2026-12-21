@@ -4,8 +4,8 @@ import { prepareButtonMotion } from './button-motion.js'
 import { brands, demoDefinition } from './catalog-data.js'
 import { publicData, money } from './public-inventory.js'
 import { standardSelection, changeSelection, previewQuote } from './configurator-selection.js'
-import { componentPicture, modelFigures } from './configurator-components.js'
-import { createScene, optionPreview } from './configurator-scene.js'
+import { customerOptions } from '../backend/src/commercial-options.ts'
+import { createScene, wheelThumbnail } from './configurator-scene.js'
 import { createPriceDisplay } from './configurator-price.js'
 import './configurator.css'
 
@@ -18,13 +18,10 @@ function element(tag, className, value) {
 
 export function mountConfigurator(root, vehicle, { connected, reduced, preview: draft }) {
   const endpoint = 'vehicles/' + encodeURIComponent(vehicle.id) + '/configurator'
-  let definition, art, revision, stages = [], selected = [], index = 0, quote, quoteRequest, loadRequest, motion
+  let definition, revision, stages = [], selected = [], index = 0, quote, quoteRequest, loadRequest, motion
   root.innerHTML = `<div class="cfg-shell">
     <section class="cfg-art" aria-label="Vista de la configuración">
-      <div class="cfg-viewport"></div>
-      <div class="cfg-plate" hidden><span class="cfg-sample" hidden></span>
-        <strong class="cfg-plate-title"></strong><p class="cfg-plate-meta"></p></div>
-      <p class="cfg-image-note"></p>
+      <p class="cfg-image-note" role="status"></p>
     </section>
     <div class="cfg-top">
       <div class="cfg-brand"><a class="cfg-back" data-motion-icon aria-label="Volver a la ficha" title="Volver a la ficha">${icon('arrow-left')}</a>
@@ -67,13 +64,21 @@ export function mountConfigurator(root, vehicle, { connected, reduced, preview: 
       </section>
     </div></div>`
   const find = sel => root.querySelector(sel)
-  const scene = createScene(find('.cfg-art'), reduced, () => art)
+  const scene = createScene(find('.cfg-art'), reduced)
   const price = createPriceDisplay(find('.cfg-price'), reduced)
   find('.cfg-back').href = '#autos/ficha/' + encodeURIComponent(vehicle.id)
   find('h1').textContent = [vehicle.name, vehicle.version].filter(Boolean).join(' ')
   find('.cfg-maker').textContent = vehicle.brandName || brands.find(brand => brand.id === vehicle.brand)?.name || vehicle.brand
   const notice = find('.cfg-notice')
   const nav = find('.cfg-nav')
+  function centerTab(animate) {
+    const tab = nav.children[index]
+    if (!tab || nav.scrollWidth <= nav.clientWidth) return
+    const dx = tab.getBoundingClientRect().left - nav.getBoundingClientRect().left
+    nav.scrollBy({left:dx - (nav.clientWidth-tab.offsetWidth)/2,behavior:animate && !reduced() ? 'smooth' : 'instant'})
+  }
+  const navResize = new ResizeObserver(() => centerTab(false))
+  navResize.observe(nav)
   const options = find('.cfg-options')
   const optionRow = find('.cfg-options-row')
   const arrows = [find('.cfg-options-row .brand-prev'), find('.cfg-options-row .brand-next')]
@@ -186,7 +191,6 @@ export function mountConfigurator(root, vehicle, { connected, reduced, preview: 
   function renderSummary(totals) {
     summary.replaceChildren()
     const grid = element('div', 'cfg-breakdown')
-    const paint = definition.stages.find(s => s.kind === 'colors')?.options.find(o => totals.lines.some(l => l.optionId === o.id))
     for (const [i, stage] of stages.entries()) {
       const items = totals.lines.filter(line => line.stageId === stage.id)
       if (!items.length) continue
@@ -194,9 +198,6 @@ export function mountConfigurator(root, vehicle, { connected, reduced, preview: 
       const card = element(editable ? 'button' : 'div', 'cfg-review')
       const title = stageLabel(stage)
       card.append(element('span','cfg-review-heading',title))
-      const option = stage.options.find(o => o.id === items[0]?.optionId)
-      const picture = componentPicture(definition,stage,option,paint?.swatch,art)
-      if (picture) card.append(picture)
       for (const item of items) {
         const row = element('span', 'cfg-review-line', item.label)
         if (item.price) row.append(element('small','', '+ ' + format(item.price)))
@@ -209,7 +210,7 @@ export function mountConfigurator(root, vehicle, { connected, reduced, preview: 
       }
       grid.append(card)
     }
-    grid.classList.toggle('cfg-scroll',grid.childElementCount > 5 || !!grid.querySelector('.cfg-review-line + .cfg-review-line'))
+    grid.classList.add('cfg-scroll')
     const bill = element('dl', 'cfg-bill')
     const rows = totals.extras ? [['Precio base', totals.basePrice], ['Adicionales', totals.extras]] : []
     rows.push([totals.estimated ? 'Total estimado' : 'Total', totals.total])
@@ -221,6 +222,7 @@ export function mountConfigurator(root, vehicle, { connected, reduced, preview: 
     const finish = element('div','cfg-finish')
     finish.append(bill,element('div','cfg-contact'))
     if (grid.childElementCount) summary.append(grid)
+    else summary.append(element('h2','cfg-standard','Equipamiento de serie'))
     summary.append(finish)
     renderContact()
   }
@@ -235,47 +237,26 @@ export function mountConfigurator(root, vehicle, { connected, reduced, preview: 
   find('.cfg-prev').onclick = () => index ? go(index - 1) : find('.cfg-back').click()
   find('.cfg-next').onclick = () => go(index + 1)
 
-  function showIncluded(stage, option, paint) {
-    const figures = stage.kind === 'model' && modelFigures(option.facts)
-    if (figures) { options.append(figures); return }
-    const picture = componentPicture(definition,stage,option,paint?.swatch,art)
-    if (picture) options.append(picture)
-    const facts = element('div','cfg-included')
-    facts.insertAdjacentHTML('beforeend',icon('check'))
-    facts.append('Incluido de serie')
-    options.append(facts)
-  }
-
   function draw(animate = false) {
     const stage = stages[index]
     const preview = quote || previewQuote(definition, selected)
     Array.from(nav.children).forEach((b,i) => i === index ? b.setAttribute('aria-current','step') : b.removeAttribute('aria-current'))
-    const tab = nav.children[index]
-    if (tab && nav.scrollWidth > nav.clientWidth) {
-      nav.scrollTo({left:tab.offsetLeft - nav.offsetLeft - (nav.clientWidth-tab.offsetWidth)/2,behavior:reduced() ? 'instant' : 'smooth'})
-    }
-    const cabinStages = ['interior', 'equipment', 'packages']
-    const changingCabin = cabinStages.includes(root.dataset.kind) || cabinStages.includes(stage?.kind)
+    centerTab(animate)
     root.dataset.kind = stage?.kind || 'summary'
     const paint = definition.stages.find(s => s.kind === 'colors')?.options.find(o => preview.lines.some(l => l.optionId === o.id))
-    root.style.setProperty('--cfg-paint', paint?.swatch || '#dde0db')
+    const cover = vehicle.images?.[0] || definition.visuals.exterior?.[0] || definition.visuals.profile
+    scene.show(paint?.image || cover, [vehicle.name,vehicle.version,paint?.label].filter(Boolean).join(' · '), !stage)
     const current = stage?.options.find(o => preview.lines.some(line => line.optionId === o.id))
     const single = stage?.mode === 'single'
-    const model = stage?.kind === 'model'
-    const includedCabin = cabinStages.includes(stage?.kind) && stage.options.every(option => option.standard)
-    const heading = model ? find('.cfg-maker').textContent : stage ? stageLabel(stage) : 'Resumen'
-    find('.cfg-index').textContent = includedCabin ? heading + ' · De serie' : heading
+    const heading = stage ? stageLabel(stage) : 'Resumen'
+    find('.cfg-index').textContent = heading
     find('#cfg-stage-title').textContent = stage ? (single && current ? current.label : stage.title) : 'Tu configuración'
-    if (stage?.mode === 'multiple' && !includedCabin && heading === stage.title) {
+    if (stage?.mode === 'multiple' && heading === stage.title) {
       const count = preview.lines.filter(line => line.stageId === stage.id && !line.included).length
       find('.cfg-index').textContent = count === 1 ? '1 extra seleccionado' : count ? count + ' extras seleccionados' : 'Opcionales'
     }
-    find('.cfg-description').textContent = model ? [definition.market, definition.year, '0 km'].join(' · ')
-      : single && current ? [current.description,current.material,current.color,current.size].filter(Boolean).join(' · ') : ''
-    if (stage?.kind === 'equipment' && includedCabin && art?.equipment?.caption &&
-        !definition.visuals.equipment?.length && !definition.visuals.rig) {
-      find('.cfg-description').textContent = art.equipment.caption
-    }
+    find('.cfg-description').textContent = single && current ?
+      [current.description,current.material,current.color,current.size].filter(Boolean).join(' · ') : ''
     const prev = find('.cfg-prev')
     prev.setAttribute('aria-label', index ? 'Etapa anterior' : 'Volver a la ficha')
     prev.hidden = !index
@@ -284,11 +265,11 @@ export function mountConfigurator(root, vehicle, { connected, reduced, preview: 
     nextButton.insertAdjacentHTML('beforeend',icon('arrow-right'))
     prepareButtonMotion(find('.cfg-controls'))
     find('.cfg-dock').hidden = !stage
-    find('.cfg-info').hidden = !stage
+    find('.cfg-info').hidden = !stage && !!stages.length
     summary.replaceChildren()
     options.replaceChildren()
-    options.classList.toggle('cfg-strip', !!stage && (stage.options.length > 7 || (stage.options.length > 1 && stage.kind !== 'colors')))
-    optionRow.classList.toggle('cfg-color-row', stage?.kind === 'colors' && stage.options.length > 7)
+    options.classList.add('cfg-strip')
+    optionRow.classList.toggle('cfg-color-row', stage?.kind === 'colors')
     options.classList.toggle('cfg-many',!!stage && stage.options.length > 1 && stage.kind !== 'colors')
     summary.hidden = Boolean(stage)
     const sourceList = find('.cfg-sources ul')
@@ -296,10 +277,10 @@ export function mountConfigurator(root, vehicle, { connected, reduced, preview: 
     specs.replaceChildren()
     sourceList.replaceChildren()
     if (!stage) renderSummary(preview)
-    else {
+    if (stage || !stages.length) {
       const usedSources = new Set(Object.values(definition.visuals).filter(Array.isArray)
         .flat().map(asset => asset.sourceId))
-      for (const asset of [art,art?.overhead,art?.interior,art?.equipment,...stage.options.map(o => o.image)]) {
+      for (const asset of (stage?.options || []).map(o => o.image)) {
         if (asset) usedSources.add(asset.sourceId)
       }
       // Fixed model data remains accessible without adding a navigation step.
@@ -312,7 +293,7 @@ export function mountConfigurator(root, vehicle, { connected, reduced, preview: 
           specs.append(group)
         }
       }
-      for (const o of stage.options) {
+      for (const o of stage?.options || []) {
         o.sources.forEach(id => usedSources.add(id))
         const chosen = preview.lines.some(line => line.optionId === o.id)
         const card = element('button', 'cfg-option')
@@ -328,7 +309,6 @@ export function mountConfigurator(root, vehicle, { connected, reduced, preview: 
           if (includedByPackage && !selected.includes(o.id)) throw Error('Incluido en el paquete')
           next = changeSelection(definition, selected, stage, o)
         } catch (error) { card.disabled = true; hint = error.message }
-        const fixed = single && stage.options.length === 1
         card.setAttribute('aria-label', o.label + ' · ' + hint)
         if (o.swatch && stage.kind === 'colors') {
           card.classList.add('cfg-color')
@@ -337,10 +317,8 @@ export function mountConfigurator(root, vehicle, { connected, reduced, preview: 
           card.innerHTML = '<span class="cfg-swatch"></span>'
           if (chosen) find('.cfg-description').textContent = [hint,o.description].filter(Boolean).join(' · ')
         } else {
-          const previewImage = optionPreview(definition,stage,o)
-          if (previewImage) card.append(previewImage)
-          else if (stage.kind === 'wheels' && (o.standard || art?.wheelFinishes?.[o.id])) {
-            const thumb = componentPicture(definition,stage,o,paint?.swatch,art)
+          if (stage.kind === 'wheels') {
+            const thumb = wheelThumbnail(o)
             if (thumb) card.append(thumb)
           }
           card.append(element('strong','',o.label))
@@ -367,11 +345,9 @@ export function mountConfigurator(root, vehicle, { connected, reduced, preview: 
           Array.from(options.children).find(button => button.dataset.option === o.id)?.focus({preventScroll:true})
           validate(true)
         }
-        if (includedCabin) continue
-        if (fixed) showIncluded(stage,o,paint)
-        else options.append(card)
+        options.append(card)
       }
-      if (art?.reference && !art.src.startsWith('/media/')) {
+      if (cover?.src?.includes('media/configurator/')) {
         const attribution = element('a','','Créditos, cambios y licencias de las fotografías')
         attribution.href = import.meta.env.BASE_URL + 'media/configurator/creditos.txt'
         attribution.target = '_blank'
@@ -395,15 +371,19 @@ export function mountConfigurator(root, vehicle, { connected, reduced, preview: 
     options.hidden = !options.childElementCount
     if (animate) options.scrollLeft = 0
     updateColorArrows()
-    scene.show(definition, stage, preview)
+    if (!stage && animate && !reduced()) {
+      gsap.fromTo(summary,{opacity:0,x:40},{opacity:1,x:0,duration:.62,ease:'power3.out',overwrite:true})
+    }
     renderContact()
     motion?.progress(1).kill()
     if (animate && stage && !reduced()) {
       motion = gsap.fromTo([find('.cfg-caption'),options],
-        {y:12,opacity:0}, {y:0,opacity:1,delay:changingCabin ? .46 : .18,duration:.47,ease:'power3.out',clearProps:'transform,opacity'})
+        {y:12,opacity:0}, {y:0,opacity:1,delay:.08,duration:.47,ease:'power3.out',clearProps:'transform,opacity'})
     }
   }
-  async function refresh() {
+  async function refresh(updated) {
+    const coverChanged = updated?.id === vehicle.id && updated.images?.[0]?.src !== vehicle.images?.[0]?.src
+    if (updated?.id === vehicle.id) vehicle = updated
     loadRequest?.abort()
     quoteRequest?.abort()
     const request = new AbortController()
@@ -419,6 +399,7 @@ export function mountConfigurator(root, vehicle, { connected, reduced, preview: 
       if (!payload?.definition) throw Error('Configuración inexistente.')
       if (request.signal.aborted) return
       if (definition && revision === payload.revision) {
+        if (coverChanged) draw()
         validate()
         return
       }
@@ -426,9 +407,8 @@ export function mountConfigurator(root, vehicle, { connected, reduced, preview: 
       const oldSelection = new Set(selected)
       const oldStage = stages[index]?.id
       definition = payload.definition
-      art = definition.visuals.profile
-      stages = definition.stages.filter(stage =>
-        stage.kind !== 'model' || stage.options.some(option => !option.standard && option.available !== false))
+      if (!connected && !draft) definition = {...definition, stages:customerOptions(definition.stages)}
+      stages = definition.stages.filter(stage => stage.options.some(o => !o.standard && o.available !== false))
       revision = payload.revision
       selected = standardSelection(definition)
       if (previous) {
@@ -439,8 +419,7 @@ export function mountConfigurator(root, vehicle, { connected, reduced, preview: 
         index = oldStage ? Math.max(0,stages.findIndex(s => s.id === oldStage)) : stages.length
       }
       find('.cfg-edition').textContent = [definition.market, definition.year, '0 km'].join(' · ')
-      const multi = stages.length > 6 || stages.some((s,i) => stages.findIndex(other => s.kind === other.kind) !== i)
-      root.classList.toggle('cfg-extended',multi)
+      root.classList.add('cfg-extended')
       find('.cfg-maker').textContent = [vehicle.brandName || brands.find(b => b.id === vehicle.brand)?.name || vehicle.brand,
         definition.market, definition.year].join(' · ')
       nav.replaceChildren(...[...stages.map(s => s.title),'Resumen'].map((label,i) => {
@@ -466,6 +445,7 @@ export function mountConfigurator(root, vehicle, { connected, reduced, preview: 
     loadRequest?.abort()
     motion?.kill()
     price.destroy()
+    navResize.disconnect()
     optionResize.disconnect()
     if (info.open) info.close()
     scene.destroy()

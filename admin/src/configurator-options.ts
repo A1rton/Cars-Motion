@@ -1,159 +1,189 @@
-import type { Row } from './ui';
+import { action, api, type Row } from './ui';
 import { button, collection, el, grid, input, section } from './configurator-fields';
+import { wheelPhoto } from './wheel-photo';
 
-const kinds: [string,string][] = [
-  ['model','Modelo y versión'], ['exterior','Exterior'], ['colors','Pintura'], ['wheels','Llantas y neumáticos'],
-  ['lighting','Iluminación'], ['interior','Interior'], ['equipment','Equipamiento'], ['packages','Paquetes'],
+const kinds:[string,string][] = [
+  ['colors','Pintura'],['wheels','Llantas'],['interior','Interior'],['lighting','Luces'],
+  ['equipment','Equipo'],['exterior','Exterior'],['packages','Paquetes'],
 ];
-const categoryModes: [string,string][] = [['auto','Según los recursos'],['descriptive','Solo descripción']];
+const key = () => crypto.randomUUID();
+const amount = {type:'number',step:.01,min:0,required:true};
 const required = {required:true};
-export const amount = {type:'number',step:0.01,min:0,required:true};
+const photoKind = (s:Row) => ['colors','wheels'].includes(s.kind);
 
-function more(title: string, ...children: HTMLElement[]) {
-  const area = el('details','','config-more');
-  area.append(el('summary',title),...children);
-  return area;
-}
-
-// IDs remain stable while the employee renames or reorders entries.
-function code(prefix: string, items: Row[]) {
-  const ids = new Set(items.map(item => item.id));
-  let index = 1;
-  while (ids.has(prefix + '-' + index)) index++;
-  return prefix + '-' + index;
-}
-
-function identifier(row: Row, label: string) {
-  return more('Código interno',input(row,'id',label,{required:true,help:'Se genera automáticamente. Si lo modificás, revisá los vínculos existentes.'}));
-}
-
-const today = () => new Date().toLocaleDateString('sv-SE');
-export function ownSource() {
-  return {id:'concesionaria',title:'Información de la concesionaria',market:'Argentina',consulted:today()};
-}
-
-export function sourcesSection(definition: Row, writable: boolean) {
-  const sources = collection<Row>(definition.sources,'fuente',() => ({
-    id:code('fuente',definition.sources),title:'',market:definition.market,consulted:today(),
-  }),s => s.title,s => [
-    grid(input(s,'title','Título de la fuente',required),input(s,'url','URL de origen',{type:'url',optional:true,help:'Opcional para documentación de la concesionaria.'}),
-      input(s,'market','Mercado de la fuente',required),input(s,'consulted','Fecha de consulta',{type:'date',required:true})),
-    identifier(s,'Código de fuente'),
-  ],writable);
-  return section('Fuentes',el('p','Registrá de dónde provienen los datos y las fotos. Revisá el mercado, la fecha y los permisos antes de publicar.'),sources);
-}
-
-function paintField(option: Row) {
-  const area = el('div','','config-swatch');
-  const picker = input(option,'swatch','Muestra de color',{type:'color'});
-  const box = picker.querySelector('input')!;
-  const hex = input(option,'swatch','Color hexadecimal',{optional:true});
-  const value = hex.querySelector('input')!;
-  value.placeholder = 'Sin muestra';
-  value.pattern = '#[A-Fa-f0-9]{6}';
-  box.addEventListener('input', () => { value.value = box.value; });
-  value.addEventListener('input', () => { if (value.validity.valid) box.value = value.value; });
-  area.append(picker,hex);
-  return area;
-}
-
-function wheelFinish(finish: Row) {
-  const controls = grid(input(finish,'brightness','Luminosidad de la llanta',{type:'range',min:0,max:3,step:0.01}));
-  if (finish.lip) controls.append(input(finish,'lip','Color del aro',{type:'color'}));
-  if (finish.tone) {
-    const [sepia,saturation] = finish.tone.match(/[\d.]+/g).map(Number);
-    const params = {sepia,saturation};
-    controls.append(input(params,'sepia','Tono sepia',{type:'range',min:0,max:1,step:0.01}),
-      input(params,'saturation','Saturación',{type:'range',min:0,max:3,step:0.01}));
-    controls.addEventListener('input',() => { finish.tone = 'sepia(' + params.sepia + ') saturate(' + params.saturation + ')'; });
-  }
-  return more('Acabado sobre la rueda original',controls);
-}
-
-// Drop links to a deleted option. Never turn a matched photo into a general reference.
-function unlink(definition: Row, deleted: Row[]) {
-  const removed = new Set(deleted.map(o => o.id));
-  const keep = (id: string) => !removed.has(id);
-  const usable = (asset: Row) => !asset.match || asset.match.every(keep);
-  for (const s of definition.stages) for (const o of s.options) {
-    for (const field of ['requires','includes','excludes']) if (o[field]) o[field] = o[field].filter(keep);
-    if (o.image && !usable(o.image)) delete o.image;
-  }
-  const {visuals} = definition;
-  for (const key of ['exterior','wheels','lighting','interior','equipment','overhead']) {
-    if (visuals[key]) visuals[key] = visuals[key].filter(usable);
-  }
-  const {profile,rig} = visuals;
-  if (rig && ![rig.body,...rig.wheels.map((w: Row) => w.asset)].every(usable)) delete visuals.rig;
-  if (profile) {
-    if (profile.details) profile.details = profile.details.filter(keep);
-    for (const id of removed) { delete profile.wheelFinishes?.[id]; delete profile.exteriorDetails?.[id]; }
-    for (const view of ['interior','equipment']) if (profile[view] && !usable(profile[view])) delete profile[view];
-  }
-}
-
-type Choices = () => [string,string][];
-export function stagesSection(definition: Row, writable: boolean, sourceChoices: Choices, optionChoices: (except?: Row) => [string,string][],
-                              optionImage: (option: Row, kind: string) => HTMLElement, refresh: () => void) {
-  const stageList: Row[] = definition.stages;
-  function remove(options: Row[]) {
-    unlink(definition,options);
-    refresh();
-  }
-  function optionFields(stage: Row, o: Row) {
-    o.available ??= true;
-    o.representation ??= 'auto';
-    const related = {references:() => optionChoices(o),multiple:true};
-    const details = grid(input(o,'label','Nombre comercial',required),input(o,'price','Precio adicional',amount),
-      input(o,'standard','De serie',{type:'checkbox'}),input(o,'available','Disponible',{type:'checkbox'}));
-    if (stage.kind === 'colors' || o.swatch) details.append(paintField(o));
-    if (stage.kind === 'wheels' || o.size) details.append(input(o,'size','Tamaño',{optional:true}));
-    if (['interior','equipment','packages'].includes(stage.kind) || o.material || o.color) {
-      details.append(input(o,'material','Material',{optional:true}),input(o,'color','Color o combinación de colores',{optional:true}));
+export function photoPreview(src:string, wheel=false) {
+  const box=el('div','','option-preview');
+  const img=el('img');
+  img.alt=wheel?'Llanta':'Vista del vehículo';
+  img.src=src.startsWith('/') ? src : '/'+src;
+  img.onload=()=>{
+    if(Math.max(img.naturalWidth,img.naturalHeight)<(wheel?300:1000)) {
+      box.append(el('small','Esta foto puede verse poco nítida. Podés reemplazarla por el original.'));
     }
-    details.append(input(o,'description','Descripción',{type:'textarea'}),
-      input(o,'representation','Representación de la opción',{
-        choices:[...categoryModes,['visual',stage.kind === 'wheels' ? 'Superponer llanta calibrada' : 'Foto exacta']],required:true,
-        help:stage.kind === 'wheels' ? 'Según los recursos conserva la foto de la llanta en la tarjeta. Superponé solo tomas preparadas.' : 'La foto exacta tiene prioridad. Sin ella se indica si falta la vista.',
+  };
+  img.onerror=()=>box.replaceChildren(el('small','No se pudo mostrar la foto. Elegí otra.'));
+  box.append(img);
+  return box;
+}
+
+export function stagesSection(def:Row, vehicle:Row, writable:boolean, endpoint:string, form:HTMLFormElement) {
+  // A fixed model is already in the vehicle form. Retain its sources and rules.
+  const groups:Row[]=def.stages;
+  const fixed=groups.filter(s=>s.kind==='model' && s.options.every((o:Row)=>o.standard));
+  const editable=groups.filter(s=>!fixed.includes(s));
+  const changed=()=>form.dispatchEvent(new Event('input'));
+  const syncOrder=()=>{ def.stages=[...fixed,...editable]; changed(); };
+  const all=():Row[]=>(def.stages as Row[]).flatMap(s=>s.options);
+  const source=()=>{
+    const own=def.sources.find((s:Row)=>s.title==='Información de la concesionaria');
+    if (own) return own.id;
+    const id=key();
+    def.sources.push({id,title:'Información de la concesionaria',market:def.market,consulted:new Date().toISOString().slice(0,10)});
+    return id;
+  };
+  const unlink=(removed:Row)=>{
+    for(const o of all()) for(const relation of ['requires','excludes','includes']) {
+      if(o[relation]) o[relation]=o[relation].filter((id:string)=>id!==removed.id);
+    }
+  };
+  function photo(s:Row,o:Row) {
+    const box=el('div','','config-option-photo');
+    const wheel=s.kind==='wheels';
+    const label=el('label',wheel?'Foto de la llanta':'Foto del auto en este color');
+    const file=el('input');
+    file.type='file';
+    file.accept='image/jpeg,image/webp,image/png';
+    const status=el('small');
+    status.setAttribute('role','status');
+    label.className='photo-picker';
+    label.append(el('span','Elegir foto'),file);
+    const image=el('div');
+    const rights=el('div');
+    const own='Foto propia de la concesionaria';
+    const authorized=o.image?.rights && o.image.rights!==own;
+    const permission={kind:authorized?'authorized':'own',detail:authorized?o.image.rights:''};
+    const origin=input(permission,'kind','Procedencia',{required:true,choices:[['own','Foto propia'],['authorized','Foto autorizada']]});
+    const detail=input(permission,'detail','Autor y permiso de uso');
+    origin.addEventListener('change',()=>{detail.hidden=permission.kind==='own';});
+    const syncRights=()=>{
+      detail.hidden=permission.kind==='own';
+      detail.querySelector('input')!.required=!detail.hidden;
+      if (o.image) o.image.rights=detail.hidden?own:permission.detail;
+    };
+    rights.oninput=rights.onchange=syncRights;
+    if(o.image) {
+      rights.append(grid(origin,detail));
+      syncRights();
+    }
+    const update=()=>{
+      const original=!wheel && o.standard && !o.image;
+      const src=o.image?.src || (original && (vehicle.images[0]?.src || def.visuals.exterior?.[0]?.src));
+      image.replaceChildren(...(src?[photoPreview(src,wheel)]:[]));
+      if(original && src) image.append(el('small','Se usa la portada de la ficha.'));
+      if(!src) image.append(el('small',wheel && o.standard?'Foto opcional para la llanta de serie.':'Falta la foto.'));
+      if(o.image && writable) image.append(button('Quitar foto',()=>{
+        delete o.image;
+        rights.replaceChildren();
+        permission.kind='own';
+        permission.detail='';
+        origin.querySelector('select')!.value='own';
+        detail.querySelector('input')!.value='';
+        update();
+        box.dispatchEvent(new Event('input',{bubbles:true}));
       }));
-    const finish = definition.visuals.profile?.wheelFinishes?.[o.id];
-    return [
-      details,optionImage(o,stage.kind),...(finish ? [wheelFinish(finish)] : []),
-      more('Compatibilidades y características',grid(input(o,'requires','Requiere estas opciones',related),
-        input(o,'excludes','Incompatible con',related),input(o,'includes','Incluye sin cargo adicional',related),
-        input(o,'facts','Características incluidas',{type:'lines',help:'Una por línea.'}))),
-      input(o,'sources','Fuentes de la opción',{references:sourceChoices,multiple:true}),
-      identifier(o,'Código de opción'),
-    ];
-  }
-  function stageFields(s: Row) {
-    s.enabled ??= true;
-    s.representation ??= 'auto';
-    const category = input(s,'kind','Categoría',{choices:kinds,required:true});
-    const title = input(s,'title','Nombre de la etapa',required);
-    const options = el('div');
-    function drawOptions() {
-      options.replaceChildren(collection<Row>(s.options,'opción',() => ({
-        id:code('opcion',stageList.flatMap(stage => stage.options)),label:'',description:'',price:0,available:true,
-        standard:s.mode === 'single' && !s.options.length,sources:sourceChoices().length === 1 ? [sourceChoices()[0][0]] : [],
-      }),o => o.label,o => optionFields(s,o),writable,o => remove([o])));
-    }
-    category.addEventListener('change',() => {
-      if (!s.title || kinds.some(([,label]) => s.title === label)) {
-        title.querySelector('input')!.value = s.title = kinds.find(([key]) => key === s.kind)![1];
+    };
+    file.onchange=()=>action(async()=>{
+      const selected=file.files?.[0];
+      file.value='';
+      if(!selected) return;
+      if(!['image/jpeg','image/png','image/webp'].includes(selected.type) || selected.size>10*1024*1024) {
+        throw Error('Elegí una foto JPG, PNG o WebP de hasta 10 MB.');
       }
-      drawOptions();
+      const fields=form.querySelector('fieldset')!;
+      fields.disabled=true;
+      box.setAttribute('aria-busy','true');
+      status.textContent='Preparando foto…';
+      try {
+        const upload=wheel?await wheelPhoto(selected,form):selected;
+        if(!upload || !form.isConnected) return;
+        status.textContent='Subiendo foto…';
+        const data=new FormData();
+        data.append('file',upload,wheel?'llanta.png':selected.name);
+        const result=await api(endpoint+'/photos','POST',data);
+        o.image={src:result.src,alt:o.label || s.title,sourceId:source(),rights:'Foto propia de la concesionaria'};
+        rights.replaceChildren(grid(origin,detail));
+        syncRights();
+        update();
+        box.dispatchEvent(new Event('input',{bubbles:true}));
+      } catch(e) {
+        throw Error(e instanceof DOMException?'No pudimos leer la foto. Probá con otra.':(e as Error).message);
+      } finally {
+        fields.disabled=!writable;
+        box.removeAttribute('aria-busy');
+        status.textContent='';
+      }
     });
-    drawOptions();
-    return [
-      grid(title,category,input(s,'mode','Selección',{choices:[['single','Una opción'],['multiple','Varias opciones']],required:true}),
-        input(s,'representation','Representación de la etapa',{choices:categoryModes,required:true}),
-        input(s,'enabled','Etapa habilitada',{type:'checkbox'})),
-      options,identifier(s,'Código de etapa'),
-    ];
+    box.append(image,label,status,rights);
+    update();
+    return {box,update};
   }
-  const stages = collection<Row>(stageList,'etapa',() => ({
-    id:code('etapa',stageList),title:'Pintura',kind:'colors',mode:'single',options:[],
-  }),s => s.title,s => stageFields(s),writable,s => remove(s.options));
-  return section('Etapas y opciones',el('p','Podés dar a cada etapa el nombre que quieras. Para selección única, marcá una sola opción de serie sin recargo. Si quitás una opción, también se quitan sus vínculos y vistas específicas.'),stages);
+  function fields(s:Row,o:Row) {
+    const price=input(o,'price','Adicional ('+def.currency+')',amount);
+    const standard=input(o,'standard','De serie',{type:'checkbox'});
+    const available=input(o,'available','Disponible',{type:'checkbox'});
+    const picture=photoKind(s)?photo(s,o):null;
+    function sync(){
+      const amount=price.querySelector('input')!;
+      const active=available.querySelector('input')!;
+      standard.querySelector('input')!.checked=o.standard;
+      if(o.standard){ o.price=0; amount.value='0'; active.checked=o.available=true; }
+      amount.disabled=active.disabled=o.standard;
+      picture?.update();
+    }
+    const part=el('div','','option-fields');
+    part.addEventListener('series',sync);
+    standard.addEventListener('change',()=>{
+      if(o.standard && s.mode==='single') for(const other of s.options) if(other!==o) other.standard=false;
+      part.closest('.config-list')?.querySelectorAll('.option-fields').forEach(node=>node.dispatchEvent(new Event('series')));
+    });
+    sync();
+    const extra:HTMLElement[]=[];
+    if(s.kind==='colors') extra.push(input(o,'swatch','Muestra',{type:'color',required:true}));
+    if(s.kind==='wheels') extra.push(input(o,'size','Medida',{optional:true}));
+    part.append(grid(input(o,'label','Nombre',required),...extra,price),
+      grid(standard,available),input(o,'description','Descripción'));
+    if(picture) part.append(picture.box);
+    const choices=():[string,string][]=>(def.stages as Row[]).flatMap(g=>g.options.filter((item:Row)=>item!==o).map((item:Row)=>[item.id,g.title+' · '+(item.label || 'Sin nombre')]));
+    const rules=el('details','','config-more');
+    rules.append(el('summary','Compatibilidad'),grid(...[['requires','Requiere'],['excludes','Incompatible con'],['includes','Incluye']].map(([id,title])=>
+      input(o,id,title,{multiple:true,references:choices}))));
+    part.append(rules);
+    return [part];
+  }
+  const category=(s:Row)=>{
+    s.enabled??=true;
+    const settings=grid(input(s,'title','Nombre de la categoría',required),input(s,'enabled','Mostrar al cliente',{type:'checkbox'}));
+    if(!photoKind(s)) settings.append(input(s,'mode','El cliente puede elegir',{required:true,choices:[['single','Una opción'],['multiple','Varias opciones']]}));
+    const add=()=>{
+      const standard=s.mode==='single' && !s.options.some((o:Row)=>o.standard);
+      return {id:key(),label:standard && s.kind==='colors'?vehicle.color || '':'',standard,available:true,
+        description:'',price:0,sources:[source()],...(s.kind==='colors'?{swatch:'#ffffff'}:{})};
+    };
+    const options=collection<Row>(s.options,'opción',add,o=>(o.label || 'Nueva opción')+
+      (o.standard?' · De serie':'')+(photoKind(s) && !o.standard && !o.image?' · Foto pendiente':!o.available?' · No disponible':''),
+      o=>fields(s,o),writable,unlink,changed);
+    return [settings,options];
+  };
+  const choice={kind:'colors'};
+  const type=input(choice,'kind','Tipo de categoría',{choices:kinds,required:true});
+  const list=collection<Row>(editable,'categoría',()=>({
+    id:key(),kind:choice.kind,title:kinds.find(([id])=>id===choice.kind)![1],
+    mode:['colors','wheels'].includes(choice.kind)?'single':'multiple',enabled:true,options:[],
+  }),s=>s.title,s=>category(s),writable,s=>s.options.forEach(unlink),syncOrder);
+  if(writable) {
+    const controls=grid(type,list.lastElementChild as HTMLElement);
+    controls.classList.add('category-picker');
+    list.append(controls);
+  }
+  return section('Opciones de personalización',list);
 }

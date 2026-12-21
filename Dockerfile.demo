@@ -7,6 +7,7 @@ COPY index.html vite.config.js ./
 COPY src/ src/
 COPY public/ public/
 COPY shared/ shared/
+COPY backend/src/commercial-options.ts backend/src/
 RUN npm run build
 COPY admin/package*.json admin/
 RUN npm ci --prefix admin

@@ -62,7 +62,7 @@ test('carga privada, borrador, previsualización, publicación, copia y bajas de
     const headers = await login(app,'studio@example.test',password);
     const create = async (year:number) => {
       const res = await app.inject({method:'POST',url:'/api/admin/vehicles',headers,
-        payload:{identity,condition:'new',year,publication:'published'}});
+        payload:{identity,price:10000.99,currency:'USD',condition:'new',year,publication:'published'}});
       assert.equal(res.statusCode,200,res.body);
       return res.json().id as string;
     };
@@ -98,27 +98,31 @@ test('carga privada, borrador, previsualización, publicación, copia y bajas de
     assert.deepEqual((await app.inject('/api/public/vehicles/'+id)).json().images,[]);
     assert.equal((await save(0,false,{...raw,sources:[],stages:[],visuals:{}})).statusCode,200);
     assert.equal((await save(1,true,{...raw,sources:[],stages:[],visuals:{}})).statusCode,400);
-    const definition = {...raw,visuals:{
+    const missing={...raw,visuals:{profile:{...profile,src:uploaded.src}}};
+    assert.equal((await save(1,true,missing)).statusCode,400);
+    const definition = {...raw,stages:structuredClone(raw.stages),visuals:{
       profile:{...profile,src:uploaded.src},
       interior:[{src:hidden.src,alt:'Foto de prueba',sourceId:'propia',rights:'Prueba',match:['cuero']}],
     }};
+    const alternate=await upload(bytes,200);
+    Object.assign(definition.stages[0].options[1],{image:{src:alternate.src,alt:'Ensayo',sourceId:'propia',rights:'Prueba'}});
     const wheelPreview = (src:string, representation:string, calibrated=true) => {
       const stage = {id:'llantas',kind:'wheels',title:'Llantas',mode:'single',options:[{
         id:'opcion',label:'Ensayo de llanta',description:'',price:0,standard:true,sources:['propia'],representation,
         image:{src,alt:'Prueba',sourceId:'propia',rights:'Prueba'},
       }]};
-      const payload = {definition:{...definition,stages:[...raw.stages,stage],visuals:calibrated ? definition.visuals : {}}};
+      const payload = {definition:{...definition,stages:[...definition.stages,stage],visuals:calibrated ? definition.visuals : {}}};
       return app.inject({method:'POST',headers,url:admin(id)+'/preview',payload});
     };
     const square = await upload(await readFile(new URL('../../public/media/configurator/ds4-performance-line-wheel.webp',import.meta.url)),200);
-    assert.equal((await wheelPreview(uploaded.src,'visual')).statusCode,400);
-    assert.equal((await wheelPreview(uploaded.src,'descriptive',false)).statusCode,200);
+    assert.equal((await wheelPreview(uploaded.src,'visual')).statusCode,200);
+    assert.equal((await wheelPreview(uploaded.src,'descriptive',false)).statusCode,400);
     assert.equal((await wheelPreview(square.src,'visual',false)).statusCode,400);
     assert.equal((await wheelPreview(square.src,'visual')).statusCode,200);
     const preview = await app.inject({method:'POST',headers,url:admin(id)+'/preview',payload:{definition}});
     assert.equal(preview.statusCode,200,preview.body);
     assert.equal(preview.json().definition.stages.length,1);
-    assert.equal(preview.json().definition.visuals.interior.length,0);
+    assert.equal(preview.json().definition.visuals.interior,undefined);
     assert.equal((await app.inject(url)).statusCode,404);
     assert.equal((await save(0,true,definition,other)).statusCode,400);
     const result = await save(1,true,definition);
@@ -134,8 +138,8 @@ test('carga privada, borrador, previsualización, publicación, copia y bajas de
     const copied = await copy(other);
     assert.equal(copied.statusCode,200,copied.body);
     const clone = copied.json().definition;
-    assert.notEqual(clone.visuals.profile.src,uploaded.src);
-    assert.equal((await app.inject(clone.visuals.profile.src)).statusCode,401);
+    assert.notEqual(clone.visuals.exterior[0].src,uploaded.src);
+    assert.equal((await app.inject(clone.visuals.exterior[0].src)).statusCode,401);
     assert.equal((await save(0,true,clone,other)).statusCode,200);
     assert.equal((await save(2,false,definition)).statusCode,200);
     assert.equal((await app.inject(uploaded.src)).statusCode,401);
@@ -143,18 +147,18 @@ test('carga privada, borrador, previsualización, publicación, copia y bajas de
     await app.close();
     app = await buildApp(db,config);
     const publicClone = admin(other).replace('/admin/','/public/');
-    assert.deepEqual((await app.inject(publicClone)).json().definition.visuals.profile,clone.visuals.profile);
-    assert.equal((await app.inject(clone.visuals.profile.src)).statusCode,200);
+    assert.deepEqual((await app.inject(publicClone)).json().definition.visuals.exterior[0],clone.visuals.exterior[0]);
+    assert.equal((await app.inject(clone.visuals.exterior[0].src)).statusCode,200);
     const quote = await app.inject({method:'POST',url:publicClone+'/quote',headers,payload:{revision:1,selected:['azul']}});
     assert.equal(quote.json().total,10091.01);
     assert.equal((await app.inject({method:'DELETE',url:'/api/admin/vehicles/'+id,headers,payload:{revision:1}})).statusCode,200);
     assert.equal((await app.inject(uploaded.src)).statusCode,404);
-    assert.equal((await app.inject(clone.visuals.profile.src)).statusCode,200);
-    assert.equal((await save(1,true,{...raw,visuals:{}},other)).statusCode,200);
-    assert.equal((await app.inject(clone.visuals.profile.src)).statusCode,401);
+    assert.equal((await app.inject(clone.visuals.exterior[0].src)).statusCode,200);
+    assert.equal((await save(1,false,{...raw,visuals:{}},other)).statusCode,200);
+    assert.equal((await app.inject(clone.visuals.exterior[0].src)).statusCode,401);
     await db.query('UPDATE configurator_photos SET unused_since=NOW()-INTERVAL 2 DAY WHERE unused_since IS NOT NULL');
     await cleanStorage(db,config.STORAGE_DIR);
-    assert.equal((await app.inject(clone.visuals.profile.src)).statusCode,404);
+    assert.equal((await app.inject(clone.visuals.exterior[0].src)).statusCode,404);
   } finally {
     await app.close();
     await context.close();

@@ -1,3 +1,4 @@
+import { customerOptions, prepareOptions } from './commercial-options.js';
 import { z } from 'zod';
 import { HttpError } from './errors.js';
 import { slug } from './validation.js';
@@ -49,31 +50,31 @@ export function mediaPaths(definition: Configurator) {
   return new Set([...allAssets(definition).map(a => a.src), ...(mask ? [mask] : [])].map(path => path.replace(/^\//,'')));
 }
 
-// Never use the editor copy as a public response. Disabled categories and their
-// matched views stay in the database to support re-enabling them later.
-export function publicDefinition(config: Configurator) {
+// Read migration only. The archived original retains unused layers and provenance.
+export function editorDefinition(config: Configurator) {
   const result = structuredClone(config);
-  result.stages = result.stages.filter(s => s.enabled !== false);
-  const visible = new Set(result.stages.flatMap(s => s.options.map(o => o.id)));
-  const relevant = (a: Resource) => !a.match || a.match.every(id => visible.has(id));
-  const {visuals} = result;
-  for (const kind of ['exterior','wheels','lighting','interior','equipment','overhead'] as const) {
-    if (visuals[kind]) visuals[kind] = visuals[kind].filter(relevant);
-  }
-  if (visuals.rig && ![visuals.rig.body,...visuals.rig.wheels.map(w => w.asset)].every(relevant)) delete visuals.rig;
-  const p = visuals.profile;
-  if (p) {
-    if (p.interior && !relevant(p.interior)) delete p.interior;
-    if (p.equipment && !relevant(p.equipment)) delete p.equipment;
-    if (p.details) p.details = p.details.filter(id => visible.has(id));
-    for (const table of [p.wheelFinishes,p.exteriorDetails]) {
-      if (table) for (const id of Object.keys(table)) if (!visible.has(id)) delete table[id];
+  for (const stage of result.stages) {
+    const shots = stage.kind === 'colors' ? result.visuals.exterior : stage.kind === 'wheels' ? result.visuals.wheels : undefined;
+    if (!shots) continue;
+    for (const option of stage.options) {
+      if (option.image || (option.standard && stage.kind === 'colors')) continue;
+      const exact = shots.find(asset => asset.match.length === 1 && asset.match[0] === option.id);
+      if (exact) option.image = exact;
     }
   }
-  for (const stage of result.stages) for (const option of stage.options) {
-    option.excludes = option.excludes.filter(id => visible.has(id));
-    if (option.image && !relevant(option.image)) delete option.image;
-  }
+  prepareOptions(result.stages);
+  const profile = result.visuals.profile;
+  const fallback = profile ? {src:profile.src,sourceId:profile.sourceId,rights:profile.rights,alt:profile.label,match:[]}
+    : result.visuals.exterior?.find(asset => !asset.match.length);
+  result.visuals = fallback ? {exterior:[fallback]} : {};
+  return result;
+}
+
+export function publicDefinition(config: Configurator) {
+  const result = editorDefinition(config);
+  result.stages = customerOptions(result.stages);
+  const sources = new Set([...allAssets(result).map(a => a.sourceId),...result.stages.flatMap(s => s.options.flatMap(o => o.sources))]);
+  result.sources = result.sources.filter(s => sources.has(s.id));
   return result;
 }
 
@@ -116,7 +117,7 @@ export function parseConfigurator(raw: unknown, draft = false): Configurator {
   }
   for (const id of byId.keys()) visit(id,new Set());
   for (const a of allAssets(result)) {
-    if (!sources.has(a.sourceId) || a.match?.some(id => !byId.has(id))) invalid('Revisá la fuente y las opciones vinculadas a ' + (a.alt || a.src) + '.');
+    if (!sources.has(a.sourceId) || a.match?.some(id => !byId.has(id))) invalid('Revisá la fuente y las opciones vinculadas a ' + (a.alt || 'la fotografía') + '.');
   }
   // A definition whose base selection cannot be quoted should never be published.
   if (!draft) calculateQuote(result,active.flatMap(s => s.options.filter(o => o.standard).map(o => o.id)));

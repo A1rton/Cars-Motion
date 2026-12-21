@@ -18,25 +18,6 @@
 .config-editor .config-section { scroll-margin-top: 80px; }
 .config-more { margin-block: 12px; }
 .config-more > summary { cursor: pointer; font-weight: 600; padding-block: 8px; }
-.config-picker, .config-swatch { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(240px,100%),1fr)); align-items: end; gap: 10px; margin-block: 16px; }
-.config-picker :is(select,input) { display: block; margin-top: 6px; }
-.config-picker label { min-width: 0; font-weight: 500; }
-.config-picker small { grid-column: 1/-1; }
-.config-picker small:empty { display: none; }
-.config-swatch { grid-template-columns: 72px minmax(0,1fr); margin: 0; }
-.config-option-photo:not(:empty) { border-block: 1px solid var(--line); padding-block: 16px; margin-block: 16px; }
-.config-mask { width: min(240px,100%); display: block; margin: 10px 0; }
-.config-framing:not(:empty) { margin: 16px 0; }
-.config-framing label { display: flex; align-items: center; gap: 12px; max-width: 420px; }
-.config-framing input[type=range] { flex: 1; min-width: 40px; padding-inline: 0; }
-.config-framing small { margin-top: 8px; }
-.config-frame { width: fit-content; max-width: 100%; position: relative; overflow: hidden; background: #f2f3f1; margin-block: 8px; }
-.config-frame img { max-height: 340px; max-width: 100%; display: block; }
-.config-frame[tabindex] { cursor: crosshair; }
-.config-frame span {
-  position: absolute; transform: translate(-50%,-50%); width: 16px; height: 16px;
-  border-radius: 50%; border: 2px solid white; box-shadow: 0 0 0 2px #171717; pointer-events: none;
-}
 .config-preview { border: 0; margin: 0; padding: 0; width: 100%; max-width: none; height: 100dvh; max-height: none; }
 .config-preview[open] { display: grid; grid-template-rows: auto minmax(0,1fr); }
 .config-preview > div { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 4px 16px; border-bottom: 1px solid var(--line); }
@@ -52,7 +33,30 @@ body:has(.config-preview[open]) { overflow: hidden; }
   .config-preview > div { font-size: 14px; }
 }
 
-.config-notices { margin-block: 8px; color: #714516; }
-.config-notices > summary { cursor: pointer; font-weight: 600; }
-.config-notices ul { padding-left: 24px; margin-block: 8px; line-height: 1.5; }
-.config-preview .config-notices ul { position: fixed; background: white; right: 10px; left: 10px; top: 52px; max-height: 65dvh; margin: 0; overflow-y: auto; box-shadow: 0 5px 20px #0002; padding: 14px 28px; }
+
+.config-overview,.config-option-photo { display:flex; align-items:center; flex-wrap:wrap; gap:16px; }
+.config-option-photo { margin-top:12px; }
+.config-option-photo input { display:block; max-width:100%; }
+.option-preview { width:min(240px,100%); }
+.option-preview img { width:100%; height:122px; object-fit:contain; }
+.option-preview small { color:#724415; display:block; }
+.config-editor .config-fields { grid-template-columns:repeat(auto-fit,minmax(min(100%,185px),1fr)); gap:12px; align-items:end; margin:10px 0; }
+.config-editor .category-picker { max-width:490px; margin-top:18px; }
+.config-editor .field.check { align-self:center; }
+.config-editor .field label > input[type=color] { height:44px; }
+.config-editor .config-item { min-width:0; }
+.config-editor .config-item > summary { padding:12px 0; }
+.config-editor fieldset { min-width:0; }
+.config-option-photo > * { min-width:0; }
+.wheel-dialog { margin:auto; width:min(460px,95vw); max-height:96dvh; border:0; padding:20px; border-radius:10px; }
+.wheel-dialog::backdrop { background:#1118; }
+.wheel-dialog canvas { display:block; width:min(100%,46vh); margin:14px auto; cursor:grab; touch-action:none; background:#e9ebe9; }
+.wheel-dialog button { margin:3px; padding:8px 10px; }
+.wheel-dialog button:last-child { color:white; background:#151818; }
+
+.photo-picker { position:relative; display:grid; gap:6px; cursor:pointer; }
+.photo-picker span { width:fit-content; border:1px solid var(--line); border-radius:6px; padding:10px 16px; }
+.photo-picker:focus-within span { outline:2px solid currentColor; }
+.photo-picker input { position:absolute; inset:0; opacity:0; width:100%; height:100%; cursor:pointer; }
+.config-option-photo > div:last-child { flex:1 1 215px; }
+.config-editor .config-section .config-collection { margin-block:8px; }

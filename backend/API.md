@@ -165,11 +165,9 @@ Cada etapa en `stages` agrupa opciones en modo `single` o `multiple`. En modo ú
 
 La respuesta contiene `revision,basePrice,extras,total,currency,estimated,lines,whatsappUrl`. Cada línea identifica `stageId,optionId,label,price,included`. Las líneas incluidas y de serie llevan importe cero. El enlace lleva todas las líneas y el desglose de importes, con el número de la sucursal activa o el contacto global vigente. Cuando ambos faltan, el enlace vale `null`.
 
-Los medios en `visuals.exterior,wheels,lighting,interior,equipment,overhead` son listas de imágenes locales. La vista `overhead` se reserva para el resumen. Cada entrada identifica `src,alt,sourceId,rights`. `match` referencia la combinación de opciones que ilustra y `focus` permite centrar el encuadre con coordenadas porcentuales y escala de 1 a 5. Se admiten recursos instalados bajo `media/` y fotos cargadas en la unidad en `/media/{uuid}/full` o `thumb`. El editor debe registrar el fundamento del uso comercial y asignar la vista a su configuración exacta. Un grupo vacío expresa que la vista está pendiente. El objeto opcional `rig` especifica ancho/alto del plano en píxeles, carrocería y dos ruedas del modelo con centro x/y y radio en el mismo plano. El esquema y las comprobaciones ejecutables se encuentran en `src/configurator-model.ts`.
+La ficha proporciona precio y moneda. El servidor usa el precio vigente incluso si el cliente envía otro. Un cambio de importe invalida cotizaciones anteriores. El cambio de moneda exige revisar los adicionales. Se puede publicar una ficha sin fotos. Para ofrecer el configurador se requiere portada o una fotografía heredada compatible.
 
-La publicación de una unidad sigue las reglas del inventario, con fotografías opcionales. Para quitar una foto referenciada por el configurador, primero reemplazala en su editor. La consulta de WhatsApp incluye las opciones efectivas y los importes. En configuraciones extensas se resumen las líneas por su nombre comercial. Las fichas técnicas completas quedan en el configurador.
-
-En el rig, `direction` acepta `left` o `right` e indica hacia dónde apunta el auto. El semieje horizontal opcional `radiusX` permite describir la perspectiva de una rueda. `radius` es el radio vertical que relaciona rodadura y distancia recorrida.
+Las alternativas de pintura exigen `swatch` y una foto de vehículo. Las llantas opcionales requieren una foto de la pieza. Cada `option.image` registra `src,alt,sourceId,rights`. Las fotos subidas deben corresponder a la unidad y usar la versión completa. Guardar una alternativa sin imagen es posible en borrador o sin disponibilidad. El catálogo excluye pendientes y opciones que las requieran o incluyan. Las categorías descriptivas usan texto. La serie permanece en la selección y el cálculo aunque no aporte una etapa navegable.
 
 ### Editor visual de la unidad
 
@@ -185,24 +183,6 @@ Las operaciones siguientes cuelgan de `/api/admin/vehicles/:id/configurator`. Lo
 
 La tabla `configurator_photos` vincula cada carga a su vehículo. El límite de almacenamiento es de 300 fotos de estudio por unidad. La recolección de cargas sin asociar o sustituidas tiene un período de gracia de 24 horas. Solo se sirve anónimamente una foto de estudio asociada a la proyección habilitada de una unidad pública y compatible. Una foto de galería sigue las reglas de la ficha. Las rutas son locales y el servidor comprueba existencia y titularidad antes de guardar.
 
-#### Datos de escena
+#### Datos heredados
 
-- `stage.enabled` es opcional. El valor falso quita la etapa y sus recursos específicos de la proyección y el cálculo públicos. `stage.representation` admite `auto` o `descriptive`. Cada opción admite además `visual` y los campos opcionales `material`, `color`, `size` e `image` con la misma estructura de recurso que las vistas. La representación descriptiva mantiene el cálculo y evita simular el componente.
-- `visuals.profile` contiene `src,label,sourceId,rights,geometry`. El plano `geometry.width,height` tiene la proporción de la foto. `hubs` se deja vacío o contiene dos centros en píxeles, delantero primero, con `x,y,radius,face` y opcionalmente `ratio,tilt`. `radius` mide el neumático, `face` la región rotatoria. Se admite un radio de cara compartido en `wheelFace`. La superposición de otra llanta requiere ambos bujes y una imagen cuadrada de al menos 128 px por lado. El control humano confirma perspectiva y centro.
-- `geometry.headlight` admite `x,y,span`. `direction` acepta `left` o `right`, `rotation` controla el giro y `duration` la llegada en segundos de 0,5 a 3. `focus` describe punto porcentual y escala. Las vistas `interior`, `equipment` y `overhead` pueden estar calibradas en el perfil. La última requiere dimensiones en `geometry.overhead` y admite una máscara ráster local.
-- `outline` recorta la foto. `paintMask` incluye chapa y reemplaza las exclusiones e inclusiones originales. Vacía deja la fotografía sin recolorar. `staticMask` conserva partes fijas sobre las ruedas originales. `wheelFinishes` y `exteriorDetails` enlazan acabados a los identificadores de opción. El servidor limita longitud, rangos y órdenes geométricas absolutas M/L/H/V/Q/C/Z. El navegador construye las formas con atributos del DOM. No se reciben archivos SVG ni plantillas HTML.
-
-Ejemplo del fragmento opcional para una foto lateral de demostración sin detección aprobada. El identificador de fuente debe existir en la definición.
-
-```json
-{
-  "profile": {
-    "label": "Lateral ilustrativo del A 200", "src": "media/configurator/a200-profile.webp",
-    "sourceId": "clase-a-ar", "rights": "Demostración local",
-    "geometry": {"width": 1774, "height": 887, "hubs": []},
-    "direction": "left", "rotation": false, "duration": 1.35
-  }
-}
-```
-
-El [esquema visual](src/configurator-visuals.ts), las [pruebas del contrato](test/universal-configurator.test.ts) y el [recorrido de alta](test/universal.browser.ts) cubren los casos admitidos.
+El [esquema de lectura](src/configurator-visuals.ts) conserva la validación de las definiciones anteriores. La [proyección](src/configurator-model.ts) resuelve fotografías existentes, descarta las capas técnicas de la respuesta y mantiene una vista de respaldo cuando corresponde. La migración 005 conserva el original previo a la actualización. Ver [operación y respaldo](../docs/memoria/arquitectura-y-operacion.md#editor-comercial).
