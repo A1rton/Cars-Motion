@@ -15,7 +15,7 @@ Esta síntesis registra el criterio disponible y la evidencia que otro integrant
 | Rechazado | Carrocerías dibujadas, llantas geométricas genéricas y materiales que fingían ser el habitáculo. También se descartó el Porsche brillante usado en una iteración. Se eligió la foto blanca de Inicio y se alinearon ficha, versión y opciones con el 911 GT3 Touring. | [PR #37](https://github.com/A1rton/Cars-Motion/pull/37), [detalle del Porsche](../configuradores/porsche-911.md) y [auditoría](../configuradores/AUDITORIA-FOTOGRAFICA.md) |
 | Aprobado | El GT3 Touring agrega Exterior, Acabados y otros extras documentados. El equipo y los nombres de las etapas siguen un criterio común, con categorías extra donde la edición lo justifica. | [PR #37](https://github.com/A1rton/Cars-Motion/pull/37) |
 | Verificado | Una copia local puede coincidir con `main` y seguir mostrando el Carrera si una instancia portable anterior reutiliza el mismo puerto. Reiniciar de forma ordenada y confirmar la publicación en la API permitió ver el GT3 Touring con el inventario conservado. | [Diagnóstico operativo](arquitectura-y-operacion.md#si-la-carpeta-dice-una-cosa-y-el-navegador-muestra-otra) y `scripts/portable/admin-demo.mjs` |
-| Aprobado | El catálogo usa la toma de tres cuartos del GT3 Touring aportada para su tarjeta. La escena del configurador usa la toma lateral calibrada. La paleta se centra y usa flechas cuando hay más muestras, con desplazamiento horizontal táctil también para las marcas de Inicio. | `src/catalog.js`, `src/configurator.js` y `src/style.css` |
+| Aprobado | El catálogo usa la toma de tres cuartos del GT3 Touring aportada para su tarjeta. El configurador abre con la misma portada publicada en Autos. La toma lateral calibrada pertenece al diseño anterior. La paleta se centra y usa flechas cuando hay más muestras, con desplazamiento horizontal táctil también para las marcas de Inicio. | `src/catalog.js`, `src/configurator.js` y `src/style.css` |
 
 ## Antecedente del 17 de diciembre de 2026
 
@@ -26,6 +26,10 @@ Esta síntesis registra el criterio disponible y la evidencia que otro integrant
 **Obligatorio en [#47](https://github.com/A1rton/Cars-Motion/issues/47), implementación en revisión.** Este criterio reemplaza las decisiones anteriores sobre máscaras, capas, acercamientos, ruedas animadas, habitáculo y cenital. La foto de la ficha permanece visible. Solo se cambia con una fotografía real por pintura. Las llantas aparecen en las tarjetas y las demás categorías son de texto. Respetar el precio de la ficha y el cálculo validado por el servidor. Mantener opciones sin medios como pendientes y conservar su procedencia.
 
 **Recomendado.** Probar cada alta desde una cuenta con los permisos del empleado y comprobar también el resultado como visitante. Ver [evidencia y límites](arquitectura-y-operacion.md#evidencia-de-la-revisión).
+
+## Configuradores sin ejemplos
+
+**Obligatorio.** Mantener las fichas y precios. Iniciar sin opciones de ejemplo y conservar las configuraciones del panel. Mostrar las categorías visibles aunque solo tengan una opción de serie. Mantener muestras de pintura compactas y reservar el reordenamiento para categorías. La foto se encuadra completa y solo cambia al elegir una pintura con imagen. Ver la [guía](../GUIA-CONFIGURADOR.md).
 
 ## Pendientes verificados
 

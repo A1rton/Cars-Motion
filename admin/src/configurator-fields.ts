@@ -124,7 +124,8 @@ export function collection<T>(items: T[], noun: string, create: () => T, caption
         changed?.();
         summary.focus();
       };
-      actions.append(button('Subir', () => move(-1)), button('Bajar', () => move(1)), button('Quitar', () => {
+      if (noun === 'categoría') actions.append(button('Subir', () => move(-1)), button('Bajar', () => move(1)));
+      actions.append(button('Quitar', () => {
         if (!confirm('¿Quitar ' + (caption(item) || noun) + ' de esta configuración?')) return;
         items.splice(items.indexOf(item), 1);
         details.remove();

@@ -90,7 +90,8 @@ def verify_connected(package):
                 if (definition := sheets.get(v['id'])) is not None:
                     published = api('/api/public/vehicles/' + v['id'] + '/configurator')
                     assert published['definition']['market'] == definition['market']
-                    standard = [option['id'] for stage in definition['stages']
+                    assert published['definition']['stages'] == []
+                    standard = [option['id'] for stage in published['definition']['stages']
                                 for option in stage['options'] if option['standard']]
                     result = api('/api/public/vehicles/' + v['id'] + '/configurator/quote', 'POST',
                                  {'revision': published['revision'], 'selected': standard})

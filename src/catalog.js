@@ -1,3 +1,4 @@
+import { catalogCover } from './catalog-data.js'
 import { prepareButtonMotion } from './button-motion.js'
 import { fields, ranges, conditionNames, known, validPrice, matchesFilters, labelFor, normalize, collator } from './catalog-filters.js'
 import { Flip } from 'gsap/Flip'
@@ -14,15 +15,7 @@ function el(tag, className, text) {
 }
 
 function buildCard(vehicle, maker) {
-  const cover = vehicle.images?.[0]
-  // Apply the editorial crop only to the bundled GT3 Touring cover.
-  const demoPorsche = vehicle.id === 'porsche-911' && vehicle.version === 'GT3 Touring' &&
-    (vehicle.demo || vehicle.priceIllustrative) && cover?.alt === 'Porsche 911 GT3 Touring, vista lateral.'
-  const photo = demoPorsche ? {
-    src: import.meta.env.BASE_URL + 'media/catalog/studio/porsche-911-gt3-touring-frontal-1600.webp',
-    small: import.meta.env.BASE_URL + 'media/catalog/studio/porsche-911-gt3-touring-frontal-800.webp',
-    alt: 'Porsche 911 GT3 Touring plateado, vista frontal de tres cuartos.',
-  } : cover
+  const photo = catalogCover(vehicle)
   const card = el('article', 'catalog-card')
   card.dataset.id = vehicle.id
   const link = el('a', 'cm-card-link')
