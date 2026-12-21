@@ -126,6 +126,7 @@ try {
   await page.getByText('Especificaciones y equipamiento',{exact:true}).click();
   await page.getByLabel('Frenos ABS',{exact:true}).uncheck();
   await saveForm(unitEndpoint);
+  await page.getByText('Descripción y procedencia',{exact:true}).first().click();
   await page.getByLabel('Texto alternativo',{exact:true}).fill('Unidad publicada, fotografía actualizada');
   await Promise.all([
     page.waitForResponse(response => response.url().endsWith(unitEndpoint + '/photos') && response.request().method() === 'PUT' && response.ok()),
@@ -194,7 +195,7 @@ try {
   await shop.getByText('Todavía no hay vehículos publicados.').waitFor();
   // Republish the archived unit as a new vehicle after editing its condition.
   await vehicleForm.getByLabel('Condición',{exact:true}).selectOption('new');
-  await vehicleForm.getByLabel('Kilometraje (km)').fill('0');
+  assert.equal(await vehicleForm.getByLabel('Kilometraje (km)').isVisible(),false);
   assert.equal(await vehicleForm.getByLabel('Combinaciones disponibles').count(),0);
   await vehicleForm.getByLabel('Disponibilidad',{exact:true}).selectOption('available');
   await saveForm(unitEndpoint,'published');

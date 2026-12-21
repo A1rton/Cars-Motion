@@ -10,6 +10,10 @@ const column = (key: string) => '`' + key + '`';
 
 export const publicCondition = `v.publication='published' AND b.active AND m.active AND (v.version_id IS NULL OR ver.active)`;
 export const visibleConfigurator = `c.vehicle_id=v.id AND v.\`condition\`='new' AND c.enabled
+  AND v.price IS NOT NULL AND v.currency=JSON_UNQUOTE(JSON_EXTRACT(c.definition,'$.currency'))
+  AND (EXISTS(SELECT 1 FROM photos p WHERE p.vehicle_id=v.id)
+    OR JSON_EXTRACT(c.definition,'$.visuals.profile.src') IS NOT NULL
+    OR JSON_EXTRACT(c.definition,'$.visuals.exterior[0].src') IS NOT NULL)
   AND c.model_id=v.model_id AND c.version_id=v.version_id AND c.model_year=v.year
   AND JSON_UNQUOTE(JSON_EXTRACT(c.definition,'$.version'))=ver.name
   AND JSON_UNQUOTE(JSON_EXTRACT(c.definition,'$.model')) IN (m.name,CONCAT(b.name,' ',m.name))`;
@@ -165,8 +169,10 @@ export async function registerInventory(app: FastifyInstance, db: Database, clea
       count(CASE WHEN availability='available' THEN 1 END) AS available,
       count(CASE WHEN availability='out_of_stock' THEN 1 END) AS out_of_stock,
       count(CASE WHEN featured THEN 1 END) AS featured FROM vehicles`)).rows[0];
-    const recent = (await db.query(`SELECT a.action,a.entity_id,a.created_at FROM audit_log a
-      WHERE action LIKE 'vehicle.%' OR action LIKE 'photo.%' ORDER BY id DESC LIMIT 12`)).rows;
+    const recent = (await db.query(`SELECT a.action,a.entity_id,a.created_at,CONCAT_WS(' ',b.name,m.name,ver.name) AS vehicle FROM audit_log a
+      LEFT JOIN vehicles v ON v.id=a.entity_id LEFT JOIN models m ON m.id=v.model_id
+      LEFT JOIN brands b ON b.id=m.brand_id LEFT JOIN versions ver ON ver.id=v.version_id
+      WHERE action LIKE 'vehicle.%' OR action LIKE 'photo.%' ORDER BY a.id DESC LIMIT 12`)).rows;
     return { counts, recent };
   });
   app.get('/api/admin/audit', async request => {
@@ -223,6 +229,9 @@ export async function registerInventory(app: FastifyInstance, db: Database, clea
       const values = Object.values(data).map(value => typeof value === 'object' && value !== null ? JSON.stringify(value) : value);
       values.push(id);
       await client.query(`UPDATE vehicles SET ${keys.map((key, i) => column(key) + '=$' + (i + 1)).join(',')},revision=revision+1,updated_at=now() WHERE id=$${values.length}`, values);
+      if (Number(before.price) !== Number(data.price) || before.currency !== data.currency) {
+        await client.query('UPDATE vehicle_configurators SET revision=revision+1 WHERE vehicle_id=$1',[id]);
+      }
       await audit(client, request.user!.id, 'vehicle.update', id, { before, after: data });
       return { id };
     });

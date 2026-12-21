@@ -1,7 +1,6 @@
 import { randomUUID } from 'node:crypto';
-import { access, constants, copyFile, readFile } from 'node:fs/promises';
+import { access, constants, copyFile } from 'node:fs/promises';
 import { join } from 'node:path';
-import sharp from 'sharp';
 import type { FastifyRequest } from 'fastify';
 import { authorized, permit } from './auth.js';
 import type { Config } from './config.js';
@@ -11,7 +10,7 @@ import { HttpError } from './errors.js';
 import { cleanStorage, filePaths, receivePhoto } from './storage.js';
 
 const photoPath = /^\/?media\/([^/]+)\/(full|thumb)$/;
-const local = (path?: string) => path?.replace(/^\//,'');
+
 
 async function photos(client: Transaction, vehicleId: string) {
   const {rows} = await client.query(`SELECT id,storage_key,width,height FROM photos WHERE vehicle_id=$1
@@ -21,47 +20,27 @@ async function photos(client: Transaction, vehicleId: string) {
 
 export async function verifyMedia(client: Transaction, config: Config, vehicleId: string, definition: Configurator, draft=false) {
   const available = await photos(client,vehicleId);
-  const p = definition.visuals.profile;
-  const wheels = new Set<string>();
   if (!draft) for (const stage of definition.stages) {
-    if (stage.kind !== 'wheels' || stage.enabled === false || stage.representation === 'descriptive') continue;
-    for (const option of stage.options) {
-      if (option.representation !== 'visual' || !option.available) continue;
-      if (!option.image || p?.geometry.hubs.length !== 2) {
-        throw new HttpError(400,option.label + ': calibrá los dos bujes y cargá la foto de la llanta o elegí el modo descriptivo.');
+    if (stage.enabled === false || !['colors','wheels'].includes(stage.kind)) continue;
+    if (stage.mode !== 'single') throw new HttpError(400,'Elegí una sola opción por vez en ' + stage.title + '.');
+    for (const o of stage.options) {
+      if (!o.available || o.standard) continue;
+      if (!o.image || o.image.src.endsWith('/thumb') || o.image.match.some(id => id !== o.id)) {
+        throw new HttpError(400,'Cargá la foto de ' + o.label + ' o dejá la opción sin disponibilidad.');
       }
-      wheels.add(local(option.image.src)!);
+      if (stage.kind === 'colors' && !o.swatch) throw new HttpError(400,'Elegí la muestra de ' + o.label + '.');
     }
   }
   for (const path of mediaPaths(definition)) {
     const photo = photoPath.exec(path);
     let file = join(config.PUBLIC_DIST,path);
-    let full: {width:number;height:number} | undefined;
     if (photo) {
       const item = available.get(photo[1]);
       if (!item) throw new HttpError(400,'Elegí una foto cargada en esta unidad.');
-      if (photo[2] === 'full') full = {width:item.width,height:item.height};
       file = filePaths(config.STORAGE_DIR,item.storage_key)[photo[2] === 'full' ? 0 : 1];
     }
-    // A lower resolution calibration plane is valid only at the same aspect ratio.
-    const plane = path === local(p?.src) ? p?.geometry :
-      path === local(p?.overhead?.src) || path === local(p?.overhead?.mask) ? p?.geometry.overhead : undefined;
-    try {
-      await access(file);
-      if (plane || wheels.has(path)) {
-        // Passing a buffer avoids libvips caching open file handles on Windows.
-        const {width,height} = full || await sharp(await readFile(file)).metadata();
-        if (wheels.has(path) && (width !== height || width < 128)) {
-          throw new HttpError(400,'Para superponer la llanta usá una foto cuadrada de al menos 128 × 128 px, con el buje centrado, o elegí el modo descriptivo.');
-        }
-        if (plane && Math.abs(width * plane.height / (height * plane.width) - 1) > .005) {
-          throw new HttpError(400,'La fotografía cambió de proporción. Volvé a calibrar el encuadre.');
-        }
-      }
-    } catch (error) {
-      if (error instanceof HttpError) throw error;
-      throw new HttpError(400,'El recurso visual aún no está instalado: ' + path);
-    }
+    try { await access(file); }
+    catch { throw new HttpError(400,'No encontramos una de las fotos. Volvé a cargarla.'); }
   }
 }
 
@@ -70,6 +49,11 @@ export async function verifyMedia(client: Transaction, config: Config, vehicleId
 export async function linkPhotos(client: Transaction, id: string, definition: Configurator, enabled: boolean) {
   const {rows} = await client.query('SELECT id,unused_since,exposed FROM configurator_photos WHERE vehicle_id=$1 FOR UPDATE',[id]);
   const used = mediaPaths(definition);
+  const {rows:[backup]} = await client.query('SELECT definition FROM configurator_archive WHERE vehicle_id=$1',[id]);
+  if (backup) {
+    const original = typeof backup.definition === 'string' ? JSON.parse(backup.definition) : backup.definition;
+    for (const path of mediaPaths(original)) used.add(path);
+  }
   const visible = enabled ? mediaPaths(publicDefinition(definition)) : new Set<string>();
   for (const row of rows) {
     const inSet = (set:Set<string>) => set.has('media/' + row.id + '/full') || set.has('media/' + row.id + '/thumb');

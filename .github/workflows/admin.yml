@@ -57,7 +57,6 @@ jobs:
             if curl -fsS http://127.0.0.1:43261/ -o /dev/null; then break; fi
             sleep 1
           done
-          node scripts/test-calibration.mjs
           node scripts/test-configurator.mjs
           node scripts/test-configurator-catalog.mjs
       - uses: actions/upload-artifact@v6

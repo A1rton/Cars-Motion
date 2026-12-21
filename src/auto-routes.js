@@ -149,7 +149,7 @@ export function mountAutoRoutes({ signal, closeOverlays, contact, reduced, refre
         return render()
       }
       if (background && configurator) {
-        configurator.refresh()
+        configurator.refresh(model)
         return
       }
       configurator = mountConfigurator(studio, model, { connected, reduced })

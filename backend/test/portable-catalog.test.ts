@@ -5,7 +5,7 @@ import { join, resolve } from 'node:path';
 import test from 'node:test';
 import { buildApp } from '../src/app.js';
 import { bootstrap } from '../src/auth.js';
-import { calculateQuote, parseConfigurator } from '../src/configurator-model.js';
+import { calculateQuote, parseConfigurator, publicDefinition } from '../src/configurator-model.js';
 import { changeSelection, standardSelection, previewQuote } from '../../src/configurator-selection.js';
 import { migrate } from '../src/db.js';
 import { fixture, login } from './helpers.js';
@@ -41,7 +41,7 @@ test('demo portable: plantillas del inventario, precios, control de revisión y 
       assert.equal(vehicle.configuratorUrl, '#autos/ficha/' + id + '/configurar');
       assert.equal(vehicle.price, definition.basePrice);
       const url = path + '/configurator';
-      assert.deepEqual((await app.inject(url)).json(), {revision:1,definition});
+      assert.deepEqual((await app.inject(url)).json(), {revision:1,definition:publicDefinition(definition)});
       const selected = standardSelection(definition);
       const result = await app.inject({method:'POST',url:url+'/quote',headers:{origin:config.APP_ORIGIN},payload:{revision:1,selected}});
       assert.equal(result.statusCode, 200, result.body);
@@ -60,6 +60,7 @@ test('demo portable: plantillas del inventario, precios, control de revisión y 
     const url = '/api/admin/vehicles/porsche-911/configurator';
     const publicUrl = url.replace('/admin/', '/public/');
     const { definition } = (await app.inject({url, headers})).json();
+    const catalogPrice = definition.basePrice;
     definition.basePrice = 200001;
     const save = async (revision: number, enabled: boolean) => {
       const update = await app.inject({method:'PUT', url, headers, payload:{revision, enabled, definition}});
@@ -67,7 +68,8 @@ test('demo portable: plantillas del inventario, precios, control de revisión y 
     };
     await save(1, true);
     await install();
-    assert.equal((await app.inject(publicUrl)).json().definition.basePrice, 200001);
+    assert.equal((await app.inject(publicUrl)).json().definition.basePrice, catalogPrice);
+    definition.basePrice = catalogPrice;
     await save(2, false);
     await db.query('DELETE FROM vehicles WHERE id=$1', [original]);
     await install();
@@ -269,4 +271,26 @@ test('migración de perfiles fotográficos sin pérdida de cambios ni restauraci
   } finally {
     await context.close();
   }
+});
+
+test('la migración comercial conserva una copia de la revisión previa incluso si se repite', async () => {
+  const ctx = await fixture();
+  const {db,config} = ctx;
+  try {
+    const seed = await portableSeed(config.STORAGE_DIR);
+    await seed(db,repo,config.STORAGE_DIR);
+    const snapshot = async () => {
+      await db.query("DELETE FROM schema_migrations WHERE name='005_commercial_archive.sql'");
+      await migrate(db);
+    };
+    const {rows:[before]} = await db.query('SELECT revision,enabled,definition FROM vehicle_configurators WHERE vehicle_id=$1',[original]);
+    await snapshot();
+    await db.query('UPDATE vehicle_configurators SET revision=revision+1,enabled=0 WHERE vehicle_id=$1',[original]);
+    await snapshot();
+    const {rows:[backup]} = await db.query('SELECT revision,enabled,definition FROM configurator_archive WHERE vehicle_id=$1',[original]);
+    assert.deepEqual(backup,before);
+    const {rows:[live]} = await db.query('SELECT revision,enabled FROM vehicle_configurators WHERE vehicle_id=$1',[original]);
+    assert.equal(live.revision,before.revision+1);
+    assert.equal(!!live.enabled,false);
+  } finally { await ctx.close(); }
 });

@@ -1,14 +1,10 @@
 import { vehicles, demoDefinition } from '../../src/catalog-data.js';
 import { action, api, bindForm, formFooter, notify, type Row } from './ui';
-import { button, collection, el, grid, input, optionalBlock, section } from './configurator-fields';
-import { amount, ownSource, sourcesSection, stagesSection } from './configurator-options';
-import { mediaEditor } from './configurator-media';
-import { notices, preview } from './configurator-preview';
+import { button, el, grid, input, section } from './configurator-fields';
+import { photoPreview, stagesSection } from './configurator-options';
+import { preview } from './configurator-preview';
+import { prepareOptions } from '../../backend/src/commercial-options';
 import './configurator.css';
-
-const views = [['exterior','Exterior'],['wheels','Ruedas'],['lighting','Ópticas'],['interior','Habitáculo y asientos'],['equipment','Tablero y equipamiento'],['overhead','Vista cenital del resumen']];
-const required = {required:true};
-const coordinate = {type:'number',min:0,max:16384,step:0.01,required:true};
 
 const normalize = (value: unknown) => String(value ?? '').normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/[^a-z0-9]/g, '');
 const bodyType = (value: unknown) => normalize(value).replace(/^sedan$/, 'berlina').replace(/^hatchback$/, 'compacto');
@@ -23,14 +19,12 @@ function matchingTemplates(vehicle: Row) {
         normalize(vehicle.version) !== normalize(template.version) ||
         Number(vehicle.year) !== template.year ||
         (vehicle.category && bodyType(vehicle.category) !== bodyType(reference.category))) return [];
-    const model = template.stages.find((stage: Row) => stage.kind === 'model')?.options[0];
-    const edition = [reference.reference, model?.description].filter(Boolean).join(' · ');
     const title = [vehicle.brand_name,template.model,template.version].join(' ') + ' · ' + template.year + ' · ' + template.market;
-    return [{id,template,title,edition}];
+    return [{id,template,title}];
   });
 }
 
-export async function renderConfigurator(main: HTMLElement, id: string, writable: boolean) {
+export async function renderConfigurator(main: HTMLElement, id: string, writable: boolean, canUpload: boolean) {
   const path = 'admin/vehicles/' + encodeURIComponent(id);
   const [vehicle, saved] = await Promise.all([api(path), api(path + '/configurator')]);
   const back = el('a', 'Volver al vehículo', 'back');
@@ -45,12 +39,12 @@ export async function renderConfigurator(main: HTMLElement, id: string, writable
     return;
   }
   let definition: Row = saved.definition ?? {
-    model:vehicle.name,version:vehicle.version ?? '',year:vehicle.year ?? '',market:'Argentina',
-    currency:vehicle.currency ?? 'USD',basePrice:vehicle.price == null ? '' : Number(vehicle.price),estimated:true,
-    sources:[ownSource()],stages:[],visuals:{},
+    model:vehicle.name,version:vehicle.version ?? '',year:vehicle.year ?? '',market:'Local',
+    currency:vehicle.currency ?? 'USD',basePrice:vehicle.price == null ? '' : Number(vehicle.price),estimated:false,
+    sources:[],stages:[],visuals:{},
   };
   const endpoint = path + '/configurator';
-  const availability = {enabled:saved.enabled};
+
   const form = el('form','','config-editor');
   main.append(form);
   form.addEventListener('invalid', event => {
@@ -59,40 +53,12 @@ export async function renderConfigurator(main: HTMLElement, id: string, writable
       if (parent instanceof HTMLDetailsElement) parent.open = true;
     }
   },true);
-  function updateNotices() {
-    const current = form.querySelector<HTMLDetailsElement>('.config-section .config-notices');
-    if (!current) return;
-    const next = notices(definition);
-    next.open = current.open;
-    current.replaceWith(next);
-  }
-  form.addEventListener('change',updateNotices);
-  form.addEventListener('click',event => {
-    if (event.target instanceof HTMLButtonElement) requestAnimationFrame(updateNotices);
+  let dirty=false;
+  form.addEventListener('input',()=>{
+    dirty=true;
+    const error=form.querySelector('.form-error');
+    if(error?.textContent) error.textContent='';
   });
-  function sourceChoices(): [string,string][] {
-    return definition.sources.filter((s: Row) => s.id).map((s: Row) => [s.id,s.title || s.id]);
-  }
-  function optionChoices(except?: Row): [string,string][] {
-    return definition.stages.flatMap((s: Row) => s.options.filter((o: Row) => o.id && o !== except)
-      .map((o: Row) => [o.id,[s.title,o.label || o.id].filter(Boolean).join(' · ')]));
-  }
-  function rigFields(rig: Row, assetFields: (asset: Row) => HTMLElement[]) {
-    rig.direction ??= 'left';
-    const dimensions = grid(input(rig,'width','Ancho del plano (px)',{...coordinate,min:1,step:1}),
-      input(rig,'height','Alto del plano (px)',{...coordinate,min:1,step:1}),
-      input(rig,'direction','Dirección de la marcha',{choices:[['left','Hacia la izquierda'],['right','Hacia la derecha']]}));
-    const body = el('div','','config-part');
-    body.append(el('h3','Carrocería sin ruedas'),...assetFields(rig.body));
-    const wheels = rig.wheels.map((w: Row,i: number) => {
-      const part = el('div','','config-part');
-      part.append(el('h3','Rueda ' + (i + 1)),grid(input(w,'x','Centro horizontal (px)',coordinate),
-        input(w,'y','Centro vertical (px)',coordinate),input(w,'radius','Radio vertical (px)',{...coordinate,min:.01}),
-        input(w,'radiusX','Radio horizontal (px)',{...coordinate,min:.01,optional:true,required:false})),...assetFields(w.asset));
-      return part;
-    });
-    return [dimensions,body,...wheels];
-  }
   const matches = matchingTemplates(vehicle);
   const compatible: Row[] = saved.templates || [];
   function templatesBlock(identity: HTMLElement) {
@@ -107,81 +73,110 @@ export async function renderConfigurator(main: HTMLElement, id: string, writable
       const selected = matches.find(item => item.id === choice.id);
       const title = choices.find(([key]) => key === choice.id)![1];
       if (!confirm('¿Confirmás que coinciden el mercado, la generación y la carrocería de esta unidad?\n\n' +
-          title + '\n' + (selected?.edition ?? '') + '\n\nSe reemplazará el contenido del formulario. Si la moneda coincide se conservará el precio base de la ficha. Revisá precios, fotos y permisos antes de publicar.')) return;
+          title + '\n\nSe reemplazarán las opciones. Revisá precios, fotos y permisos antes de publicar.')) return;
       const fields = form.querySelector('fieldset')!;
       fields.disabled = true;
       try {
         const copy = selected ? structuredClone(selected.template) : (await api(endpoint + '/copy','POST',{id:choice.id.slice(5)})).definition;
         copy.model = vehicle.name;
         copy.version = vehicle.version;
-        if (vehicle.price != null && vehicle.currency === copy.currency) copy.basePrice = Number(vehicle.price);
+        if (vehicle.currency && vehicle.currency !== copy.currency) throw Error('Elegí una plantilla en la moneda del vehículo.');
+        prepareOptions(copy.stages);
+        copy.visuals = {};
         definition = copy;
         draw();
         notify('Plantilla cargada. Revisá la configuración antes de guardarla.');
       } finally { fields.disabled = false; }
     }));
-    identity.append(grid(select,load));
+    const templates=el('details','','config-more');
+    templates.append(el('summary','Usar opciones de otra unidad'),grid(select,load));
+    identity.append(templates);
   }
   function draw() {
     const fields = el('fieldset');
     fields.disabled = !writable;
-    const media = mediaEditor(vehicle,definition,endpoint,writable,sourceChoices,optionChoices,draw);
-    const identity = section('Modelo y mercado',grid(input(definition,'model','Modelo de la unidad',required),input(definition,'version','Versión exacta',required),
-      input(definition,'year','Año modelo',{type:'number',min:1900,max:2200,required:true}),input(definition,'market','Mercado',required)));
-    templatesBlock(identity);
-    const visuals = section('Otras vistas',el('p','Agregá una vista de referencia o vinculala con la combinación de opciones que muestra. Para una sola opción, también podés cargarla en su etapa.'));
-    for (const [key,name] of views) {
-      const area = el('details','','config-item');
-      area.append(el('summary',name),collection<Row>(definition.visuals[key] ??= [],'imagen',media.blank,a => a.alt,media.imageFields,writable));
-      visuals.append(area);
+    const cover = vehicle.images[0]?.src || definition.visuals.exterior?.[0]?.src;
+    const status = el('div','','config-overview');
+    if (cover) status.append(photoPreview(cover));
+    const details = el('div');
+    const price = vehicle.price==null ? 'Completá el precio en la ficha.' :
+      vehicle.currency+' '+Number(vehicle.price).toLocaleString('es-AR');
+    details.append(el('strong',price),el('p',saved.enabled?'Configurador publicado':saved.definition?'Borrador':'Sin publicar'));
+    if (!cover) details.append(el('p','Agregá una portada en la ficha para ver el auto.'));
+    if (canUpload && writable && !vehicle.images.length) {
+      const picker=el('label','','photo-picker');
+      const file=el('input');
+      file.type='file';
+      file.accept='image/jpeg,image/png,image/webp';
+      picker.append(el('span','Agregar portada a la ficha'),file);
+      details.append(picker);
+      file.onchange=()=>action(async()=>{
+        const selected=file.files?.[0];
+        file.value='';
+        if(!selected) return;
+        const data=new FormData();
+        data.append('file',selected);
+        const alt=[vehicle.brand_name,vehicle.name,vehicle.version].filter(Boolean).join(' ').slice(0,300);
+        const query=new URLSearchParams({revision:String(vehicle.revision),alt,real_unit:'false'});
+        fields.disabled=true;
+        try {
+          await api(path+'/photos?'+query,'POST',data);
+          Object.assign(vehicle,await api(path));
+          draw();
+          notify('Portada guardada en la ficha.');
+        } finally { fields.disabled=false; }
+      });
+    } else if (canUpload) {
+      const replace=el('a',cover?'Cambiar portada':'Agregar portada','back');
+      replace.href=back.href;
+      replace.onclick=()=>!dirty || confirm('¿Volver a la ficha sin guardar los cambios de las opciones?');
+      details.append(replace);
     }
-    const rig = el('details','','config-more');
-    rig.append(el('summary','Avanzado · Capas independientes'),
-      el('p','Solo para recursos ya separados en carrocería y dos ruedas. Para una foto completa usá Fotografía lateral.'),
-      optionalBlock(definition.visuals,'rig','Entrada con ruedas sincronizadas',() => ({
-        width:'',height:'',body:media.blank(),wheels:[0,1].map(() => ({asset:media.blank(),x:'',y:'',radius:''})),
-      }),item => rigFields(item,media.imageFields),writable));
-    visuals.append(rig);
-    const status = saved.enabled ? 'Configurador habilitado' : saved.definition ? 'Borrador guardado' : 'Sin publicar';
-    const subtitle = vehicle.publication === 'published'
-      ? 'La ficha está publicada. Al deshabilitar el configurador y guardar se retira el botón Configurar.'
-      : 'El botón Configurar aparecerá cuando publiques la ficha y habilites el configurador.';
-    const enable = input(availability,'enabled','Habilitar configurador público',{type:'checkbox'});
-    const price = section('Precio y publicación',el('p',status + ' · ' + subtitle),
-      grid(input(definition,'basePrice','Precio base',amount),input(definition,'currency','Moneda',{choices:[['ARS','Pesos argentinos'],['USD','Dólares estadounidenses']],required:true}),
-        input(definition,'estimated','Precios estimados de demostración',{type:'checkbox'}),enable));
-    const checks = notices(definition);
-    checks.open = true;
-    price.append(checks);
-    fields.append(identity,sourcesSection(definition,writable),media.profileSection(),
-      stagesSection(definition,writable,sourceChoices,optionChoices,media.optionImage,draw),visuals,price);
+    status.append(details);
+    const previousModel=normalize(definition.model);
+    const changed=previousModel!==normalize(vehicle.name) && previousModel!==normalize(vehicle.brand_name+' '+vehicle.name)
+      || normalize(definition.version)!==normalize(vehicle.version) || Number(definition.year)!==Number(vehicle.year);
+    if(changed) details.append(el('p','Cambió el modelo, la versión o el año. Revisá si las opciones corresponden a esta unidad antes de publicar.'));
+    definition.model=vehicle.name;
+    definition.version=vehicle.version;
+    definition.year=vehicle.year;
+    definition.basePrice=Number(vehicle.price);
+    if (definition.currency!==vehicle.currency && vehicle.currency && saved.definition) {
+      details.append(el('p','Cambió la moneda. Revisá los adicionales antes de publicar.'));
+    }
+    definition.currency=vehicle.currency || definition.currency;
+    const overview=section('Ficha del vehículo',status);
+    templatesBlock(overview);
+    fields.append(overview,stagesSection(definition,vehicle,writable,endpoint,form));
+    if (definition.estimated) fields.append(input(definition,'estimated','Importes de demostración',{type:'checkbox'}));
     form.replaceChildren(fields);
     if (writable) {
-      const footer = el('div','','editor-save');
-      footer.innerHTML = formFooter(saved.enabled ? 'Guardar configuración' : 'Guardar borrador',
-        '<button type="submit" value="preview">Vista previa</button>');
-      if (!saved.enabled) {
-        const save = footer.querySelector<HTMLButtonElement>('button.primary')!;
-        save.classList.remove('primary');
-        save.value = 'draft';
-        const publish = el('button','Publicar configurador','primary');
-        publish.type = 'submit';
-        publish.value = 'publish';
-        footer.querySelector('.form-actions')!.append(publish);
-        const update = () => { save.hidden = availability.enabled; };
-        enable.addEventListener('change',update);
-        update();
-      }
+      const footer=el('div','','editor-save');
+      footer.innerHTML=formFooter(saved.enabled?'Guardar y publicar':'Publicar configurador',
+        '<button type="submit" value="preview">Vista previa</button><button type="submit" value="draft">'+
+        (saved.enabled?'Pasar a borrador':'Guardar borrador')+'</button>');
+      footer.querySelector('button.primary')!.setAttribute('value','publish');
+      const actions=footer.querySelector('.form-actions')!;
+      actions.append(actions.querySelector('.primary')!);
       form.append(footer);
     }
   }
   draw();
   if (writable) bindForm(form,async event => {
-    if (form.querySelector('[aria-busy=true]')) throw new Error('Esperá a que terminen de cargarse las fotografías.');
     const fields = form.querySelector('fieldset')!;
-    if (fields.disabled) throw new Error('Esperá a que termine la operación.');
-    const intent = (event.submitter as HTMLButtonElement | null)?.value;
-    const enabled = intent === 'publish' || (intent !== 'draft' && availability.enabled);
+    if (fields.disabled || form.querySelector('[aria-busy=true]')) throw Error('Esperá a que se termine de cargar la foto.');
+    const intent=(event.submitter as HTMLButtonElement | null)?.value;
+    const enabled=intent==='publish';
+    if (!intent) return;
+    if (intent==='draft' && saved.enabled && !confirm('¿Retirar el configurador del catálogo y guardar como borrador?')) return;
+    if (!vehicle.version || !vehicle.year) throw Error('Completá versión y año en la ficha del vehículo.');
+    for (const s of definition.stages) {
+      if(!s.title) throw Error('Completá el nombre de cada categoría.');
+      for(const o of s.options) {
+        if(!o.label || typeof o.price!=='number') throw Error('Completá nombre y adicional en '+s.title+'.');
+        if(o.image) o.image.alt=o.label;
+      }
+    }
     fields.disabled = true;
     try {
       if (intent === 'preview') {
@@ -191,9 +186,11 @@ export async function renderConfigurator(main: HTMLElement, id: string, writable
       }
       const result = await api(endpoint,'PUT',{revision:saved.revision,enabled,definition});
       Object.assign(saved,result);
-      availability.enabled = result.enabled;
+
       definition = result.definition;
-      notify(result.enabled ? 'Configuración habilitada y guardada.' : 'Borrador guardado. Configurador deshabilitado.');
+      dirty=false;
+      notify(!result.enabled ? 'Borrador guardado.' : vehicle.publication==='published' ? 'Configurador publicado.' : 'Opciones guardadas. Publicá el vehículo para mostrarlas.');
+      if (result.enabled && vehicle.publication!=='published') { location.hash=back.hash; return; }
       draw();
     } finally { fields.disabled = false; }
   });

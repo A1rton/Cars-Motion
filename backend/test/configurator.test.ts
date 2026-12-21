@@ -17,7 +17,7 @@ test('configurador publicado, revisión, precio efectivo, restricciones y contac
     await db.query("INSERT INTO models (id,brand_id,name) VALUES ('model','porsche','Modelo de ensayo')");
     await db.query("INSERT INTO versions (id,model_id,name) VALUES ('version','model','Prueba')");
     await db.query("INSERT INTO branches (id,name,whatsapp) VALUES ('branch','Local de prueba','+5491111111111')");
-    await db.query("INSERT INTO vehicles (id,internal_code,model_id,version_id,\`condition\`,year,branch_id,publication,specifications) VALUES ('unit','TEST','model','version','new',2023,'branch','published','{}')");
+    await db.query("INSERT INTO vehicles (id,internal_code,model_id,version_id,\`condition\`,year,branch_id,publication,specifications,price,currency) VALUES ('unit','TEST','model','version','new',2023,'branch','published','{}',10000.13,'USD')");
     const publicUrl = '/api/public/vehicles/unit/configurator';
     const adminUrl = '/api/admin/vehicles/unit/configurator';
     const quote = (selected: string[], extra: Record<string,unknown> = {}) => app.inject({method:'POST',url:publicUrl+'/quote',
@@ -26,7 +26,7 @@ test('configurador publicado, revisión, precio efectivo, restricciones y contac
     const definition = {model:'Modelo de ensayo',version:'Prueba',year:2023,market:'Argentina',currency:'USD',estimated:true,basePrice:10000.13,
       sources:[{id:'manual',title:'Fuente de prueba',url:'https://example.test/manual',market:'Argentina',consulted:'2026-12-01'}],
       visuals:{}, stages:[
-        {id:'paint',kind:'colors',title:'Color',mode:'single',options:[entry('base',true,0),entry('special',false,200.75)]},
+        {id:'paint',kind:'interior',title:'Color',mode:'single',options:[entry('base',true,0),entry('special',false,200.75)]},
         {id:'parts',kind:'equipment',title:'Equipo',mode:'multiple',options:[entry('standard',true,0),{...entry('sound',false,100.12),facts:['Parlantes de prueba']},
           {...entry('unavailable',false,50),available:false}]},
         {id:'kits',kind:'packages',title:'Paquetes',mode:'multiple',options:[{...entry('kit',false,400.42),includes:['sound'],requires:['special']},
@@ -42,11 +42,12 @@ test('configurador publicado, revisión, precio efectivo, restricciones y contac
     assert.equal((await put({...body,definition:{...definition,year:2022}})).statusCode,400);
     const photo = {src:'media/missing.webp',alt:'Vista',sourceId:'manual',rights:'Material de prueba'};
     assert.equal((await put({...body,definition:{...definition,visuals:{exterior:[photo]}}})).statusCode,400);
+    await db.query("INSERT INTO photos (id,vehicle_id,storage_key,alt,cover,width,height) VALUES (UUID(),'unit',UUID(),'Portada',true,1200,800)");
     const results = await Promise.all([put(body),put(body)]);
     assert.deepEqual(results.map(r => r.statusCode).sort(),[200,409],results.map(r=>r.body).join('\n'));
     assert.equal((await app.inject(publicUrl)).json().revision,1);
     assert.equal(await advertised(),'#autos/ficha/unit/configurar');
-    const vehicle = {condition:'new',identity:{brand:'Porsche',model:'Modelo de ensayo',version:'Prueba'},year:2023};
+    const vehicle = {price:10000.13,currency:'USD',condition:'new',identity:{brand:'Porsche',model:'Modelo de ensayo',version:'Prueba'},year:2023};
     for (const [publication,revision] of [['archived',1],['published',2]]) {
       const response = await app.inject({method:'PUT',url:'/api/admin/vehicles/unit',headers,payload:{...vehicle,publication,revision}});
       assert.equal(response.statusCode,200,response.body);

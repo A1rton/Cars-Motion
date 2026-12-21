@@ -2,7 +2,11 @@
 
 El A 200 W177 actualizado de Argentina es la referencia de calidad y comportamiento del configurador. La [ficha de fuentes](../CONFIGURADOR-FUENTES.md) distingue modelo, equipo y procedencia de las imágenes. El [recorrido técnico](../CONFIGURADOR-ESTUDIO.md) registra la evolución de la cámara y las transiciones. El A 200 anterior al rediseño tiene [su propia ficha](../configuradores/mercedes-a200.md).
 
-## Capturas comparables
+## Criterio comercial vigente en esta rama
+
+La [simplificación #47](https://github.com/A1rton/Cars-Motion/issues/47) sustituye los requisitos históricos de pintura simulada, bujes, vistas interiores y cenitales. Se mantienen la pantalla completa, la tipografía, la entrada lateral, las transiciones, el movimiento reducido y el contador del precio. El A 200 de demostración conserva su imagen existente y va al resumen mientras falten alternativas reales. Compará [escritorio](capturas/comercial-a200.png) y [celular](capturas/comercial-a200-movil.png). Para comprobar una selección con fotos y adicionales consultá la [guía del editor](../GUIA-CONFIGURADOR.md).
+
+## Capturas históricas y criterios anteriores
 
 Capturas del sitio autónomo compilado en `d6146c9`, en Edge, a escala 1 y con movimiento reducido para registrar el estado final. Escritorio a 1440 × 900 y celular a 390 × 844. En ambas resoluciones el perfil comienza en Blanco polar, y se selecciona Azul denim antes de entrar al habitáculo y al resumen. Son importes de demostración. Las capturas muestran posiciones y encuadres. Las transiciones se comprueban aparte con movimiento activado.
 

@@ -45,7 +45,7 @@ export function input(row: Row, key: string, title: string, spec: Spec = {}) {
       const current = row[key];
       const keys: string[] = Array.isArray(current) ? current : current ? [current] : [];
       const known = new Set(choices.map(([id]) => id));
-      const missing = keys.filter(id => !known.has(id)).map((id): Choice => [id, id + ' · referencia pendiente']);
+      const missing = keys.filter(id => !known.has(id)).map((id): Choice => [id, 'Opción retirada']);
       select.replaceChildren();
       if (!spec.multiple && (!spec.required || !keys.length)) select.append(new Option('Seleccionar', ''));
       for (const [id, text] of [...choices, ...missing]) select.append(new Option(text, id, false, keys.includes(id)));
@@ -88,12 +88,14 @@ export function input(row: Row, key: string, title: string, spec: Spec = {}) {
   return wrapper;
 }
 
-export function collection<T>(items: T[], noun: string, create: () => T, caption: (item: T) => string, fields: (item: T) => HTMLElement[], writable: boolean, removed?: (item: T) => void) {
+export function collection<T>(items: T[], noun: string, create: () => T, caption: (item: T) => string, fields: (item: T) => HTMLElement[], writable: boolean, removed?: (item: T) => void, changed?: () => void) {
   const root = el('div', '', 'config-collection');
   const list = el('div', '', 'config-list');
+  const accordion = crypto.randomUUID();
   root.append(list);
   function show(item: T) {
     const details = el('details', '', 'config-item');
+    details.name = accordion;
     const summary = el('summary', caption(item) || noun);
     const content = el('div');
     let opened = false;
@@ -104,6 +106,7 @@ export function collection<T>(items: T[], noun: string, create: () => T, caption
     }
     const updateCaption = () => { summary.textContent = caption(item) || noun; };
     content.addEventListener('input', updateCaption);
+    content.addEventListener('change', updateCaption);
     details.ontoggle = () => {
       updateCaption();
       if (details.open) createFields();
@@ -118,6 +121,7 @@ export function collection<T>(items: T[], noun: string, create: () => T, caption
         const other = list.children[target];
         if (step < 0) other.before(details);
         else other.after(details);
+        changed?.();
         summary.focus();
       };
       actions.append(button('Subir', () => move(-1)), button('Bajar', () => move(1)), button('Quitar', () => {
@@ -125,6 +129,7 @@ export function collection<T>(items: T[], noun: string, create: () => T, caption
         items.splice(items.indexOf(item), 1);
         details.remove();
         removed?.(item);
+        changed?.();
       }));
       details.append(actions);
     }
@@ -135,33 +140,11 @@ export function collection<T>(items: T[], noun: string, create: () => T, caption
   if (writable) root.append(button('Agregar ' + noun, () => {
     const item = create();
     items.push(item);
+    changed?.();
     const {details, createFields} = show(item);
     createFields();
     details.open = true;
     details.querySelector<HTMLElement>('input,select,textarea')?.focus();
   }));
   return root;
-}
-
-export function optionalBlock(parent: Row, key: string, label: string, create: () => Row, fields: (item: Row) => HTMLElement[], writable: boolean) {
-  const block = el('div', '', 'config-optional');
-  function draw() {
-    block.replaceChildren();
-    if (parent[key]) {
-      const details = el('details', '', 'config-item');
-      details.append(el('summary', label), ...fields(parent[key]));
-      if (writable) details.append(button('Quitar ' + label.toLowerCase(), () => {
-        if (!confirm('¿Quitar ' + label.toLowerCase() + '?')) return;
-        delete parent[key];
-        draw();
-      }));
-      block.append(details);
-    } else if (writable) block.append(button('Agregar ' + label.toLowerCase(), () => {
-      parent[key] = create();
-      draw();
-      block.querySelector('details')!.open = true;
-    }));
-  }
-  draw();
-  return block;
 }
