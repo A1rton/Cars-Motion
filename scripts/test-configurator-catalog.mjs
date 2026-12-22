@@ -36,7 +36,8 @@ try {
     const tabs = studio.locator('.cfg-nav button')
     assert.equal(await tabs.count(),1,id)
     assert.equal(await studio.locator('.cfg-option').count(),0,id)
-    await tabs.last().click()
+    assert.ok(await tabs.last().isHidden())
+    assert.equal(await studio.getByText('Equipamiento de serie').count(),0)
     assert.ok((await studio.locator('.cfg-bill').textContent()).includes(total),id)
     for(const [width,height] of [[1440,900],[768,1024],[390,844],[320,568],[844,390]]) {
       await page.setViewportSize({width,height})

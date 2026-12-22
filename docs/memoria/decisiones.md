@@ -31,6 +31,13 @@ Esta síntesis registra el criterio disponible y la evidencia que otro integrant
 
 **Obligatorio.** Mantener las fichas y precios. Iniciar sin opciones de ejemplo y conservar las configuraciones del panel. Mostrar las categorías visibles aunque solo tengan una opción de serie. Mantener muestras de pintura compactas y reservar el reordenamiento para categorías. La foto se encuadra completa y solo cambia al elegir una pintura con imagen. Ver la [guía](../GUIA-CONFIGURADOR.md).
 
+## Portada única y opciones a cargo de la concesionaria
+
+- El catálogo, la ficha y la entrada al configurador utilizan la primera foto publicada, con la miniatura correspondiente en la tarjeta. Una foto alternativa se aplica al elegir la pintura. Sin opciones se muestran el auto y el total, sin etapas ficticias.
+- El instalador conserva la lateral original del GT3 Touring como segunda foto solo al actualizar la portada de ejemplo intacta. La migración exige coincidencia de la publicación, los metadatos y los bytes de la foto. Se ejecuta una vez y respeta las elecciones posteriores.
+- Se retiran solo personalizaciones publicadas de ejemplo reconocidas por código y huella exacta, con copia verificada en el archivo de configuraciones. El paso de actualización deja intactos los Mercedes, las ediciones y los borradores. No restaurar ejemplos al reiniciar ni usar la marca como criterio para vaciar fichas.
+- Interior empieza con selección única. Pintura prescinde de descripción. La procedencia y la compatibilidad son desplegables. Las categorías conservan Subir y Bajar. Las llantas usan el recorte transparente incluso al desplazar o ampliar y solo aparecen en su tarjeta. Ver [guía y capturas](../GUIA-CONFIGURADOR.md).
+
 ## Pendientes verificados
 
 - Conseguir fotos autorizadas de cada color y llanta opcional por variante. Priorizar los casos de la [auditoría fotográfica](../configuradores/AUDITORIA-FOTOGRAFICA.md). Mantener el estado sin foto hasta contar con una toma compatible.

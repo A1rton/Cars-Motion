@@ -129,6 +129,7 @@ export function initDetail(container, { back, contact }) {
     <div class="vd-shell">
       <div class="vd-nav">
         <a class="vd-back" href="#autos">${icon('arrow-left')}<span class="motion-underline">Volver a Autos</span></a>
+        <button type="button" class="vd-expand vd-icon" data-motion-round aria-label="Ampliar fotografía">${icon('expand')}</button>
       </div>
       <div class="vd-layout">
         <h1 class="vd-heading" tabindex="-1"><span class="vd-maker"><img alt=""><span></span></span><span class="vd-name"></span><span class="vd-version"></span></h1>
@@ -138,7 +139,6 @@ export function initDetail(container, { back, contact }) {
             <div class="swiper vd-slider" tabindex="0" aria-label="Galería del modelo">
               <div class="swiper-wrapper"></div>
             </div>
-            <button type="button" class="vd-expand vd-icon" data-motion-round aria-label="Ampliar fotografía">${icon('expand')}</button>
           </div>
           <div class="vd-strip">
             <div class="vd-thumbs" aria-label="Seleccionar fotografía" role="group"></div>
@@ -335,6 +335,7 @@ export function initDetail(container, { back, contact }) {
     slides.replaceChildren()
     thumbs.replaceChildren()
     const hasImages = Boolean(model.images?.length)
+    expand.hidden = !hasImages
     find('.vd-gallery').hidden = !hasImages
     find('.vd-photo-empty').hidden = hasImages
     find('.vd-layout').classList.toggle('vd-text-only', !hasImages)

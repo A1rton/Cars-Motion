@@ -1,4 +1,3 @@
-import { catalogCover } from './catalog-data.js'
 import { prepareButtonMotion } from './button-motion.js'
 import { fields, ranges, conditionNames, known, validPrice, matchesFilters, labelFor, normalize, collator } from './catalog-filters.js'
 import { Flip } from 'gsap/Flip'
@@ -15,7 +14,7 @@ function el(tag, className, text) {
 }
 
 function buildCard(vehicle, maker) {
-  const photo = catalogCover(vehicle)
+  const photo = vehicle.images?.[0]
   const card = el('article', 'catalog-card')
   card.dataset.id = vehicle.id
   const link = el('a', 'cm-card-link')

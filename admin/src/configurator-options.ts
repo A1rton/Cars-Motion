@@ -73,7 +73,8 @@ export function stagesSection(def:Row, vehicle:Row, writable:boolean, endpoint:s
     label.className='photo-picker';
     label.append(el('span','Elegir foto'),file);
     const image=el('div');
-    const rights=el('div');
+    const rights=el('details','','config-more');
+    const heading=el('summary','Procedencia de la foto');
     const own='Foto propia de la concesionaria';
     const authorized=o.image?.rights && o.image.rights!==own;
     const permission={kind:authorized?'authorized':'own',detail:authorized?o.image.rights:''};
@@ -87,7 +88,8 @@ export function stagesSection(def:Row, vehicle:Row, writable:boolean, endpoint:s
     };
     rights.oninput=rights.onchange=syncRights;
     if(o.image) {
-      rights.append(grid(origin,detail));
+      rights.open=!!authorized;
+      rights.append(heading,grid(origin,detail));
       syncRights();
     }
     const update=()=>{
@@ -126,7 +128,7 @@ export function stagesSection(def:Row, vehicle:Row, writable:boolean, endpoint:s
         data.append('file',upload,wheel?'llanta.png':selected.name);
         const result=await api(endpoint+'/photos','POST',data);
         o.image={src:result.src,alt:o.label || s.title,sourceId:source(),rights:'Foto propia de la concesionaria'};
-        rights.replaceChildren(grid(origin,detail));
+        rights.replaceChildren(heading,grid(origin,detail));
         syncRights();
         update();
         box.dispatchEvent(new Event('input',{bubbles:true}));
@@ -166,7 +168,8 @@ export function stagesSection(def:Row, vehicle:Row, writable:boolean, endpoint:s
     if(s.kind==='colors') extra.push(input(o,'swatch','Muestra',{type:'color',required:true}));
     if(s.kind==='wheels') extra.push(input(o,'size','Medida',{optional:true}));
     part.append(grid(input(o,'label','Nombre',required),...extra,price),
-      grid(standard,available),input(o,'description','Descripción'));
+      grid(standard,available));
+    if(s.kind!=='colors') part.append(input(o,'description','Descripción'));
     if(picture) part.append(picture.box);
     const choices=():[string,string][]=>(def.stages as Row[]).flatMap(g=>g.options.filter((item:Row)=>item!==o).map((item:Row)=>[item.id,g.title+' · '+(item.label || 'Sin nombre')]));
     const rules=el('details','','config-more');
@@ -193,7 +196,7 @@ export function stagesSection(def:Row, vehicle:Row, writable:boolean, endpoint:s
   const type=input(choice,'kind','Tipo de categoría',{choices:kinds,required:true});
   const list=collection<Row>(editable,'categoría',()=>({
     id:key(),kind:choice.kind,title:kinds.find(([id])=>id===choice.kind)![1],
-    mode:['colors','wheels'].includes(choice.kind)?'single':'multiple',enabled:true,options:[],
+    mode:['colors','wheels','interior'].includes(choice.kind)?'single':'multiple',enabled:true,options:[],
   }),s=>s.title,s=>category(s),writable,s=>s.options.forEach(unlink),syncOrder);
   if(writable) {
     const controls=grid(type,list.lastElementChild as HTMLElement);

@@ -3,7 +3,7 @@
 .config-item > summary { cursor: pointer; padding: 14px 0; font-weight: 600; }
 .config-item > summary:focus-visible { outline-offset: 0; }
 .config-item[open] { padding-bottom: 16px; }
-.config-item .config-item { background: #fafbf9; }
+.config-item .config-item { border:0; border-top:1px solid var(--line); border-radius:0; padding-inline:0; margin:0; }
 .config-part + .config-part { border-top: 1px solid var(--line); margin-top: 20px; padding-top: 20px; }
 .config-row-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
 .config-row-actions button { min-height: 36px; padding: 7px 12px; font-size: 14px; }
@@ -16,7 +16,7 @@
 .config-editor .field input[type=color] { padding: 4px; }
 .config-editor .config-item { overflow-wrap: anywhere; }
 .config-editor .config-section { scroll-margin-top: 80px; }
-.config-more { margin-block: 12px; }
+.config-more { margin:6px 0; font-size:14px; }
 .config-more > summary { cursor: pointer; font-weight: 600; padding-block: 8px; }
 .config-preview { border: 0; margin: 0; padding: 0; width: 100%; max-width: none; height: 100dvh; max-height: none; }
 .config-preview[open] { display: grid; grid-template-rows: auto minmax(0,1fr); }
@@ -29,11 +29,17 @@ body:has(.config-preview[open]) { overflow: hidden; }
   .config-editor .form-actions { gap: 6px; }
   .config-editor .editor-save { padding: 6px; }
   .config-editor .editor-save button { width: auto; flex: 1; font-size: 14px; padding: 6px; }
-  .config-editor .config-item .config-item { margin-inline: -5px; }
   .config-preview > div { font-size: 14px; }
 }
 
 
+.config-vehicle { margin-bottom:16px; }
+.config-overview { padding:0 10px; }
+.config-overview .option-preview img { height:104px; }
+.config-editor .config-section { padding:clamp(12px,2vw,24px); }
+.config-editor .option-fields .config-more summary { font-weight:500; }
+.config-editor .option-fields + .config-row-actions { margin-top:4px; }
+.config-editor .config-item .config-item .config-row-actions button { border:none; background:transparent; padding-inline:0; text-decoration:underline; text-underline-offset:3px; }
 .config-overview,.config-option-photo { display:flex; align-items:center; flex-wrap:wrap; gap:16px; }
 .config-option-photo { margin-top:12px; }
 .config-option-photo input { display:block; max-width:100%; }
@@ -58,5 +64,7 @@ body:has(.config-preview[open]) { overflow: hidden; }
 .photo-picker span { width:fit-content; border:1px solid var(--line); border-radius:6px; padding:10px 16px; }
 .photo-picker:focus-within span { outline:2px solid currentColor; }
 .photo-picker input { position:absolute; inset:0; opacity:0; width:100%; height:100%; cursor:pointer; }
-.config-option-photo > div:last-child { flex:1 1 215px; }
+.config-option-photo .config-more { flex:1 1 100%; margin:0; }
+.config-option-photo :is(.config-more,small,div):empty { display:none; }
+.config-editor .option-fields .config-fields:has(> .check) { display:flex; flex-wrap:wrap; column-gap:22px; }
 .config-editor .config-section .config-collection { margin-block:8px; }

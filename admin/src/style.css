@@ -52,10 +52,10 @@ main#workspace { padding: 40px 42px; max-width: 1700px; margin: auto; }
 .page-head { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-bottom: 32px; }
 .page-head p:not(.eyebrow) { margin-top: 12px; }
 .page-head .primary, .page-head button { flex-shrink: 0; }
-.metrics { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 16px; margin-bottom: 32px; }
-.metric { background: #fff; border: 1px solid var(--line); padding: 24px; border-radius: 10px; }
+.metrics { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 10px; margin-bottom: 22px; }
+.metric { background: #fff; border: 1px solid var(--line); padding: 14px 18px; border-radius: 8px; }
 .metric span { color: var(--muted); display: block; }
-.metric strong { display: block; font-size: 40px; font-weight: 500; margin-top: 12px; line-height: 1; font-variant-numeric: tabular-nums; }
+.metric strong { display: block; font-size: 32px; font-weight: 500; margin-top: 6px; line-height: 1; font-variant-numeric: tabular-nums; }
 .metric:first-child { background: #1b211e; color: #fff; }
 .metric:first-child span { color: #d7ded8; }
 .panel { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 28px; margin-bottom: 24px; }
@@ -169,8 +169,9 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
 .photo-actions { display: flex; flex-wrap: wrap; gap: 6px; }
 .photo-actions button { padding: 8px; font-size: 14px; }
 .danger { color: #a12d28; }
-.drop-zone { display: block; padding: 24px; border: 1px dashed #9ba79d; background: #f7f9f6; border-radius: 8px; text-align: center; margin: 20px 0; cursor: pointer; }
-.drop-zone input { display: block; max-width: 400px; margin: 16px auto 0; background: white; }
+.drop-zone { position:relative; display: block; padding: 18px; border: 1px dashed #9ba79d; background: #f7f9f6; border-radius: 8px; text-align: center; margin: 20px 0; cursor: pointer; }
+.drop-zone input { position:absolute; inset:0; height:100%; opacity:0; cursor:pointer; }
+.drop-zone:focus-within { outline:2px solid currentColor; outline-offset:2px; }
 #notification { position: fixed; right: 24px; bottom: 24px; max-width: min(520px,calc(100vw - 32px)); padding: 16px 22px; border: 1px solid #476252; border-radius: 8px; background: #ecf4ed; color: #163522; z-index: 100; box-shadow: 0 8px 30px #0002; }
 #notification.error { background: #fff1ee; border-color: #a55448; color: #852820; }
 #app:has(.editor-save) + #notification { top: 88px; bottom: auto; }
@@ -210,8 +211,20 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
   main#workspace { padding: 26px 16px; }
   .page-head { align-items: flex-start; flex-direction: column; gap: 18px; }
   .metrics { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
-  .metric { padding: 18px; }
-  .metric strong { font-size: 34px; }
+  .metric { padding: 10px 12px; font-size: 15px; }
+  .metric strong { font-size: 26px; }
+  .metric:first-child { grid-column: 1/-1; display:flex; align-items:center; justify-content:space-between; }
+  .metric:first-child strong { margin-top:0; }
+  .metrics + .panel thead { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+  .metrics + .panel tr { display:grid; padding:12px 0; gap:3px; border-bottom:1px solid var(--line); }
+  .metrics + .panel td { padding:0; border:0; overflow-wrap:anywhere; }
+  .metrics + .panel td:first-child { font-size:13px; color:var(--muted); }
+  .metrics + .panel td:nth-child(2) { font-weight:600; }
+  .metrics + .panel .section-head { flex-wrap:wrap; gap:6px; margin-bottom:8px; }
+  .vehicle-editor .editor-save { padding:7px; }
+  .vehicle-editor .editor-save .form-actions { gap:6px; }
+  .vehicle-editor .editor-save button { width:auto; flex:1; padding:6px; font-size:14px; }
+  .vehicle-editor .editor-actions :is(a,button) { font-size:14px; padding-inline:10px; }
   .panel { padding: 20px 16px; }
   .form-grid, .editor-details, .filters, .photo-grid { grid-template-columns: 1fr; }
   .pagination { gap: 10px; justify-content: space-between; font-size: 14px; }
