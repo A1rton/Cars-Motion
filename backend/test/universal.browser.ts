@@ -140,6 +140,9 @@ try {
     assert.equal(await page.locator('.wheel-dialog canvas').evaluate((c:HTMLCanvasElement)=>
       c.getContext('2d')!.getImageData(Math.round(c.width*.09),Math.round(c.height/2),1,1).data[3]),0)
     await page.locator('.wheel-dialog').getByText('Cancelar',{exact:true}).click()
+    // setInputFiles bypasses disabled controls. Wait for the close event
+    // to release the first crop before starting a second, as a user must.
+    await descriptive.locator('input[type=file]:enabled').waitFor({state:'attached'})
     await picker.setInputFiles(face)
     await button(page,'Acercar').click()
     await button(page,'Restablecer').click()
@@ -229,10 +232,16 @@ try {
   await customer.locator('.cfg-bill').filter({hasText:'20.750'}).waitFor()
   assert.equal(await car.getAttribute('src'),alternate)
   await customer.screenshot({path:join(snapshots,'opciones-resumen.png')})
-  await app.close()
+  // Close speculative browser sockets too, or the test server can hang
+  // waiting for an unused connection while both tabs stay open.
+  const stopping=app.close()
+  app.server.closeAllConnections()
+  await stopping
   app=await start()
   await customer.reload()
   await customer.locator('.cfg-price strong').filter({hasText:'20.000'}).waitFor()
+  const refreshed=await (await customer.request.get(base+api)).json()
+  assert.deepEqual(refreshed.definition.stages.map((s:{title:string})=>s.title),['Pintura','Llantas','Interior'])
   await page.reload()
   await page.getByLabel('Precio',{exact:true}).fill('21000')
   await save('Guardar cambios','PUT','/api/admin/vehicles/'+id)
