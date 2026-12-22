@@ -3,7 +3,7 @@ import { copyFile, mkdir, readdir, readFile, rm } from 'node:fs/promises';
 import { join } from 'node:path';
 import { transaction } from './dist/db.js';
 import { specifications } from './dist/validation.js';
-import { parseConfigurator } from './dist/configurator-model.js';
+import { isExample, parseConfigurator } from './dist/configurator-model.js';
 import { referenceVehicles, referencePhoto } from './reference-vehicles.js';
 
 // The catalog owns the vehicle, the dealer owns all its customizations.
@@ -103,13 +103,62 @@ async function copyReference(root, storage, id, copied) {
   return {...photo,key};
 }
 
+// Upgrade only the original, unedited single-photo demo. Keep the side view
+// in the gallery and never promote it or the new cover on later launches.
+async function upgradeCover(client, root, storage, copied) {
+  const id = 'porsche-911';
+  const {rows:[row]} = await client.query(`SELECT p.id,p.storage_key FROM photos p
+    JOIN vehicles v ON v.id=p.vehicle_id JOIN versions ver ON ver.id=v.version_id
+    WHERE v.id=$1 AND v.internal_code=$2 AND ver.name='GT3 Touring'
+      AND p.cover AND NOT p.real_unit AND p.alt='Porsche 911 GT3 Touring, vista lateral.'
+      AND NOT EXISTS (SELECT 1 FROM photos other WHERE other.vehicle_id=v.id AND other.id<>p.id)
+    FOR UPDATE`,[id,'DEMO-'+id]);
+  if (!row) return;
+  const file = await readFile(join(storage,row.storage_key+'.webp')).catch(error=>{
+    if (error.code!=='ENOENT') throw error;
+  });
+  if (!file?.equals(await readFile(join(root,'dist/media/hero/porsche-911.webp')))) return;
+  const photo = await copyReference(root,storage,id,copied);
+  await client.query('UPDATE photos SET cover=false WHERE id=$1',[row.id]);
+  await client.query('INSERT INTO photos (id,vehicle_id,storage_key,alt,cover,width,height) VALUES ($1,$2,$3,$4,true,$5,$6)',
+    [randomUUID(),id,photo.key,photo.alt,photo.width,photo.height]);
+  await client.query('UPDATE vehicles SET revision=revision+1 WHERE id=$1',[id]);
+}
+
+async function retireExamples(client) {
+  for (const {id,brand} of referenceVehicles) {
+    if (brand==='mercedes-benz') continue;
+    const {rows:[row]}=await client.query(`SELECT c.definition,v.internal_code FROM vehicle_configurators c
+      JOIN vehicles v ON v.id=c.vehicle_id WHERE c.vehicle_id=$1 AND c.enabled AND v.internal_code=$2
+      FOR UPDATE`,[id,'DEMO-'+id]);
+    if (!row) continue;
+    let definition;
+    try { definition=parseConfigurator(JSON.parse(row.definition)); }
+    catch { continue; } // Unrecognized data belongs to the dealer.
+    if (!isExample(id,row.internal_code,definition)) continue;
+    await client.query(`INSERT IGNORE INTO configurator_archive (vehicle_id,revision,enabled,definition)
+      SELECT vehicle_id,revision,enabled,definition FROM vehicle_configurators WHERE vehicle_id=$1`,[id]);
+    // An earlier, different backup must not be overwritten.
+    await client.query(`UPDATE vehicle_configurators c JOIN configurator_archive a ON a.vehicle_id=c.vehicle_id
+      SET c.definition=$1,c.revision=c.revision+1 WHERE c.vehicle_id=$2 AND a.revision=c.revision
+      AND a.enabled=c.enabled AND BINARY a.definition=BINARY c.definition`,[blankDefinition(definition),id]);
+  }
+}
+
 export async function seedPortableCatalog(db, root, storage) {
   await db.query('CREATE TABLE IF NOT EXISTS portable_seeds (id VARCHAR(80) PRIMARY KEY) ENGINE=InnoDB');
   const copied = [];
   try {
     await transaction(db, async client => {
       const marker = await client.query("INSERT IGNORE INTO portable_seeds VALUES ('initial-catalog-v1')");
-      if (!marker.rowCount) return;
+      const upgrade = await client.query("INSERT IGNORE INTO portable_seeds VALUES ('commercial-cover-and-empty-examples-v1')");
+      if (!marker.rowCount) {
+        if (upgrade.rowCount) {
+          await upgradeCover(client,root,storage,copied);
+          await retireExamples(client);
+        }
+        return;
+      }
       await client.query("INSERT IGNORE INTO portable_seeds VALUES ('demo-911-gt3-touring-v1')");
       await mkdir(storage, { recursive: true });
       for (const vehicle of referenceVehicles) {

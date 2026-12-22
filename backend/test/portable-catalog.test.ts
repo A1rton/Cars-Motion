@@ -165,7 +165,7 @@ test('911 GT3 Touring: respeta las fichas y fotos de descargas anteriores', asyn
       JOIN photos p ON p.vehicle_id=v.id JOIN vehicle_configurators c ON c.vehicle_id=v.id WHERE v.id=$1`,[id])).rows[0];
     const first = await status();
     const photo = (key:string) => join(config.STORAGE_DIR, key+'.webp');
-    const hero = await readFile(join(repo,'dist/media/hero/porsche-911.webp'));
+    const hero = await readFile(join(repo,'dist/media/catalog/studio/porsche-911-gt3-touring-frontal-1600.webp'));
     assert.equal(first.name,'GT3 Touring');
     assert.ok(hero.equals(await readFile(photo(first.storage_key))));
     // Simulate the version of the example in an older download.
@@ -298,5 +298,46 @@ test('la migración comercial conserva una copia de la revisión previa incluso 
     const {rows:[live]} = await db.query('SELECT revision,enabled FROM vehicle_configurators WHERE vehicle_id=$1',[original]);
     assert.equal(live.revision,before.revision+1);
     assert.equal(!!live.enabled,false);
+  } finally { await ctx.close(); }
+});
+
+test('actualización única del GT3 de ejemplo, sin reemplazar fotos ni opciones propias', async () => {
+  const ctx = await fixture();
+  const {db,config} = ctx;
+  try {
+    const seed = await portableSeed(config.STORAGE_DIR);
+    const install = () => seed(db,repo,config.STORAGE_DIR);
+    await install();
+    const id = 'porsche-911';
+    const photos = async () => (await db.query('SELECT storage_key FROM photos WHERE vehicle_id=$1 ORDER BY cover DESC',[id])).rows;
+    const configRow = async () => (await db.query('SELECT definition,revision FROM vehicle_configurators WHERE vehicle_id=$1',[id])).rows[0];
+    const simulateUpgrade = async () => {
+      await db.query("DELETE FROM portable_seeds WHERE id='commercial-cover-and-empty-examples-v1'");
+      await install();
+    };
+    const old = (await photos())[0].storage_key;
+    const path = join(config.STORAGE_DIR,old+'.webp');
+    const demo = JSON.stringify(parseConfigurator(JSON.parse(await readFile(join(source,id+'.json'),'utf8'))));
+    await db.query("UPDATE photos SET alt='Porsche 911 GT3 Touring, vista lateral.' WHERE vehicle_id=$1",[id]);
+    const own = JSON.stringify({...JSON.parse(demo),market:'Local'});
+    await db.query('UPDATE vehicle_configurators SET definition=$1 WHERE vehicle_id=$2',[own,id]);
+    await simulateUpgrade();
+    assert.equal((await configRow()).definition,own);
+    assert.equal((await photos())[0].storage_key,old);
+
+    const lateral = await readFile(join(repo,'dist/media/hero/porsche-911.webp'));
+    await writeFile(path,lateral);
+    await db.query('UPDATE vehicle_configurators SET definition=$1 WHERE vehicle_id=$2',[demo,id]);
+    await simulateUpgrade();
+    const upgraded=await photos();
+    assert.equal(upgraded.length,2);
+    assert.equal(upgraded[1].storage_key,old);
+    assert.ok(lateral.equals(await readFile(path)));
+    const current=await configRow();
+    assert.deepEqual(JSON.parse(current.definition).stages,[]);
+    assert.equal((await db.query('SELECT definition FROM configurator_archive WHERE vehicle_id=$1',[id])).rows[0].definition,demo);
+    await install();
+    assert.deepEqual(await photos(),upgraded);
+    assert.deepEqual(await configRow(),current);
   } finally { await ctx.close(); }
 });

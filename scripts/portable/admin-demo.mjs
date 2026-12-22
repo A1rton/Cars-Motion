@@ -1,5 +1,5 @@
 import { spawn, spawnSync } from 'node:child_process';
-import { createHmac, randomBytes, timingSafeEqual } from 'node:crypto';
+import { createHash, createHmac, randomBytes, timingSafeEqual } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { createServer } from 'node:net';
@@ -16,6 +16,12 @@ import { HttpError } from './dist/errors.js';
 
 const root = resolve(import.meta.dirname, '..');
 const state = join(process.env.LOCALAPPDATA, 'CarsMotion-Demo');
+// Don't silently reopen another download whose UI or startup migrations differ.
+const build = createHash('sha256')
+  .update(readFileSync(join(root,'admin/dist/index.html')))
+  .update(readFileSync(join(root,'dist/index.html')))
+  .update(readFileSync(join(root,'backend/seed-catalog.mjs')))
+  .digest('hex');
 const mariaBin = join(root, 'mariadb', 'bin');
 const data = join(state, 'base');
 const secrets = join(state, 'conexion.json');
@@ -50,8 +56,13 @@ async function openExistingDemo() {
       headers:{'x-carsmotion-setup':token}, signal:AbortSignal.timeout(1500),
     });
     if (!response.ok) return false;
-    const { needsSetup } = await response.json();
+    const { needsSetup, build: runningBuild } = await response.json();
     if (typeof needsSetup !== 'boolean') return false;
+    if (runningBuild !== build) {
+      console.error('Hay otra versión de Cars Motion abierta. Presioná Enter en su ventana para cerrarla y volvé a abrir este acceso.');
+      process.exitCode = 1;
+      return true;
+    }
     openPage(token, needsSetup);
     return true;
   } catch { return false; }
@@ -155,7 +166,7 @@ async function startDemo() {
   }
   app.get('/api/portable/status', async request => {
     verifyToken(request.headers['x-carsmotion-setup']);
-    return {needsSetup:await needsSetup()};
+    return {needsSetup:await needsSetup(),build};
   });
   app.post('/api/portable/setup', async request => {
     verifyToken(request.body?.token);

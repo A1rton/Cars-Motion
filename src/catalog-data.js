@@ -44,15 +44,3 @@ vehicles.push({
   description: 'Configuración de demostración del hatchback argentino.',
   configuratorUrl: configure(demoId),
 })
-
-export function catalogCover(vehicle) {
-  const cover = vehicle.images?.[0]
-  // Apply the editorial crop only to the bundled GT3 Touring cover.
-  const demoPorsche = vehicle.id === 'porsche-911' && vehicle.version === 'GT3 Touring' &&
-    (vehicle.demo || vehicle.priceIllustrative || vehicle.internal_code === 'DEMO-' + vehicle.id) && cover?.alt === 'Porsche 911 GT3 Touring, vista lateral.'
-  return demoPorsche ? {
-    src: import.meta.env.BASE_URL + 'media/catalog/studio/porsche-911-gt3-touring-frontal-1600.webp',
-    small: import.meta.env.BASE_URL + 'media/catalog/studio/porsche-911-gt3-touring-frontal-800.webp',
-    alt: 'Porsche 911 GT3 Touring plateado, vista frontal de tres cuartos.',
-  } : cover
-}

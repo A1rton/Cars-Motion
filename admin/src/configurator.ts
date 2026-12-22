@@ -125,7 +125,9 @@ export async function renderConfigurator(main: HTMLElement, id: string, writable
       details.append(el('p','Cambió la moneda. Revisá los adicionales antes de publicar.'));
     }
     definition.currency=vehicle.currency || definition.currency;
-    const overview=section('Ficha del vehículo',status);
+    const overview=el('section','','config-vehicle');
+    overview.setAttribute('aria-label','Ficha del vehículo');
+    overview.append(status);
     templatesBlock(overview);
     fields.append(overview,stagesSection(definition,vehicle,writable,endpoint,form));
     if (definition.estimated) fields.append(input(definition,'estimated','Importes de demostración',{type:'checkbox'}));

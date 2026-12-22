@@ -72,11 +72,8 @@
 .vd-frame .swiper-slide { position: relative; }
 .vd-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
 .vd-icon { width: 44px; height: 44px; flex: none; }
-.vd-frame .vd-expand {
-  position: absolute;
-  z-index: 2;
-  right: 12px;
-  bottom: 12px;
+.vd-expand[hidden] { display:none; }
+.vd-nav .vd-expand {
   color: #151718;
   background: #fff;
   border: 1px solid var(--line);
@@ -177,6 +174,5 @@ html:has(.vd-lightbox[open]) { overflow: hidden; }
   .vd-shell { padding-inline: 18px; }
   .vd-strip { gap: 5px; }
   .vd-thumb { width: 58px; height: 44px; }
-  .vd-expand { right: 8px; bottom: 8px; }
   .vd-light-bottom { flex-wrap: wrap; gap: 0 10px; }
 }

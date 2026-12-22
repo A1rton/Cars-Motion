@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import { customerOptions, prepareOptions } from './commercial-options.js';
 import { z } from 'zod';
 import { HttpError } from './errors.js';
@@ -156,4 +157,26 @@ export function calculateQuote(config: Configurator, selected: string[]) {
   const total = Math.round(config.basePrice * 100) + cents;
   if (!Number.isSafeInteger(total)) invalid('El total excede el importe admitido.');
   return {basePrice:config.basePrice, extras:cents/100, total:total/100, currency:config.currency, estimated:config.estimated, lines};
+}
+
+// Exact serialized outputs of previous Windows seeds. Never
+// infer demo content from a model, a price or a revision number alone.
+const exampleDigests = new Map([
+  ['alfa-stelvio','b1c1464bf80416be6c0731a0ad1db25ba7d9d5f4a070fa1bcbbebcadcaa23e1d'],
+  ['audi-rs3','d9b175512babe5529d6ac7bd50faa44a8cca17875f57f9a2faf05c7d50f62073'],
+  ['bmw-serie-1','651e920cfc820d65bf682ef3534c21408d8d3cc8280148cb5854a30b9d021a44'],
+  ['bmw-x2','7b1b32b22b3a30b9057bf16f644133569c4dc2f5a412af7dbe7806aa064ff307'],
+  ['ds-4','2b7a3fb2f0b92ac9a40de8384ec7d2699b3407139f7a92a9da1d34ecfa9a30a9'],
+  ['ford-mustang','d0c83cffae28601b188c71c06ef3161cfd32869ac743dac1c3cd8a6b5a7340dd'],
+  ['jeep-compass','d8cef57ca6a71fd0445bfa4a7f40a2227963b352f6f86d9f62fdb13438c06ed8'],
+  ['mercedes-a200-progressive','f843f9bc44528178d37078a05e62117292e5319f80605beef215ab42923953fa'],
+  ['mercedes-a200','0f0a6148232089c209c7a9227996bd74d87b08071b7beb906322a0cfad768957'],
+  ['porsche-911','21c5a828cbadbe50f388bd8a77014ce6afb823caa1f41e87fed799327a8746ed'],
+  ['porsche-911-v1','9b88792c1fbe4b4fb6cd06dda16109137889e8a22c6af2e6e8d2168be13aa352'],
+]);
+
+export function isExample(id:string, code:unknown, definition:Configurator) {
+  if (code !== 'DEMO-' + id || !exampleDigests.has(id)) return false;
+  const digest = createHash('sha256').update(JSON.stringify(definition)).digest('hex');
+  return digest === exampleDigests.get(id) || (id === 'porsche-911' && digest === exampleDigests.get('porsche-911-v1'));
 }

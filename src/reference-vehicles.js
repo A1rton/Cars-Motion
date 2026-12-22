@@ -26,8 +26,8 @@ export const referenceVehicles = [
 
 export function referencePhoto(id) {
   if (id === 'porsche-911') return {
-    src:'hero/porsche-911.webp', small:'hero/porsche-911-960.webp',
-    width:1935, height:813, alt:'Porsche 911 GT3 Touring, vista lateral.',
+    src:'catalog/studio/porsche-911-gt3-touring-frontal-1600.webp', small:'catalog/studio/porsche-911-gt3-touring-frontal-800.webp',
+    width:1600, height:666, alt:'Porsche 911 GT3 Touring plateado, vista frontal de tres cuartos.',
   }
   return {
     src:'catalog/studio/' + id + '-1600.webp', small:'catalog/studio/' + id + '-800.webp',

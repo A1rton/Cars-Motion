@@ -1,7 +1,7 @@
 import gsap from 'gsap'
 import { catalogIcon as icon } from './catalog-icons.js'
 import { prepareButtonMotion } from './button-motion.js'
-import { brands, demoDefinition, catalogCover } from './catalog-data.js'
+import { brands, demoDefinition } from './catalog-data.js'
 import { publicData, money } from './public-inventory.js'
 import { standardSelection, changeSelection, previewQuote } from './configurator-selection.js'
 import { customerOptions } from '../backend/src/commercial-options.ts'
@@ -223,7 +223,6 @@ export function mountConfigurator(root, vehicle, { connected, reduced, preview: 
     const finish = element('div','cfg-finish')
     finish.append(bill,element('div','cfg-contact'))
     if (grid.childElementCount) summary.append(grid)
-    else summary.append(element('h2','cfg-standard','Equipamiento de serie'))
     summary.append(finish)
     renderContact()
   }
@@ -245,7 +244,7 @@ export function mountConfigurator(root, vehicle, { connected, reduced, preview: 
     centerTab(animate)
     root.dataset.kind = stage?.kind || 'summary'
     const paint = definition.stages.find(s => s.kind === 'colors')?.options.find(o => preview.lines.some(l => l.optionId === o.id))
-    const cover = catalogCover(vehicle)
+    const cover = vehicle.images?.[0]
     scene.show(paintChosen && paint?.image ? paint.image : cover, [vehicle.name,vehicle.version,paint?.label].filter(Boolean).join(' · '), !stage)
     const current = stage?.options.find(o => preview.lines.some(line => line.optionId === o.id))
     const single = stage?.mode === 'single'
@@ -424,6 +423,7 @@ export function mountConfigurator(root, vehicle, { connected, reduced, preview: 
       root.classList.add('cfg-extended')
       find('.cfg-maker').textContent = [vehicle.brandName || brands.find(b => b.id === vehicle.brand)?.name || vehicle.brand,
         definition.market, definition.year].join(' · ')
+      nav.hidden = !stages.length
       nav.replaceChildren(...[...stages.map(s => s.title),'Resumen'].map((label,i) => {
         const button = element('button','',stages[i] ? stageLabel(stages[i]) : label)
         button.setAttribute('aria-label',label)

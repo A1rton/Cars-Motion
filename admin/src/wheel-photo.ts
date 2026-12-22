@@ -72,8 +72,8 @@ export async function wheelPhoto(file:File, parent:HTMLElement):Promise<Blob|nul
     ctx.translate(n/2,n/2);
     ctx.scale(factor,factor);
     ctx.translate(-x,-y);
-    if (manual) ctx.drawImage(photo,0,0,src.width,src.height);
-    else ctx.drawImage(src,0,0);
+    // Pan and zoom must sample the same isolated pixels as the initial preview.
+    ctx.drawImage(src,0,0);
     ctx.restore();
   }
   const zoom=(factor:number)=>{

@@ -107,7 +107,7 @@ def verify_catalog(page):
     showcase.get_by_role("link", name="Configurar").click()
     studio = page.locator("#auto-configurador")
     expect(studio).to_be_visible()
-    studio.locator(".cfg-nav button").last.click()
+    expect(studio.locator(".cfg-nav")).to_be_hidden()
     expect(studio.locator(".cfg-bill")).to_be_visible()
     expect(studio.locator(".cfg-bill")).to_contain_text("Total")
     page.go_back()
@@ -117,7 +117,7 @@ def verify_catalog(page):
     expect(showcase.locator(".cm-feature-model")).to_have_attribute("href", "#autos/ficha/porsche-911")
     expect(showcase.locator(".cm-slide[data-visible=true]")).to_have_count(1)
     expect(showcase.locator(".cm-show-model")).to_have_text("911 GT3 Touring")
-    expect(showcase.locator('.cm-slide img[src$="/hero/porsche-911.webp"]')).to_have_count(1)
+    expect(showcase.locator('.cm-slide img[src$="/catalog/studio/porsche-911-gt3-touring-frontal-1600.webp"]')).to_have_count(1)
     search = catalog.get_by_role("searchbox")
     cards = catalog.locator(".catalog-card")
     search.fill("mustang")
@@ -250,10 +250,10 @@ def verify_browser_context(context, url):
         const expected = mobileSource ? new URL(mobileSource.srcset, document.baseURI).href : img.src
         return img.complete && img.naturalWidth > 0 && img.currentSrc === expected
     })""")
-    mobile_porsche = page.locator('.cm-hero img[src$="/hero/porsche-911.webp"]')
+    mobile_porsche = page.locator('.cm-hero img[src$="/catalog/studio/porsche-911-gt3-touring-frontal-1600.webp"]')
     expect(mobile_porsche).to_have_count(1)
     assert urlsplit(mobile_porsche.evaluate("img => img.currentSrc")).path.endswith(
-        "/media/hero/porsche-911-960.webp")
+        "/media/catalog/studio/porsche-911-gt3-touring-frontal-800.webp")
     page.goto(url)
     verify_brand_navigation(page)
     menu = page.locator(".menu-toggle")

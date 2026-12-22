@@ -1,10 +1,9 @@
-import { createHash } from 'node:crypto';
 import type { FastifyInstance } from 'fastify';
 import { z } from 'zod';
 import { authorized, permit } from './auth.js';
 import type { Config } from './config.js';
 import { copyTemplate, linkPhotos, uploadPhoto, verifyMedia } from './configurator-media.js';
-import { calculateQuote, editorDefinition, publicDefinition, parseConfigurator, selectedOptions, type Configurator } from './configurator-model.js';
+import { isExample, calculateQuote, editorDefinition, publicDefinition, parseConfigurator, selectedOptions, type Configurator } from './configurator-model.js';
 import { audit, type Database, type Transaction } from './db.js';
 import { HttpError, requireRevision } from './errors.js';
 import { visibleConfigurator, publicCondition, vehicleFrom } from './inventory.js';
@@ -25,32 +24,13 @@ async function loadPublic(db: Database, id: string) {
   return {revision:Number(row.revision), definition, brand:String(row.brand), whatsapp:row.whatsapp as string | null};
 }
 
-// Exact serialized outputs of previous Windows seeds. Never rewrite rows or
-// infer demo content from a model, a price or a revision number alone.
-const exampleDigests = new Map([
-  ['alfa-stelvio','b1c1464bf80416be6c0731a0ad1db25ba7d9d5f4a070fa1bcbbebcadcaa23e1d'],
-  ['audi-rs3','d9b175512babe5529d6ac7bd50faa44a8cca17875f57f9a2faf05c7d50f62073'],
-  ['bmw-serie-1','651e920cfc820d65bf682ef3534c21408d8d3cc8280148cb5854a30b9d021a44'],
-  ['bmw-x2','7b1b32b22b3a30b9057bf16f644133569c4dc2f5a412af7dbe7806aa064ff307'],
-  ['ds-4','2b7a3fb2f0b92ac9a40de8384ec7d2699b3407139f7a92a9da1d34ecfa9a30a9'],
-  ['ford-mustang','d0c83cffae28601b188c71c06ef3161cfd32869ac743dac1c3cd8a6b5a7340dd'],
-  ['jeep-compass','d8cef57ca6a71fd0445bfa4a7f40a2227963b352f6f86d9f62fdb13438c06ed8'],
-  ['mercedes-a200-progressive','f843f9bc44528178d37078a05e62117292e5319f80605beef215ab42923953fa'],
-  ['mercedes-a200','0f0a6148232089c209c7a9227996bd74d87b08071b7beb906322a0cfad768957'],
-  ['porsche-911','21c5a828cbadbe50f388bd8a77014ce6afb823caa1f41e87fed799327a8746ed'],
-  ['porsche-911-v1','9b88792c1fbe4b4fb6cd06dda16109137889e8a22c6af2e6e8d2168be13aa352'],
-]);
-
 function readDefinition(row: Record<string,unknown>, id:string, draft=false) {
   const value = row.definition;
   const raw = typeof value === 'string' ? JSON.parse(value) : value;
   // Parsing restores a stable key order after SQL JSON migrations.
   const definition = parseConfigurator(raw,draft);
-  if (!draft && row.internal_code === 'DEMO-' + id && exampleDigests.has(id)) {
-    const digest = createHash('sha256').update(JSON.stringify(definition)).digest('hex');
-    if (digest === exampleDigests.get(id) || (id === 'porsche-911' && digest === exampleDigests.get('porsche-911-v1'))) {
-      return {...definition,stages:[],sources:[],visuals:{}};
-    }
+  if (!draft && isExample(id,row.internal_code,definition)) {
+    return {...definition,stages:[],sources:[],visuals:{}};
   }
   return definition;
 }

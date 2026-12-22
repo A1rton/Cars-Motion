@@ -102,7 +102,10 @@ def verify_connected(package):
                     assert config['definition']['estimated'] and not v['images']
                     continue
                 with client.open(origin + v['images'][0]['src']) as photo:
-                    assert photo.read(4) == b'RIFF'
+                    if v['id'] == 'porsche-911':
+                        assert photo.read() == (package / 'dist/media/catalog/studio/porsche-911-gt3-touring-frontal-1600.webp').read_bytes()
+                    else:
+                        assert photo.read(4) == b'RIFF'
             unit = admin[0]
             api('/api/admin/vehicles/' + unit['id'], 'DELETE', {'revision':unit['revision']})
             assert len(api('/api/public/vehicles')['items']) == 10
