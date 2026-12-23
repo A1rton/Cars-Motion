@@ -75,7 +75,7 @@ async function inspect(page, label, stage) {
   if (output) await page.screenshot({path:join(output,'configurador-'+label+'-'+stage+'.png'),fullPage:true})
 }
 
-async function exercise(page,label) {
+async function exercise(page,label,motion=false) {
   page.setDefaultTimeout(9000)
   const errors=[]
   page.on('pageerror',error=>errors.push(error.message))
@@ -102,6 +102,29 @@ async function exercise(page,label) {
   await ready()
   const choice=id=>page.locator('[data-option="'+id+'"]')
   const paint=choice('color-1')
+  if(motion) {
+    const ref=await paint.elementHandle()
+    const before=await choice('color-0').boundingBox()
+    await paint.click()
+    await page.mouse.move(10,10)
+    await ready()
+    const style=await ref.evaluate(el=>({
+      connected:el.isConnected, pressed:el.getAttribute('aria-pressed'),
+      border:getComputedStyle(el).borderWidth, outline:getComputedStyle(el).outlineStyle,
+      duration:getComputedStyle(el.firstChild).transitionDuration
+    }))
+    assert.equal(style.connected,true)
+    assert.equal(style.pressed,'true')
+    assert.equal(style.border,'0px')
+    assert.equal(style.outline,'none')
+    assert.ok(style.duration.includes('0.3s'))
+    await page.waitForFunction(el=>new DOMMatrix(getComputedStyle(el.firstChild).transform).a>1.16,ref)
+    assert.equal((await choice('color-0').boundingBox()).x,before.x)
+    await ref.evaluate(el=>el.blur())
+    if(output) await page.screenshot({path:join(output,'pintura-mouse-1440.png')})
+    console.log('Pintura con mouse, movimiento y selección persistente verificados.')
+    return
+  }
   await choice('color-0').focus()
   await page.keyboard.press('Tab')
   assert.ok(await paint.evaluate(node=>node.matches(':focus-visible') && getComputedStyle(node).outlineStyle!=='none'))
@@ -163,6 +186,9 @@ try {
     await exercise(page,width+'x'+height)
     await page.close()
   }
+  const animated=await browser.newPage({viewport:{width:1440,height:900},reducedMotion:'no-preference'})
+  await exercise(animated,'movimiento',true)
+  await animated.close()
 } finally {await browser.close()}
 
 // Chromium uses logarithmic host zoom levels. Verify actual layout and DPR,
@@ -173,11 +199,11 @@ for(const zoom of [1.25,1.5,2]) {
   try {
     await mkdir(join(profile,'Default'))
     await writeFile(join(profile,'Default','Preferences'),JSON.stringify({partition:{default_zoom_level:{x:Math.log(zoom)/Math.log(1.2)}}}))
-    context=await chromium.launchPersistentContext(profile,{...launch,viewport:{width:1440,height:900},reducedMotion:'reduce'})
+    context=await chromium.launchPersistentContext(profile,{...launch,channel:launch.executablePath?undefined:'chromium',viewport:{width:1440,height:900},reducedMotion:'reduce'})
     const page=context.pages()[0]
     await exercise(page,'zoom-'+zoom*100)
     const [w,ratio]=await page.evaluate(()=>[innerWidth,devicePixelRatio])
-    assert.ok(Math.abs(w-1440/zoom)<2 && Math.abs(ratio-zoom)<0.01, 'Zoom real no aplicado por Chromium')
+    assert.ok(Math.abs(w-1440/zoom)<2 && Math.abs(ratio-zoom)<0.01, 'Zoom real no aplicado por Chromium: '+w+' / '+ratio)
   } finally {
     await context?.close()
     if(dirname(resolve(profile))===resolve(tmpdir())) await rm(profile,{recursive:true,force:true,maxRetries:3})
