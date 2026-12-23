@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { randomBytes } from 'node:crypto';
 import { bootstrap } from '../src/auth.js';
-import { calculateQuote, parseConfigurator } from '../src/configurator-model.js';
+import { calculateQuote, parseConfigurator, publicDefinition } from '../src/configurator-model.js';
 import { buildApp } from '../src/app.js';
 import { fixture, login } from './helpers.js';
 
@@ -97,6 +97,21 @@ test('configurador publicado, revisión, precio efectivo, restricciones y contac
     await app.close();
     await context.close();
   }
+});
+
+test('un precio pendiente se guarda en privado y nunca equivale a cero al publicar o cotizar', () => {
+  const item = {id:'audio',label:'Audio',description:'',standard:false,price:null,sources:['ficha']};
+  const raw = {model:'Modelo',version:'Versión',year:2023,market:'Argentina',currency:'ARS',basePrice:100,estimated:false,
+    sources:[{id:'ficha',title:'Ficha de ensayo',market:'Argentina',consulted:'2026-12-09'}],
+    visuals:{},stages:[{id:'extras',title:'Equipo',kind:'equipment',mode:'multiple',options:[item,
+      {...item,id:'kit',label:'Paquete',price:20,includes:['audio']},{...item,id:'free',label:'Gratuita',price:0}]}]};
+  const draft = parseConfigurator(raw,true);
+  assert.equal(draft.stages[0].options[0].price,null);
+  assert.throws(() => parseConfigurator(raw),/Completá el precio de Audio/);
+  assert.throws(() => calculateQuote(draft,['kit']),/Precio pendiente/);
+  assert.equal(calculateQuote(draft,['free']).total,100);
+  draft.stages[0].options[0].available = false;
+  assert.deepEqual(publicDefinition(parseConfigurator(draft)).stages[0].options.map(o=>o.id),['free']);
 });
 
 test('paquetes anidados, derechos, encuadre y compatibilidad de la configuración de serie', () => {

@@ -48,7 +48,9 @@ jobs:
         working-directory: backend
       - run: npm run test:browser
         working-directory: backend
-      - name: Recorrer el configurador en Chromium
+      - name: Recorrer el sitio y el configurador en Chromium
+        env:
+          CM_SCREENSHOTS: .work/admin-captures/configurador-ux
         run: |
           node node_modules/vite/bin/vite.js --host 127.0.0.1 --port 43261 --strictPort &
           vite_pid=$!
@@ -59,6 +61,8 @@ jobs:
           done
           node scripts/test-configurator.mjs
           node scripts/test-configurator-catalog.mjs
+          node scripts/test-configurator-ux.mjs
+          node scripts/test-public-responsive.mjs
       - uses: actions/upload-artifact@v6
         if: always()
         with:

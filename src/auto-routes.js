@@ -5,7 +5,7 @@ import { initDetail } from './vehicle-detail.js'
 import { connected, loadBrands, loadVehicles, publicData } from './public-inventory.js'
 import { brands as demoBrands, vehicles as demoVehicles } from './catalog-data.js'
 
-export function mountAutoRoutes({ signal, closeOverlays, contact, reduced, refreshHome }) {
+export function mountAutoRoutes({ signal, closeOverlays, contact, reduced, refreshHome, updateBrands }) {
   const home = document.querySelector('#home-content')
   const listing = document.querySelector('#autos-catalogo')
   const detail = document.querySelector('#auto-ficha')
@@ -65,7 +65,7 @@ export function mountAutoRoutes({ signal, closeOverlays, contact, reduced, refre
     request?.abort()
     request = new AbortController()
     const active = request.signal
-    let brands = demoBrands, vehicles = demoVehicles, model, catalogState
+    let brands = demoBrands, vehicles = demoVehicles, model, catalogState, inventory
     pendingAuto = isCatalog
     const reference = isCatalog && key === 'referencia'
     const isDetail = isCatalog && (key === 'ficha' || reference)
@@ -93,6 +93,7 @@ export function mountAutoRoutes({ signal, closeOverlays, contact, reduced, refre
           isDetail ? publicData('vehicles/' + encodeURIComponent(slug || ''), active) : loadVehicles(active)])
         if (active.aborted) return
         brands = makers
+        updateBrands?.(brands)
         if (isDetail) {
           model = data
           const updated = JSON.stringify([brands, model])
@@ -100,9 +101,10 @@ export function mountAutoRoutes({ signal, closeOverlays, contact, reduced, refre
           detailSnapshot = updated
         }
         else {
-          vehicles = data
-          const updated = JSON.stringify([brands, vehicles])
-          if (background && updated === snapshot) return
+          inventory = data
+          vehicles = data.items
+          const updated = JSON.stringify([brands, data])
+          if (background && updated === snapshot && !data.facets) return
           if (updated !== snapshot) {
             catalogState = catalog?.getState()
             catalog?.destroy()
@@ -140,8 +142,9 @@ export function mountAutoRoutes({ signal, closeOverlays, contact, reduced, refre
     }
     let title = homeTitle
     if (view === listing) {
-      catalog ??= initCatalog(listing, { navigateBrand: chooseBrand, brands, vehicles, connected, initialState: catalogState })
-      catalog.show(brands.some(brand => brand.id === key) ? key : 'all', current === home && !restore)
+      catalog ??= initCatalog(listing, { navigateBrand: chooseBrand, brands, vehicles, inventory, connected, initialState: catalogState })
+      await catalog.show(brands.some(brand => brand.id === key) ? key : 'all', current === home && !restore)
+      if (active.aborted) return
       title = 'Autos | CarsMotion'
     } else if (view === studio) {
       if (model?.condition !== 'new' || !model.configuratorUrl) {
@@ -189,9 +192,11 @@ export function mountAutoRoutes({ signal, closeOverlays, contact, reduced, refre
     if (event.defaultPrevented || event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
     const link = event.target.closest('a[href^="#"]')
     if (!link) return
-    if (link === skip && current !== home) {
+    if (link === skip) {
       event.preventDefault()
-      current.focus()
+      const target = current === home ? document.getElementById('seleccion') : current
+      target.focus({ preventScroll: true })
+      target.scrollIntoView({ block: 'start', behavior: reduced() ? 'instant' : 'smooth' })
       return
     }
     if (link.matches('.footer-up') && current !== home) {

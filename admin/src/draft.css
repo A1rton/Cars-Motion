@@ -1,0 +1,24 @@
+.draft-status {display:flex; flex-wrap:wrap; align-items:center; gap:.25rem .8rem; font-size:.94rem; color:#43514d; overflow-wrap:anywhere}
+.draft-status:has(span:empty) {display:none}
+.draft-status button, .draft-status a {min-height:44px; font-size:.92rem; padding:.4rem; background:none; color:inherit; text-decoration:underline; text-underline-offset:.2em; border:none}
+.draft-status button:hover {color:var(--ink,#111);background:#eee}
+.draft-status [hidden] {display:none}
+.vehicle-editor .editor-save,.config-editor .editor-save {flex-wrap:wrap}
+.vehicle-editor .editor-save .form-actions,.config-editor .editor-save .form-actions {flex-wrap:wrap}
+@media(max-height:540px),(max-width:540px) {
+  .vehicle-editor .editor-save,.config-editor .editor-save {position:static}
+  .vehicle-editor .editor-save button,.config-editor .editor-save button {max-width:100%;white-space:normal}
+}
+
+.save-indicator {display:none}
+.draft-conflict {color:#843623}
+@media(max-width:900px) {
+  .topbar .save-indicator:not(:empty) {display:block;font-size:14px;line-height:1.2;text-align:center;margin-inline:auto;overflow-wrap:anywhere}
+  .topbar:has(.save-indicator:not(:empty)) .secondary {margin-left:0}
+}
+@media(min-width:541px) and (min-height:541px) {
+  .vehicle-editor .editor-save,.config-editor .editor-save {display:flex;align-items:center;justify-content:space-between;gap:.25rem}
+  .editor-save .form-actions {margin-left:auto}
+  .editor-save .form-error:not(:empty) {flex-basis:100%}
+  .editor-save .form-error:empty {display:none}
+}

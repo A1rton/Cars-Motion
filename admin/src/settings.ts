@@ -2,7 +2,19 @@ import { api, escape, field, formFooter, bindForm, readFields, notify, table, la
 
 export async function renderUsers(main: HTMLElement, currentId: string) {
   const [users,roles] = await Promise.all([api('admin/users'),api('admin/roles')]);
-  main.innerHTML = `<header class="page-head"><div><p class="eyebrow">Equipo</p><h1>Usuarios y permisos</h1><p>Administrá el acceso de las personas de la concesionaria.</p></div><button class="primary" id="add-user">Agregar empleado</button></header><section class="panel">${table(['Nombre','Correo','Rol','Estado',''],users.map((user: Row) => [escape(user.name),escape(user.email),labels[user.role_id],user.active ? 'Activo' : 'Inactivo',`<button data-user="${user.id}" ${user.id === currentId ? 'disabled' : ''}>Editar</button>`]))}</section><section class="panel"><h2>Permisos por rol</h2><p>Los cambios revocan las sesiones de los empleados de ese rol.</p><div id="roles" class="form-grid"></div></section><dialog class="edit-dialog"><div class="dialog-head"><h2>Cuenta administrativa</h2><button id="close-user">Cerrar</button></div><div class="dialog-content"></div></dialog>`;
+  main.innerHTML = `<header class="page-head"><h1>Usuarios y permisos</h1><button class="primary" id="add-user">Agregar empleado</button></header>
+    ${table(['Nombre','Correo','Rol','Estado','Acción'], users.map((user: Row) => [
+      `<strong>${escape(user.name)}</strong>`,
+      escape(user.email),
+      labels[user.role_id],
+      user.active ? 'Activo' : 'Inactivo',
+      user.id === currentId ? 'Tu cuenta' : `<button data-user="${escape(user.id)}">Editar</button>`,
+    ]), 'users')}
+    <section class="panel"><h2>Permisos por rol</h2><p>Los cambios revocan las sesiones de los empleados de ese rol.</p><div id="roles" class="form-grid"></div></section>
+    <dialog class="edit-dialog" aria-labelledby="account-title">
+      <div class="dialog-head"><h2 id="account-title">Cuenta administrativa</h2><button id="close-user">Cerrar</button></div>
+      <div class="dialog-content"></div>
+    </dialog>`;
   const dialog = main.querySelector<HTMLDialogElement>('dialog')!;
   main.querySelector<HTMLButtonElement>('#close-user')!.onclick = () => dialog.close();
   function edit(user?: Row) {
@@ -22,6 +34,8 @@ export async function renderUsers(main: HTMLElement, currentId: string) {
       dialog.close();
       notify('Cuenta guardada.');
       await renderUsers(main,currentId);
+      const opener = user ? `[data-user="${CSS.escape(user.id)}"]` : '#add-user';
+      main.querySelector<HTMLButtonElement>(opener)?.focus();
     });
     dialog.showModal();
   }
@@ -31,12 +45,14 @@ export async function renderUsers(main: HTMLElement, currentId: string) {
   const roleContainer = main.querySelector<HTMLElement>('#roles')!;
   for (const role of roles.filter((role: Row) => role.role_id !== 'superadmin')) {
     const form = document.createElement('form');
+    form.dataset.role = role.role_id;
     form.innerHTML = `<h3>${labels[role.role_id]}</h3>${Object.entries(permissionNames).map(([permission,label]) => `<label class="inline-check"><input name="permission" type="checkbox" value="${permission}" ${role.permissions.includes(permission) ? 'checked' : ''} ${permission === 'inventory:read' ? 'disabled' : ''}>${label}</label>`).join('')}${formFooter('Guardar permisos')}`;
     bindForm(form, async () => {
       if (!confirm('¿Confirmás actualizar los permisos de este rol?')) return;
       await api('admin/roles/' + role.role_id,'PUT',{permissions:['inventory:read',...new FormData(form).getAll('permission')]});
       notify('Permisos actualizados.');
       await renderUsers(main,currentId);
+      main.querySelector<HTMLButtonElement>(`[data-role="${CSS.escape(role.role_id)}"] button[type=submit]`)?.focus();
     });
     roleContainer.append(form);
   }

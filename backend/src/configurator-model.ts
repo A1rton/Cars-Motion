@@ -10,7 +10,7 @@ const source = z.object({
   id:slug, title:label(240), url:webUrl.or(z.literal('')).optional(), market:label(100), consulted:z.iso.date(),
 }).strict();
 const option = z.object({
-  id: slug, label: label(180), description: label(2000).or(z.literal('')), price:money,
+  id: slug, label: label(180), description: label(2000).or(z.literal('')), price:money.nullable(),
   standard:z.boolean(), available:z.boolean().default(true), sources:ids,
   requires:ids.default([]), excludes:ids.default([]), includes:ids.default([]), facts:z.array(label(400)).max(40).default([]),
   swatch:swatch.optional(), image:asset.optional(),
@@ -97,6 +97,7 @@ export function parseConfigurator(raw: unknown, draft = false): Configurator {
     if (publish && !s.options.length) invalid('Agregá una opción en ' + s.title + '.');
     if (publish && s.mode === 'single' && s.options.filter(o => o.standard).length !== 1) invalid('Elegí una opción de serie en ' + s.title + '.');
     for (const o of s.options) {
+      if (publish && o.available && o.price === null) invalid('Completá el precio de ' + o.label + ' o desactivá la opción. Usá 0 solo si es gratuita.');
       if (o.standard && (o.price !== 0 || !o.available)) invalid(o.label + ' debe estar disponible y sin adicional para ser de serie.');
       if ((publish && !o.sources.length) || o.sources.some(ref => !sources.has(ref))) invalid('Falta la fuente de ' + o.label + '.');
       if (publish && [...o.requires,...o.includes].some(id => !activeIds.has(id))) {
@@ -149,6 +150,7 @@ export function calculateQuote(config: Configurator, selected: string[]) {
     if (s.mode === 'multiple' && s.options.some(o => o.standard && !effective.has(o.id))) invalid('Conservá el equipamiento de serie de ' + s.title + '.');
     for (const o of items) {
       if (o.requires.some(id => !effective.has(id)) || o.excludes.some(id => effective.has(id))) invalid('La combinación elegida es incompatible con ' + o.label + '.');
+      if (o.price === null) invalid('Precio pendiente para ' + o.label + '.');
       const price = included.has(o.id) ? 0 : o.price;
       cents += Math.round(price * 100);
       lines.push({stageId:s.id,optionId:o.id,label:o.label,price,included:included.has(o.id) || o.standard});

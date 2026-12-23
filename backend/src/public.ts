@@ -20,22 +20,34 @@ export function whatsappLink(row: Record<string, any>, settings: Record<string, 
   return 'https://wa.me/' + phone.slice(1) + '?text=' + encodeURIComponent(message);
 }
 
+function publicCard(row: Record<string, any>) {
+  return {
+    id: row.id, brand: row.brand, name: row.name, version: row.version, brandName: row.brand_name,
+    condition: row.condition, year: row.year, category: row.category,
+    price: row.price === null ? null : Number(row.price), currency: row.currency,
+    previousPrice: row.previous_price === null ? null : Number(row.previous_price), offer: row.offer,
+    availability: row.availability,
+    availabilityLabel: row.availability === 'available' ? 'Disponible' : 'Fuera de stock',
+    featured: row.featured, mileage: row.mileage, singleOwner: row.condition === 'used' ? row.single_owner : null,
+    transmission: row.specifications.transmission, fuel: row.specifications.fuel, power: row.specifications.power,
+    drive: row.specifications.drive, doors: row.specifications.doors, steering: row.specifications.steering,
+    tractionControl: row.specifications.tractionControl,
+    images: row.images.slice(0, 1).map(({ src, small, alt }: Record<string, unknown>) => ({ src, small, alt })),
+    priceIllustrative: row.internal_code === 'DEMO-' + row.id,
+    configuratorUrl: row.has_configurator ? '#autos/ficha/' + row.id + '/configurar' : null,
+  };
+}
+
 function publicVehicle(row: Record<string, any>, settings: Record<string, any>, site: string) {
   const used = row.condition === 'used';
   return {
-    id: row.id, brand: row.brand, name: row.name, version: row.version, modelId: row.model_id, versionId: row.version_id,
-    brandName: row.brand_name, condition: row.condition, year: row.year, category: row.category, color: row.color,
-    price: row.price === null ? null : Number(row.price), currency: row.currency,
-    previousPrice: row.previous_price === null ? null : Number(row.previous_price), offer: row.offer,
+    ...publicCard(row), modelId: row.model_id, versionId: row.version_id, color: row.color,
     financing: row.financing, immediate: row.availability === 'out_of_stock' ? false : row.immediate,
-    warranty: row.warranty, description: row.description, availability: row.availability,
-    availabilityLabel: row.availability === 'available' ? 'Disponible' : 'Fuera de stock',
-    featured: row.featured, mileage: row.mileage, unitState: used ? row.unit_state : null, maintenance: used ? row.maintenance : null,
-    serviceRecords: used ? row.service_records : null, singleOwner: used ? row.single_owner : null, location: row.location,
+    warranty: row.warranty, description: row.description,
+    unitState: used ? row.unit_state : null, maintenance: used ? row.maintenance : null,
+    serviceRecords: used ? row.service_records : null, location: row.location,
     ...row.specifications,
     images: row.images.map((photo: Record<string, any>) => ({ src: photo.src, small: photo.small, alt: photo.alt, width: photo.width, height: photo.height })),
-    priceIllustrative: row.internal_code === 'DEMO-' + row.id,
-    configuratorUrl: row.has_configurator ? '#autos/ficha/' + row.id + '/configurar' : null,
     actions: { consult: whatsappLink(row, settings, site) },
   };
 }
@@ -67,6 +79,9 @@ export async function registerPublic(app: FastifyInstance, db: Database, config:
     FROM brands b LEFT JOIN photos p ON p.brand_id=b.id WHERE b.active ORDER BY b.sort_order,b.name`)).rows);
   app.get('/api/public/vehicles', async request => {
     const result = await listVehicles(db, request.query, true);
+    if ('cards' in result) {
+      return { ...result, items: result.items.map(publicCard), showcase: result.showcase?.map(publicCard) };
+    }
     const settings = (await db.query('SELECT * FROM contact_settings')).rows[0];
     return { ...result, items: result.items.map(row => publicVehicle(row, settings, config.PUBLIC_SITE_URL)) };
   });

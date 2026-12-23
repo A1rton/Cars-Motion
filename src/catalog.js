@@ -1,7 +1,7 @@
 import { prepareButtonMotion } from './button-motion.js'
 import { fields, ranges, conditionNames, known, validPrice, matchesFilters, labelFor, normalize, collator } from './catalog-filters.js'
 import { Flip } from 'gsap/Flip'
-import { money, offerText } from './public-inventory.js'
+import { loadVehicles, money, offerText } from './public-inventory.js'
 import { initCatalogShowcase } from './catalog-showcase.js'
 import { catalogIcon as icon } from './catalog-icons.js'
 import './catalog.css'
@@ -36,7 +36,7 @@ function buildCard(vehicle, maker) {
   info.append(el('p', 'cm-maker', maker), el('h3','cm-model',vehicle.name))
   if (vehicle.version) info.append(el('p', 'cm-version', vehicle.version))
   const gearbox = vehicle.transmission || (vehicle.demo ? 'Transmisión a confirmar' : '')
-  const drivetrain = [gearbox, vehicle.doors && vehicle.doors + ' puertas'].filter(Boolean).join(' · ')
+  const drivetrain = [conditionNames[vehicle.condition], gearbox, vehicle.doors && vehicle.doors + ' puertas'].filter(Boolean).join(' · ')
   if (drivetrain) info.append(el('p', 'cm-category', drivetrain))
   if (!vehicle.demo) {
     const summary = [vehicle.year, vehicle.condition === 'used' && Number.isFinite(vehicle.mileage) && vehicle.mileage.toLocaleString('es-AR') + ' km',
@@ -58,7 +58,10 @@ function buildCard(vehicle, maker) {
 }
 
 
-export function initCatalog(container, { navigateBrand, brands, vehicles, connected, initialState }) {
+export function initCatalog(container, { navigateBrand, brands, vehicles, inventory, connected, initialState }) {
+  const facets = inventory?.facets
+  let page = facets ? initialState?.page || 1 : 1
+  let request, timer
   const brandName = new Map(brands.map(brand => [brand.id, brand.name]))
   const maker = vehicle => vehicle.brandName || brandName.get(vehicle.brand) || vehicle.brand
   const fullName = vehicle => maker(vehicle) + ' ' + vehicle.name
@@ -73,11 +76,16 @@ export function initCatalog(container, { navigateBrand, brands, vehicles, connec
           <label class="cm-order"><span>Ordenar por</span><select id="catalog-order"><option value="featured">Destacados</option><option value="asc">Marca A–Z</option><option value="desc">Marca Z–A</option></select></label>
         </header>
         <div class="cm-search-row">
-          <label class="cm-search">${icon('search')}<span class="sr-only">Buscar marca o modelo</span><input type="search" placeholder="Buscar marca o modelo" autocomplete="off"></label>
+          <label class="cm-search">${icon('search')}<span class="sr-only">Buscar marca o modelo</span><input type="search" maxlength="150" placeholder="Buscar marca o modelo" autocomplete="off"></label>
           <button type="button" class="cm-open-filters cm-filter-open pill-button button-dark" aria-haspopup="dialog" aria-controls="cm-dialog">${icon('sliders-horizontal')} Filtrar <span data-filter-count>0</span></button>
         </div>
         <div class="cm-active cm-chips" role="group" aria-label="Filtros activos" hidden><button type="button" class="cm-clear text-link">Limpiar filtros</button></div>
         <div class="cm-grid"></div>
+        <nav class="cm-pages" aria-label="Páginas del catálogo" hidden>
+          <button type="button" aria-label="Página anterior">${icon('chevron-left')}</button>
+          <span role="status"></span><button type="button" aria-label="Página siguiente">${icon('chevron-right')}</button>
+        </nav>
+        <div class="cm-failed" role="alert" hidden>No se pudieron cargar los resultados. <button type="button">Reintentar</button></div>
         <div class="catalog-empty" hidden><h3></h3><p></p><button class="pill-button button-dark" type="button" data-catalog-reset>Ver todos los modelos ${icon('arrow-right')}</button></div>
       </section>
       <aside class="cm-sidebar" aria-label="Filtrar catálogo"><div class="cm-filter-panel">
@@ -90,12 +98,16 @@ export function initCatalog(container, { navigateBrand, brands, vehicles, connec
     <dialog id="cm-dialog" class="cm-filter-dialog" aria-labelledby="cm-filter-title"></dialog>`
 
   const find = selector => container.querySelector(selector)
-  const cards = new Map(vehicles.map(vehicle => {
+  function createCard(vehicle) {
     const card = buildCard(vehicle, maker(vehicle))
     prepareButtonMotion(card)
-    return [vehicle.id, card]
-  }))
-  const showcase = initCatalogShowcase(container, cards, vehicles, maker, connected)
+    return card
+  }
+  const cards = new Map(vehicles.map(vehicle => [vehicle.id, createCard(vehicle)]))
+  let currentItems = vehicles
+  const showcase = initCatalogShowcase(container, cards, inventory?.showcase || vehicles, maker, connected)
+  const pages = find('.cm-pages')
+  const failed = find('.cm-failed')
   const grid = find('.cm-grid')
   const search = find('input[type=search]')
   const order = find('#catalog-order')
@@ -134,6 +146,7 @@ export function initCatalog(container, { navigateBrand, brands, vehicles, connec
         button.title = name
         button.append(img)
       } else {
+        if (key === 'brand' && name.length > 18) button.classList.add('cm-brand-long')
         button.textContent = name
         button.dataset.motionPlain = ''
       }
@@ -160,6 +173,7 @@ export function initCatalog(container, { navigateBrand, brands, vehicles, connec
       const field = el('label', 'cm-field')
       const input = el('input', '')
       input.type = 'number'
+      input.id = 'catalog-' + key
       input.min = '0'
       input.step = ranges[key] !== 'price' ? '1' : 'any'
       input.inputMode = ranges[key] !== 'price' ? 'numeric' : 'decimal'
@@ -182,14 +196,14 @@ export function initCatalog(container, { navigateBrand, brands, vehicles, connec
   }
   if (connected) {
     addSelect(condition, 'offer')
-    if (vehicles.some(v => v.condition === 'used' && known(v.singleOwner))) addSelect(condition, 'singleOwner')
+    if (facets?.choices.singleOwner.length || vehicles.some(v => v.condition === 'used' && known(v.singleOwner))) addSelect(condition, 'singleOwner')
   }
   const models = group('Marca y modelo', true)
   choices(models, 'brand', [{id:'all',name:'Todas'}, ...brands])
   for (const key of ['name', 'category', 'version']) addSelect(models, key)
   const amounts = group('Precio, año y kilómetros')
-  const currencies = [...new Set(vehicles.filter(validPrice).map(v => v.currency))]
-  let priceCurrency = currencies.includes('ARS') ? 'ARS' : currencies[0] || 'ARS'
+  const currencies = facets?.choices.currency || [...new Set(vehicles.filter(validPrice).map(v => v.currency))]
+  let priceCurrency = currencies.includes(initialState?.priceCurrency) ? initialState.priceCurrency : currencies.includes('ARS') ? 'ARS' : currencies[0] || 'ARS'
   if (currencies.length > 1) {
     const label = el('label', 'cm-field', 'Moneda del precio')
     const unit = el('select', '')
@@ -206,7 +220,8 @@ export function initCatalog(container, { navigateBrand, brands, vehicles, connec
   for (const key of ['fuel','tractionControl','doors','transmission','steering']) addSelect(specs, key)
 
   function updateControls() {
-    const withinBrand = filters.brand ? vehicles.filter(v => v.brand === filters.brand) : vehicles
+    const models = facets?.models || vehicles
+    const withinBrand = filters.brand ? models.filter(v => v.brand === filters.brand) : models
     for (const [key, control] of controls) {
       if (ranges[key]) {
         control.placeholder = ranges[key] === 'price' ? priceCurrency : 'Sin límite'
@@ -217,7 +232,7 @@ export function initCatalog(container, { navigateBrand, brands, vehicles, connec
       if (key === 'singleOwner') source = vehicles.filter(v => v.condition === 'used')
       if (key === 'name') source = withinBrand
       if (key === 'version') source = withinBrand.filter(v => !filters.name || v.name === filters.name)
-      const values = [...new Set(source.map(v => v[key]).filter(known).map(String))].sort(collator.compare)
+      const values = (facets?.choices[key] || [...new Set(source.map(v => v[key]).filter(known).map(String))]).sort(collator.compare)
       const signature = JSON.stringify(values)
       if (control.dataset.options !== signature) {
         control.replaceChildren(new Option(values.length ? 'Todos' : 'Sin datos publicados',''))
@@ -247,7 +262,7 @@ export function initCatalog(container, { navigateBrand, brands, vehicles, connec
     else if (value) filters[key] = value
     else delete filters[key]
     if (key === 'name') delete filters.version
-    render(!ranges[key])
+    render(!ranges[key], Boolean(ranges[key]))
   }
 
   function chips() {
@@ -272,9 +287,33 @@ export function initCatalog(container, { navigateBrand, brands, vehicles, connec
     find('[data-filter-count]').textContent = entries.length
   }
 
-  function render(animate = false) {
+  function state() {
+    return { filters: { ...filters }, search: search.value, order: order.value, priceCurrency, page }
+  }
+
+  function cancelRequest() {
+    clearTimeout(timer)
+    request?.abort()
+    grid.removeAttribute('aria-busy')
+  }
+
+  function render(animate = false, debounce = false, targetPage = 1, initial = false) {
+    cancelRequest()
+    page = targetPage
     updateControls()
     chips()
+    failed.hidden = true
+    if (facets) {
+      if (initial && page === 1 && !search.value && !Object.keys(filters).length && order.value === 'featured') {
+        displayPage(inventory)
+        return
+      }
+      request = new AbortController()
+      grid.setAttribute('aria-busy', 'true')
+      if (debounce) timer = setTimeout(() => fetchPage(request.signal), 220)
+      else return fetchPage(request.signal)
+      return
+    }
     const tokens = normalize(search.value).split(/\s+/).filter(Boolean)
     const selected = vehicles.filter(v => matchesFilters(v, filters, priceCurrency) &&
       tokens.every(token => normalize(fullName(v) + ' ' + v.category + ' ' + (v.version || '')).includes(token)))
@@ -283,15 +322,59 @@ export function initCatalog(container, { navigateBrand, brands, vehicles, connec
       const direction = order.value === 'asc' ? 1 : -1
       selected.sort((a,b) => direction * collator.compare(fullName(a), fullName(b)))
     }
+    display(selected, selected.length, animate)
+  }
+
+  async function fetchPage(signal) {
+    try {
+      const result = await loadVehicles(signal, state())
+      if (signal.aborted) return
+      if (!result.items.length && page > 1) return render(false, false, Math.max(1, Math.ceil(result.total / result.limit)))
+      displayPage(result)
+    } catch {
+      if (signal.aborted) return
+      grid.replaceChildren()
+      find('.cm-count').textContent = 'Sin conexión'
+      find('[data-mobile-results]').textContent = ''
+      find('.catalog-empty').hidden = pages.hidden = true
+      failed.hidden = false
+    } finally {
+      if (!signal.aborted) grid.removeAttribute('aria-busy')
+    }
+  }
+
+  function displayPage(result) {
+    if (currentItems !== result.items) {
+      for (const card of cards.values()) showcase.forget?.(card)
+      cards.clear()
+      currentItems = result.items
+      for (const item of currentItems) {
+        const card = createCard(item)
+        cards.set(item.id, card)
+        showcase.watch?.(card)
+      }
+    }
+    display(currentItems, result.total, false)
+  }
+
+  function display(selected, total, animate) {
     animation?.progress(1).kill()
     const canMove = animate && !container.hidden && !matchMedia('(prefers-reduced-motion: reduce)').matches &&
       !document.documentElement.classList.contains('motion-paused')
     const survivors = selected.map(v => cards.get(v.id)).filter(card => grid.contains(card))
     const before = canMove && survivors.length ? Flip.getState(survivors) : null
-    grid.replaceChildren(...selected.map(v => cards.get(v.id)))
+    const next = selected.map(v => cards.get(v.id))
+    if (grid.childElementCount !== next.length || next.some((card, i) => card !== grid.children[i])) {
+      grid.replaceChildren(...next)
+    }
     if (before) animation = Flip.from(before, { targets:survivors, duration:.5, ease:'power2.inOut' })
-    find('.cm-count').textContent = selected.length === 1 ? '1 modelo' : selected.length + ' modelos'
-    find('[data-mobile-results]').textContent = '(' + selected.length + ')'
+    find('.cm-count').textContent = total === 1 ? '1 modelo' : total + ' modelos'
+    find('[data-mobile-results]').textContent = '(' + total + ')'
+    const pageCount = facets ? Math.ceil(total / inventory.limit) : 1
+    pages.hidden = pageCount <= 1
+    pages.firstElementChild.disabled = page <= 1
+    pages.lastElementChild.disabled = page >= pageCount
+    pages.querySelector('span').textContent = 'Página ' + page + ' de ' + pageCount
     const empty = find('.catalog-empty')
     empty.hidden = selected.length > 0
     if (!selected.length) {
@@ -302,6 +385,7 @@ export function initCatalog(container, { navigateBrand, brands, vehicles, connec
   }
 
   function clearAll() {
+    page = 1
     Object.keys(filters).forEach(key => delete filters[key])
     search.value = ''
     order.value = 'featured'
@@ -320,23 +404,50 @@ export function initCatalog(container, { navigateBrand, brands, vehicles, connec
   }
   mountPanel()
   smallViewport.addEventListener('change', mountPanel)
-  find('.cm-open-filters').onclick = () => dialog.showModal()
+  function sizeDialog() {
+    if (!dialog.open || !window.visualViewport) return
+    dialog.style.setProperty('--visible-height', window.visualViewport.height + 'px')
+    if (dialog.contains(document.activeElement) && document.activeElement.matches('input')) {
+      document.activeElement.scrollIntoView({ block: 'nearest', behavior: 'instant' })
+    }
+  }
+  window.visualViewport?.addEventListener('resize', sizeDialog)
+  find('.cm-open-filters').onclick = () => {
+    dialog.showModal()
+    sizeDialog()
+  }
   find('.cm-close-filters').onclick = find('.cm-filter-done').onclick = () => dialog.close()
   dialog.onclick = event => { if (event.target === dialog) dialog.close() }
-  search.oninput = () => render()
+  async function jump(step) {
+    if (grid.hasAttribute('aria-busy')) return
+    await render(false, false, page + step)
+    if (!container.isConnected || container.hidden || dialog.open || grid.hasAttribute('aria-busy')) return
+    const target = failed.hidden ? find('.cm-card-link') || search : failed.querySelector('button')
+    target.focus({preventScroll:true})
+    target.scrollIntoView({ block:'start', behavior:'instant' })
+  }
+  pages.firstElementChild.onclick = () => jump(-1)
+  pages.lastElementChild.onclick = () => jump(1)
+  failed.querySelector('button').onclick = () => jump(0)
+  search.oninput = () => render(false, true)
   order.onchange = () => render(true)
   clear.onclick = find('[data-catalog-reset]').onclick = reset
   prepareButtonMotion(container)
   return {
-    getState() { return { filters: { ...filters }, search: search.value, order: order.value } },
+    getState: state,
     show(brand, fresh) {
       if (fresh) clearAll()
-      setBrand(brandName.has(brand) ? brand : '')
-      render()
+      const requested = brandName.has(brand) ? brand : ''
+      if ((filters.brand || '') !== requested) page = 1
+      setBrand(requested)
+      const rendered = render(false, false, page, true)
       showcase.show(fresh)
+      return rendered
     },
-    hide() { showcase.hide() },
+    hide() { cancelRequest(); showcase.hide() },
     destroy() {
+      cancelRequest()
+      window.visualViewport?.removeEventListener('resize', sizeDialog)
       showcase.destroy()
       smallViewport.removeEventListener('change', mountPanel)
       if (dialog.open) dialog.close()

@@ -79,9 +79,11 @@ try {
     await form.getByLabel(label,{exact:true}).fill(value)
   }
   await form.getByLabel('Moneda',{exact:true}).selectOption('USD')
+  await page.locator('#files').setInputFiles(side)
+  await page.locator('#gallery img').waitFor()
   const [created] = await Promise.all([
     page.waitForResponse(r=>r.url().endsWith('/api/admin/vehicles') && r.request().method()==='POST'),
-    page.locator('#files').setInputFiles(side),
+    button(page,'Crear ficha privada').click(),
   ])
   const id=(await created.json()).id
   await page.locator('#gallery img').waitFor()
@@ -172,8 +174,9 @@ try {
   await field(next,'description').scrollIntoViewIfNeeded()
   await page.screenshot({path:join(snapshots,'panel-movil.png')})
   await page.setViewportSize({width:1440,height:940})
-  const draft=await save('Guardar borrador')
-  assert.equal(draft.enabled,false)
+  await page.getByText('Cambios guardados',{exact:true}).waitFor()
+  const draft={definition:(await (await page.request.get(base+'/api/admin/drafts/configurator/'+id)).json()).payload}
+  assert.equal((await (await page.request.get(base+'/api/admin/vehicles/'+id+'/configurator')).json()).enabled,false)
   const alternate=draft.definition.stages[0].options[1].image.src
   const wheel=draft.definition.stages[1].options[1].image.src
   assert.equal(draft.definition.stages[0].options[1].image.rights,rights)
@@ -244,7 +247,7 @@ try {
   assert.deepEqual(refreshed.definition.stages.map((s:{title:string})=>s.title),['Pintura','Llantas','Interior'])
   await page.reload()
   await page.getByLabel('Precio',{exact:true}).fill('21000')
-  await save('Guardar cambios','PUT','/api/admin/vehicles/'+id)
+  await save('Publicar cambios','PUT','/api/admin/vehicles/'+id)
   await customer.reload()
   await customer.locator('.cfg-price strong').filter({hasText:'21.000'}).waitFor()
   await page.getByRole('link',{name:'Volver al inventario'}).click()
@@ -253,12 +256,14 @@ try {
     await form.getByLabel(label,{exact:true}).fill(value)
   }
   await form.getByLabel('Moneda',{exact:true}).selectOption('USD')
-  await button(page,'Guardar y crear configurador').click()
+  await button(page,'Crear ficha y configurar').click()
   const extras=await category('equipment','Equipo')
   await option(extras,'Opción temporal',300)
   await page.locator('.config-overview input[type=file]').setInputFiles(side)
   await page.locator('.config-overview img').waitFor()
-  const withCover=await save('Guardar borrador')
+  await page.getByText('Cambios guardados',{exact:true}).waitFor()
+  const otherId=page.url().split('/').at(-2)
+  const withCover={definition:(await (await page.request.get(base+'/api/admin/drafts/configurator/'+otherId)).json()).payload}
   assert.equal(withCover.definition.stages[0].options[0].label,'Opción temporal')
   assert.deepEqual(errors,[])
   console.log('Marca nueva desde el panel, recursos privados, recorte, vista previa, publicación, compatibilidad, total, reinicio y edición verificados.')

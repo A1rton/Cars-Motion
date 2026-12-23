@@ -1,6 +1,6 @@
 // Pure projection shared by Fastify and the offline catalog. Never mutate templates or stored drafts.
 type Choice = {
-  id:string; standard:boolean; available?:boolean; image?:{src:string}; swatch?:string;
+  id:string; standard:boolean; price:number|null; available?:boolean; image?:{src:string}; swatch?:string;
   requires?:string[]; includes?:string[]; excludes?:string[];
 };
 type Group = {kind:string; title:string; enabled?:boolean; options:Choice[]};
@@ -22,7 +22,7 @@ export function customerOptions<T extends Group>(input:T[]) {
   const stages = structuredClone(input.filter(stage => stage.enabled !== false));
   prepareOptions(stages);
   const options = stages.flatMap(stage => stage.options);
-  const visible = new Set(options.filter(o => o.available !== false).map(o => o.id));
+  const visible = new Set(options.filter(o => o.available !== false && Number.isFinite(o.price)).map(o => o.id));
   // A package cannot make a pending paint selectable indirectly.
   let changed;
   do {

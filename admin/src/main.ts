@@ -15,9 +15,9 @@ const navigation = [
 ];
 
 function showLogin() {
+  unmount();
   user = null;
   renderVersion++;
-  app.classList.remove('menu-open');
   app.innerHTML = `<main class="login"><section class="login-brand"><a class="wordmark" href="#">CARS MOTION</a><div><p class="eyebrow">Administración</p><h1>Tu concesionaria,<br>en un solo lugar.</h1><p>Inventario, publicaciones y contacto comercial.</p></div><span>Gestión de vehículos nuevos y usados</span></section><section class="login-form"><div><p class="eyebrow">Acceso del equipo</p><h2>Bienvenido de nuevo</h2><p>Ingresá con tu cuenta administrativa.</p><form id="login-form">${field({ name:'email',label:'Correo electrónico',type:'email',required:true })}${field({ name:'password',label:'Contraseña',type:'password',required:true })}${formFooter('Ingresar')}</form><p class="hint">Si necesitás recuperar el acceso, contactá al responsable del servidor.</p></div></section></main>`;
   const form = app.querySelector<HTMLFormElement>('form')!;
   form.querySelector<HTMLInputElement>('[name=password]')!.autocomplete = 'current-password';
@@ -61,24 +61,101 @@ function passwordForm(main: HTMLElement) {
   });
 }
 
+function unmount() {
+  window.dispatchEvent(new Event('admin-unmount'));
+  app.classList.remove('menu-open');
+  window.scrollTo(0, 0);
+}
+
+function bindNavigation(main: HTMLElement) {
+  const sidebar = app.querySelector<HTMLElement>('#side-menu')!;
+  const toggle = app.querySelector<HTMLButtonElement>('#menu-toggle')!;
+  const close = app.querySelector<HTMLButtonElement>('#menu-close')!;
+  const workspace = app.querySelector<HTMLElement>('.workspace')!;
+  const skip = app.querySelector<HTMLAnchorElement>('.skip')!;
+  const mobile = matchMedia('(max-width: 900px)');
+
+  function setOpen(open: boolean) {
+    sidebar.inert = mobile.matches && !open;
+    workspace.inert = skip.inert = open;
+    app.classList.toggle('menu-open', open);
+    toggle.setAttribute('aria-expanded', String(open));
+    sidebar.setAttribute('role', open ? 'dialog' : 'complementary');
+    if (open) {
+      sidebar.setAttribute('aria-modal', 'true');
+      close.focus();
+    } else {
+      sidebar.removeAttribute('aria-modal');
+      if (mobile.matches) toggle.focus({ preventScroll: true });
+    }
+  }
+  function resize() {
+    const restore = sidebar.contains(document.activeElement);
+    sidebar.inert = mobile.matches;
+    if (app.classList.contains('menu-open')) setOpen(false);
+    if (restore && mobile.matches) toggle.focus({ preventScroll: true });
+  }
+  resize();
+  mobile.addEventListener('change', resize);
+  window.addEventListener('admin-unmount', () => mobile.removeEventListener('change', resize), { once: true });
+  skip.onclick = event => {
+    event.preventDefault();
+    main.focus({ preventScroll: true });
+    main.scrollIntoView({ block: 'start' });
+  };
+  toggle.onclick = () => setOpen(true);
+  close.onclick = () => setOpen(false);
+  app.querySelector<HTMLElement>('.menu-shade')!.onclick = () => setOpen(false);
+  sidebar.onclick = event => {
+    if (mobile.matches && (event.target as Element).closest('a')) setOpen(false);
+  };
+  sidebar.onkeydown = event => {
+    if (!mobile.matches) return;
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      setOpen(false);
+    } else if (event.key === 'Tab') {
+      const last = sidebar.querySelector<HTMLButtonElement>('#logout')!;
+      if (event.shiftKey && document.activeElement === close || !event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        (event.shiftKey ? last : close).focus();
+      }
+    }
+  };
+}
+
 async function render() {
   if (!user) return;
   const version = ++renderVersion;
-  app.classList.remove('menu-open');
-  const [page = 'summary', id, section] = location.hash.slice(1).split('/');
-  app.innerHTML = `<a class="skip" href="#workspace">Saltar al contenido</a><aside class="sidebar"><a class="wordmark" href="#summary">CARS MOTION</a><span class="sidebar-caption">Administración</span><nav aria-label="Menú administrativo">${navigation.filter(([, , permission]) => !permission || allowed(permission)).map(([key,title]) => `<a href="#${key}" ${page === key ? 'aria-current="page"' : ''}>${title}</a>`).join('')}</nav><div class="account"><strong>${escape(user.name)}</strong><small>${labels[user.role_id]}</small><button id="logout" type="button">Cerrar sesión</button></div></aside><div class="workspace"><header class="topbar"><button id="menu-toggle" aria-expanded="false" aria-label="Abrir menú">Menú</button><span>Panel de la concesionaria</span><a class="secondary" href="/" target="_blank" rel="noopener">Ver página</a></header><main id="workspace" tabindex="-1"><p role="status">Cargando…</p></main></div>`;
+  unmount();
+  const [page, id, section] = (location.hash.slice(1) || 'summary').split('/');
+  app.innerHTML = `<a class="skip" href="#workspace">Saltar al contenido</a>
+    <div class="menu-shade" aria-hidden="true"></div>
+    <aside class="sidebar" id="side-menu" aria-label="Menú administrativo">
+      <button id="menu-close" type="button" aria-label="Cerrar menú">Cerrar</button>
+      <a class="wordmark" href="#summary">CARS MOTION</a>
+      <span class="sidebar-caption">Administración</span>
+      <nav aria-label="Menú administrativo">${navigation.filter(([, , permission]) => !permission || allowed(permission)).map(([key,title]) => `<a href="#${key}" ${page === key ? 'aria-current="page"' : ''}>${title}</a>`).join('')}</nav>
+      <div class="account"><strong>${escape(user.name)}</strong><small>${labels[user.role_id]}</small><button id="logout" type="button">Cerrar sesión</button></div>
+    </aside>
+    <div class="workspace">
+      <header class="topbar">
+        <button type="button" id="menu-toggle" aria-expanded="false" aria-controls="side-menu" aria-label="Abrir menú">Menú</button>
+        <span>Panel de la concesionaria</span><a class="secondary" href="/" target="_blank" rel="noopener">Ver página</a>
+      </header>
+      <main id="workspace" tabindex="-1" data-user-id="${escape(user.id)}"><p role="status">Cargando…</p></main>
+    </div>`;
   app.querySelector<HTMLButtonElement>('#logout')!.onclick = () => action(async () => { await api('admin/logout','POST'); showLogin(); });
-  app.querySelector<HTMLButtonElement>('#menu-toggle')!.onclick = event => {
-    const open = app.classList.toggle('menu-open');
-    (event.currentTarget as HTMLElement).setAttribute('aria-expanded', String(open));
-  };
   const main = app.querySelector<HTMLElement>('main#workspace')!;
+  bindNavigation(main);
+  if (version > 1) main.focus({ preventScroll: true });
   try {
     if (user.must_change_password || page === 'settings') return passwordForm(main);
     if (page === 'new-vehicle') await renderEditor(main, null, !!allowed('inventory:write'), !!allowed('catalog:write'));
     else if (page === 'vehicles') {
       if (id && section === 'configurador') {
         const { renderConfigurator } = await import('./configurator');
+        if (version !== renderVersion) return;
         await renderConfigurator(main, id, !!allowed('catalog:write'), !!allowed('inventory:write'));
       } else if (id) await renderEditor(main, id, !!allowed('inventory:write'), !!allowed('catalog:write'));
       else await renderInventory(main, !!allowed('inventory:write'));
@@ -100,6 +177,7 @@ async function loadSession() {
   try { user = await api('admin/session'); await render(); }
   catch { showLogin(); }
 }
+history.scrollRestoration = 'manual';
 window.addEventListener('hashchange', () => render());
 window.addEventListener('session-expired', showLogin);
 const setup = /^#configurar\/([0-9a-f]{64})$/.exec(location.hash);

@@ -1,3 +1,4 @@
+import { consumeDraft } from './editor-drafts.js';
 import type { FastifyInstance } from 'fastify';
 import { z } from 'zod';
 import { authorized, permit } from './auth.js';
@@ -10,7 +11,7 @@ import { visibleConfigurator, publicCondition, vehicleFrom } from './inventory.j
 import { slug } from './validation.js';
 
 const params = z.object({id:slug});
-const update = z.object({revision:z.number().int().nonnegative(),enabled:z.boolean(),definition:z.unknown()}).strict();
+const update = z.object({revision:z.number().int().nonnegative(),enabled:z.boolean(),definition:z.unknown(),draftRevision:z.number().int().positive().optional()}).strict();
 const selection = z.object({revision:z.number().int().positive(),selected:selectedOptions}).strict();
 
 async function loadPublic(db: Database, id: string) {
@@ -149,6 +150,7 @@ export function registerConfigurators(app: FastifyInstance, db: Database, config
       const vehicle = await unit(client,id);
       const {rows:[previous]} = await client.query('SELECT revision FROM vehicle_configurators WHERE vehicle_id=$1 FOR UPDATE',[id]);
       requireRevision(previous?.revision || 0,body.revision);
+      if(body.draftRevision) await consumeDraft(client,request.user!.id,{scope:'configurator',target:id},body.draftRevision,body.revision);
       const definition = validate(vehicle,body.definition,!body.enabled);
       if (body.enabled) {
         const visible = publicDefinition(definition);

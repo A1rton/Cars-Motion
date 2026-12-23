@@ -166,9 +166,12 @@ export function initCatalogShowcase(container, cards, vehicles, maker, connected
   media.addEventListener('change', motionChanged)
   document.addEventListener('visibilitychange', schedule)
   return {
+    watch(card) { reveal.observe(card) },
+    forget(card) { reveal.unobserve(card) },
     show(fresh) {
       if (fresh && index !== 0) change(-index, false)
       if (pictures.length && fresh && !reduced()) {
+        entrance?.progress(1).kill()
         entrance = gsap.from(pictures[index], {
           xPercent: -9, opacity: 0, duration: .62, ease: 'power3.out', clearProps: 'opacity,transform',
         })

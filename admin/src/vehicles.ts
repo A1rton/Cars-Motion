@@ -1,11 +1,27 @@
+import { openDraft } from './draft';
 import { api, action, escape, field, formFooter, bindForm, readFields, notify, table, money, labels, options, type Field, type Row } from './ui';
 import { bindFeatures, readFeatures, renderFeatures } from './vehicle-features';
 
+const pageSize = 15;
+
+function inventoryRows(items: Row[], writable: boolean) {
+  return table(['Vehículo','Unidad','Precio','Disponibilidad','Publicación','Acción'], items.map(row => [
+    `<div class="vehicle-cell">
+      ${row.images[0] ? '<img loading="lazy" src="' + escape(row.images[0].small) + '" alt="">' : '<span class="photo-empty">Sin imagen</span>'}
+      <div><strong>${escape(row.brand_name)} ${escape(row.name)}</strong><small>${escape(row.version)}</small></div>
+    </div>`,
+    labels[row.condition] + (row.year ? ' · ' + escape(row.year) : ''),
+    `<strong>${escape(money(row.price,row.currency))}</strong>`,
+    `<span class="status ${escape(row.availability)}">${labels[row.availability]}</span>`,
+    `<span class="status ${escape(row.publication)}">${labels[row.publication]}</span>`,
+    `<a class="table-link" href="#vehicles/${escape(row.id)}">${writable ? 'Editar' : 'Consultar'}</a>`,
+  ]), 'inventory');
+}
+
 export async function renderInventory(main: HTMLElement, writable: boolean) {
   const brands = await api('admin/brands');
-  let page = 1;
+  if (!main.isConnected) return;
   const filters: Field[] = [
-    { name:'search',label:'Buscar',type:'search',help:'Marca o modelo' },
     { name:'brand',label:'Marca',options:[['','Todas'],...brands.map((brand: Row) => [brand.id,brand.name])] },
     { name:'condition',label:'Condición',options:[['','Todas'],...options('new','used')] },
     { name:'availability',label:'Disponibilidad',options:[['','Todas'],...options('available','out_of_stock')] },
@@ -13,26 +29,141 @@ export async function renderInventory(main: HTMLElement, writable: boolean) {
     { name:'currency',label:'Moneda',options:[['','Todas'],['ARS','ARS'],['USD','USD']] },
     { name:'sort',label:'Ordenar por',options:[['recent','Última modificación'],['name','Marca y modelo'],['price_asc','Menor precio'],['price_desc','Mayor precio']] },
   ];
-  main.innerHTML = `<header class="page-head"><div><p class="eyebrow">Inventario</p><h1>Vehículos</h1><p>Gestioná cada unidad y su publicación.</p></div>${writable ? '<a href="#new-vehicle" class="primary">Agregar vehículo</a>' : ''}</header><form class="filters">${filters.map(spec => field(spec)).join('')}<button type="submit">Buscar vehículos</button></form><div id="inventory-results"></div>`;
-  const form = main.querySelector<HTMLFormElement>('form')!;
+  main.innerHTML = `<header class="page-head inventory-head"><h1>Vehículos</h1>${writable ? '<a href="#new-vehicle" class="primary">Agregar vehículo</a>' : ''}</header>
+    <form class="filters" role="search">
+      <div class="filter-bar">
+        <input type="search" name="search" maxlength="150" id="field-search" aria-label="Buscar vehículos" placeholder="Marca o modelo" autocomplete="off">
+        <button type="button" id="filter-toggle" aria-controls="advanced-filters" aria-expanded="false">Filtros</button>
+      </div>
+      <div id="advanced-filters" hidden>${filters.map(spec => field(spec)).join('')}</div>
+      <div class="filter-summary" hidden><span id="active-filters"></span><button type="button" id="clear-filters">Limpiar</button></div>
+    </form>
+    <p role="status" class="result-count" tabindex="-1"></p><div id="inventory-results"></div>`;
+  const form = main.querySelector<HTMLFormElement>('.filters')!;
+  const search = form.querySelector<HTMLInputElement>('input[type=search]')!;
+  const controls = Array.from(form.querySelectorAll('select'));
+  const sort = form.querySelector<HTMLSelectElement>('[name=sort]')!;
+  const currency = form.querySelector<HTMLSelectElement>('[name=currency]')!;
+  const toggle = form.querySelector<HTMLButtonElement>('#filter-toggle')!;
+  const advanced = form.querySelector<HTMLElement>('#advanced-filters')!;
+  const summary = form.querySelector<HTMLElement>('.filter-summary')!;
+  const status = main.querySelector<HTMLElement>('.result-count')!;
   const result = main.querySelector<HTMLElement>('#inventory-results')!;
-  async function load() {
-    const query = new URLSearchParams({ page: String(page), limit:'15' });
-    new FormData(form).forEach((value,key) => { if (value) query.set(key,String(value)); });
-    const data = await api('admin/vehicles?' + query);
-    result.innerHTML = `<p class="result-count">${data.total === 1 ? '1 vehículo encontrado' : data.total + ' vehículos encontrados'}</p>` + table(['Vehículo','Unidad','Precio','Disponibilidad','Publicación',''],data.items.map((row: Row) => [
-      `<div class="vehicle-cell">${row.images[0] ? '<img src="' + escape(row.images[0].small) + '" alt="">' : '<span class="photo-empty">Sin imagen</span>'}<div><strong>${escape(row.brand_name)} ${escape(row.name)}</strong><small>${escape(row.version)}</small></div></div>`,
-      labels[row.condition] + '<small>' + (row.year || '') + '</small>',
-      escape(money(row.price,row.currency)),
-      `<span class="status ${row.availability}">${labels[row.availability]}</span>`,
-      `<span class="status ${row.publication}">${labels[row.publication]}</span>`,
-      `<a class="table-link" href="#vehicles/${escape(row.id)}">${writable ? 'Editar' : 'Consultar'}</a>`,
-    ])) + `<div class="pagination"><button id="previous" ${page === 1 ? 'disabled' : ''}>Anterior</button><span>Página ${page} de ${Math.max(1,Math.ceil(data.total / 15))}</span><button id="next" ${page * 15 >= data.total ? 'disabled' : ''}>Siguiente</button></div>`;
-    result.querySelector<HTMLButtonElement>('#previous')!.onclick = () => action(async () => { page--; await load(); });
-    result.querySelector<HTMLButtonElement>('#next')!.onclick = () => action(async () => { page++; await load(); });
+
+  const key = 'carsmotion:inventory:' + main.dataset.userId;
+  let previous = new URLSearchParams();
+  try { previous = new URLSearchParams(sessionStorage.getItem(key) || ''); } catch { /* Storage may be disabled. */ }
+  let page = Math.min(100000, Math.max(1, Number(previous.get('page')) || 1));
+  search.value = (previous.get('search') || '').slice(0, search.maxLength);
+  for (const select of controls) {
+    const value = previous.get(select.name);
+    if (value && Array.from(select.options).some(option => option.value === value)) select.value = value;
   }
-  bindForm(form, async () => { page = 1; await load(); });
-  await load();
+  function setExpanded(expanded: boolean) {
+    advanced.hidden = !expanded;
+    toggle.setAttribute('aria-expanded', String(expanded));
+  }
+  setExpanded(previous.has('expanded'));
+  toggle.onclick = () => setExpanded(advanced.hidden);
+  function query() {
+    const params = new URLSearchParams({ page: String(page), limit: String(pageSize) });
+    new FormData(form).forEach((value,name) => { if (value) params.set(name, String(value)); });
+    return params;
+  }
+  function remember() {
+    const state = query();
+    if (!advanced.hidden) state.set('expanded','1');
+    state.set('scroll', String(window.scrollY));
+    try { sessionStorage.setItem(key,state.toString()); } catch { /* Private browsing. */ }
+  }
+  let request: AbortController | undefined;
+  let debounce: ReturnType<typeof setTimeout>;
+  function cancel() {
+    clearTimeout(debounce);
+    request?.abort();
+  }
+  window.addEventListener('pagehide', remember);
+  window.addEventListener('admin-unmount', () => {
+    remember();
+    cancel();
+    window.removeEventListener('pagehide', remember);
+  }, { once: true });
+
+  function describeFilters() {
+    // Price ordering is meaningful only within one currency.
+    if (!currency.value && sort.value.startsWith('price')) sort.value = 'recent';
+    for (const option of sort.options) {
+      if (option.value.startsWith('price')) {
+        option.disabled = !currency.value;
+        option.label = option.text + (!currency.value ? ' (elegí moneda)' : '');
+      }
+    }
+    const active = controls.filter(select => select.selectedIndex > 0);
+    toggle.textContent = active.length ? `Filtros (${active.length})` : 'Filtros';
+    summary.hidden = !active.length && !search.value;
+    summary.querySelector('#active-filters')!.textContent = active.map(select => select.selectedOptions[0].text).join(' · ');
+  }
+
+  async function load(mode: 'restore' | 'page' | 'filter'): Promise<void> {
+    cancel();
+    describeFilters();
+    request = new AbortController();
+    const { signal } = request;
+    result.setAttribute('aria-busy', 'true');
+    status.textContent = 'Buscando…';
+    try {
+      const data = await api('admin/vehicles?' + query(), 'GET', undefined, signal);
+      if (signal.aborted || !main.isConnected) return;
+      const pages = Math.max(1, Math.ceil(data.total / pageSize));
+      if (page > pages) {
+        page = pages;
+        return load(mode);
+      }
+      status.textContent = data.total === 1 ? '1 vehículo encontrado' : data.total + ' vehículos encontrados';
+      result.innerHTML = !data.total && !summary.hidden
+        ? '<div class="empty">Probá con otra búsqueda o quitá algún filtro.</div>'
+        : inventoryRows(data.items, writable) + (pages > 1 ? `<nav class="pagination" aria-label="Páginas del inventario">
+          <button id="previous" ${page === 1 ? 'disabled' : ''}>Anterior</button>
+          <span>Página ${page} de ${pages}</span>
+          <button id="next" ${page >= pages ? 'disabled' : ''}>Siguiente</button>
+        </nav>` : '');
+      if (mode === 'restore') window.scrollTo(0, Number(previous.get('scroll')) || 0);
+      if (mode === 'page') {
+        status.focus({ preventScroll: true });
+        status.scrollIntoView({ block: 'start' });
+      }
+    } catch {
+      if (signal.aborted) return;
+      status.textContent = 'No se pudo consultar el inventario.';
+      result.innerHTML = '<button id="retry-inventory">Reintentar</button>';
+    } finally {
+      if (!signal.aborted) result.setAttribute('aria-busy', 'false');
+    }
+  }
+  result.onclick = event => {
+    const id = (event.target as Element).closest('button')?.id;
+    if (id && result.getAttribute('aria-busy') !== 'true') {
+      if (id === 'previous') page--;
+      if (id === 'next') page++;
+      void load('page');
+    }
+  };
+  function filter(delay: number) {
+    cancel();
+    page = 1;
+    describeFilters();
+    result.setAttribute('aria-busy', 'true');
+    debounce = setTimeout(() => load('filter'), delay);
+  }
+  search.oninput = () => filter(300);
+  controls.forEach(select => { select.onchange = () => filter(0); });
+  form.onsubmit = event => { event.preventDefault(); filter(0); };
+  form.querySelector<HTMLButtonElement>('#clear-filters')!.onclick = () => {
+    form.reset();
+    search.focus();
+    filter(0);
+  };
+  await load('restore');
 }
 
 const nullableBoolean: [string,string][] = [['','Sin confirmar'],['true','Sí'],['false','No']];
@@ -44,6 +175,12 @@ export async function renderEditor(main: HTMLElement, id: string | null, writabl
     creating ? Promise.resolve({ condition:'new',publication:'draft',availability:'available',specifications:{},images:[] } as Row) : api('admin/vehicles/' + id),
     api('admin/models'),api('admin/versions'),api('admin/categories'),api('admin/brands'),
   ]);
+  const draft=writable ? await openDraft(main,creating?'new':'vehicle',id ?? 'new',row.revision ?? 0) : null;
+  if(!main.isConnected) return;
+  const restored=draft?.data;
+  const removed:string[]=restored?.removed ?? [];
+  const originals:Row[]=row.images;
+  const images:Row[]=restored?.images ?? originals.map(({id,alt,real_unit,cover})=>({id,alt,real_unit,cover}));
   const identity: Field[] = [
     { name:'brand',label:'Marca',required:true,maxLength:120,suggestions:brands.map((brand: Row) => brand.name) },
     { name:'model',label:'Modelo',required:true,maxLength:120,suggestions:[] },
@@ -72,9 +209,10 @@ export async function renderEditor(main: HTMLElement, id: string | null, writabl
     {name:'steering',label:'Dirección'},{name:'tractionControl',label:'Control de tracción',type:'boolean',options:nullableBoolean},
   ];
   const names = {brand:row.brand_name,model:row.name,version:row.version};
-  const publicationAction = row.publication === 'published'
+  const published=row.publication==='published';
+  const publicationAction = published
     ? '<button type="submit" value="archived">Quitar del catálogo</button>'
-    : '<button type="submit" value="published">Publicar vehículo</button>';
+    : '<button type="submit" value="create">'+(creating?'Crear ficha privada':'Actualizar ficha privada')+'</button>';
   const specInput = (spec: Field) => ({ ...spec, name:'spec_' + spec.name });
   const unitGrid = (fields: Field[]) => fields.map(spec => field(spec,row[spec.name])).join('');
   const specGrid = (fields: Field[]) => fields.map(spec => field(specInput(spec),row.specifications[spec.name])).join('');
@@ -100,24 +238,27 @@ export async function renderEditor(main: HTMLElement, id: string | null, writabl
       <details class="editor-more">
         <summary>Especificaciones y equipamiento</summary>
         <section class="panel editor-section"><h2>Datos técnicos</h2><div class="form-grid editor-details">${specGrid([...basicSpecs,...advancedSpecs])}</div></section>
-        ${renderFeatures(row.specifications,writable)}
+        ${renderFeatures(restored?.features ?? row.specifications,writable)}
       </details>
       <section id="vehicle-configurator" class="panel editor-section" ${row.condition !== 'new' ? 'hidden' : ''}>
         <h2>Configurador del vehículo</h2>
         <p>${row.has_configurator ? 'Configurador habilitado.' : 'Opcional para vehículos nuevos con versión y año. Podés publicar la ficha sin configurador.'}</p>
-        ${catalogWritable ? `<button type="button" id="create-configurator" ${creating || row.condition !== 'new' ? '' : 'hidden'}>Guardar y crear configurador</button>` : ''}
+        ${catalogWritable ? `<button type="button" id="create-configurator" ${creating || row.condition !== 'new' ? '' : 'hidden'}>Crear ficha y configurar</button>` : ''}
         ${!creating && row.condition === 'new' ? `<a id="open-configurator" class="secondary" href="#vehicles/${encodeURIComponent(row.id)}/configurador">Configurar opciones de fábrica</a>` : ''}
       </section>
-      ${writable ? `<div class="editor-save">${formFooter(creating ? 'Guardar borrador' : 'Guardar cambios', publicationAction)}</div>` : ''}
+      <section class="panel editor-section" id="photos"></section>
+      ${writable ? `<div class="editor-save">${formFooter(published?'Publicar cambios':'Publicar vehículo', publicationAction)}</div>` : ''}
     </fieldset></form>
-    <section class="panel editor-section" id="photos"></section>
   </div>`;
   const form = main.querySelector<HTMLFormElement>('#vehicle-form')!;
   const condition = form.querySelector<HTMLSelectElement>('[name=condition]')!;
-  let dirty = false;
+  if (restored) for (const input of form.querySelectorAll<HTMLInputElement|HTMLSelectElement>('[name]')) {
+    if(Object.hasOwn(restored.fields,input.name)) input.value=restored.fields[input.name];
+  }
+  let dirty = !!restored;
   let busy = false;
-  function markDirty() { dirty = true; }
-  form.addEventListener('input', markDirty);
+  function markDirty() { dirty = true; draft?.change(); }
+  form.addEventListener('input',()=>{dirty=true;});
   bindFeatures(form, markDirty);
   const brandInput = form.querySelector<HTMLInputElement>('[name=brand]')!;
   const modelInput = form.querySelector<HTMLInputElement>('[name=model]')!;
@@ -141,7 +282,6 @@ export async function renderEditor(main: HTMLElement, id: string | null, writabl
     const specs = readFields(form,[...basicSpecs,...advancedSpecs].map(specInput));
     values.specifications = { ...Object.fromEntries(Object.entries(specs).map(([key,value]) => [key.slice(5),value])), ...features };
     if (values.condition === 'new' && row.condition==='used') values.mileage=0;
-    for (const key of ['unit_state','single_owner','maintenance','service_records']) values[key] = row[key] ?? null;
     return values;
   }
   const configurator = form.querySelector<HTMLElement>('#vehicle-configurator')!;
@@ -161,32 +301,48 @@ export async function renderEditor(main: HTMLElement, id: string | null, writabl
           throw new Error('Completá ' + title + ' del vehículo antes de configurar sus opciones.');
         }
       }
-      if (!creating && !confirm('¿Guardar los cambios del vehículo antes de abrir el configurador?')) return;
+      if (!creating && published && !confirm('¿Publicar los cambios de la ficha antes de configurar? Para mantenerlos privados, cancelá.')) return;
       await saveVehicle(undefined,true);
     });
   }
   configurator.querySelector('#create-configurator')?.addEventListener('click', openConfigurator);
   configurator.querySelector('#open-configurator')?.addEventListener('click', event => {
-    if (busy || dirty) event.preventDefault();
-    if (dirty) void openConfigurator();
+    // The draft remains private. The configurator uses the last applied commercial identity.
+    if (busy) { event.preventDefault(); return; }
+    if (dirty && !published) {event.preventDefault(); void openConfigurator();}
   });
-  bindForm(form, event => saveVehicle((event.submitter as HTMLButtonElement | null)?.value));
+  form.addEventListener('invalid',event=>{
+    const field=event.target as HTMLElement;
+    field.closest('details')?.setAttribute('open','');
+  },true);
+  const primary=form.querySelector<HTMLButtonElement>('.form-actions .primary');
+  if(primary) primary.value='published';
+  bindForm(form, async event => {
+    const intent=(event.submitter as HTMLButtonElement|null)?.value;
+    if(intent) await saveVehicle(intent==='create'?undefined:intent);
+  });
   async function saveVehicle(publication?: string, configure = false) {
-    if (busy) return;
+    if (busy || !draft) return;
     const values = vehicleValues();
     if (!values) return;
     if (publication && !confirm(publication === 'published' ? '¿Publicar este vehículo en el catálogo?' : '¿Quitar este vehículo del catálogo?')) return;
     if (!creating) values.revision = row.revision;
     if (publication) values.publication = publication;
     busy = true;
+    const fieldset=form.querySelector('fieldset')!;
     try {
+      const revision=draft.revision();
+      fieldset.disabled=true;
+      values.draftRevision=await revision;
       const result = await api('admin/vehicles' + (creating ? '' : '/' + id),creating ? 'POST' : 'PUT',values);
+      draft.finish();
       dirty = false;
+      if(!form.isConnected) return;
       notify(publication === 'published' ? 'Vehículo publicado.' : publication === 'archived' ? 'Vehículo retirado del catálogo.' : 'Vehículo guardado.');
       if (configure) location.hash = '#vehicles/' + (id ?? result.id) + '/configurador';
       else if (creating) location.hash = '#vehicles/' + result.id;
       else await renderEditor(main,id,writable,catalogWritable);
-    } finally { busy = false; }
+    } finally { busy = false; fieldset.disabled=false; }
   }
   main.querySelector<HTMLButtonElement>('#duplicate')?.addEventListener('click', () => action(async () => {
     if (busy || !confirm('¿Crear un borrador con un nuevo código y sus datos generales? Luego podés cargar las fotos de la nueva unidad.')) return;
@@ -199,108 +355,112 @@ export async function renderEditor(main: HTMLElement, id: string | null, writabl
     remove.disabled = true;
     try {
       await api('admin/vehicles/' + id, 'DELETE', { revision: row.revision });
+      draft?.finish();
       dirty = false;
       location.hash = '#vehicles';
       notify('Vehículo eliminado.');
     } finally { remove.disabled = false; }
   });
   const photos = main.querySelector<HTMLElement>('#photos')!;
+  const previews=new Map<string,string>();
   function renderPhotos() {
-    photos.innerHTML = `<div class="section-head"><h2>Fotografías</h2><span>${row.images.length} de 30</span></div>
-      ${writable ? `<p>${creating ? 'Completá los datos del auto antes de seleccionar fotos. Al elegirlas se guarda un borrador.' : 'Las fotos se suben al seleccionarlas.'} JPEG, PNG o WebP, hasta 10 MB por archivo.</p>
-        <p id="used-photo-note" hidden>Al seleccionar fotos de un usado, confirmás que corresponden a esa unidad.</p>
-        <label class="drop-zone" id="drop-zone">Elegí o arrastrá fotos<input id="files" type="file" multiple accept="image/jpeg,image/png,image/webp" aria-describedby="used-photo-note"></label>
-        <p id="photo-progress" role="status"></p>` : ''}
-      <div class="photo-grid" id="gallery">${row.images.map((photo: Row,index: number) => `<article class="photo-card"><img src="${escape(photo.small)}" alt="${escape(photo.alt)}"><span class="status">${photo.cover ? 'Portada' : 'Fotografía'}</span>${writable ? `<details><summary>Descripción y procedencia</summary><label>Texto alternativo<input data-alt="${photo.id}" value="${escape(photo.alt)}" maxlength="300" required></label><label class="inline-check"><input type="checkbox" data-real="${photo.id}" ${photo.real_unit ? 'checked' : ''}> Foto real de la unidad</label></details><div class="photo-actions"><button data-cover="${index}" ${photo.cover ? 'disabled' : ''}>Usar de portada</button><button data-move="${index}" ${index === 0 ? 'disabled' : ''}>Mover antes</button><button data-delete="${photo.id}" class="danger">Eliminar</button></div>` : '<p>' + escape(photo.alt) + '</p>'}</article>`).join('')}</div>${writable && row.images.length ? '<button id="save-photos">Guardar textos y procedencia</button>' : ''}`;
-    if (!writable) return;
-    function checkSaved() { if (busy) throw new Error('Esperá a que termine la operación.'); if (dirty) throw new Error('Guardá los cambios del vehículo antes de modificar fotografías.'); }
-    async function savePhotos(images: Row[]) {
-      checkSaved();
-      const items = images.map(photo => ({ id:photo.id,cover:photo.cover,alt:photos.querySelector<HTMLInputElement>(`[data-alt="${photo.id}"]`)!.value,real_unit:photos.querySelector<HTMLInputElement>(`[data-real="${photo.id}"]`)!.checked }));
-      await api('admin/vehicles/' + id + '/photos','PUT',{revision:row.revision,photos:items});
-      notify('Galería actualizada.');
-      await renderEditor(main,id,writable,catalogWritable);
-    }
-    photos.querySelector<HTMLButtonElement>('#save-photos')?.addEventListener('click', () => action(() => savePhotos(row.images)));
-    photos.querySelectorAll<HTMLButtonElement>('[data-cover]').forEach(button => { button.onclick = () => action(() => savePhotos(row.images.map((photo: Row,index: number) => ({...photo,cover:index === Number(button.dataset.cover)})))); });
-    photos.querySelectorAll<HTMLButtonElement>('[data-move]').forEach(button => { button.onclick = () => action(async () => {
-      const images = [...row.images];
-      const index = Number(button.dataset.move);
-      [images[index-1],images[index]] = [images[index],images[index-1]];
-      await savePhotos(images);
-    }); });
-    photos.querySelectorAll<HTMLButtonElement>('[data-delete]').forEach(button => { button.onclick = () => action(async () => {
-      checkSaved();
-      if (!confirm('¿Eliminar esta fotografía?')) return;
-      await api('admin/photos/' + button.dataset.delete,'DELETE',{revision:row.revision});
-      notify('Fotografía eliminada.');
-      await renderEditor(main,id,writable,catalogWritable);
-    }); });
-    const fileInput = photos.querySelector<HTMLInputElement>('#files')!;
-    const progress = photos.querySelector<HTMLElement>('#photo-progress')!;
-    const note = photos.querySelector<HTMLElement>('#used-photo-note')!;
-    const updatePhotoNote = () => { note.hidden = row.condition !== 'used' && condition.value !== 'used'; };
-    condition.onchange = updatePhotoNote;
-    updatePhotoNote();
-
-    async function uploadSelected(files: File[]) {
-      if (!files.length || busy) return;
-      if (creating && !form.reportValidity()) return;
-      if (files.length + row.images.length > 30) throw new Error('Podés cargar hasta 30 fotos por vehículo.');
-      if (files.some(file => file.size > 10 * 1024 * 1024)) throw new Error('Cada foto puede pesar hasta 10 MB.');
-      const values = creating ? vehicleValues() : null;
-      if (creating && !values) return;
-      const realUnit = row.condition === 'used' || condition.value === 'used';
-      const fieldset = form.querySelector<HTMLFieldSetElement>('fieldset')!;
-      busy = fileInput.disabled = fieldset.disabled = true;
-      let vehicleId = id;
-      let revision = row.revision;
-      let completed = 0;
-      try {
-        if (creating) {
-          const draft = await api('admin/vehicles','POST',values);
-          vehicleId = draft.id;
-          revision = 1;
-        }
-        for (const file of files) {
-          progress.textContent = `Subiendo foto ${completed + 1} de ${files.length}…`;
-          const body = new FormData();
-          body.append('file',file);
-          const alt = ['brand','model','version'].map(name=>form.querySelector<HTMLInputElement>('[name='+name+']')!.value.trim()).filter(Boolean).join(' ').slice(0,300);
-          const query = new URLSearchParams({revision:String(revision),alt,real_unit:String(realUnit)});
-          await api('admin/vehicles/' + vehicleId + '/photos?' + query,'POST',body);
-          revision++;
-          completed++;
-        }
-        notify(files.length === 1 ? 'Foto cargada.' : 'Fotografías cargadas.');
-      } catch (error) {
-        notify(`${completed} de ${files.length} fotos cargadas. ${(error as Error).message}`,true);
-      } finally {
-        busy = fileInput.disabled = fieldset.disabled = false;
-        progress.textContent = '';
-        if (form.isConnected && vehicleId) {
-          if (creating) location.hash = '#vehicles/' + vehicleId;
-          else if (completed) {
-            const updated = await api('admin/vehicles/' + vehicleId);
-            if (updated.revision !== revision) throw new Error('El vehículo cambió en otra sesión. Revisá los cambios antes de continuar.');
-            row.revision = revision;
-            row.images = updated.images;
-            renderPhotos();
-          }
-        }
+    photos.innerHTML=`<div class="section-head"><h2>Fotografías</h2><span>${images.length} de 30</span></div>
+      ${writable?`<label class="drop-zone" id="drop-zone">Elegí o arrastrá fotos · JPG, PNG o WebP hasta 10 MB<input id="files" type="file" multiple accept="image/jpeg,image/png,image/webp" aria-describedby="used-photo-note"></label>
+      <p id="used-photo-note" hidden>Al elegir fotos de un usado confirmás que corresponden a esta unidad.</p>
+      <p id="photo-progress" role="status"></p>`:''}
+      <div class="photo-grid" id="gallery"></div>`;
+    const gallery=photos.querySelector('#gallery')!;
+    images.forEach((photo,index)=>{
+      const original=originals.find(p=>p.id===photo.id);
+      const src=original?.small ?? previews.get(photo.id) ?? (photo.pendingFile?'':'/api/admin/draft-photos/'+encodeURIComponent(photo.id));
+      const card=document.createElement('article');
+      card.className='photo-card';
+      card.innerHTML=`<img src="${escape(src)}" loading="lazy" alt="${escape(photo.alt)}">
+        <span class="status">${photo.cover?'Portada':'Fotografía'}</span>`;
+      gallery.append(card);
+      if(!draft) return;
+      if(photo.pendingFile && !src) {
+        void draft.previewFile(photo.pendingFile).then(blob=>{
+          if(!blob || !card.isConnected || !photo.pendingFile) return;
+          const url=URL.createObjectURL(blob);
+          previews.set(photo.id,url);
+          card.querySelector('img')!.src=url;
+        }).catch(()=>{});
       }
+      card.insertAdjacentHTML('beforeend',`<details><summary>Descripción y procedencia</summary>
+        <label>Texto alternativo<input data-alt value="${escape(photo.alt)}" maxlength="300"></label>
+        <label class="inline-check"><input type="checkbox" data-real ${photo.real_unit?'checked':''}> Foto real de la unidad</label></details>
+        <div class="photo-actions"><button type="button" data-cover ${photo.cover?'disabled':''}>Usar de portada</button>
+        <button type="button" data-move ${index===0?'disabled':''}>Mover antes</button>
+        <button type="button" data-delete class="danger">Eliminar</button></div>`);
+      const alt=card.querySelector<HTMLInputElement>('[data-alt]')!;
+      const real=card.querySelector<HTMLInputElement>('[data-real]')!;
+      alt.oninput=()=>{photo.alt=alt.value;};
+      real.oninput=()=>{photo.real_unit=real.checked;};
+      const refresh=()=>{markDirty();renderPhotos();};
+      card.querySelector<HTMLButtonElement>('[data-cover]')!.onclick=()=>{
+        images.forEach(item=>item.cover=item===photo);
+        images.unshift(...images.splice(index,1));
+        refresh();
+      };
+      card.querySelector<HTMLButtonElement>('[data-move]')!.onclick=()=>{
+        [images[index-1],images[index]]=[images[index],images[index-1]];
+        images.forEach((item,i)=>item.cover=i===0);
+        refresh();
+      };
+      card.querySelector<HTMLButtonElement>('[data-delete]')!.onclick=()=>{
+        if(!confirm('¿Quitar esta fotografía de la ficha?')) return;
+        if(original) removed.push(photo.id);
+        images.splice(index,1);
+        if(photo.cover && images.length) images[0].cover=true;
+        refresh();
+      };
+    });
+    if(!draft) return;
+    const fileInput=photos.querySelector<HTMLInputElement>('#files')!;
+    const note=photos.querySelector<HTMLElement>('#used-photo-note')!;
+    condition.onchange=()=>{note.hidden=condition.value!=='used';};
+    note.hidden=condition.value!=='used';
+    async function upload(files:File[]) {
+      if(!files.length || busy || !draft) return;
+      if(files.length+images.length>30) throw Error('Podés cargar hasta 30 fotos por vehículo.');
+      if(files.some(f=>!['image/jpeg','image/webp','image/png'].includes(f.type)||f.size>10*1024*1024))
+        throw Error('Elegí fotos JPG, PNG o WebP de hasta 10 MB.');
+      busy=true;
+      try {
+        const alt=['brand','model','version'].map(name=>form.querySelector<HTMLInputElement>('[name='+name+']')!.value.trim()).filter(Boolean).join(' ').slice(0,300);
+        for(const file of files) {
+          const id=await draft.stage(file);
+          previews.set(id,URL.createObjectURL(file));
+          images.push({id,pendingFile:id,alt:alt || 'Vehículo',real_unit:condition.value==='used',cover:images.length===0});
+          markDirty();
+        }
+        renderPhotos();
+      } finally {busy=false;}
+      await draft.flush();
     }
-    fileInput.onchange = () => {
-      const files = Array.from(fileInput.files || []);
-      fileInput.value = '';
-      void action(() => uploadSelected(files));
+    fileInput.onchange=()=>{
+      const files=Array.from(fileInput.files ?? []);
+      fileInput.value='';
+      void action(()=>upload(files));
     };
-    const drop = photos.querySelector<HTMLElement>('#drop-zone')!;
-    drop.ondragover = event => event.preventDefault();
-    drop.ondrop = event => {
-      event.preventDefault();
-      void action(() => uploadSelected(Array.from(event.dataTransfer?.files || [])));
-    };
+    const drop=photos.querySelector<HTMLElement>('#drop-zone')!;
+    drop.ondragover=e=>e.preventDefault();
+    drop.ondrop=e=>{e.preventDefault();void action(()=>upload(Array.from(e.dataTransfer?.files ?? [])));};
   }
   renderPhotos();
+  if(draft) {
+    form.querySelector('.editor-save')!.prepend(draft.status);
+    draft.bind(form,()=>({
+      fields:Object.fromEntries([...form.querySelectorAll<HTMLInputElement|HTMLSelectElement>('[name]')].map(input=>[input.name,input.value])),
+      features:readFeatures(form,true),images,removed
+    }),(id,src)=>{
+      const photo=images.find(item=>item.id===id);
+      if(!photo) return;
+      delete photo.pendingFile;
+      const img=photos.querySelectorAll('img')[images.indexOf(photo)];
+      if(img && !previews.has(id)) img.src=src;
+    });
+    window.addEventListener('admin-unmount',()=>previews.forEach(url=>URL.revokeObjectURL(url)),{once:true});
+  }
 }

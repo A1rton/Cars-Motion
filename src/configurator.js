@@ -18,7 +18,7 @@ function element(tag, className, value) {
 
 export function mountConfigurator(root, vehicle, { connected, reduced, preview: draft }) {
   const endpoint = 'vehicles/' + encodeURIComponent(vehicle.id) + '/configurator'
-  let paintChosen = false
+  let paintChosen = false, renderedStage, failed = false
   let definition, revision, stages = [], selected = [], index = 0, quote, quoteRequest, loadRequest, motion
   root.innerHTML = `<div class="cfg-shell">
     <section class="cfg-art" aria-label="Vista de la configuración">
@@ -68,11 +68,15 @@ export function mountConfigurator(root, vehicle, { connected, reduced, preview: 
   const scene = createScene(find('.cfg-art'), reduced)
   const price = createPriceDisplay(find('.cfg-price'), reduced)
   find('.cfg-back').href = '#autos/ficha/' + encodeURIComponent(vehicle.id)
-  find('h1').textContent = [vehicle.name, vehicle.version].filter(Boolean).join(' ')
-  find('.cfg-maker').textContent = vehicle.brandName || brands.find(brand => brand.id === vehicle.brand)?.name || vehicle.brand
   const notice = find('.cfg-notice')
   const nav = find('.cfg-nav')
+  function showOverflow(strip) {
+    strip.classList.toggle('cfg-more-left', strip.scrollLeft > 1)
+    strip.classList.toggle('cfg-more-right', strip.scrollWidth - strip.clientWidth - strip.scrollLeft > 1)
+  }
+  nav.addEventListener('scroll', () => showOverflow(nav), {passive:true})
   function centerTab(animate) {
+    showOverflow(nav)
     const tab = nav.children[index]
     if (!tab || nav.scrollWidth <= nav.clientWidth) return
     const dx = tab.getBoundingClientRect().left - nav.getBoundingClientRect().left
@@ -84,6 +88,7 @@ export function mountConfigurator(root, vehicle, { connected, reduced, preview: 
   const optionRow = find('.cfg-options-row')
   const arrows = [find('.cfg-options-row .brand-prev'), find('.cfg-options-row .brand-next')]
   function updateColorArrows() {
+    showOverflow(options)
     const max = options.scrollWidth - options.clientWidth
     const show = optionRow.classList.contains('cfg-color-row') && max > 1
     for (const [i, arrow] of arrows.entries()) {
@@ -106,6 +111,7 @@ export function mountConfigurator(root, vehicle, { connected, reduced, preview: 
   // A mouse wheel can pan long option lists and the stage selector.
   for (const strip of [nav, options]) strip.addEventListener('wheel', event => {
     if (event.ctrlKey || event.shiftKey || event.deltaX || strip.scrollWidth <= strip.clientWidth) return
+    if (event.deltaY < 0 ? strip.scrollLeft <= 0 : strip.scrollLeft + strip.clientWidth >= strip.scrollWidth - 1) return
     event.preventDefault()
     strip.scrollLeft += event.deltaY
   }, {passive:false})
@@ -121,13 +127,24 @@ export function mountConfigurator(root, vehicle, { connected, reduced, preview: 
     if (retry) {
       const button = element('button', 'text-link', label)
       button.type = 'button'
-      button.onclick = retry
+      button.onclick = () => retry()
       notice.append(button)
     }
   }
-  function renderContact() {
+  function renderBill() {
+    const bill = summary.querySelector('.cfg-bill')
+    if (!bill) return
     const contact = summary.querySelector('.cfg-contact')
-    if (!contact) return
+    const rows = quote?.extras ? [['Precio base', quote.basePrice], ['Adicionales', quote.extras]] : []
+    rows.push([(quote || definition).estimated ? 'Total estimado' : 'Total', quote?.total])
+    bill.replaceChildren(...rows.map(([label, amount]) => {
+      const row = element('div')
+      const value = failed ? 'Sin cotización' : amount == null ? 'Calculando…' : format(amount)
+      row.append(element('dt','',label), element('dd','',value))
+      return row
+    }))
+    contact.replaceChildren()
+    if (!quote) return
     const valid = quote?.whatsappUrl && /^https:\/\/wa\.me\/\d+\?text=/.test(quote.whatsappUrl)
     const link = element('a', 'pill-button button-dark', 'Consultar por WhatsApp')
     if (valid) {
@@ -141,18 +158,27 @@ export function mountConfigurator(root, vehicle, { connected, reduced, preview: 
       link.target = '_blank'
       link.rel = 'noopener noreferrer'
     }
-    const reason = draft ? 'Vista previa · Sin envío de consulta' : !quote ? 'Calculando…' : 'WhatsApp no disponible'
+    const reason = draft ? 'Vista previa · Sin envío de consulta' : 'WhatsApp no disponible'
     contact.replaceChildren(valid ? link : element('p', 'cfg-unavailable', reason))
     prepareButtonMotion(contact)
+  }
+  function unavailable(message, retry, label) {
+    quote = null
+    failed = true
+    price.unavailable()
+    renderBill()
+    status(message, retry, label)
   }
   async function validate(fromSelection = false) {
     quoteRequest?.abort()
     const request = new AbortController()
     quoteRequest = request
+    const timer = setTimeout(() => request.abort('timeout'), 15000)
     quote = null
+    failed = false
     status('')
     price.pending()
-    renderContact()
+    if (connected) renderBill()
     try {
       if (connected) {
         const response = await fetch('/api/public/' + endpoint + '/quote', {
@@ -162,24 +188,26 @@ export function mountConfigurator(root, vehicle, { connected, reduced, preview: 
         if (request.signal.aborted) return
         if (!response.ok) {
           if (response.status === 409 || response.status === 404) {
-            price.unavailable()
-            status('La publicación cambió. Actualizá sus opciones para continuar.', refresh, 'Actualizar')
+            unavailable('La publicación cambió. Actualizá sus opciones para continuar.', refresh, 'Actualizar')
             return
           }
           throw Error('No se pudo validar la cotización.')
         }
         const result = await response.json()
         if (request.signal.aborted) return
+        if (result.revision !== revision || result.currency !== definition.currency || !Number.isFinite(result.total)) {
+          throw Error('Cotización inválida.')
+        }
         quote = result
       } else quote = previewQuote(definition, selected)
       price.confirm(quote, fromSelection)
-      if (index === stages.length) renderSummary(quote)
-      renderContact()
+      renderBill()
     } catch {
-      if (!request.signal.aborted) {
-        price.unavailable()
-        status('No se pudo validar la cotización.', validate)
+      if (request === quoteRequest && (!request.signal.aborted || request.signal.reason === 'timeout')) {
+        unavailable('No se pudo validar la cotización.', validate)
       }
+    } finally {
+      clearTimeout(timer)
     }
   }
   // Keep the same menu vocabulary on short and extended configurations.
@@ -201,30 +229,24 @@ export function mountConfigurator(root, vehicle, { connected, reduced, preview: 
       card.append(element('span','cfg-review-heading',title))
       for (const item of items) {
         const row = element('span', 'cfg-review-line', item.label)
-        if (item.price) row.append(element('small','', '+ ' + format(item.price)))
+        const option = stage.options.find(o => o.id === item.optionId)
+        row.append(element('small', '', optionPrice(option, item)))
         card.append(row)
       }
       if (editable) {
         card.type = 'button'
         card.setAttribute('aria-label', 'Editar ' + stage.title)
+        card.setAttribute('aria-description', items.map(item => item.label).join(', '))
         card.onclick = () => go(i)
       }
       grid.append(card)
     }
     grid.classList.add('cfg-scroll')
-    const bill = element('dl', 'cfg-bill')
-    const rows = totals.extras ? [['Precio base', totals.basePrice], ['Adicionales', totals.extras]] : []
-    rows.push([totals.estimated ? 'Total estimado' : 'Total', totals.total])
-    for (const [label, amount] of rows) {
-      const row = element('div')
-      row.append(element('dt','',label), element('dd','',quote || !connected ? format(amount) : 'Calculando…'))
-      bill.append(row)
-    }
     const finish = element('div','cfg-finish')
-    finish.append(bill,element('div','cfg-contact'))
+    finish.append(element('dl','cfg-bill'), notice, element('div','cfg-contact'))
     if (grid.childElementCount) summary.append(grid)
     summary.append(finish)
-    renderContact()
+    renderBill()
   }
   function go(to) {
     if (info.open) info.close()
@@ -232,154 +254,170 @@ export function mountConfigurator(root, vehicle, { connected, reduced, preview: 
     draw(true)
     const target = index === stages.length ? nav.children[index] : find('#cfg-stage-title')
     target.focus({preventScroll:true})
-    if (root.getBoundingClientRect().top < -40) root.scrollIntoView({block:'start', behavior:reduced()?'instant':'smooth'})
+    if (root.getBoundingClientRect().top < -1) root.scrollIntoView({block:'start', behavior:reduced()?'instant':'smooth'})
   }
   find('.cfg-prev').onclick = () => index ? go(index - 1) : find('.cfg-back').click()
   find('.cfg-next').onclick = () => go(index + 1)
 
-  function draw(animate = false) {
-    const stage = stages[index]
-    const preview = quote || previewQuote(definition, selected)
-    Array.from(nav.children).forEach((b,i) => i === index ? b.setAttribute('aria-current','step') : b.removeAttribute('aria-current'))
-    centerTab(animate)
-    root.dataset.kind = stage?.kind || 'summary'
-    const paint = definition.stages.find(s => s.kind === 'colors')?.options.find(o => preview.lines.some(l => l.optionId === o.id))
-    const cover = vehicle.images?.[0]
-    scene.show(paintChosen && paint?.image ? paint.image : cover, [vehicle.name,vehicle.version,paint?.label].filter(Boolean).join(' · '), !stage)
-    const current = stage?.options.find(o => preview.lines.some(line => line.optionId === o.id))
-    const single = stage?.mode === 'single'
-    const heading = stage ? stageLabel(stage) : 'Resumen'
-    find('.cfg-index').textContent = heading
-    find('#cfg-stage-title').textContent = stage ? (single && current ? current.label : stage.title) : 'Tu configuración'
-    if (stage?.mode === 'multiple' && heading === stage.title) {
-      const count = preview.lines.filter(line => line.stageId === stage.id && !line.included).length
-      find('.cfg-index').textContent = count === 1 ? '1 extra seleccionado' : count ? count + ' extras seleccionados' : 'Opcionales'
+  function optionPrice(option, line) {
+    if (option.standard) return 'De serie'
+    if (line?.included) return 'Incluido en el paquete'
+    const amount = line?.price ?? option.price
+    if (!Number.isFinite(amount)) return 'Precio pendiente'
+    return amount === 0 ? 'Sin adicional' : '+ ' + format(amount)
+  }
+
+  function optionCard(stage, option) {
+    const card = element('button', 'cfg-option')
+    card.type = 'button'
+    card.dataset.option = option.id
+    if (stage.kind === 'colors' && option.swatch) {
+      card.classList.add('cfg-color')
+      card.style.setProperty('--swatch', option.swatch)
+      card.append(element('span','cfg-swatch'))
+    } else {
+      if (stage.kind === 'wheels') {
+        const thumb = wheelThumbnail(option)
+        if (thumb) card.append(thumb)
+      }
+      card.append(element('strong','',option.label), element('small'))
+      const text = [option.size, option.material, option.color, option.description].filter(Boolean).join(' · ')
+      if (text) {
+        if (text.length > 150) card.classList.add('cfg-detailed')
+        const description = element('span', 'cfg-excerpt', text)
+        description.id = 'cfg-excerpt-' + option.id
+        card.setAttribute('aria-describedby', description.id)
+        card.append(description)
+      }
     }
-    find('.cfg-description').textContent = single && current ?
-      [current.description,current.material,current.color,current.size].filter(Boolean).join(' · ') : ''
-    const prev = find('.cfg-prev')
-    prev.setAttribute('aria-label', index ? 'Etapa anterior' : 'Volver a la ficha')
-    prev.hidden = !index
-    const nextButton = find('.cfg-next')
-    nextButton.replaceChildren(index === stages.length - 1 ? 'Ver resumen' : 'Continuar')
-    nextButton.insertAdjacentHTML('beforeend',icon('arrow-right'))
-    prepareButtonMotion(find('.cfg-controls'))
-    find('.cfg-dock').hidden = !stage
-    find('.cfg-info').hidden = !stage && (!!stages.length || !definition.stages.length)
-    summary.replaceChildren()
-    options.replaceChildren()
-    options.classList.add('cfg-strip')
-    optionRow.classList.toggle('cfg-color-row', stage?.kind === 'colors')
-    options.classList.toggle('cfg-many',!!stage && stage.options.length > 1 && stage.kind !== 'colors')
-    summary.hidden = Boolean(stage)
+    return card
+  }
+
+  function updateOptions(stage, lines) {
+    // Keep the buttons, focus, swipe position and CSS transitions during a selection.
+    for (const [i, option] of stage.options.entries()) {
+      const card = options.children[i]
+      const line = lines.get(option.id)
+      const chosen = Boolean(line)
+      const included = line?.included && !option.standard && !selected.includes(option.id)
+      let hint = optionPrice(option, line)
+      let next
+      if (option.available === false) hint = 'Sin disponibilidad'
+      else if (!included && !(option.standard && stage.mode === 'multiple')) {
+        try { next = changeSelection(definition, selected, stage, option) }
+        catch (error) { hint = error.message }
+      }
+      card.disabled = !next
+      card.setAttribute('aria-pressed', String(chosen))
+      card.setAttribute('aria-label', option.label + ' · ' + hint)
+      if (card.classList.contains('cfg-color')) card.title = card.getAttribute('aria-label')
+      else card.querySelector('small').textContent = hint
+      card.onclick = () => {
+        if (!next || (stage.mode === 'single' && chosen && !(stage.kind === 'colors' && option.image && !paintChosen))) return
+        if (stage.kind === 'colors') paintChosen = true
+        selected = next
+        quote = null
+        draw()
+        if (!reduced()) motion = gsap.fromTo(find('.cfg-caption'),{opacity:.4,y:4},{opacity:1,y:0,duration:.32,overwrite:true})
+        validate(true)
+      }
+    }
+  }
+
+  function renderSources(stage, cover) {
     const sourceList = find('.cfg-sources ul')
     const specs = find('.cfg-specs')
     specs.replaceChildren()
     sourceList.replaceChildren()
-    if (!stage) renderSummary(preview)
-    if (stage || !stages.length) {
-      const usedSources = new Set(Object.values(definition.visuals).filter(Array.isArray)
-        .flat().map(asset => asset.sourceId))
-      for (const asset of (stage?.options || []).map(o => o.image)) {
-        if (asset) usedSources.add(asset.sourceId)
+    const usedSources = new Set(Object.values(definition.visuals).filter(Array.isArray)
+      .flat().map(asset => asset.sourceId))
+    // Make every fact and source available before choosing an option.
+    const fixed = definition.stages.filter(section => !stages.includes(section))
+      .flatMap(section => section.options.filter(option => option.standard))
+    for (const item of [...fixed, ...(stage?.options || [])]) {
+      if (item.image) usedSources.add(item.image.sourceId)
+      item.sources.forEach(id => usedSources.add(id))
+      const details = element('div','cfg-option-facts')
+      details.append(element('strong', '', item.label + ' · ' + optionPrice(item)))
+      for (const fact of [item.description,item.material,item.color,item.size,...(item.facts || [])].filter(Boolean)) {
+        details.append(element('p', '', fact))
       }
-      // Fixed model data remains accessible without adding a navigation step.
-      for (const hidden of definition.stages.filter(section => !stages.includes(section))) {
-        for (const item of hidden.options.filter(option => option.standard)) {
-          item.sources.forEach(source => usedSources.add(source))
-          const group = element('div','cfg-option-facts')
-          group.append(element('strong','',item.label))
-          for (const fact of [item.description,...(item.facts || [])].filter(Boolean)) group.append(element('p','',fact))
-          specs.append(group)
-        }
-      }
-      for (const o of stage?.options || []) {
-        o.sources.forEach(id => usedSources.add(id))
-        const chosen = preview.lines.some(line => line.optionId === o.id)
-        const card = element('button', 'cfg-option')
-        card.type = 'button'
-        card.dataset.option = o.id
-        card.setAttribute('aria-pressed', String(chosen))
-        const line = preview.lines.find(item => item.optionId === o.id)
-        const includedByPackage = line?.included && !o.standard
-        let hint = o.standard ? 'De serie' : includedByPackage ? 'Incluido en el paquete' : o.price ? '+ ' + format(o.price) : 'Sin adicional'
-        let next
-        try {
-          if (o.available === false) throw Error('Sin disponibilidad')
-          if (includedByPackage && !selected.includes(o.id)) throw Error('Incluido en el paquete')
-          next = changeSelection(definition, selected, stage, o)
-        } catch (error) { card.disabled = true; hint = error.message }
-        card.setAttribute('aria-label', o.label + ' · ' + hint)
-        if (o.swatch && stage.kind === 'colors') {
-          card.classList.add('cfg-color')
-          card.style.setProperty('--swatch',o.swatch)
-          card.title = o.label + ' · ' + hint
-          card.innerHTML = '<span class="cfg-swatch"></span>'
-          if (chosen) find('.cfg-description').textContent = [hint,o.description].filter(Boolean).join(' · ')
-        } else {
-          if (stage.kind === 'wheels') {
-            const thumb = wheelThumbnail(o)
-            if (thumb) card.append(thumb)
-          }
-          card.append(element('strong','',o.label))
-          const excerpt = stage.kind === 'wheels' ? o.size : stage.kind === 'colors' ? '' : o.description
-          if (excerpt) card.append(element('span','cfg-excerpt',excerpt))
-          card.append(element('small','',hint))
-        }
-        if (card.disabled && !chosen) card.title = hint
-        if (chosen && (o.description || o.facts?.length)) {
-          const details = element('div', 'cfg-option-facts')
-          details.append(element('strong', '', o.label))
-          for (const fact of [o.description,o.material,o.color,o.size].filter(Boolean)) details.append(element('p', '', fact))
-          for (const fact of o.facts || []) details.append(element('p', '', fact))
-          specs.append(details)
-        }
-        card.onclick = () => {
-          if (!next || (stage.mode === 'single' && chosen && !(stage.kind === 'colors' && o.image && !paintChosen))) return
-          if (stage.kind === 'colors') paintChosen = true
-          selected = next
-          quote = null
-          const scroll = options.scrollLeft
-          draw()
-          if (!reduced()) gsap.fromTo(find('.cfg-caption'),{opacity:.4,y:4},{opacity:1,y:0,duration:.32,overwrite:true})
-          options.scrollLeft = scroll
-          Array.from(options.children).find(button => button.dataset.option === o.id)?.focus({preventScroll:true})
-          validate(true)
-        }
-        options.append(card)
-      }
-      if (cover?.src?.includes('media/configurator/')) {
-        const attribution = element('a','','Créditos, cambios y licencias de las fotografías')
-        attribution.href = import.meta.env.BASE_URL + 'media/configurator/creditos.txt'
-        attribution.target = '_blank'
-        attribution.rel = 'noopener noreferrer'
-        const li = element('li')
-        li.append(attribution)
-        sourceList.append(li)
-      }
-      for (const src of definition.sources.filter(s => usedSources.has(s.id))) {
-        const link = element(src.url ? 'a' : 'span','',src.title)
-        if (src.url) {
-          link.href = src.url
-          link.target = '_blank'
-          link.rel = 'noopener noreferrer'
-        }
-        const li = element('li')
-        li.append(link, ' · ' + src.market + ' · ' + src.consulted)
-        sourceList.append(li)
-      }
+      specs.append(details)
     }
-    options.hidden = !options.childElementCount
-    if (animate) options.scrollLeft = 0
-    updateColorArrows()
-    if (!stage && animate && !reduced()) {
-      gsap.fromTo(summary,{opacity:0,x:40},{opacity:1,x:0,duration:.62,ease:'power3.out',overwrite:true})
+    if (cover?.src?.includes('media/configurator/')) {
+      const attribution = element('a','','Créditos, cambios y licencias de las fotografías')
+      attribution.href = import.meta.env.BASE_URL + 'media/configurator/creditos.txt'
+      attribution.target = '_blank'
+      attribution.rel = 'noopener noreferrer'
+      const li = element('li')
+      li.append(attribution)
+      sourceList.append(li)
     }
-    renderContact()
+    for (const src of definition.sources.filter(s => usedSources.has(s.id))) {
+      const link = element(src.url ? 'a' : 'span','',src.title)
+      if (src.url) {
+        link.href = src.url
+        link.target = '_blank'
+        link.rel = 'noopener noreferrer'
+      }
+      const li = element('li')
+      li.append(link, ' · ' + src.market + ' · ' + src.consulted)
+      sourceList.append(li)
+    }
+  }
+
+  function draw(animate = false) {
     motion?.progress(1).kill()
-    if (animate && stage && !reduced()) {
-      motion = gsap.fromTo([find('.cfg-caption'),options],
-        {y:12,opacity:0}, {y:0,opacity:1,delay:.08,duration:.47,ease:'power3.out',clearProps:'transform,opacity'})
+    const stage = stages[index]
+    const preview = quote || previewQuote(definition, selected)
+    const lines = new Map(preview.lines.map(line => [line.optionId, line]))
+    const paint = definition.stages.find(s => s.kind === 'colors')?.options.find(o => lines.has(o.id))
+    const cover = vehicle.images?.[0]
+    scene.show(paintChosen && paint?.image ? paint.image : cover, [vehicle.name,vehicle.version,paintChosen && paint?.label].filter(Boolean).join(' · '), !stage)
+    const entering = !stage || renderedStage !== stage
+    renderedStage = stage
+    if (entering) {
+      Array.from(nav.children).forEach((b,i) => i === index ? b.setAttribute('aria-current','step') : b.removeAttribute('aria-current'))
+      centerTab(animate)
+      root.dataset.kind = stage?.kind || 'summary'
+      find('.cfg-prev').hidden = !index
+      const nextButton = find('.cfg-next')
+      nextButton.replaceChildren(index === stages.length - 1 ? 'Ver resumen' : 'Continuar')
+      nextButton.insertAdjacentHTML('beforeend',icon('arrow-right'))
+      prepareButtonMotion(find('.cfg-controls'))
+      find('.cfg-dock').hidden = !stage
+      find('.cfg-info').hidden = !stage && (!!stages.length || !definition.stages.length)
+      summary.hidden = Boolean(stage)
+      find('.cfg-shell').append(notice)
+      summary.replaceChildren()
+      optionRow.classList.toggle('cfg-color-row', stage?.kind === 'colors')
+      options.replaceChildren(...(stage?.options || []).map(o => optionCard(stage, o)))
+      options.scrollLeft = 0
+      renderSources(stage, cover)
+    }
+    if (stage) {
+      const current = stage.options.find(o => lines.has(o.id))
+      const single = stage.mode === 'single' && current
+      const count = preview.lines.filter(line => line.stageId === stage.id && !line.included).length
+      find('.cfg-index').textContent = single ? stageLabel(stage) :
+        count === 1 ? '1 extra seleccionado' : count ? count + ' extras seleccionados' : 'Opcionales'
+      find('#cfg-stage-title').textContent = single ? current.label : stage.title
+      find('.cfg-description').textContent = stage.kind === 'colors' && current
+        ? [optionPrice(current, lines.get(current.id)),current.description].filter(Boolean).join(' · ') : ''
+      updateOptions(stage, lines)
+      if (entering && stage.kind === 'colors') {
+        const active = options.querySelector('[aria-pressed=true]')
+        if (active) options.scrollLeft = active.offsetLeft - options.offsetLeft - (options.clientWidth-active.offsetWidth)/2
+      }
+      updateColorArrows()
+    } else {
+      find('#cfg-stage-title').textContent = 'Tu configuración'
+      renderSummary(preview)
+    }
+    if (animate && !reduced()) {
+      motion = stage ? gsap.fromTo([find('.cfg-caption'),options],
+        {y:12,opacity:0}, {y:0,opacity:1,delay:.08,duration:.47,ease:'power3.out',clearProps:'transform,opacity'}) :
+        gsap.fromTo(summary,{opacity:0,x:40},{opacity:1,x:0,duration:.62,ease:'power3.out',clearProps:'transform,opacity'})
     }
   }
   async function refresh(updated) {
@@ -389,9 +427,12 @@ export function mountConfigurator(root, vehicle, { connected, reduced, preview: 
     quoteRequest?.abort()
     const request = new AbortController()
     loadRequest = request
+    const timer = setTimeout(() => request.abort('timeout'), 15000)
     quote = null
+    failed = false
+    status('')
     price.pending()
-    renderContact()
+    renderBill()
     if (!definition) find('.cfg-work').hidden = true
     if (!definition) status('Cargando configuración…')
     try {
@@ -399,7 +440,8 @@ export function mountConfigurator(root, vehicle, { connected, reduced, preview: 
         : {revision:1,definition:demoDefinition(vehicle.id)}
       if (!payload?.definition) throw Error('Configuración inexistente.')
       if (request.signal.aborted) return
-      if (definition && revision === payload.revision) {
+      find('h1').textContent = [vehicle.name, vehicle.version].filter(Boolean).join(' ')
+      if (definition && revision === payload.revision && definition.basePrice === payload.definition.basePrice) {
         if (coverChanged) draw()
         validate()
         return
@@ -420,7 +462,6 @@ export function mountConfigurator(root, vehicle, { connected, reduced, preview: 
         index = oldStage ? Math.max(0,stages.findIndex(s => s.id === oldStage)) : stages.length
       }
       find('.cfg-edition').textContent = [definition.market, definition.year, '0 km'].join(' · ')
-      root.classList.add('cfg-extended')
       find('.cfg-maker').textContent = [vehicle.brandName || brands.find(b => b.id === vehicle.brand)?.name || vehicle.brand,
         definition.market, definition.year].join(' · ')
       nav.hidden = !stages.length
@@ -435,9 +476,10 @@ export function mountConfigurator(root, vehicle, { connected, reduced, preview: 
       draw()
       validate()
     } catch (error) {
-      if (request.signal.aborted) return
-      price.unavailable()
-      status(error.status === 404 ? 'Esta configuración dejó de estar disponible.' : 'No se pudo cargar la configuración.', refresh)
+      if (request !== loadRequest || (request.signal.aborted && request.signal.reason !== 'timeout')) return
+      unavailable(error.status === 404 ? 'Esta configuración dejó de estar disponible.' : 'No se pudo cargar la configuración.', refresh)
+    } finally {
+      clearTimeout(timer)
     }
   }
   prepareButtonMotion(root)
@@ -451,6 +493,7 @@ export function mountConfigurator(root, vehicle, { connected, reduced, preview: 
     optionResize.disconnect()
     if (info.open) info.close()
     scene.destroy()
+    delete root.dataset.kind
     root.replaceChildren()
   }}
 }

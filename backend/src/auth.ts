@@ -99,6 +99,8 @@ export async function registerAuth(app: FastifyInstance, db: Database, settings:
     if (request.user!.must_change_password && !['/api/admin/session','/api/admin/password','/api/admin/logout'].includes(path)) {
       throw new HttpError(403, 'Cambiá tu contraseña inicial para continuar.');
     }
+    const owner=request.headers['x-draft-owner'];
+    if (owner!==undefined && owner!==request.user!.id) throw new HttpError(403,'Cambió la cuenta activa. Volvé a ingresar.');
     if (['GET','HEAD'].includes(request.method)) return;
     const token = request.headers['x-csrf-token'];
     if (typeof token !== 'string' || token.length > 128 || !timingSafeEqual(Buffer.from(digest(token)), Buffer.from(request.user!.csrfHash))) {

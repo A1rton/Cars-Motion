@@ -1,3 +1,4 @@
+import { openDraft } from './draft';
 import { action, api, bindForm, formFooter, notify, type Row } from './ui';
 import { button, el, grid, input, section } from './configurator-fields';
 import { photoPreview, stagesSection } from './configurator-options';
@@ -10,6 +11,8 @@ const normalize = (value: unknown) => String(value ?? '').normalize('NFD').repla
 export async function renderConfigurator(main: HTMLElement, id: string, writable: boolean, canUpload: boolean) {
   const path = 'admin/vehicles/' + encodeURIComponent(id);
   const [vehicle, saved] = await Promise.all([api(path), api(path + '/configurator')]);
+  const draft=writable ? await openDraft(main,'configurator',id,saved.revision) : null;
+  if(!main.isConnected) return;
   const back = el('a', 'Volver al vehículo', 'back');
   back.href = '#vehicles/' + encodeURIComponent(id);
   const header = el('header', '', 'page-head');
@@ -21,7 +24,7 @@ export async function renderConfigurator(main: HTMLElement, id: string, writable
     main.append(section('Configuración pendiente',el('p','Todavía no se cargaron opciones de fábrica para esta unidad.')));
     return;
   }
-  let definition: Row = saved.definition ?? {
+  let definition: Row = draft?.data ?? saved.definition ?? {
     model:vehicle.name,version:vehicle.version ?? '',year:vehicle.year ?? '',market:'Local',
     currency:vehicle.currency ?? 'USD',basePrice:vehicle.price == null ? '' : Number(vehicle.price),estimated:false,
     sources:[],stages:[],visuals:{},
@@ -36,9 +39,7 @@ export async function renderConfigurator(main: HTMLElement, id: string, writable
       if (parent instanceof HTMLDetailsElement) parent.open = true;
     }
   },true);
-  let dirty=false;
   form.addEventListener('input',()=>{
-    dirty=true;
     const error=form.querySelector('.form-error');
     if(error?.textContent) error.textContent='';
   });
@@ -65,7 +66,8 @@ export async function renderConfigurator(main: HTMLElement, id: string, writable
         copy.visuals = {};
         definition = copy;
         draw();
-        notify('Plantilla cargada. Revisá la configuración antes de guardarla.');
+        draft?.change();
+        notify('Plantilla cargada. Revisá la configuración antes de publicarla.');
       } finally { fields.disabled = false; }
     }));
     const templates=el('details','','config-more');
@@ -83,7 +85,7 @@ export async function renderConfigurator(main: HTMLElement, id: string, writable
       vehicle.currency+' '+Number(vehicle.price).toLocaleString('es-AR');
     details.append(el('strong',price),el('p',saved.enabled?'Configurador publicado':saved.definition?'Borrador':'Sin publicar'));
     if (!cover) details.append(el('p','Agregá una portada en la ficha para ver el auto.'));
-    if (canUpload && writable && !vehicle.images.length) {
+    if (canUpload && writable && !vehicle.images.length && vehicle.publication!=='published') {
       const picker=el('label','','photo-picker');
       const file=el('input');
       file.type='file';
@@ -109,7 +111,6 @@ export async function renderConfigurator(main: HTMLElement, id: string, writable
     } else if (canUpload) {
       const replace=el('a',cover?'Cambiar portada':'Agregar portada','back');
       replace.href=back.href;
-      replace.onclick=()=>!dirty || confirm('¿Volver a la ficha sin guardar los cambios de las opciones?');
       details.append(replace);
     }
     status.append(details);
@@ -129,14 +130,15 @@ export async function renderConfigurator(main: HTMLElement, id: string, writable
     overview.setAttribute('aria-label','Ficha del vehículo');
     overview.append(status);
     templatesBlock(overview);
-    fields.append(overview,stagesSection(definition,vehicle,writable,endpoint,form));
+    fields.append(overview,stagesSection(definition,vehicle,writable,draft,form));
     if (definition.estimated) fields.append(input(definition,'estimated','Importes de demostración',{type:'checkbox'}));
     form.replaceChildren(fields);
     if (writable) {
       const footer=el('div','','editor-save');
-      footer.innerHTML=formFooter(saved.enabled?'Guardar y publicar':'Publicar configurador',
-        '<button type="submit" value="preview">Vista previa</button><button type="submit" value="draft">'+
-        (saved.enabled?'Pasar a borrador':'Guardar borrador')+'</button>');
+      footer.innerHTML=formFooter(saved.enabled?'Publicar cambios':'Publicar configurador',
+        '<button type="submit" value="preview">Vista previa</button>'+
+        (saved.enabled?'<button type="submit" value="draft">Pasar a borrador</button>':''));
+      if(draft) footer.prepend(draft.status);
       footer.querySelector('button.primary')!.setAttribute('value','publish');
       const actions=footer.querySelector('.form-actions')!;
       actions.append(actions.querySelector('.primary')!);
@@ -144,7 +146,15 @@ export async function renderConfigurator(main: HTMLElement, id: string, writable
     }
   }
   draw();
-  if (writable) bindForm(form,async event => {
+  draft?.bind(form,()=>definition,(fileId,src)=>{
+    for(const stage of definition.stages) for(const option of stage.options) {
+      if(option.image?.pendingFile!==fileId) continue;
+      option.image.src=src;
+      delete option.image.pendingFile;
+      form.dispatchEvent(new CustomEvent('photo-ready',{detail:option}));
+    }
+  });
+  if (draft) bindForm(form,async event => {
     const fields = form.querySelector('fieldset')!;
     if (fields.disabled || form.querySelector('[aria-busy=true]')) throw Error('Esperá a que se termine de cargar la foto.');
     const intent=(event.submitter as HTMLButtonElement | null)?.value;
@@ -155,25 +165,26 @@ export async function renderConfigurator(main: HTMLElement, id: string, writable
     for (const s of definition.stages) {
       if(!s.title) throw Error('Completá el nombre de cada categoría.');
       for(const o of s.options) {
-        if(!o.label || typeof o.price!=='number') throw Error('Completá nombre y adicional en '+s.title+'.');
+        if(!o.label) throw Error('Completá el nombre en '+s.title+'.');
+        if(s.enabled!==false && o.available && o.price==null && intent!=='draft')
+          throw Error('Completá el precio de '+o.label+' o desactivá la opción. Usá 0 solo si es gratuita.');
         if(o.image) o.image.alt=o.label;
       }
     }
     fields.disabled = true;
     try {
+      const draftRevision=await draft.revision();
       if (intent === 'preview') {
         const result = await api(endpoint + '/preview','POST',{definition});
         if (form.isConnected) preview(form,vehicle,result.definition);
         return;
       }
-      const result = await api(endpoint,'PUT',{revision:saved.revision,enabled,definition});
-      Object.assign(saved,result);
-
-      definition = result.definition;
-      dirty=false;
+      const result = await api(endpoint,'PUT',{revision:saved.revision,enabled,definition,draftRevision});
+      draft.finish();
+      if(!form.isConnected) return;
       notify(!result.enabled ? 'Borrador guardado.' : vehicle.publication==='published' ? 'Configurador publicado.' : 'Opciones guardadas. Publicá el vehículo para mostrarlas.');
       if (result.enabled && vehicle.publication!=='published') { location.hash=back.hash; return; }
-      draw();
+      await renderConfigurator(main,id,writable,canUpload);
     } finally { fields.disabled = false; }
   });
 }

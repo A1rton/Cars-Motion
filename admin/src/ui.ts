@@ -29,19 +29,24 @@ export function readFields(form: HTMLFormElement, fields: Field[]) {
   }));
 }
 
-export async function api(path: string, method = 'GET', body?: unknown) {
+export async function api(path: string, method = 'GET', body?: unknown, signal?: AbortSignal, upload?: {owner:string;id:string}) {
   const headers: Record<string, string> = {};
+  if (upload) {
+    headers['x-draft-upload']=upload.id;
+    headers['x-draft-owner']=upload.owner;
+  }
   if (method !== 'GET') headers['x-csrf-token'] = document.cookie.split('; ').find(value => value.startsWith('cm_csrf='))?.slice(8) || '';
   if (body !== undefined && !(body instanceof FormData)) headers['content-type'] = 'application/json';
-  const response = await fetch('/api/' + path, { method, headers, credentials: 'same-origin', body: body instanceof FormData ? body : body === undefined ? undefined : JSON.stringify(body) });
+  const response = await fetch('/api/' + path, { method, headers, signal, credentials: 'same-origin', body: body instanceof FormData ? body : body === undefined ? undefined : JSON.stringify(body) });
   const result = await response.json();
   if (!response.ok) {
     if (response.status === 401 && !path.startsWith('auth/')) window.dispatchEvent(new Event('session-expired'));
-    throw new Error(result.details?.length ? result.error + ' ' + result.details.map((item:Row) => {
+    const message = result.details?.length ? result.error + ' ' + result.details.map((item:Row) => {
       const name=String(item.field).split('.').pop()!;
       const label:Row={label:'Nombre',title:'Categoría',description:'Descripción',price:'Precio',year:'Año',rights:'Permiso de uso',email:'Correo electrónico',password:'Contraseña',swatch:'Muestra del color',size:'Medida'};
       return (label[name] || 'Datos del formulario')+' · '+(/^(Invalid|Too |Unrecognized)/.test(item.message)?'Revisá el valor ingresado.':item.message);
-    }).join(' / ') : result.error || 'No se pudo completar la operación.');
+    }).join(' / ') : result.error || 'No se pudo completar la operación.';
+    throw Object.assign(new Error(message), { status: response.status, details: result.details });
   }
   if (method !== 'GET' && !/\/configurator\/(preview|copy|photos)$/.test(path) && /^admin\/(vehicles|photos|brands|models|versions|categories|branches|contact)(\/|$)/.test(path)) {
     inventoryUpdates?.postMessage('updated');
@@ -76,7 +81,14 @@ export function bindForm(form: HTMLFormElement, action: (event: SubmitEvent) => 
 }
 
 export const formFooter = (label = 'Guardar cambios', extraAction = '') => `<p class="form-error" role="alert" tabindex="-1"></p><div class="form-actions"><button class="primary" type="submit">${label}</button>${extraAction}</div>`;
-export function table(headers: string[], rows: string[][]) {
-  return rows.length ? `<div class="table-wrap"><table><thead><tr>${headers.map(label => '<th scope="col">' + label + '</th>').join('')}</tr></thead><tbody>${rows.map(row => '<tr>' + row.map(cell => '<td>' + cell + '</td>').join('') + '</tr>').join('')}</tbody></table></div>` : '<div class="empty"><h2>Todavía no hay registros</h2><p>Los datos aparecerán aquí cuando se agreguen.</p></div>';
+export function table(headers: string[], rows: string[][], kind: 'activity' | 'inventory' | 'users' = 'activity') {
+  if (!rows.length) return '<div class="empty"><h2>Todavía no hay registros</h2></div>';
+  // Keep row/header semantics when compact tables switch to a grid of cards.
+  return `<div class="table-wrap"><table role="table" class="${kind}-table">
+    <thead role="rowgroup"><tr role="row">${headers.map(label => `<th role="columnheader" scope="col">${escape(label)}</th>`).join('')}</tr></thead>
+    <tbody role="rowgroup">${rows.map(row => `<tr role="row">${row.map((cell, index) =>
+      `<td role="cell"><span class="cell-label" aria-hidden="true">${escape(headers[index])}</span><div>${cell}</div></td>`
+    ).join('')}</tr>`).join('')}</tbody>
+  </table></div>`;
 }
 export async function action(work: () => Promise<void>) { try { await work(); } catch (error) { notify((error as Error).message, true); } }

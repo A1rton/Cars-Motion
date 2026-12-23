@@ -24,7 +24,17 @@ export async function cleanStorage(db: Database, directory: string) {
   // draft clears unused_since under a row lock, just like publishing.
   await transaction(db, async client => {
     const {rows} = await client.query(`SELECT id,storage_key FROM configurator_photos
-      WHERE unused_since < NOW() - INTERVAL 24 HOUR LIMIT 100 FOR UPDATE`);
+      WHERE unused_since < NOW() - INTERVAL 24 HOUR
+        AND NOT EXISTS (SELECT 1 FROM editor_drafts d WHERE d.vehicle_id=configurator_photos.vehicle_id
+          AND d.scope='configurator' AND d.payload LIKE CONCAT('%',configurator_photos.id,'%'))
+        LIMIT 100 FOR UPDATE`);
+    const {rows:staged}=await client.query(`SELECT id,storage_key FROM editor_photos p WHERE uploaded_at < NOW() - INTERVAL 24 HOUR
+      AND NOT EXISTS (SELECT 1 FROM editor_drafts d WHERE d.owner_id=p.owner_id AND d.target=p.target AND d.payload LIKE CONCAT('%',p.id,'%'))
+      LIMIT 100 FOR UPDATE`);
+    for(const photo of staged) {
+      await client.query('INSERT IGNORE INTO storage_garbage(storage_key) VALUES ($1)',[photo.storage_key]);
+      await client.query('DELETE FROM editor_photos WHERE id=$1',[photo.id]);
+    }
     for (const row of rows) {
       await client.query('INSERT IGNORE INTO storage_garbage (storage_key) VALUES ($1)', [row.storage_key]);
       await client.query('DELETE FROM configurator_photos WHERE id=$1', [row.id]);

@@ -34,7 +34,7 @@ const screenshots = resolve(process.env.ARTIFACTS_DIR || '../.work/admin-capture
 await mkdir(screenshots,{recursive:true});
 
 async function saveForm(endpoint: string, publication?: 'archived' | 'published') {
-  const saveButton = page.getByRole('button',{name:'Guardar cambios',exact:true,disabled:false});
+  const saveButton = page.getByRole('button',{name:'Publicar cambios',exact:true,disabled:false});
   const submit = publication ? page.getByRole('button',{name:publication === 'published' ? 'Publicar vehículo' : 'Quitar del catálogo',exact:true}) : saveButton;
   const [response] = await Promise.all([
     page.waitForResponse(response => response.url() === context.config.APP_ORIGIN + endpoint && response.request().method() === 'PUT'),
@@ -46,7 +46,8 @@ async function saveForm(endpoint: string, publication?: 'archived' | 'published'
     const savedVehicle = (await context.db.query('SELECT publication FROM vehicles WHERE id=$1',[unitId])).rows[0];
     assert.equal(savedVehicle.publication,publication,'La publicación debe quedar persistida antes de continuar.');
   }
-  await saveButton.waitFor();
+  await page.locator('#vehicle-form fieldset').first().waitFor();
+  await page.locator('#vehicle-form .primary:enabled').waitFor();
 }
 
 try {
@@ -113,6 +114,9 @@ try {
   await shop.getByRole('link',{name:'Volver a Autos'}).click();
   await page.locator('#files').setInputFiles(resolve('../public/media/catalog/studio/ford-mustang-800.webp'));
   await page.locator('#gallery .photo-card').waitFor();
+  await page.getByText('Cambios guardados',{exact:true}).waitFor();
+  assert.equal((await (await visitor.request.get(publicVehiclePath)).json()).images.length,0);
+  await saveForm(unitEndpoint);
   await shop.getByRole('heading',{name:'MÁS VENDIDOS',exact:true}).waitFor();
   await shop.locator('.cm-unit-price').getByText('USD 21.000').waitFor();
   await shop.locator('.cm-card-link').click();
@@ -128,10 +132,7 @@ try {
   await saveForm(unitEndpoint);
   await page.getByText('Descripción y procedencia',{exact:true}).first().click();
   await page.getByLabel('Texto alternativo',{exact:true}).fill('Unidad publicada, fotografía actualizada');
-  await Promise.all([
-    page.waitForResponse(response => response.url().endsWith(unitEndpoint + '/photos') && response.request().method() === 'PUT' && response.ok()),
-    page.getByRole('button',{name:'Guardar textos y procedencia'}).click(),
-  ]);
+  await saveForm(unitEndpoint);
   await shop.getByRole('img',{name:'Unidad publicada, fotografía actualizada',exact:true}).waitFor();
   await shop.locator('.vd-price strong').getByText('USD 22.500').waitFor();
   await shop.locator('.vd-offer').getByText(/10% de descuento/).waitFor();
@@ -232,6 +233,8 @@ try {
     resolve('../public/media/catalog/studio/bmw-x2-800.webp'),
     resolve('../public/media/catalog/studio/bmw-x2-1600.webp'),
   ]);
+  await page.locator('#gallery .photo-card').nth(1).waitFor();
+  await page.getByRole('button',{name:'Crear ficha privada'}).click();
   await page.waitForURL('**/#vehicles/unidad-*');
   await page.locator('#gallery .photo-card').nth(1).waitFor();
   assert.equal(await page.locator('#gallery .photo-card').count(),2);

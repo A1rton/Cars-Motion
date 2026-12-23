@@ -1,9 +1,11 @@
+import { applyGallery, consumeDraft } from './editor-drafts.js';
 import { randomUUID } from 'node:crypto';
 import { z } from 'zod';
 import type { FastifyInstance, FastifyRequest } from 'fastify';
 import { authorized, permit, requireWritePermission } from './auth.js';
 import { audit, type Database, type Transaction } from './db.js';
 import { HttpError, requireRevision } from './errors.js';
+import { catalogFacets, catalogQuery, filterCatalog } from './catalog.js';
 import { editorIdentity, inventoryQuery, slug, taxonomySchemas, vehicleCreate, vehicleEditorCreate, vehicleEditorUpdate, vehicleUpdate } from './validation.js';
 
 const column = (key: string) => '`' + key + '`';
@@ -125,7 +127,8 @@ export async function validatePublication(client: Transaction, data: z.infer<typ
 }
 
 export async function listVehicles(db: Database, query: unknown, isPublic: boolean) {
-  const filters = inventoryQuery.parse(query);
+  const catalog = isPublic ? catalogQuery(query) : null;
+  const filters = inventoryQuery.parse(catalog?.standard ?? query);
   const values: unknown[] = [];
   const where = isPublic ? [publicCondition] : ['true'];
   function filter(sql: string, value: unknown) {
@@ -133,7 +136,8 @@ export async function listVehicles(db: Database, query: unknown, isPublic: boole
     values.push(value);
     where.push(sql + '$' + values.length);
   }
-  if (filters.search) {
+  const catalogSort = catalog && filterCatalog(catalog.extra, filters.search, filter);
+  if (!catalog && filters.search) {
     values.push('%' + filters.search + '%');
     const columns = isPublic ? 'b.name,m.name,ver.name,v.id' : 'b.name,m.name,ver.name,v.internal_code,v.id';
     where.push(`concat_ws(' ',${columns}) LIKE $${values.length}`);
@@ -153,10 +157,23 @@ export async function listVehicles(db: Database, query: unknown, isPublic: boole
   filter('v.mileage<=', filters.mileageMax);
   const condition = ' WHERE ' + where.join(' AND ');
   const count = (await db.query('SELECT count(*) AS count ' + vehicleFrom + condition, values)).rows[0].count;
-  const sort = { recent: 'v.updated_at DESC', name: 'b.name,m.name', price_asc: 'v.price IS NULL,v.price ASC', price_desc: 'v.price IS NULL,v.price DESC' }[filters.sort];
+  const sort = catalogSort || { recent: 'v.updated_at DESC', name: 'b.name,m.name', price_asc: 'v.price IS NULL,v.price ASC', price_desc: 'v.price IS NULL,v.price DESC' }[filters.sort];
   values.push(filters.limit, (filters.page - 1) * filters.limit);
   const rows = (await db.query(vehicleSelect + condition + ` ORDER BY ${sort},v.id LIMIT $${values.length - 1} OFFSET $${values.length}`, values)).rows;
-  return { items: await attachPhotos(db, rows), total: Number(count), page: filters.page, limit: filters.limit };
+  const result = { items: await attachPhotos(db, rows), total: Number(count), page: filters.page, limit: filters.limit };
+  if (!catalog) return result;
+  const facets = catalog.extra.facets && result.total > result.limit
+    ? await catalogFacets(db, vehicleFrom + ' WHERE ' + publicCondition) : undefined;
+  let showcase;
+  if (facets) {
+    const highlights = await db.query(`${vehicleSelect} WHERE ${publicCondition}
+      AND (EXISTS (SELECT 1 FROM photos p WHERE p.vehicle_id=v.id)
+        OR EXISTS (SELECT 1 FROM vehicle_configurators c WHERE ${visibleConfigurator}))
+      ORDER BY (v.id='mercedes-a200-progressive' AND has_configurator) DESC,
+        v.featured DESC, v.updated_at DESC, v.id LIMIT 3`);
+    showcase = await attachPhotos(db, highlights.rows);
+  }
+  return { ...result, facets, cards: true, showcase };
 }
 
 export async function registerInventory(app: FastifyInstance, db: Database, cleanPhotos: () => Promise<void>) {
@@ -192,7 +209,8 @@ export async function registerInventory(app: FastifyInstance, db: Database, clea
     return row;
   });
   app.post('/api/admin/vehicles', async request => {
-    const submitted = hasEditorIdentity(request.body) ? vehicleEditorCreate.parse(request.body) : vehicleCreate.parse(request.body);
+    const {draftRevision, ...input}=z.object({draftRevision:z.number().int().positive().optional()}).passthrough().parse(request.body);
+    const submitted = hasEditorIdentity(input) ? vehicleEditorCreate.parse(input) : vehicleCreate.parse(input);
     return authorized(db, request, 'inventory:write', async client => {
       let data: z.infer<typeof vehicleCreate>;
       if ('identity' in submitted) {
@@ -205,13 +223,19 @@ export async function registerInventory(app: FastifyInstance, db: Database, clea
       const keys = Object.keys(data);
       const values = Object.values(data).map(value => typeof value === 'object' && value !== null ? JSON.stringify(value) : value);
       await client.query(`INSERT INTO vehicles (${keys.map(column).join(',')}) VALUES (${keys.map((_, i) => '$' + (i + 1)).join(',')})`, values);
+      if (draftRevision) {
+        const draft=await consumeDraft(client,request.user!.id,{scope:'new',target:'new'},draftRevision,0);
+        await applyGallery(client,request.user!.id,data.id,'new',draft);
+        await validatePublication(client,data);
+      }
       await audit(client, request.user!.id, 'vehicle.create', data.id, data);
       return { id: data.id };
     });
   });
   app.put('/api/admin/vehicles/:id', async request => {
     const { id } = z.object({ id: slug }).parse(request.params);
-    const { revision, ...submitted } = hasEditorIdentity(request.body) ? vehicleEditorUpdate.parse(request.body) : vehicleUpdate.parse(request.body);
+    const {draftRevision, ...input}=z.object({draftRevision:z.number().int().positive().optional()}).passthrough().parse(request.body);
+    const { revision, ...submitted } = hasEditorIdentity(input) ? vehicleEditorUpdate.parse(input) : vehicleUpdate.parse(input);
     return authorized(db, request, 'inventory:write', async client => {
       const before = await lockedVehicle(client, id, revision);
       let data: Omit<z.infer<typeof vehicleCreate>, 'id'>;
@@ -219,17 +243,26 @@ export async function registerInventory(app: FastifyInstance, db: Database, clea
         const { identity, publication, ...fields } = submitted;
         data = {
           ...savedCommercialData(before, fields.price, fields.currency), ...fields,
+          // These historical fields are no longer editable in the commercial form.
+          unit_state:before.unit_state, single_owner:before.single_owner,
+          maintenance:before.maintenance, service_records:before.service_records,
           ...await resolveIdentity(client, request, identity, before), publication: publication ?? before.publication,
           specifications: { ...fields.specifications, configurations: fields.condition === 'new' ? before.specifications.configurations ?? [] : [] },
         };
       } else data = submitted;
       if (data.availability === 'out_of_stock') data.immediate = false;
+      if (draftRevision) {
+        const draft=await consumeDraft(client,request.user!.id,{scope:'vehicle',target:id},draftRevision,revision);
+        await applyGallery(client,request.user!.id,id,id,draft);
+      }
       await validatePublication(client, { ...data, id });
       const keys = Object.keys(data);
       const values = Object.values(data).map(value => typeof value === 'object' && value !== null ? JSON.stringify(value) : value);
       values.push(id);
       await client.query(`UPDATE vehicles SET ${keys.map((key, i) => column(key) + '=$' + (i + 1)).join(',')},revision=revision+1,updated_at=now() WHERE id=$${values.length}`, values);
-      if (Number(before.price) !== Number(data.price) || before.currency !== data.currency) {
+      if (Number(before.price) !== Number(data.price) || before.currency !== data.currency ||
+        before.model_id!==data.model_id || before.version_id!==data.version_id || before.year!==data.year ||
+        before.condition!==data.condition) {
         await client.query('UPDATE vehicle_configurators SET revision=revision+1 WHERE vehicle_id=$1',[id]);
       }
       await audit(client, request.user!.id, 'vehicle.update', id, { before, after: data });
