@@ -1,3 +1,4 @@
+import { z } from 'zod';
 import { randomUUID } from 'node:crypto';
 import { access, constants, copyFile } from 'node:fs/promises';
 import { join } from 'node:path';
@@ -91,14 +92,26 @@ async function discard(db: Database, directory:string, keys:string[]) {
 
 export async function uploadPhoto(request:FastifyRequest, db:Database, config:Config, vehicleId:string) {
   permit(request,'catalog:write');
+  const uploadId=z.uuid().optional().parse(request.headers['x-draft-upload']);
   await cleanStorage(db,config.STORAGE_DIR);
   const photo = await receivePhoto(request,config.STORAGE_DIR);
   try {
     return await authorized(db,request,'catalog:write',async client => {
       const vehicle = await client.query("SELECT id FROM vehicles WHERE id=$1 AND `condition`='new' FOR UPDATE",[vehicleId]);
       if (!vehicle.rowCount) throw new HttpError(404,'La unidad nueva no existe.');
+      if(uploadId) {
+        const {rows:[prior]}=await client.query(`SELECT p.id,p.width,p.height FROM editor_option_uploads u
+          JOIN configurator_photos p ON p.id=u.photo_id WHERE u.owner_id=$1 AND u.upload_id=$2 AND p.vehicle_id=$3`,
+          [request.user!.id,uploadId,vehicleId]);
+        if(prior) {
+          await client.query('INSERT IGNORE INTO storage_garbage(storage_key) VALUES ($1)',[photo.key]);
+          return {src:'/media/'+prior.id+'/full',width:prior.width,height:prior.height};
+        }
+      }
       await checkCapacity(client,vehicleId,1);
       const id = await insertPhoto(client,vehicleId,photo);
+      if(uploadId) await client.query('INSERT INTO editor_option_uploads(owner_id,upload_id,photo_id) VALUES ($1,$2,$3)',
+        [request.user!.id,uploadId,id]);
       await audit(client,request.user!.id,'configurator.photo',vehicleId,{photo_id:id});
       return {src:'/media/'+id+'/full',width:photo.width,height:photo.height};
     });

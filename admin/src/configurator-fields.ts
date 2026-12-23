@@ -74,7 +74,8 @@ export function input(row: Row, key: string, title: string, spec: Spec = {}) {
       if (spec.step !== undefined) box.step = String(spec.step);
       if (spec.list) box.setAttribute('list', spec.list);
       box.oninput = () => {
-        if (spec.optional && !box.value.trim()) delete row[key];
+        if (key==='price' && box.value==='') row[key]=null;
+        else if (spec.optional && !box.value.trim()) delete row[key];
         else row[key] = ['number','range'].includes(box.type) && box.value !== '' ? box.valueAsNumber : box.value.trim();
       };
     }

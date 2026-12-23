@@ -28,6 +28,7 @@ export function previewQuote(definition, selected) {
     }
     for (const o of choices) {
       if (o.available === false) throw Error(o.label + ' está fuera de disponibilidad.')
+      if (!Number.isFinite(o.price)) throw Error('Precio pendiente.')
       const missing = o.requires?.find(id => !effective.has(id))
       if (missing) throw Error(o.label + ' requiere ' + options.get(missing).label + '.')
       const conflict = o.excludes?.find(id => effective.has(id))
@@ -37,8 +38,10 @@ export function previewQuote(definition, selected) {
       lines.push({stageId: stage.id, optionId: o.id, label: o.label, price, included: included.has(o.id) || o.standard})
     }
   }
+  const total = Math.round(definition.basePrice * 100) + cents
+  if (!Number.isSafeInteger(total)) throw Error('El total excede el importe admitido.')
   return { basePrice: definition.basePrice, currency: definition.currency, estimated: definition.estimated,
-    extras: cents / 100, total: (Math.round(definition.basePrice * 100) + cents) / 100, lines }
+    extras: cents / 100, total: total / 100, lines }
 }
 
 // Preserve independent choices. A package can replace the series part in a

@@ -49,6 +49,7 @@ export function bindFeatures(form: HTMLFormElement, markDirty: () => void) {
   const extras = form.querySelector<HTMLElement>('#extra-features')!;
   form.querySelector('#add-feature')?.addEventListener('click', () => {
     extras.insertAdjacentHTML('beforeend', extraFeature());
+    markDirty();
     extras.lastElementChild?.querySelector<HTMLInputElement>('[data-feature-label]')?.focus();
   });
   extras.addEventListener('click', event => {
@@ -60,7 +61,7 @@ export function bindFeatures(form: HTMLFormElement, markDirty: () => void) {
   });
 }
 
-export function readFeatures(form: HTMLFormElement) {
+export function readFeatures(form: HTMLFormElement, draft = false) {
   const facts: Record<string, Fact[]> = Object.fromEntries(groups.map(({key}) => [key, []]));
   form.querySelectorAll<HTMLInputElement>('[data-feature-choice]:checked').forEach(input => {
     facts[input.dataset.featureChoice!].push({ label:input.value, value:'Sí' });
@@ -71,6 +72,7 @@ export function readFeatures(form: HTMLFormElement) {
     const valueInput = row.querySelector<HTMLInputElement>('[data-feature-value]')!;
     const label = labelInput.value.trim();
     const value = valueInput.value.trim();
+    if (draft) { facts[group].push({label:labelInput.value, value:valueInput.value}); continue; }
     if (!label && !value) continue;
     if (!label || !value) {
       const missing = label ? valueInput : labelInput;

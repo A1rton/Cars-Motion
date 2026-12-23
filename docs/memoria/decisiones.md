@@ -46,3 +46,7 @@ Esta síntesis registra el criterio disponible y la evidencia que otro integrant
 - Cuando se prepare una publicación comercial, verificar precios, contacto y disponibilidad con la concesionaria y configurar la infraestructura persistente. Las muestras actuales corresponden a una demo.
 
 - Propuesta de despliegue de evaluación (2026-12-17, [issue #43](https://github.com/A1rton/Cars-Motion/issues/43)): separar la demo conectada de la distribución Windows y de producción. Contenedor desechable, datos de referencia y panel con acceso privado de evaluador sin gestión de cuentas. La URL pública no se considera verificada hasta probar el servicio real después de la revisión. Ver [guía](../../deploy/README.md).
+
+## Experiencia comercial y borradores privados
+
+**Requisito aprobado, implementación en revisión.** El inventario administrativo se adapta a tarjetas con acceso directo a la edición en móvil. Los filtros se mantienen al regresar. La ficha, la galería y el configurador conservan borradores privados, con recuperación local, revisiones y publicación explícita. Los adicionales desconocidos se distinguen de los gratuitos. La selección de color amplía la muestra con una transición de 300 ms y el foco de teclado es independiente. Ver [arquitectura, pruebas y límites](experiencia-y-borradores.md).

@@ -302,9 +302,10 @@ on(imageDialog,'keydown',event=>{if(event.key==='ArrowRight'){event.preventDefau
 $('#year').textContent=String(new Date().getFullYear())
 
 const commercialHome = connected ? mountPublicHome(events.signal, refreshLayout, renderEmblems) : null
-commercialHome?.refresh()
+commercialHome?.refresh({ initial: /^#autos(?:\/|$)/.test(location.hash) })
 
 mountAutoRoutes({
+  updateBrands: commercialHome?.renderBrands,
   signal: events.signal,
   closeOverlays() {
     setMenu(false, false)

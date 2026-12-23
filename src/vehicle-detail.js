@@ -185,12 +185,49 @@ export function initDetail(container, { back, contact }) {
   let model
   let slider
   let priceAnimation
+  const thumbObserver = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue
+      const preview = entry.target
+      preview.src = preview.dataset.src
+      thumbObserver.unobserve(preview)
+    }
+  }, { root: thumbs, rootMargin:'0px 70px' })
+
+  function revealThumb() {
+    const selected = thumbs.querySelector('[aria-pressed="true"]')
+    if (!selected) return
+    const strip = thumbs.getBoundingClientRect()
+    const item = selected.getBoundingClientRect()
+    // Move only the strip, never the page behind the lightbox.
+    if (item.left < strip.left || item.right > strip.right) {
+      thumbs.scrollLeft += (item.left + item.right - strip.left - strip.right) / 2
+    }
+  }
+  const resized = new ResizeObserver(revealThumb)
+  resized.observe(thumbs)
 
   function syncPhoto(index) {
     const image = model.images[index]
     const label = `${index + 1} / ${model.images.length}`
     find('.vd-counter').textContent = label
-    Array.from(thumbs.children).forEach((thumb, i) => thumb.setAttribute('aria-pressed', String(i === index)))
+    const current = thumbs.querySelector('[aria-pressed="true"]')
+    if (current) current.setAttribute('aria-pressed', 'false')
+    const selected = thumbs.children[index]
+    if (selected) {
+      selected.setAttribute('aria-pressed', 'true')
+      if (thumbs.contains(document.activeElement)) selected.focus({ preventScroll:true })
+      revealThumb()
+    }
+    // Native lazy loading can start all requests in a wide viewport.
+    for (const offset of [0,1,-1]) {
+      const count = model.images.length
+      const i = (index + offset + count) % count
+      const photo = slides.children[i].firstElementChild
+      if (photo.hasAttribute('src')) continue
+      photo.fetchPriority = offset ? 'low' : 'high'
+      photo.src = model.images[i].src
+    }
     setCredit(find('.vd-credit'), image)
     if (dialog.open) {
       find('.vd-light-photo').src = image.src
@@ -231,6 +268,7 @@ export function initDetail(container, { back, contact }) {
 
   function hide() {
     priceAnimation?.kill()
+    thumbObserver.disconnect()
     if (dialog.open) dialog.close()
     slider?.destroy(true, true)
     slider = undefined
@@ -246,6 +284,7 @@ export function initDetail(container, { back, contact }) {
     if (brand?.logo) find('.vd-maker img').src = brand.logo
     find('.vd-maker span').textContent = maker
     find('.vd-name').textContent = model.name
+    find('.vd-name').classList.toggle('vd-long-name', model.name.length > 36)
     find('#vd-view-title').textContent = maker + ' ' + model.name
     const isNew = model.condition === 'new'
     const isUsed = model.condition === 'used'
@@ -260,6 +299,7 @@ export function initDetail(container, { back, contact }) {
       const amount = price.querySelector('strong')
       const format = value => vehicle.currency + ' ' + numbers.format(value)
       const finalAmount = format(vehicle.price)
+      amount.classList.toggle('vd-large-price', finalAmount.length > 17)
       price.querySelector('.vd-price-label').textContent = model.demo || model.priceIllustrative ? 'Precio de ejemplo' : isNew ? 'Precio base' : 'Precio'
       price.querySelector('.sr-only').textContent = finalAmount
       amount.textContent = finalAmount
@@ -334,6 +374,7 @@ export function initDetail(container, { back, contact }) {
     prepareButtonMotion(container)
     slides.replaceChildren()
     thumbs.replaceChildren()
+    thumbs.scrollLeft = 0
     const hasImages = Boolean(model.images?.length)
     expand.hidden = !hasImages
     find('.vd-gallery').hidden = !hasImages
@@ -346,7 +387,6 @@ export function initDetail(container, { back, contact }) {
     find('.vd-slider').tabIndex = multiple ? 0 : -1
     model.images.forEach((image, index) => {
       const photo = element('img', 'vd-photo')
-      photo.src = image.src
       photo.alt = image.alt
       photo.decoding = 'async'
       if (image.width && image.height) { photo.width = image.width; photo.height = image.height }
@@ -359,13 +399,16 @@ export function initDetail(container, { back, contact }) {
       const thumb = element('button', 'vd-thumb')
       thumb.type = 'button'
       thumb.dataset.index = index
+      thumb.setAttribute('aria-pressed', 'false')
       thumb.setAttribute('aria-label', 'Mostrar fotografía ' + (index + 1))
       const preview = element('img', '')
       preview.alt = ''
-      preview.src = image.small || image.src
+      preview.dataset.src = image.small || image.src
+      preview.decoding = 'async'
       preview.style.objectPosition = image.position || 'center'
       thumb.append(preview)
       thumbs.append(thumb)
+      thumbObserver.observe(preview)
     })
     slider = new Swiper(find('.vd-slider'), {
       slidesPerView: 1, speed: reduced() ? 0 : 320, grabCursor: multiple,
@@ -379,6 +422,7 @@ export function initDetail(container, { back, contact }) {
   }
   function destroy() {
     hide()
+    resized.disconnect()
     container.replaceChildren()
   }
   return { show, hide, destroy }

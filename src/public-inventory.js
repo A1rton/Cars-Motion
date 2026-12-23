@@ -20,13 +20,22 @@ export async function loadBrands(signal) {
   return brands.map(brand => ({ ...brand, logo: brand.logo || demoBrands.find(item => item.id === brand.id)?.logo }))
 }
 
-export async function loadVehicles(signal) {
-  const items = new Map()
-  for (let page = 1; ; page++) {
-    const result = await publicData('vehicles?limit=100&page=' + page, signal)
-    for (const item of result.items) items.set(item.id, item)
-    if (result.items.length < result.limit || page * result.limit >= result.total) return [...items.values()]
+export function loadVehicles(signal, state) {
+  const query = new URLSearchParams({ view:'catalog', limit:'18' })
+  if (!state) query.set('facets', 'true')
+  else {
+    const { page, order, search, filters, priceCurrency } = state
+    query.set('page', page)
+    query.set('order', order)
+    if (search.trim()) query.set('search', search.trim())
+    for (const [key,value] of Object.entries(filters)) query.set(key, value)
+    if (filters.priceMin || filters.priceMax) query.set('currency', priceCurrency)
+    // Values outside the valid range in the permissive direction mean "no limit".
+    if (filters.yearMin < 1900) query.set('yearMin', '1900')
+    if (filters.yearMax > 2200) query.set('yearMax', '2200')
+    if (filters.mileageMax > 10000000) query.set('mileageMax', '10000000')
   }
+  return publicData('vehicles?' + query, signal)
 }
 
 export function offerText(vehicle) {

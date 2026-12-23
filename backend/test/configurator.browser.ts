@@ -116,7 +116,7 @@ try {
   assert.equal(await page.getByLabel('Adicional (USD)').first().inputValue(),'850')
   await page.getByLabel('Adicional (USD)').first().fill('1100')
   page.on('dialog',d=>d.accept())
-  const saved=await save('Guardar y publicar',adminUrl)
+  const saved=await save('Publicar cambios',adminUrl)
   assert.equal(saved.revision,2)
   assert.equal(saved.enabled,true)
   await shop.locator('.cfg-bill dd').filter({hasText:'188.800'}).waitFor()

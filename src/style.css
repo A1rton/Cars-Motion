@@ -196,7 +196,7 @@
 .footer h2 {margin:0 0 14px;font-size:19px;font-weight:570;letter-spacing:-.035em}
 .footer-links,.footer-socials {display:flex;align-items:flex-start;flex-direction:column}
 .footer-links a,.footer-links button,.social-item {font:inherit;font-size:13px;line-height:1.5}
-.footer-links a,.footer-links button {background:none;border:0;padding:7px 0;color:#505652;text-align:left}
+.footer-links a,.footer-links button {display:flex;align-items:center;min-height:44px;background:none;border:0;padding:7px 0;color:#505652;text-align:left}
 .footer-links :is(a,button):hover,.social-item[href]:hover {color:#101311;text-decoration:underline;text-underline-offset:4px}
 .footer-socials {gap:10px}
 .social-item {display:inline-flex;align-items:center;gap:12px;min-height:44px}
@@ -274,6 +274,7 @@
     display: block;
     box-sizing: border-box;
     overflow: hidden auto;
+    scroll-padding-top: 110px;
     overscroll-behavior: contain;
     background: white;
     color: var(--ink);
@@ -327,6 +328,8 @@
     max-width: 32rem;
   }
   #menu-brands :is(a,button) {
+    overflow-wrap: anywhere;
+    max-width: 100%;
     display: inline-flex;
     align-items: center;
     min-height: 44px;
@@ -368,3 +371,22 @@
 }
 .inventory-tile .tile-media img { object-fit: contain; object-position: center; }
 .inventory-tile:hover img { transform: none; }
+.inventory-tile .tile-caption, .filter, .future-inner { overflow-wrap:anywhere; }
+.filter { min-height: 44px; max-width:100%; }
+.inventory-tile .tile-caption > span:last-child, .selection-footer > p, .value-card p { font-size: 13px; }
+.future-dialog .dialog-close { z-index: 1; }
+@media (max-width: 600px) {
+  .value-card h3 { overflow-wrap: anywhere; }
+  .filter, .closing-copy > p:not(.eyebrow) { font-size: 13px; }
+  .inventory-tile .tile-caption { display: block; }
+  .inventory-tile .tile-caption > span:last-child { text-align:left; }
+}
+@media (max-width: 380px) {
+  .values-grid { grid-template-columns: minmax(0,1fr); }
+  .value-card { min-height: 0; }
+  .value-card h3 { margin-top: 16px; }
+}
+@media (max-height: 450px) {
+  .image-dialog-bottom { display: flex; min-height: 44px; padding: 0; }
+  .image-dialog-top { margin-bottom: 0; min-height: 44px; }
+}

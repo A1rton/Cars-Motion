@@ -1,4 +1,5 @@
-import { action, api, type Row } from './ui';
+import type { EditorDraft } from './draft';
+import { action, type Row } from './ui';
 import { button, collection, el, grid, input, section } from './configurator-fields';
 import { wheelPhoto } from './wheel-photo';
 
@@ -7,7 +8,7 @@ const kinds:[string,string][] = [
   ['equipment','Equipo'],['exterior','Exterior'],['packages','Paquetes'],
 ];
 const key = () => crypto.randomUUID();
-const amount = {type:'number',step:.01,min:0,required:true};
+const amount = {type:'number',step:.01,min:0};
 const required = {required:true};
 const photoKind = (s:Row) => ['colors','wheels'].includes(s.kind);
 
@@ -41,7 +42,7 @@ export function photoPreview(src:string, wheel=false) {
   return box;
 }
 
-export function stagesSection(def:Row, vehicle:Row, writable:boolean, endpoint:string, form:HTMLFormElement) {
+export function stagesSection(def:Row, vehicle:Row, writable:boolean, draft:EditorDraft|null, form:HTMLFormElement) {
   // A fixed model is already in the vehicle form. Retain its sources and rules.
   const groups:Row[]=def.stages;
   const fixed=groups.filter(s=>s.kind==='model' && s.options.every((o:Row)=>o.standard));
@@ -97,8 +98,24 @@ export function stagesSection(def:Row, vehicle:Row, writable:boolean, endpoint:s
       const src=o.image?.src || (original && vehicle.images[0]?.src);
       image.replaceChildren(...(src?[photoPreview(src,wheel)]:[]));
       if(original && src) image.append(el('small','Se usa la portada de la ficha.'));
-      if(!src) image.append(el('small',wheel && o.standard?'Foto opcional para la llanta de serie.':'Falta la foto.'));
+      if(o.image?.pendingFile && draft) {
+        const pendingId=o.image.pendingFile;
+        image.append(el('small','Foto pendiente de cargar.'));
+        void draft.previewFile(pendingId).then(blob=>{
+          if(!blob || o.image?.pendingFile!==pendingId || !image.isConnected) return;
+          const url=URL.createObjectURL(blob);
+          const thumb=el('img');
+          thumb.alt='Foto pendiente';
+          thumb.onload=thumb.onerror=()=>URL.revokeObjectURL(url);
+          thumb.src=url;
+          const box=el('div','','option-preview');
+          box.append(thumb);
+          image.prepend(box);
+        }).catch(()=>{});
+      }
+      else if(!src) image.append(el('small',wheel && o.standard?'Foto opcional para la llanta de serie.':'Falta la foto.'));
       if(o.image && writable) image.append(button('Quitar foto',()=>{
+        if(!confirm('¿Quitar la foto de esta opción?')) return;
         delete o.image;
         rights.replaceChildren();
         permission.kind='own';
@@ -109,6 +126,9 @@ export function stagesSection(def:Row, vehicle:Row, writable:boolean, endpoint:s
         box.dispatchEvent(new Event('input',{bubbles:true}));
       }));
     };
+    form.addEventListener('photo-ready',event=>{
+      if((event as CustomEvent).detail===o) update();
+    });
     file.onchange=()=>action(async()=>{
       const selected=file.files?.[0];
       file.value='';
@@ -124,14 +144,14 @@ export function stagesSection(def:Row, vehicle:Row, writable:boolean, endpoint:s
         const upload=wheel?await wheelPhoto(selected,form):selected;
         if(!upload || !form.isConnected) return;
         status.textContent='Subiendo foto…';
-        const data=new FormData();
-        data.append('file',upload,wheel?'llanta.png':selected.name);
-        const result=await api(endpoint+'/photos','POST',data);
-        o.image={src:result.src,alt:o.label || s.title,sourceId:source(),rights:'Foto propia de la concesionaria'};
+        if(!draft) return;
+        const pendingFile=await draft.stage(upload);
+        o.image={pendingFile,alt:o.label || s.title,sourceId:source(),rights:'Foto propia de la concesionaria'};
         rights.replaceChildren(heading,grid(origin,detail));
         syncRights();
         update();
         box.dispatchEvent(new Event('input',{bubbles:true}));
+        await draft.flush();
       } catch(e) {
         throw Error(e instanceof DOMException?'No pudimos leer la foto. Probá con otra.':(e as Error).message);
       } finally {
@@ -146,6 +166,7 @@ export function stagesSection(def:Row, vehicle:Row, writable:boolean, endpoint:s
   }
   function fields(s:Row,o:Row) {
     const price=input(o,'price','Adicional ('+def.currency+')',amount);
+    price.querySelector('input')!.placeholder='Precio pendiente';
     const standard=input(o,'standard','De serie',{type:'checkbox'});
     const available=input(o,'available','Disponible',{type:'checkbox'});
     const picture=photoKind(s)?photo(s,o):null;
@@ -154,13 +175,17 @@ export function stagesSection(def:Row, vehicle:Row, writable:boolean, endpoint:s
       const active=available.querySelector('input')!;
       standard.querySelector('input')!.checked=o.standard;
       if(o.standard){ o.price=0; amount.value='0'; active.checked=o.available=true; }
+      if(o.price==null) amount.value='';
       amount.disabled=active.disabled=o.standard;
       picture?.update();
     }
     const part=el('div','','option-fields');
     part.addEventListener('series',sync);
     standard.addEventListener('change',()=>{
-      if(o.standard && s.mode==='single') for(const other of s.options) if(other!==o) other.standard=false;
+      if(o.standard && s.mode==='single') for(const other of s.options) {
+        if(other!==o && other.standard) { other.standard=false; other.price=null; }
+      }
+      if(!o.standard) o.price=null;
       part.closest('.config-list')?.querySelectorAll('.option-fields').forEach(node=>node.dispatchEvent(new Event('series')));
     });
     sync();
@@ -185,10 +210,10 @@ export function stagesSection(def:Row, vehicle:Row, writable:boolean, endpoint:s
     const add=()=>{
       const standard=s.mode==='single' && !s.options.some((o:Row)=>o.standard);
       return {id:key(),label:standard && s.kind==='colors'?vehicle.color || '':'',standard,available:true,
-        description:'',price:0,sources:[source()],...(s.kind==='colors'?{swatch:'#ffffff'}:{})};
+        description:'',price:standard?0:null,sources:[source()],...(s.kind==='colors'?{swatch:'#ffffff'}:{})};
     };
     const options=collection<Row>(s.options,'opción',add,o=>(o.label || 'Nueva opción')+
-      (o.standard?' · De serie':'')+(photoKind(s) && !o.standard && !o.image?' · Foto pendiente':!o.available?' · No disponible':''),
+      (o.standard?' · De serie':o.price==null?' · Precio pendiente':o.price===0?' · Sin adicional':'')+(photoKind(s) && !o.standard && !o.image?' · Foto pendiente':!o.available?' · No disponible':''),
       o=>fields(s,o),writable,unlink,changed);
     return [settings,options];
   };

@@ -90,18 +90,18 @@ export function mountPublicHome(signal, refreshLayout, renderEmblems) {
     return footer.getAttribute('href')
   }
 
-  async function refresh() {
+  async function refresh({ initial = false } = {}) {
     controller?.abort()
     controller = new AbortController()
     const current = controller.signal
     await Promise.allSettled([
-      publicData('vehicles?featured=true&limit=6', current).then(data => renderSelection(data.items)).catch(() => {
+      !initial && publicData('vehicles?view=catalog&featured=true&limit=6', current).then(data => renderSelection(data.items)).catch(() => {
         if (!current.aborted) { renderSelection([]); note.textContent = 'No se pudo cargar la selección.' }
       }),
-      loadBrands(current).then(renderBrands).catch(() => { if (!current.aborted) renderBrands([]) }),
+      !initial && loadBrands(current).then(renderBrands).catch(() => { if (!current.aborted) renderBrands([]) }),
       publicData('contact', current).then(renderContact).catch(() => { if (!current.aborted) renderContact({}) }),
     ])
   }
   signal.addEventListener('abort', () => controller?.abort(), { once: true })
-  return { refresh, async contact() { return renderContact(await publicData('contact', signal)) } }
+  return { refresh, renderBrands, async contact() { return renderContact(await publicData('contact', signal)) } }
 }

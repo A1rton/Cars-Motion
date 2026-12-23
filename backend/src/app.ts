@@ -1,3 +1,4 @@
+import { registerDrafts } from './editor-drafts.js';
 import Fastify from 'fastify';
 import cookie from '@fastify/cookie';
 import multipart from '@fastify/multipart';
@@ -34,6 +35,7 @@ export async function buildApp(db: Database, config: Config) {
     return reply.code(status).send({ error: status === 500 ? 'No se pudo completar la operación.' : error.message });
   });
   await registerAuth(app, db, config);
+  registerDrafts(app, db, config.STORAGE_DIR);
   await registerInventory(app, db, () => cleanStorage(db, config.STORAGE_DIR));
   await registerStorage(app, db, config);
   await registerPublic(app, db, config);
