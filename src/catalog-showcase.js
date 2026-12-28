@@ -1,16 +1,10 @@
 import gsap from 'gsap'
-import { vehicles as references } from './catalog-data.js'
+import { editorialVehiclePhoto } from './editorial-vehicle-photo.js'
 import { catalogIcon } from './catalog-icons.js'
 import { revealContent } from './content-motion.js'
 import './showroom.css'
 
 const selection = ['mercedes-a200-progressive', 'porsche-911', 'ford-mustang']
-const studioIds = {
-  'mercedes-a200-progressive': 'mercedes-a200',
-  'mercedes-a200': 'mercedes-a200',
-  'porsche-911': 'porsche-911',
-  'ford-mustang': 'ford-mustang',
-}
 const caption = {
   'mercedes-a200': 'El carácter del Clase A, en formato compacto.',
   'porsche-911': 'La línea del 911. El bóxer del GT3.',
@@ -28,14 +22,11 @@ function showroomSlides(vehicles, maker, connected) {
   ].filter(Boolean)
   const models = featured.length ? featured : published.filter(v => v.images?.[0]?.src).slice(0, 3)
   return models.map(v => {
-    // Match the photographed edition before using a studio cutout on a live listing.
-    const studio = references.find(item => item.id === studioIds[v.id])
-    const studioPhoto = studio?.brand === v.brand && studio.name === v.name && studio.version === v.version
-      ? studio.images[0] : null
+    const illustration = editorialVehiclePhoto(v)
     const brand = maker(v)
     return {
-      photo: studioPhoto || v.images?.[0], configurator: v.condition === 'new' && v.configuratorUrl,
-      cutout: Boolean(studioPhoto), brand, model: [v.name, v.version].filter(Boolean).join(' '),
+      photo: illustration || v.images?.[0], configurator: v.condition === 'new' && v.configuratorUrl,
+      illustrated: Boolean(illustration), brand, model: [v.name, v.version].filter(Boolean).join(' '),
       text: (v.id === 'porsche-911' && v.version !== 'GT3 Touring' ? '' : caption[v.id]) || v.category || '',
       href: '#autos/ficha/' + encodeURIComponent(v.id),
       specs: [['Potencia', v.power ? v.power + ' CV' : ''], ['Tracción', v.drive],
@@ -56,12 +47,12 @@ export function initCatalogShowcase(container, cards, vehicles, maker, connected
       <div class="cm-hero-actions"><a class="pill-button button-dark cm-config">Configurar ${catalogIcon('arrow-right')}</a>
         <a class="text-link cm-feature-model">Ver ficha técnica ${catalogIcon('arrow-up-right')}</a></div>
     </div>
-    <dl class="cm-show-specs"></dl>`
+    <div class="cm-hero-details"><dl class="cm-show-specs"></dl><p class="cm-show-note" hidden>Imagen ilustrativa</p></div>`
   const find = selector => hero.querySelector(selector)
   const scene = find('.cm-scene')
-  const pictures = slides.map(({ photo, cutout }, index) => {
+  const pictures = slides.map(({ photo, illustrated }, index) => {
     const picture = document.createElement('picture')
-    picture.className = cutout ? 'cm-slide cm-slide-cutout' : 'cm-slide'
+    picture.className = illustrated ? 'cm-slide cm-slide-editorial' : 'cm-slide'
     picture.dataset.visible = String(index === 0)
     picture.setAttribute('aria-hidden', String(index !== 0))
     if (photo?.src) {
@@ -82,6 +73,7 @@ export function initCatalogShowcase(container, cards, vehicles, maker, connected
     find('.cm-show-brand').textContent = slide.brand
     find('.cm-show-model').textContent = slide.model
     find('.cm-show-caption').textContent = slide.text
+    find('.cm-show-note').hidden = !slide.illustrated
     find('.cm-feature-model').href = slide.href
     const configure = find('.cm-config')
     configure.hidden = !slide.configurator

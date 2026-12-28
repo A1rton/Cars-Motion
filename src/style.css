@@ -370,6 +370,7 @@
   .menu-sheet { padding-top: 104px; }
 }
 .inventory-tile .tile-media img { object-fit: contain; object-position: center; }
+.inventory-tile .tile-media .tile-editorial { object-fit: cover; object-position: 67% center; }
 .inventory-tile:hover img { transform: none; }
 .inventory-tile .tile-caption, .filter, .future-inner { overflow-wrap:anywhere; }
 .filter { min-height: 44px; max-width:100%; }
