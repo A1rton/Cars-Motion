@@ -175,10 +175,12 @@ export async function listVehicles(db: Database, query: unknown, isPublic: boole
     ? await catalogFacets(db, vehicleFrom + ' WHERE ' + publicCondition) : undefined;
   let showcase;
   if (facets) {
+    const showroomModels = "v.id IN ('mercedes-a200-progressive', 'porsche-911', 'ford-mustang')";
     const highlights = await db.query(`${vehicleSelect} WHERE ${publicCondition}
-      AND (EXISTS (SELECT 1 FROM photos p WHERE p.vehicle_id=v.id)
+      AND (${showroomModels}
+        OR EXISTS (SELECT 1 FROM photos p WHERE p.vehicle_id=v.id)
         OR EXISTS (SELECT 1 FROM vehicle_configurators c WHERE ${visibleConfigurator}))
-      ORDER BY (v.id='mercedes-a200-progressive' AND has_configurator) DESC,
+      ORDER BY (${showroomModels}) DESC,
         v.featured DESC, v.updated_at DESC, v.id LIMIT 3`);
     showcase = await attachPhotos(db, highlights.rows);
   }

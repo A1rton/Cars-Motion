@@ -1,10 +1,16 @@
 import gsap from 'gsap'
-import { vehicles as references, brands } from './catalog-data.js'
+import { vehicles as references } from './catalog-data.js'
 import { catalogIcon } from './catalog-icons.js'
 import { revealContent } from './content-motion.js'
 import './showroom.css'
 
 const selection = ['mercedes-a200-progressive', 'porsche-911', 'ford-mustang']
+const studioIds = {
+  'mercedes-a200-progressive': 'mercedes-a200',
+  'mercedes-a200': 'mercedes-a200',
+  'porsche-911': 'porsche-911',
+  'ford-mustang': 'ford-mustang',
+}
 const caption = {
   'mercedes-a200': 'El carácter del Clase A, en formato compacto.',
   'porsche-911': 'La línea del 911. El bóxer del GT3.',
@@ -15,19 +21,23 @@ function showroomSlides(vehicles, maker, connected) {
   const published = vehicles.filter(v => v.images?.[0]?.src || v.configuratorUrl)
   const liveMercedes = connected && (published.find(v => v.id === selection[0] && v.condition === 'new' && v.configuratorUrl) || published.find(v => v.configuratorUrl && v.condition === 'new' && maker(v).toLowerCase().includes('mercedes') &&
     /^a\s*200\b/i.test(v.name) && /progressive/i.test(v.version || '')))
-  const featured = connected ? published.filter(v => v.featured && v !== liveMercedes) : []
-  const reference = id => references.find(v => v.id === id)
-  const models = connected
-    ? [...new Set([liveMercedes, ...featured, ...published].filter(Boolean))].slice(0, 3)
-    : selection.map(reference)
+  const findVehicle = id => vehicles.find(v => v.id === id)
+  const featured = [
+    liveMercedes || findVehicle(selection[0]) || findVehicle('mercedes-a200'),
+    ...selection.slice(1).map(findVehicle),
+  ].filter(Boolean)
+  const models = featured.length ? featured : published.filter(v => v.images?.[0]?.src).slice(0, 3)
   return models.map(v => {
-    const example = references.includes(v)
-    const brand = example ? brands.find(b => b.id === v.brand).name : maker(v)
+    // Match the photographed edition before using a studio cutout on a live listing.
+    const studio = references.find(item => item.id === studioIds[v.id])
+    const studioPhoto = studio?.brand === v.brand && studio.name === v.name && studio.version === v.version
+      ? studio.images[0] : null
+    const brand = maker(v)
     return {
-      photo: v.images?.[0], configurator: v.condition === 'new' && v.configuratorUrl,
-      cutout: example, brand, model: [v.name, v.version].filter(Boolean).join(' '),
+      photo: studioPhoto || v.images?.[0], configurator: v.condition === 'new' && v.configuratorUrl,
+      cutout: Boolean(studioPhoto), brand, model: [v.name, v.version].filter(Boolean).join(' '),
       text: (v.id === 'porsche-911' && v.version !== 'GT3 Touring' ? '' : caption[v.id]) || v.category || '',
-      href: '#autos/' + (connected && example ? 'referencia/' : 'ficha/') + encodeURIComponent(v.id),
+      href: '#autos/ficha/' + encodeURIComponent(v.id),
       specs: [['Potencia', v.power ? v.power + ' CV' : ''], ['Tracción', v.drive],
         ['Transmisión', v.transmission?.includes('7G-DCT') ? '7G-DCT' : v.transmission], ['Carrocería', v.category], ['Puertas', v.doors]]
         .filter(([,value]) => value).slice(0, 3),
@@ -53,25 +63,16 @@ export function initCatalogShowcase(container, cards, vehicles, maker, connected
     const picture = document.createElement('picture')
     picture.className = cutout ? 'cm-slide cm-slide-cutout' : 'cm-slide'
     picture.dataset.visible = String(index === 0)
-    if (!photo) {
-      const logo = brands.find(item => item.name === slides[index].brand)?.logo
-      if (logo) {
-        const mark = document.createElement('img')
-        mark.className = 'cm-brand-preview'
-        mark.src = logo
-        mark.alt = ''
-        picture.append(mark)
-      }
-      scene.append(picture)
-      return picture
+    picture.setAttribute('aria-hidden', String(index !== 0))
+    if (photo?.src) {
+      const source = document.createElement('source')
+      source.media = '(max-width:600px)'
+      source.srcset = photo.small || photo.src
+      const img = document.createElement('img')
+      img.alt = photo.alt || [slides[index].brand, slides[index].model].join(' ')
+      img.src = photo.src
+      picture.append(source, img)
     }
-    const source = document.createElement('source')
-    source.media = '(max-width:600px)'
-    source.srcset = photo.small || photo.src
-    const img = document.createElement('img')
-    img.alt = photo.alt || ''
-    img.src = photo.src
-    picture.append(source, img)
     scene.append(picture)
     return picture
   })
@@ -119,6 +120,8 @@ export function initCatalogShowcase(container, cards, vehicles, maker, connected
     const old = pictures[index]
     index = (index + step + slides.length) % slides.length
     const next = pictures[index]
+    old.setAttribute('aria-hidden', 'true')
+    next.setAttribute('aria-hidden', 'false')
     next.dataset.visible = 'true'
     display(index)
     if (reduced() || !animate) old.dataset.visible = 'false'
@@ -127,8 +130,9 @@ export function initCatalogShowcase(container, cards, vehicles, maker, connected
         old.dataset.visible = 'false'
         gsap.set([old, next], { clearProps: 'transform,opacity' })
       } })
-      sequence.to(old, { xPercent: 9, opacity: 0, duration: .20, ease: 'power2.in' }, 0)
-      sequence.fromTo(next, { xPercent: -16, opacity: 0 }, { xPercent: 0, opacity: 1, duration: .40, ease: 'power3.out' }, .05)
+      sequence.to(old, { xPercent: 23, opacity: 0, duration: .36, ease: 'power2.in' }, 0)
+      sequence.fromTo(next, { xPercent: -30, opacity: 0 },
+        { xPercent: 0, opacity: 1, duration: .52, ease: 'power3.out' }, .08)
       sequence.fromTo([find('.cm-identity'), ...specs.children], { y: 8, opacity: 0 },
         { y: 0, opacity: 1, stagger: .035, duration: .30, ease: 'power3.out', clearProps: 'opacity,transform' }, .04)
     }
