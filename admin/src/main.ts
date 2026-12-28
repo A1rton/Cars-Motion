@@ -11,7 +11,7 @@ let renderVersion = 0;
 const allowed = (permission: string) => user?.permissions.includes(permission);
 const navigation = [
   ['summary','Resumen','inventory:read'], ['vehicles','Vehículos','inventory:read'],
-  ['contact','WhatsApp comercial','contact:write'], ['users','Usuarios y permisos','users:write'], ['settings','Configuración',''],
+  ['contact','WhatsApp comercial','contact:write'], ['users','Usuarios y permisos','users:write'], ['settings','Mi cuenta',''],
 ];
 
 function showLogin() {
@@ -175,7 +175,14 @@ async function render() {
 
 async function loadSession() {
   try { user = await api('admin/session'); await render(); }
-  catch { showLogin(); }
+  catch (error) {
+    if ((error as Row).status === 401) return; // api already displayed the sign-in form.
+    unmount();
+    app.innerHTML = '<main class="panel narrow"><h1>No se pudo abrir el panel</h1><p>Revisá la conexión y volvé a intentar.</p><button type="button">Volver a intentar</button></main>';
+    const retry = app.querySelector('button')!;
+    retry.onclick = () => { retry.disabled = true; void loadSession(); };
+    retry.focus();
+  }
 }
 history.scrollRestoration = 'manual';
 window.addEventListener('hashchange', () => render());

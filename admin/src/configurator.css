@@ -58,7 +58,9 @@ body:has(.config-preview[open]) { overflow: hidden; }
 .wheel-dialog::backdrop { background:#1118; }
 .wheel-dialog canvas { display:block; width:min(100%,46vh); margin:14px auto; cursor:grab; touch-action:none; background:#e9ebe9; }
 .wheel-dialog button { margin:3px; padding:8px 10px; }
-.wheel-dialog button:last-child { color:white; background:#151818; }
+.wheel-dialog > button:last-child { color:white; background:#151818; }
+.wheel-pan { display:flex; justify-content:center; gap:4px; }
+.wheel-pan button { min-height:44px; min-width:44px; }
 
 .photo-picker { position:relative; display:grid; gap:6px; cursor:pointer; }
 .photo-picker span { width:fit-content; border:1px solid var(--line); border-radius:6px; padding:10px 16px; }

@@ -209,6 +209,22 @@ try {
     await page.setViewportSize({width,height});
     await exercise(page, width+'x'+height);
   }
+  await page.goto(origin+'/admin/#vehicles');
+  const wrap=page.locator('.table-wrap');
+  await wrap.waitFor();
+  for (const target of [819,820,821]) {
+    // Determine the viewport from the actual inventory container, including the sidebar.
+    let width=1200;
+    for (let i=0;i<6;i++) {
+      await page.setViewportSize({width,height:768});
+      const actual=await wrap.evaluate(el=>el.clientWidth);
+      if(actual===target) break;
+      width+=target-actual;
+    }
+    assert.equal(await wrap.evaluate(el=>el.clientWidth),target);
+    await checkTable(page,'inventario-contenedor-'+target);
+    assert.equal(await page.locator('tbody tr').first().evaluate(el=>getComputedStyle(el).display),target<820?'flex':'table-row');
+  }
   // Use the real Chromium zoom setting in an isolated, disposable profile.
   for (const zoom of [1.25,1.5,2]) {
     const profile = await mkdtemp(resolve(tmpdir(),'cm-admin-zoom-'));
@@ -261,7 +277,7 @@ try {
   await checkTable(viewer,'consulta-1088x768');
   await viewer.setViewportSize({width:320,height:568});
   await checkTable(viewer,'consulta-320x568');
-  await viewer.getByRole('link',{name:'Consultar',exact:true}).first().click();
+  await viewer.getByRole('link',{name:/^Consultar /}).first().click();
   await viewer.locator('#vehicle-form > fieldset:disabled').waitFor();
   assert.equal(await viewer.getByRole('link',{name:'Agregar vehículo'}).count(),0);
   await seller.close();

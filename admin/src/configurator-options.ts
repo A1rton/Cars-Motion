@@ -1,6 +1,6 @@
 import type { EditorDraft } from './draft';
-import { action, type Row } from './ui';
-import { button, collection, el, grid, input, section } from './configurator-fields';
+import { action, notify, type Row } from './ui';
+import { button, collection, el, grid, input, revealItem, section } from './configurator-fields';
 import { wheelPhoto } from './wheel-photo';
 
 const kinds:[string,string][] = [
@@ -182,15 +182,37 @@ export function stagesSection(def:Row, vehicle:Row, writable:boolean, draft:Edit
     const part=el('div','','option-fields');
     part.addEventListener('series',sync);
     standard.addEventListener('change',()=>{
+      if(o.standard && o.price>0 && !confirm('Al pasar '+o.label+' a serie, su adicional se reemplaza por 0. ¿Continuar?')){
+        o.standard=false;
+        sync();
+        return;
+      }
       if(o.standard && s.mode==='single') for(const other of s.options) {
         if(other!==o && other.standard) { other.standard=false; other.price=null; }
       }
       if(!o.standard) o.price=null;
-      part.closest('.config-list')?.querySelectorAll('.option-fields').forEach(node=>node.dispatchEvent(new Event('series')));
+      const list=part.closest('.config-list');
+      list?.querySelectorAll('.option-fields').forEach(node=>node.dispatchEvent(new Event('series')));
+      list?.querySelectorAll('.config-item').forEach(node=>node.dispatchEvent(new Event('refresh-caption')));
     });
     sync();
     const extra:HTMLElement[]=[];
-    if(s.kind==='colors') extra.push(input(o,'swatch','Muestra',{type:'color',required:true}));
+    if(s.kind==='colors'){
+      const picker=input(o,'swatch','Muestra',{type:'color'});
+      const control=picker.querySelector('input')!;
+      const choose=button('Confirmar muestra',()=>{
+        o.swatch=control.value;
+        display();
+        changed();
+      });
+      const state=el('small');
+      const display=()=>{state.textContent=o.swatch?'Muestra confirmada':'Muestra pendiente. Elegí el tono o confirmá el que ves.';choose.hidden=!!o.swatch;};
+      control.addEventListener('input',display);
+      control.addEventListener('change',()=>{o.swatch=control.value;display();});
+      picker.append(state,choose);
+      display();
+      extra.push(picker);
+    }
     if(s.kind==='wheels') extra.push(input(o,'size','Medida',{optional:true}));
     part.append(grid(input(o,'label','Nombre',required),...extra,price),
       grid(standard,available));
@@ -206,11 +228,28 @@ export function stagesSection(def:Row, vehicle:Row, writable:boolean, draft:Edit
   const category=(s:Row)=>{
     s.enabled??=true;
     const settings=grid(input(s,'title','Nombre de la categoría',required),input(s,'enabled','Mostrar al cliente',{type:'checkbox'}));
-    if(!photoKind(s)) settings.append(input(s,'mode','El cliente puede elegir',{required:true,choices:[['single','Una opción'],['multiple','Varias opciones']]}));
+    const visibility=settings.querySelector<HTMLInputElement>('[data-key=enabled]')!;
+    visibility.addEventListener('change',()=>{
+      if(s.enabled && s.kind==='colors' && editable.some(other=>other!==s && other.enabled!==false && other.kind==='colors')){
+        s.enabled=visibility.checked=false;
+        notify('Ya hay una categoría Pintura visible. Reuní ahí los colores.',true);
+      }
+      if(!editable.some(other=>other.enabled!==false)) notify('El cliente verá el auto y el total, sin categorías.');
+    });
+    if(!photoKind(s)){
+      const mode=input(s,'mode','El cliente puede elegir',{required:true,choices:[['single','Una opción'],['multiple','Varias opciones']]});
+      mode.addEventListener('change',()=>{
+        if(s.mode==='single' && s.options.filter((o:Row)=>o.standard).length>1){
+          s.mode='multiple'; mode.querySelector('select')!.value='multiple';
+          notify('Dejá una sola opción de serie antes de elegir «Una opción».',true);
+        }
+      });
+      settings.append(mode);
+    }
     const add=()=>{
       const standard=s.mode==='single' && !s.options.some((o:Row)=>o.standard);
       return {id:key(),label:standard && s.kind==='colors'?vehicle.color || '':'',standard,available:true,
-        description:'',price:standard?0:null,sources:[source()],...(s.kind==='colors'?{swatch:'#ffffff'}:{})};
+        description:'',price:standard?0:null,sources:[source()]};
     };
     const options=collection<Row>(s.options,'opción',add,o=>(o.label || 'Nueva opción')+
       (o.standard?' · De serie':o.price==null?' · Precio pendiente':o.price===0?' · Sin adicional':'')+(photoKind(s) && !o.standard && !o.image?' · Foto pendiente':!o.available?' · No disponible':''),
@@ -219,10 +258,18 @@ export function stagesSection(def:Row, vehicle:Row, writable:boolean, draft:Edit
   };
   const choice={kind:'colors'};
   const type=input(choice,'kind','Tipo de categoría',{choices:kinds,required:true});
-  const list=collection<Row>(editable,'categoría',()=>({
+  const list:HTMLElement=collection<Row>(editable,'categoría',()=>{
+    const paint=editable.find(s=>s.kind==='colors' && s.enabled!==false);
+    if(choice.kind==='colors' && paint) {
+      revealItem(list,paint.id);
+      notify('Agregá el nuevo color en esta categoría Pintura.');
+      return null;
+    }
+    return {
     id:key(),kind:choice.kind,title:kinds.find(([id])=>id===choice.kind)![1],
     mode:['colors','wheels','interior'].includes(choice.kind)?'single':'multiple',enabled:true,options:[],
-  }),s=>s.title,s=>category(s),writable,s=>s.options.forEach(unlink),syncOrder);
+    };
+  },s=>s.title,s=>category(s),writable,s=>s.options.forEach(unlink),syncOrder,20-fixed.length);
   if(writable) {
     const controls=grid(type,list.lastElementChild as HTMLElement);
     controls.classList.add('category-picker');

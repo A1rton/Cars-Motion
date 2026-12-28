@@ -37,12 +37,13 @@ async function saveForm(endpoint: string, publication?: 'archived' | 'published'
   const saveButton = page.getByRole('button',{name:'Publicar cambios',exact:true,disabled:false});
   const submit = publication ? page.getByRole('button',{name:publication === 'published' ? 'Publicar vehículo' : 'Quitar del catálogo',exact:true}) : saveButton;
   const [response] = await Promise.all([
-    page.waitForResponse(response => response.url() === context.config.APP_ORIGIN + endpoint && response.request().method() === 'PUT'),
+    page.waitForResponse(response => response.url() === context.config.APP_ORIGIN + endpoint + (publication==='archived'?'/withdraw':'') && response.request().method() === (publication==='archived'?'POST':'PUT')),
     submit.click(),
   ]);
   assert.equal(response.status(),200,await response.text());
   if (publication) {
-    assert.equal(response.request().postDataJSON().publication,publication,'El formulario debe enviar el estado elegido.');
+    if(publication==='archived') assert.deepEqual(Object.keys(response.request().postDataJSON()),['revision']);
+    else assert.equal(response.request().postDataJSON().publication,publication,'El formulario debe enviar el estado elegido.');
     const savedVehicle = (await context.db.query('SELECT publication FROM vehicles WHERE id=$1',[unitId])).rows[0];
     assert.equal(savedVehicle.publication,publication,'La publicación debe quedar persistida antes de continuar.');
   }
@@ -123,7 +124,7 @@ try {
   await shop.locator('.vd-facts').getByText('Service de 10.000 km').waitFor();
   assert.equal(await shop.getByLabel('Configurar vehículo').count(),0);
   await page.getByRole('link',{name:'Vehículos',exact:true}).click();
-  await page.getByRole('link',{name:'Editar',exact:true}).click();
+  await page.getByRole('link',{name:/^Editar Marca de prueba Modelo de prueba/}).click();
   await vehicleForm.getByLabel('Precio',{exact:true}).fill('22500');
   assert.equal(await vehicleForm.getByLabel('Precio anterior',{exact:true}).count(),0);
   await vehicleForm.getByLabel('Disponibilidad',{exact:true}).selectOption('out_of_stock');
@@ -185,7 +186,7 @@ try {
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'El panel desborda el ancho móvil.');
   await page.getByRole('button',{name:'Abrir menú',exact:true}).click();
   await page.getByRole('link',{name:'Vehículos',exact:true}).click();
-  await page.getByRole('link',{name:'Editar',exact:true}).click();
+  await page.getByRole('link',{name:/^Editar Marca de prueba Modelo de prueba/}).click();
   await page.getByRole('heading',{name:'Detalles del auto',exact:true}).waitFor();
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'El formulario desborda el ancho móvil.');
   await page.screenshot({path:resolve(screenshots,'vehicle-editor-mobile.png'),fullPage:true});
@@ -220,6 +221,7 @@ try {
   await shop.getByRole('link',{name:/Ver ficha de Marca de prueba Modelo de prueba/}).waitFor();
   await shop.locator('.cm-card-link').click();
   await shop.getByRole('link',{name:'Consultar por WhatsApp'}).waitFor();
+  await page.getByText('Más acciones',{exact:true}).click();
   await page.getByRole('button',{name:'Eliminar vehículo',exact:true}).click();
   await page.waitForURL('**/#vehicles');
   await shop.getByText(/Esta publicación ya no está disponible/).waitFor();
@@ -238,6 +240,7 @@ try {
   await page.waitForURL('**/#vehicles/unidad-*');
   await page.locator('#gallery .photo-card').nth(1).waitFor();
   assert.equal(await page.locator('#gallery .photo-card').count(),2);
+  await page.getByText('Más acciones',{exact:true}).click();
   await page.getByRole('button',{name:'Eliminar vehículo',exact:true}).click();
   await page.waitForURL('**/#vehicles');
   await page.getByRole('button',{name:'Abrir menú',exact:true}).click();

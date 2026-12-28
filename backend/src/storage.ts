@@ -57,7 +57,12 @@ export async function receivePhoto(request: FastifyRequest, directory: string) {
   if (part.file.truncated) throw new HttpError(413, 'La imagen supera los 10 MB.');
   const image = sharp(buffer, { limitInputPixels: 24000000, failOn: 'warning', animated: false });
   let metadata;
-  try { metadata = await image.metadata(); } catch { throw new HttpError(400, 'El archivo no es una imagen válida.'); }
+  try { metadata = await image.metadata(); }
+  catch (error) {
+    if (/pixel limit/i.test((error as Error).message)) throw new HttpError(400, 'La imagen supera los 24 megapíxeles. Elegí una copia de menor resolución.');
+    throw new HttpError(400, 'El archivo no es una imagen válida.');
+  }
+  if (metadata.width * metadata.height > 24000000) throw new HttpError(400, 'La imagen supera los 24 megapíxeles. Elegí una copia de menor resolución.');
   if (!['jpeg','png','webp'].includes(metadata.format || '') || (metadata.pages || 1) > 1) throw new HttpError(400, 'El formato de imagen no está permitido.');
   const key = randomUUID();
   const paths = filePaths(directory, key);

@@ -38,7 +38,7 @@ test('configurador publicado, revisión, precio efectivo, restricciones y contac
     assert.equal((await app.inject(publicUrl)).statusCode,404);
     assert.equal(await advertised(),null);
     assert.equal((await app.inject({url:adminUrl})).statusCode,401);
-    assert.deepEqual((await app.inject({url:adminUrl,headers})).json(),{revision:0,enabled:false,definition:null});
+    assert.deepEqual((await app.inject({url:adminUrl,headers})).json(),{revision:0,enabled:false,visibility:'Sin publicar',privateVehicle:false,definition:null});
     assert.equal((await put({...body,definition:{...definition,year:2022}})).statusCode,400);
     const photo = {src:'media/missing.webp',alt:'Vista',sourceId:'manual',rights:'Material de prueba'};
     assert.equal((await put({...body,definition:{...definition,visuals:{exterior:[photo]}}})).statusCode,400);
@@ -90,6 +90,16 @@ test('configurador publicado, revisión, precio efectivo, restricciones y contac
     await db.query("UPDATE vehicles SET \`condition\`='new',publication='draft' WHERE id='unit'");
     assert.equal((await app.inject(publicUrl)).statusCode,404);
     await db.query("UPDATE vehicles SET publication='published' WHERE id='unit'");
+    const originalCurrency = (await app.inject({url:adminUrl,headers})).json().definition;
+    await db.query("UPDATE vehicles SET currency='ARS',revision=revision+1 WHERE id='unit'");
+    const {rows:[commercial]}=await db.query("SELECT revision FROM vehicles WHERE id='unit'");
+    const pendingReview={...originalCurrency,pricingReview:{currency:'ARS',vehicleRevision:commercial.revision,amounts:{}}};
+    const missing=await put({revision:1,enabled:true,vehicleRevision:commercial.revision,definition:pendingReview});
+    assert.equal(missing.statusCode,400);
+    assert.match(missing.json().error,/adicional/);
+    assert.equal((await quote(['base','standard'])).statusCode,404);
+    assert.equal((await app.inject({url:adminUrl,headers})).json().definition.currency,'USD');
+    await db.query("UPDATE vehicles SET currency='USD',revision=revision+1 WHERE id='unit'");
     assert.equal((await put({...body,revision:1,enabled:false})).statusCode,200);
     assert.equal((await quote(['base','standard'])).statusCode,404);
     assert.equal(await advertised(),null);

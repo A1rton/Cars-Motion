@@ -58,10 +58,31 @@ export function registerDrafts(app:FastifyInstance,db:Database,directory:string)
       if (s.scope==='configurator' && body.payload) {
         // An incomplete definition is private, never parsed as an offer or used for quoting.
         z.object({stages:z.array(z.object({options:z.array(z.object({}))})),sources:z.array(z.unknown())}).parse(body.payload);
+        const before=parse(row.payload);
+        if(before?.currency && body.payload.currency!==before.currency && before.stages.some((stage:{options:{standard:boolean;price:number|null}[]}) =>
+          stage.options.some(option=>!option.standard && option.price!=null))) {
+          throw new HttpError(409,'El borrador conserva los importes en su moneda original. Volvé a abrirlo y revisá cada adicional.');
+        }
       }
       if (s.scope!=='configurator' && body.payload) {
         z.object({fields:z.record(z.string(),z.string()),features:z.record(z.string(),z.array(z.object({label:z.string(),value:z.string()}))),
           images:z.array(z.object({id:z.uuid()})).max(30),removed:z.array(z.uuid()).max(30)}).parse(body.payload);
+      }
+      if (s.scope !== 'configurator') {
+        const oldImages = parse(row.payload)?.images ?? [];
+        const nextIds = new Set((body.payload?.images as {id:string}[] ?? []).map(image => image.id));
+        const retired = oldImages.map((image:{id:string}) => image.id).filter((id:string) => !nextIds.has(id));
+        // A different tab may still hold these files. Keep their bytes available
+        // for recovery and let the reference-aware cleanup remove them later.
+        if (retired.length) {
+          const filter = `WHERE owner_id=$1 AND target=$2 AND id IN (${retired.map((_:string,i:number) => '$'+(i+3)).join(',')})`;
+          const args = [body.owner,s.target,...retired];
+          await client.query('UPDATE editor_photos SET uploaded_at=NOW() '+filter,args);
+          await client.query('INSERT IGNORE INTO released_editor_photos(photo_id) SELECT id FROM editor_photos '+filter,args);
+        }
+        if (nextIds.size) await client.query(`DELETE FROM released_editor_photos WHERE photo_id IN (SELECT id FROM editor_photos
+          WHERE owner_id=$1 AND target=$2 AND id IN (${[...nextIds].map((_,i) => '$'+(i+3)).join(',')}))`,
+          [body.owner,s.target,...nextIds]);
       }
       await client.query(`UPDATE editor_drafts SET revision=revision+1,base_revision=$4,write_id=$5,payload=$6
         WHERE ${condition}`,[...keys,base,body.writeId,body.payload ? JSON.stringify(body.payload) : null]);
@@ -78,9 +99,10 @@ export function registerDrafts(app:FastifyInstance,db:Database,directory:string)
     try {
       const result=await authorized(db,request,'inventory:write',async client=>{
         if(target!=='new') await baseVersion(client,{scope:'vehicle',target});
-        const {rows}=await client.query('SELECT id FROM editor_photos WHERE owner_id=$1 AND target=$2 FOR UPDATE',[owner,target]);
+        const {rows}=await client.query(`SELECT p.id,r.photo_id AS released FROM editor_photos p
+          LEFT JOIN released_editor_photos r ON r.photo_id=p.id WHERE p.owner_id=$1 AND p.target=$2 FOR UPDATE`,[owner,target]);
         if(rows.some(r=>r.id===id)) return {id,created:false};
-        if(rows.length>=90) throw new HttpError(400,'Hay demasiadas fotos pendientes en esta ficha.');
+        if(rows.filter(photo=>!photo.released).length>=90) throw new HttpError(400,'Hay demasiadas fotos pendientes en esta ficha.');
         await client.query(`INSERT INTO editor_photos(id,owner_id,target,storage_key,width,height)
           VALUES ($1,$2,$3,$4,$5,$6)`,[id,owner,target,uploaded.key,uploaded.width,uploaded.height]);
         return {id,created:true};
@@ -105,7 +127,7 @@ export function registerDrafts(app:FastifyInstance,db:Database,directory:string)
 export async function consumeDraft(client:Transaction,owner:string,s:Slot,expected:number,base:number) {
   const keys=key(owner,s);
   const {rows:[row]}=await client.query('SELECT * FROM editor_drafts WHERE '+condition+' FOR UPDATE',keys);
-  if(!row?.payload) throw new HttpError(409,'Este borrador ya se aplicó. Actualizá el inventario.');
+  if(!row?.payload) throw new HttpError(409,'Este borrador ya se aplicó. Revisá la versión vigente.', 'REVISION_CONFLICT');
   requireRevision(row.revision,expected);
   requireRevision(row.base_revision,base);
   await client.query('UPDATE editor_drafts SET payload=NULL,revision=revision+1,write_id=NULL WHERE '+condition,keys);

@@ -21,7 +21,9 @@ export function field(spec: Field, value: unknown = '') {
 export function readFields(form: HTMLFormElement, fields: Field[]) {
   const data = new FormData(form);
   return Object.fromEntries(fields.map(spec => {
-    const value = String(data.get(spec.name) ?? '').trim();
+    const raw = String(data.get(spec.name) ?? '');
+    if (spec.type === 'password') return [spec.name, raw];
+    const value = raw.trim();
     if (spec.type === 'checkbox') return [spec.name, data.has(spec.name)];
     if (spec.type === 'number') return [spec.name, value === '' ? null : Number(value)];
     if (spec.type === 'boolean') return [spec.name, value === '' ? null : value === 'true'];
@@ -37,16 +39,28 @@ export async function api(path: string, method = 'GET', body?: unknown, signal?:
   }
   if (method !== 'GET') headers['x-csrf-token'] = document.cookie.split('; ').find(value => value.startsWith('cm_csrf='))?.slice(8) || '';
   if (body !== undefined && !(body instanceof FormData)) headers['content-type'] = 'application/json';
-  const response = await fetch('/api/' + path, { method, headers, signal, credentials: 'same-origin', body: body instanceof FormData ? body : body === undefined ? undefined : JSON.stringify(body) });
-  const result = await response.json();
+  let response: Response;
+  try {
+    response = await fetch('/api/' + path, { method, headers, signal, credentials: 'same-origin', body: body instanceof FormData ? body : body === undefined ? undefined : JSON.stringify(body) });
+  } catch (error) {
+    if (signal?.aborted) throw error;
+    throw new Error('No pudimos conectar con el servidor. Revisá la conexión y reintentá.');
+  }
+  if (response.status === 401 && !path.startsWith('auth/')) window.dispatchEvent(new Event('session-expired'));
+  const content = await response.text();
+  let result;
+  if (content.trim()) {
+    try { result = JSON.parse(content); }
+    catch { if (response.ok) throw new Error('El servidor devolvió una respuesta inesperada. Volvé a intentar.'); }
+  }
   if (!response.ok) {
-    if (response.status === 401 && !path.startsWith('auth/')) window.dispatchEvent(new Event('session-expired'));
-    const message = result.details?.length ? result.error + ' ' + result.details.map((item:Row) => {
+    const message = Array.isArray(result?.details) && result.details.length ? result.error + ' ' + result.details.map((item:Row) => {
       const name=String(item.field).split('.').pop()!;
       const label:Row={label:'Nombre',title:'Categoría',description:'Descripción',price:'Precio',year:'Año',rights:'Permiso de uso',email:'Correo electrónico',password:'Contraseña',swatch:'Muestra del color',size:'Medida'};
       return (label[name] || 'Datos del formulario')+' · '+(/^(Invalid|Too |Unrecognized)/.test(item.message)?'Revisá el valor ingresado.':item.message);
-    }).join(' / ') : result.error || 'No se pudo completar la operación.';
-    throw Object.assign(new Error(message), { status: response.status, details: result.details });
+    }).join(' / ') : result?.error || (response.status === 401 ? 'Volvé a iniciar sesión.' :
+      response.status >= 500 ? 'El servidor no pudo responder. Volvé a intentar.' : 'No se pudo completar la operación.');
+    throw Object.assign(new Error(message), { status: response.status, details: result?.details, code: result?.code });
   }
   if (method !== 'GET' && !/\/configurator\/(preview|copy|photos)$/.test(path) && /^admin\/(vehicles|photos|brands|models|versions|categories|branches|contact)(\/|$)/.test(path)) {
     inventoryUpdates?.postMessage('updated');
@@ -74,8 +88,11 @@ export function bindForm(form: HTMLFormElement, action: (event: SubmitEvent) => 
     try { await action(event); }
     catch (error) {
       const text = (error as Error).message;
-      if (message) { message.textContent = text; message.focus(); }
-      if (!message || !form.classList.contains('config-editor')) notify(text, true);
+      if (message) {
+        message.textContent = text;
+        if (!(error as Row).fieldFocused) message.focus();
+      }
+      if (!message) notify(text, true);
     } finally { buttons.forEach(button => { button.disabled = false; }); }
   };
 }

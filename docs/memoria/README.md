@@ -10,6 +10,7 @@ Leé este índice al empezar. La documentación recoge decisiones recuperables d
 | [Editor del configurador](../GUIA-CONFIGURADOR.md) | Portada, colores, recorte de llantas, opciones, borradores y publicación desde el panel |
 | [Experiencia y borradores](experiencia-y-borradores.md) | Autoguardado privado, revisión de conflictos, rendimiento y pruebas responsive |
 | [Registro de decisiones](decisiones.md) | Cambios aprobados, resultados rechazados y pendientes |
+| [Auditoría del panel](auditoria-panel.md) | Correcciones en revisión, pruebas por hallazgo y capturas |
 | [AGENTS.md](../../AGENTS.md) | Flujo de trabajo, colaboración y mantenimiento de esta memoria |
 
 ## Cómo leer las decisiones

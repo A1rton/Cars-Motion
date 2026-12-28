@@ -48,11 +48,20 @@ export async function renderUsers(main: HTMLElement, currentId: string) {
     form.dataset.role = role.role_id;
     form.innerHTML = `<h3>${labels[role.role_id]}</h3>${Object.entries(permissionNames).map(([permission,label]) => `<label class="inline-check"><input name="permission" type="checkbox" value="${permission}" ${role.permissions.includes(permission) ? 'checked' : ''} ${permission === 'inventory:read' ? 'disabled' : ''}>${label}</label>`).join('')}${formFooter('Guardar permisos')}`;
     bindForm(form, async () => {
-      if (!confirm('¿Confirmás actualizar los permisos de este rol?')) return;
-      await api('admin/roles/' + role.role_id,'PUT',{permissions:['inventory:read',...new FormData(form).getAll('permission')]});
-      notify('Permisos actualizados.');
-      await renderUsers(main,currentId);
-      main.querySelector<HTMLButtonElement>(`[data-role="${CSS.escape(role.role_id)}"] button[type=submit]`)?.focus();
+      const permissions = ['inventory:read', ...new FormData(form).getAll('permission').map(String)];
+      if (!confirm('¿Guardar los permisos de ' + labels[role.role_id] + '? Si cambiaron, sus empleados deberán volver a ingresar.')) return;
+      try {
+        const result = await api('admin/roles/' + role.role_id,'PUT',{permissions,expected:role.permissions});
+        role.permissions = permissions;
+        notify(result.changed ? 'Permisos actualizados.' : 'Los permisos ya estaban guardados.');
+      } catch (error) {
+        if ((error as Row).status !== 409) throw error;
+        const fresh = (await api('admin/roles')).find((item:Row) => item.role_id === role.role_id);
+        if (!fresh) throw error;
+        role.permissions = fresh.permissions;
+        const names = fresh.permissions.map((key:string) => permissionNames[key]).join(', ');
+        throw Error('El rol cambió en otra sesión. Permisos vigentes: ' + names + '. Revisá tu selección antes de volver a guardar.');
+      }
     });
     roleContainer.append(form);
   }
