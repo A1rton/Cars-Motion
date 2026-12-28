@@ -81,7 +81,7 @@ test('demo portable: plantillas del inventario, precios, control de revisión y 
     await db.query('DELETE FROM vehicles WHERE id=$1', [original]);
     await install();
     assert.equal((await app.inject(publicUrl)).statusCode, 404);
-    assert.deepEqual((await app.inject({url, headers})).json(), {revision:3, enabled:false, definition});
+    assert.deepEqual((await app.inject({url, headers})).json(), {revision:3, enabled:false, visibility:'Sin publicar',privateVehicle:false, definition});
     assert.equal((await app.inject('/api/public/vehicles/' + original)).statusCode, 404);
   } finally {
     await app.close();

@@ -32,7 +32,8 @@ export async function buildApp(db: Database, config: Config) {
     if (['ER_NO_REFERENCED_ROW_2','ER_ROW_IS_REFERENCED_2','ER_CHECK_CONSTRAINT_VIOLATED','ER_CONSTRAINT_FAILED','ER_DATA_TOO_LONG','ER_TRUNCATED_WRONG_VALUE_FOR_FIELD'].includes(error.code || '')) return reply.code(400).send({ error: 'Los datos o sus relaciones son inválidos.' });
     const status = error.statusCode && error.statusCode >= 400 && error.statusCode < 500 ? error.statusCode : 500;
     if (status === 500) console.error('Error interno', error.code || error.name);
-    return reply.code(status).send({ error: status === 500 ? 'No se pudo completar la operación.' : error.message });
+    return reply.code(status).send({ error: status === 500 ? 'No se pudo completar la operación.' : error.message,
+      ...(error.code === 'REVISION_CONFLICT' ? {code:error.code} : {}) });
   });
   await registerAuth(app, db, config);
   registerDrafts(app, db, config.STORAGE_DIR);

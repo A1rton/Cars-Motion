@@ -12,6 +12,11 @@
 
 .save-indicator {display:none}
 .draft-conflict {color:#843623}
+.draft-review {width:min(38rem, calc(100% - 2rem)); max-height:85dvh; overflow:auto; border:1px solid #d2d4d2; border-radius:.6rem; padding:1.25rem; color:var(--ink)}
+.draft-review::backdrop {background:rgb(0 0 0 / 45%)}
+.draft-review ul {list-style:none; padding:0}
+.draft-review li {padding:.55rem 0; border-block-end:1px solid #ddd; display:grid; gap:.15rem; overflow-wrap:anywhere}
+.draft-review button {margin:.3rem .4rem .3rem 0}
 @media(max-width:900px) {
   .topbar .save-indicator:not(:empty) {display:block;font-size:14px;line-height:1.2;text-align:center;margin-inline:auto;overflow-wrap:anywhere}
   .topbar:has(.save-indicator:not(:empty)) .secondary {margin-left:0}

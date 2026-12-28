@@ -1,6 +1,6 @@
 import { openDraft } from './draft';
 import { action, api, bindForm, formFooter, notify, type Row } from './ui';
-import { button, el, grid, input, section } from './configurator-fields';
+import { button, el, grid, input, revealItem, section } from './configurator-fields';
 import { photoPreview, stagesSection } from './configurator-options';
 import { preview } from './configurator-preview';
 import { prepareOptions } from '../../backend/src/commercial-options';
@@ -30,8 +30,11 @@ export async function renderConfigurator(main: HTMLElement, id: string, writable
     sources:[],stages:[],visuals:{},
   };
   const endpoint = path + '/configurator';
+  definition.commercialRevision ??= vehicle.revision;
 
   const form = el('form','','config-editor');
+  // Hidden private stages may be unfinished. Only submitted stages need validation.
+  form.noValidate=true;
   main.append(form);
   form.addEventListener('invalid', event => {
     if (!(event.target instanceof HTMLElement)) return;
@@ -83,7 +86,8 @@ export async function renderConfigurator(main: HTMLElement, id: string, writable
     const details = el('div');
     const price = vehicle.price==null ? 'Completá el precio en la ficha.' :
       vehicle.currency+' '+Number(vehicle.price).toLocaleString('es-AR');
-    details.append(el('strong',price),el('p',saved.enabled?'Configurador publicado':saved.definition?'Borrador':'Sin publicar'));
+    details.append(el('strong',price),el('p',saved.visibility));
+    if(saved.privateVehicle) details.append(el('p','La ficha tiene cambios privados. Acá se usan su último precio y su última portada aplicados.'));
     if (!cover) details.append(el('p','Agregá una portada en la ficha para ver el auto.'));
     if (canUpload && writable && !vehicle.images.length && vehicle.publication!=='published') {
       const picker=el('label','','photo-picker');
@@ -122,10 +126,19 @@ export async function renderConfigurator(main: HTMLElement, id: string, writable
     definition.version=vehicle.version;
     definition.year=vehicle.year;
     definition.basePrice=Number(vehicle.price);
-    if (definition.currency!==vehicle.currency && vehicle.currency && saved.definition) {
-      details.append(el('p','Cambió la moneda. Revisá los adicionales antes de publicar.'));
+    if (definition.currency!==vehicle.currency && vehicle.currency) {
+      const review=el('section','','panel config-currency-review');
+      review.append(el('h2','Revisá los adicionales'),el('p','La ficha pasó de '+definition.currency+' a '+vehicle.currency+'. Ingresá el nuevo importe de cada adicional. Los valores anteriores se conservan para comparar.'));
+      if(definition.pricingReview?.currency!==vehicle.currency || definition.pricingReview.vehicleRevision!==vehicle.revision)
+        definition.pricingReview={currency:vehicle.currency,vehicleRevision:vehicle.revision,amounts:{}};
+      for(const stage of definition.stages) for(const o of stage.options){
+        if(o.standard || o.price==null) continue;
+        const field=input(definition.pricingReview.amounts,o.id,(o.label || stage.title)+' · '+vehicle.currency,{
+          type:'number', min:0,step:0.01,required:true,help:'Anterior: '+definition.currency+' '+Number(o.price).toLocaleString('es-AR')});
+        review.append(field);
+      }
+      details.append(review);
     }
-    definition.currency=vehicle.currency || definition.currency;
     const overview=el('section','','config-vehicle');
     overview.setAttribute('aria-label','Ficha del vehículo');
     overview.append(status);
@@ -160,14 +173,42 @@ export async function renderConfigurator(main: HTMLElement, id: string, writable
     const intent=(event.submitter as HTMLButtonElement | null)?.value;
     const enabled=intent==='publish';
     if (!intent) return;
-    if (intent==='draft' && saved.enabled && !confirm('¿Retirar el configurador del catálogo y guardar como borrador?')) return;
+    if (intent==='draft'){
+      if(!confirm('¿Retirar el configurador del catálogo? Las opciones en edición se conservan en tu borrador privado.')) return;
+      fields.disabled=true;
+      try{
+        await draft.flush().catch(()=>{});
+        const result=await api(endpoint,'PUT',{revision:saved.revision,enabled:false});
+        draft.rebaseAfterWithdrawal(result.revision);
+        await draft.reloadAfterApply(form,'Retirado. Falta actualizar el configurador.',()=>renderConfigurator(main,id,writable,canUpload));
+      } catch(error){ if(!draft.handleConflict(error)) throw error; }
+      finally{if(!draft.finished) fields.disabled=false;}
+      return;
+    }
     if (!vehicle.version || !vehicle.year) throw Error('Completá versión y año en la ficha del vehículo.');
+    if(definition.currency!==vehicle.currency && vehicle.currency){
+      for(const stage of definition.stages) for(const option of stage.options){
+        const value=definition.pricingReview?.amounts?.[option.id];
+        if(!option.standard && option.price!=null && (typeof value!=='number' || !Number.isFinite(value) || value<0)){
+          form.querySelector<HTMLElement>('.config-currency-review [data-key="'+CSS.escape(option.id)+'"]')?.focus();
+          throw Object.assign(Error('Confirmá el adicional de '+(option.label || stage.title)+' en '+vehicle.currency+'.'),{fieldFocused:true});
+        }
+      }
+    }
     for (const s of definition.stages) {
-      if(!s.title) throw Error('Completá el nombre de cada categoría.');
+      if(s.enabled===false) continue;
+      const invalid=(message:string,o?:Row,key='title'):never=>{
+        const stage=revealItem(form,s.id,o?undefined:key);
+        if(stage && o) revealItem(stage,o.id,key);
+        throw Object.assign(Error(message),{fieldFocused:!!stage});
+      };
+      if(!s.title) invalid('Completá el nombre de cada categoría.');
+      if(!s.options.length) invalid('Agregá una opción en '+s.title+'.');
+      if(s.mode==='single' && s.options.filter((o:Row)=>o.standard).length!==1) invalid('Elegí una opción de serie en '+s.title+'.',s.options[0],'standard');
       for(const o of s.options) {
-        if(!o.label) throw Error('Completá el nombre en '+s.title+'.');
-        if(s.enabled!==false && o.available && o.price==null && intent!=='draft')
-          throw Error('Completá el precio de '+o.label+' o desactivá la opción. Usá 0 solo si es gratuita.');
+        if(!o.label) invalid('Completá el nombre en '+s.title+'.',o,'label');
+        if(o.available && o.price==null) invalid('Completá el precio de '+o.label+' o desactivá la opción. Usá 0 solo si es gratuita.',o,'price');
+        if(s.kind==='colors' && o.available && !o.swatch) invalid('Elegí o confirmá la muestra de '+o.label+'.',o,'swatch');
         if(o.image) o.image.alt=o.label;
       }
     }
@@ -175,16 +216,18 @@ export async function renderConfigurator(main: HTMLElement, id: string, writable
     try {
       const draftRevision=await draft.revision();
       if (intent === 'preview') {
-        const result = await api(endpoint + '/preview','POST',{definition});
+        const result = await api(endpoint + '/preview','POST',{definition,vehicleRevision:vehicle.revision});
         if (form.isConnected) preview(form,vehicle,result.definition);
         return;
       }
-      const result = await api(endpoint,'PUT',{revision:saved.revision,enabled,definition,draftRevision});
-      draft.finish();
+      const result = await api(endpoint,'PUT',{revision:saved.revision,enabled,definition,draftRevision,vehicleRevision:vehicle.revision});
       if(!form.isConnected) return;
-      notify(!result.enabled ? 'Borrador guardado.' : vehicle.publication==='published' ? 'Configurador publicado.' : 'Opciones guardadas. Publicá el vehículo para mostrarlas.');
-      if (result.enabled && vehicle.publication!=='published') { location.hash=back.hash; return; }
-      await renderConfigurator(main,id,writable,canUpload);
-    } finally { fields.disabled = false; }
+      notify(result.visible ? 'Configurador visible en el catálogo.' : vehicle.publication==='published'
+        ? 'Opciones guardadas. Revisá la visibilidad en la ficha.' : 'Opciones guardadas. Publicá el vehículo para mostrarlas.');
+      if (result.enabled && vehicle.publication!=='published') { draft.finish();location.hash=back.hash; return; }
+      await draft.reloadAfterApply(form,'Publicado. Falta actualizar el configurador.',()=>renderConfigurator(main,id,writable,canUpload));
+    } catch(error){
+      if(!draft.handleConflict(error)) throw error;
+    } finally { if(!draft.finished) fields.disabled = false; }
   });
 }

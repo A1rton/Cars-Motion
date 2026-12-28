@@ -216,15 +216,21 @@ export async function registerAuth(app: FastifyInstance, db: Database, settings:
   app.put('/api/admin/roles/:id', async request => {
     permit(request, 'users:write');
     const { id } = z.object({ id: z.enum(['admin','seller']) }).parse(request.params);
-    const data = z.object({ permissions: z.array(z.enum(['inventory:read','inventory:write','catalog:write','contact:write','audit:read'])).max(5) }).strict().parse(request.body);
+    const permissions = z.array(z.enum(['inventory:read','inventory:write','catalog:write','contact:write','audit:read'])).max(5);
+    const data = z.object({ permissions, expected: permissions }).strict().parse(request.body);
     if (!data.permissions.includes('inventory:read')) throw new HttpError(400, 'El rol necesita permiso de consulta de inventario.');
     return authorized(db, request, 'users:write', async client => {
       await client.query('SELECT id FROM roles WHERE id=$1 FOR UPDATE', [id]);
+      const {rows} = await client.query('SELECT permission_id FROM role_permissions WHERE role_id=$1 ORDER BY permission_id FOR UPDATE', [id]);
+      const current = rows.map(row => row.permission_id).sort().join(',');
+      const key = (values: string[]) => [...new Set(values)].sort().join(',');
+      if (current === key(data.permissions)) return { ok: true, changed: false };
+      if (current !== key(data.expected)) throw new HttpError(409, 'Otra persona actualizó este rol. Revisá los permisos vigentes antes de guardar.');
       await client.query('DELETE FROM role_permissions WHERE role_id=$1', [id]);
       for (const permission of new Set(data.permissions)) await client.query('INSERT INTO role_permissions VALUES ($1,$2)', [id, permission]);
       await client.query('DELETE FROM sessions WHERE administrator_id IN (SELECT id FROM administrators WHERE role_id=$1)', [id]);
       await audit(client, request.user!.id, 'role.update', id, data);
-      return { ok: true };
+      return { ok: true, changed: true };
     });
   });
 }

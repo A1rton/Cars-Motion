@@ -44,7 +44,7 @@ export async function wheelPhoto(file:File, parent:HTMLElement):Promise<Blob|nul
   const photo=await createImageBitmap(file);
   if (photo.width*photo.height>24000000) {
     photo.close();
-    throw Error('La foto es demasiado grande. Elegí otra más liviana.');
+    throw Error('La foto supera los 24 megapíxeles. Elegí una copia de menor resolución.');
   }
   const scale=Math.min(1,1200/Math.max(photo.width,photo.height));
   const src=el('canvas');
@@ -56,7 +56,13 @@ export async function wheelPhoto(file:File, parent:HTMLElement):Promise<Blob|nul
   let {x,y,side}=initial;
   let manual=!detected;
   const dialog=el('dialog','','wheel-dialog');
+  const heading=el('h2','Revisá la llanta');
+  heading.id='wheel-crop-title';
+  dialog.setAttribute('aria-labelledby',heading.id);
   const result=el('canvas');
+  result.tabIndex=0;
+  result.setAttribute('aria-label','Vista previa del recorte de la llanta');
+  result.setAttribute('aria-describedby','wheel-crop-help');
   result.width=result.height=Math.min(768,Math.round(side));
   const ctx=result.getContext('2d')!;
   const n=result.width;
@@ -81,18 +87,36 @@ export async function wheelPhoto(file:File, parent:HTMLElement):Promise<Blob|nul
     side=Math.min(Math.max(src.width,src.height)*1.5,Math.max(20,side*factor));
     draw();
   };
+  function move(dx:number,dy:number) {
+    manual=true;
+    x=Math.max(0,Math.min(src.width,x-dx));
+    y=Math.max(0,Math.min(src.height,y-dy));
+    draw();
+  }
+  const moves:Record<string,[number,number]>={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]};
+  result.onkeydown=e=>{
+    const direction=moves[e.key];
+    if (!direction) return;
+    e.preventDefault();
+    move(direction[0]*side/40,direction[1]*side/40);
+  };
   result.onpointerdown=e=>result.setPointerCapture(e.pointerId);
   result.onpointermove=e=>{
     if(!result.hasPointerCapture(e.pointerId)) return;
-    manual=true;
     const unit=side/(.96*result.getBoundingClientRect().width);
-    x=Math.max(0,Math.min(src.width,x-e.movementX*unit));
-    y=Math.max(0,Math.min(src.height,y-e.movementY*unit));
-    draw();
+    move(e.movementX*unit,e.movementY*unit);
   };
   const reset=()=>{({x,y,side}=initial);manual=!detected;draw();};
-  dialog.append(el('h2','Revisá la llanta'),el('p',detected?'Arrastrá para ajustar el recorte si hace falta.':'Centrala arrastrando la foto o elegí otra más clara.'),
-    result,button('Alejar',()=>zoom(1.1)),button('Acercar',()=>zoom(.9)),button('Restablecer',reset),
+  const help=el('p','Para centrar la llanta, arrastrá la foto o usá las flechas del teclado o de la pantalla.');
+  help.id='wheel-crop-help';
+  const arrows=el('div','','wheel-pan');
+  for(const [key,symbol,name] of [['ArrowLeft','←','izquierda'],['ArrowRight','→','derecha'],['ArrowUp','↑','arriba'],['ArrowDown','↓','abajo']]) {
+    const [dx,dy]=moves[key];
+    const control=button(symbol,()=>move(dx*side/40,dy*side/40));
+    control.setAttribute('aria-label','Mover la foto hacia '+name);
+    arrows.append(control);
+  }
+  dialog.append(heading,help,result,arrows,button('Alejar',()=>zoom(1.1)),button('Acercar',()=>zoom(.9)),button('Restablecer',reset),
     el('hr'),button('Cancelar',()=>dialog.close()),button('Usar foto',()=>dialog.close('ok')));
   parent.append(dialog);
   draw();

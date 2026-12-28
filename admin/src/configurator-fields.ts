@@ -89,13 +89,28 @@ export function input(row: Row, key: string, title: string, spec: Spec = {}) {
   return wrapper;
 }
 
-export function collection<T>(items: T[], noun: string, create: () => T, caption: (item: T) => string, fields: (item: T) => HTMLElement[], writable: boolean, removed?: (item: T) => void, changed?: () => void) {
+export function revealItem(root:Element,id:string,key?:string) {
+  const item=root.querySelector<HTMLDetailsElement>('[data-item="'+CSS.escape(id)+'"]');
+  if(!item) return;
+  item.dispatchEvent(new Event('reveal-item'));
+  (key && item.querySelector<HTMLElement>('[data-key="'+CSS.escape(key)+'"]') || item.querySelector('summary'))?.focus();
+  return item;
+}
+
+export function collection<T extends {id?:string}>(items: T[], noun: string, create: () => T|null, caption: (item: T) => string, fields: (item: T) => HTMLElement[], writable: boolean, removed?: (item: T) => void, changed?: () => void, limit=50) {
   const root = el('div', '', 'config-collection');
   const list = el('div', '', 'config-list');
   const accordion = crypto.randomUUID();
   root.append(list);
+  const add=button('Agregar '+noun,addItem);
+  const note=el('small');
+  function checkLimit() {
+    add.disabled=items.length>=limit;
+    note.textContent=add.disabled?'Llegaste al máximo de '+limit+' '+(noun==='opción'?'opciones.':'categorías.'):'';
+  }
   function show(item: T) {
     const details = el('details', '', 'config-item');
+    details.dataset.item=item.id;
     details.name = accordion;
     const summary = el('summary', caption(item) || noun);
     const content = el('div');
@@ -106,6 +121,8 @@ export function collection<T>(items: T[], noun: string, create: () => T, caption
       opened = true;
     }
     const updateCaption = () => { summary.textContent = caption(item) || noun; };
+    details.addEventListener('refresh-caption',updateCaption);
+    details.addEventListener('reveal-item',()=>{createFields();details.open=true;});
     content.addEventListener('input', updateCaption);
     content.addEventListener('change', updateCaption);
     details.ontoggle = () => {
@@ -131,6 +148,7 @@ export function collection<T>(items: T[], noun: string, create: () => T, caption
         items.splice(items.indexOf(item), 1);
         details.remove();
         removed?.(item);
+        checkLimit();
         changed?.();
       }));
       details.append(actions);
@@ -139,14 +157,18 @@ export function collection<T>(items: T[], noun: string, create: () => T, caption
     return {details, createFields};
   }
   items.forEach(show);
-  if (writable) root.append(button('Agregar ' + noun, () => {
+  function addItem() {
+    if(items.length>=limit) return;
     const item = create();
+    if(!item) return;
     items.push(item);
+    checkLimit();
     changed?.();
     const {details, createFields} = show(item);
     createFields();
     details.open = true;
     details.querySelector<HTMLElement>('input,select,textarea')?.focus();
-  }));
+  }
+  if(writable) { checkLimit(); root.append(note,add); }
   return root;
 }

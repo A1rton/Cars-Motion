@@ -64,10 +64,13 @@ async function resolveIdentity(
   async function findOrCreate(table: 'brands' | 'models' | 'versions', name: string, preferred?: string, parent?: string) {
     const parentColumn = table === 'models' ? 'brand_id' : 'model_id';
     const values = parent ? [name, preferred ?? null, parent] : [name, preferred ?? null];
-    const select = `SELECT id FROM ${table} WHERE name=$1${parent ? ' AND ' + parentColumn + '=$3' : ''}
+    const select = `SELECT id,active FROM ${table} WHERE name=$1${parent ? ' AND ' + parentColumn + '=$3' : ''}
       ORDER BY id=$2 DESC,active DESC,id LIMIT 1`;
     const existing = (await client.query(select, values)).rows[0];
-    if (existing) return String(existing.id);
+    if (existing) {
+      if (!existing.active && existing.id !== preferred) throw new HttpError(400, 'Ese nombre está inactivo en el catálogo. Elegí uno activo.');
+      return String(existing.id);
+    }
     if (!catalogAuthorized) {
       if (!request.user?.permissions.includes('catalog:write')) {
         throw new HttpError(403, 'Elegí una marca, un modelo y una versión existentes o pedile a un administrador que los cargue.');
@@ -106,6 +109,12 @@ function savedCommercialData(before: Awaited<ReturnType<typeof lockedVehicle>>, 
     financing: before.financing, immediate: before.immediate, warranty: before.warranty,
     description: before.description, observations: before.observations,
   };
+}
+
+async function validateBranch(client: Transaction, branch?: string | null, previous?: string | null) {
+  if (branch && branch !== previous && !(await client.query('SELECT 1 FROM branches WHERE id=$1 AND active', [branch])).rowCount) {
+    throw new HttpError(400, 'La sucursal elegida ya no está activa. Elegí otra o usá el contacto principal.');
+  }
 }
 
 export async function validatePublication(client: Transaction, data: z.infer<typeof vehicleCreate>) {
@@ -215,6 +224,7 @@ export async function registerInventory(app: FastifyInstance, db: Database, clea
       let data: z.infer<typeof vehicleCreate>;
       if ('identity' in submitted) {
         const { identity, ...fields } = submitted;
+        await validateBranch(client, fields.branch_id);
         const unit = 'unidad-' + randomUUID();
         data = vehicleCreate.parse({ ...fields, ...await resolveIdentity(client, request, identity), id: unit, internal_code: unit });
       } else data = submitted;
@@ -241,8 +251,10 @@ export async function registerInventory(app: FastifyInstance, db: Database, clea
       let data: Omit<z.infer<typeof vehicleCreate>, 'id'>;
       if ('identity' in submitted) {
         const { identity, publication, ...fields } = submitted;
+        await validateBranch(client, fields.branch_id, before.branch_id);
         data = {
           ...savedCommercialData(before, fields.price, fields.currency), ...fields,
+          branch_id: fields.branch_id === undefined ? before.branch_id : fields.branch_id,
           // These historical fields are no longer editable in the commercial form.
           unit_state:before.unit_state, single_owner:before.single_owner,
           maintenance:before.maintenance, service_records:before.service_records,
@@ -269,11 +281,39 @@ export async function registerInventory(app: FastifyInstance, db: Database, clea
       return { id };
     });
   });
-  app.post('/api/admin/vehicles/:id/duplicate', async request => {
+  app.post('/api/admin/vehicles/:id/withdraw', async request => {
     const { id } = z.object({ id: slug }).parse(request.params);
     const { revision } = z.object({ revision: z.number().int().positive() }).strict().parse(request.body);
     return authorized(db, request, 'inventory:write', async client => {
-      const source = await lockedVehicle(client, id, revision);
+      const unit = (await client.query('SELECT revision,publication FROM vehicles WHERE id=$1 FOR UPDATE',[id])).rows[0];
+      if(!unit) throw new HttpError(404,'Vehículo inexistente.');
+      if(unit.publication==='archived' && unit.revision===revision+1) {
+        const receipt=await client.query("SELECT id FROM audit_log WHERE action='vehicle.withdraw' AND entity_id=$1 AND JSON_EXTRACT(changes,'$.revision')=$2 LIMIT 1",[id,unit.revision]);
+        if(receipt.rowCount) return {id,revision:unit.revision};
+      }
+      requireRevision(unit.revision, revision);
+      if (unit.publication !== 'published') throw new HttpError(409, 'Esta unidad ya está fuera del catálogo.');
+      await client.query("UPDATE vehicles SET publication='archived',revision=revision+1,updated_at=now() WHERE id=$1", [id]);
+      // Only visibility changed. Drafts based on the preceding content remain valid.
+      await client.query("UPDATE editor_drafts SET base_revision=$2 WHERE vehicle_id=$1 AND scope='vehicle' AND base_revision=$3", [id, revision+1, revision]);
+      await audit(client, request.user!.id, 'vehicle.withdraw', id, {publication:'archived', revision:revision+1});
+      return {id,revision:revision+1};
+    });
+  });
+  app.post('/api/admin/vehicles/:id/duplicate', async request => {
+    const { id } = z.object({ id: slug }).parse(request.params);
+    const { revision, operationId } = z.object({ revision: z.number().int().positive(), operationId:z.uuid().optional() }).strict().parse(request.body);
+    return authorized(db, request, 'inventory:write', async client => {
+      const source = (await client.query('SELECT * FROM vehicles WHERE id=$1 FOR UPDATE',[id])).rows[0];
+      if (operationId) {
+        const receipt=(await client.query('SELECT result_id FROM vehicle_duplicate_receipts WHERE owner_id=$1 AND source_id=$2 AND operation_id=$3',[request.user!.id,id,operationId])).rows[0];
+        if(receipt) {
+          if(!(await client.query('SELECT id FROM vehicles WHERE id=$1',[receipt.result_id])).rowCount) throw new HttpError(410,'La copia anterior fue eliminada.');
+          return {id:receipt.result_id};
+        }
+      }
+      if (!source) throw new HttpError(404,'Vehículo inexistente.');
+      requireRevision(source.revision, revision);
       const newId = 'unidad-' + randomUUID();
       const fields = Object.keys(vehicleUpdate.shape).filter(key => key !== 'revision');
       const data = Object.fromEntries(fields.map(key => [key, source[key]]));
@@ -281,6 +321,7 @@ export async function registerInventory(app: FastifyInstance, db: Database, clea
       const values = fields.map(key => typeof data[key] === 'object' && data[key] !== null ? JSON.stringify(data[key]) : data[key]);
       await client.query(`INSERT INTO vehicles (id,${fields.map(column).join(',')}) VALUES ($1,${fields.map((_, index) => '$' + (index + 2)).join(',')})`, [newId, ...values]);
       await audit(client, request.user!.id, 'vehicle.duplicate', newId, { source: id });
+      if(operationId) await client.query('INSERT INTO vehicle_duplicate_receipts (owner_id,source_id,operation_id,result_id) VALUES ($1,$2,$3,$4)',[request.user!.id,id,operationId,newId]);
       return { id: newId };
     });
   });

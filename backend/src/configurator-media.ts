@@ -25,11 +25,12 @@ export async function verifyMedia(client: Transaction, config: Config, vehicleId
     if (stage.enabled === false || !['colors','wheels'].includes(stage.kind)) continue;
     if (stage.mode !== 'single') throw new HttpError(400,'Elegí una sola opción por vez en ' + stage.title + '.');
     for (const o of stage.options) {
-      if (!o.available || o.standard) continue;
+      if (!o.available) continue;
+      if (stage.kind === 'colors' && !o.swatch) throw new HttpError(400,'Elegí la muestra de ' + o.label + '.');
+      if (o.standard) continue;
       if (!o.image || o.image.src.endsWith('/thumb') || o.image.match.some(id => id !== o.id)) {
         throw new HttpError(400,'Cargá la foto de ' + o.label + ' o dejá la opción sin disponibilidad.');
       }
-      if (stage.kind === 'colors' && !o.swatch) throw new HttpError(400,'Elegí la muestra de ' + o.label + '.');
     }
   }
   for (const path of mediaPaths(definition)) {
