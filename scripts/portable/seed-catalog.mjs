@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import { transaction } from './dist/db.js';
 import { specifications } from './dist/validation.js';
 import { isExample, parseConfigurator } from './dist/configurator-model.js';
-import { referenceVehicles, referencePhoto } from './reference-vehicles.js';
+import { referenceVehicles, referencePhoto, referenceShowcase } from './reference-vehicles.js';
 
 // The catalog owns the vehicle, the dealer owns all its customizations.
 function blankDefinition(definition) {
@@ -92,8 +92,7 @@ function referenceSpecs(vehicle) {
     .filter(key => vehicle[key] !== undefined).map(key => [key, vehicle[key]])));
 }
 
-async function copyReference(root, storage, id, copied) {
-  const photo = referencePhoto(id);
+async function copyReference(root, storage, id, copied, photo = referencePhoto(id)) {
   const key = randomUUID();
   for (const [source,suffix] of [[photo.src,'.webp'],[photo.small,'-thumb.webp']]) {
     const dest = join(storage,key + suffix);
@@ -145,6 +144,28 @@ async function retireExamples(client) {
   }
 }
 
+async function seedShowcase(client, root, storage, copied) {
+  const marker = await client.query("INSERT IGNORE INTO portable_seeds VALUES ('showcase-v1')");
+  if (!marker.rowCount) return;
+  const {rows:[state]} = await client.query('SELECT revision FROM showcase_state WHERE id=1 FOR UPDATE');
+  if (state.revision || (await client.query('SELECT 1 FROM showcase_entries LIMIT 1')).rowCount) return;
+  let position = 0;
+  for (const ad of referenceShowcase) {
+    const {brand,name,version,year} = referenceVehicles.find(v => v.id === ad.id);
+    const matched = await client.query(`SELECT v.id FROM vehicles v
+      JOIN models m ON m.id=v.model_id JOIN brands b ON b.id=m.brand_id LEFT JOIN versions ver ON ver.id=v.version_id
+      WHERE v.id=$1 AND v.internal_code=$2 AND b.id=$3 AND m.name=$4 AND ver.name <=> $5 AND v.year=$6
+        AND v.publication='published' AND b.active AND m.active AND (v.version_id IS NULL OR ver.active)
+        AND v.\`condition\`='new' FOR UPDATE`,[ad.id,'DEMO-'+ad.id,brand,name,version,year]);
+    if (!matched.rowCount) continue;
+    await mkdir(storage,{recursive:true});
+    const photo = await copyReference(root,storage,ad.id,copied,ad.photo);
+    await client.query(`INSERT INTO showcase_entries(vehicle_id,position,photo_id,storage_key,description,power,drive,transmission)
+      VALUES ($1,$2,$3,$4,$5,$6,$7,$8)`,[ad.id,position++,randomUUID(),photo.key,ad.description,ad.power,ad.drive,ad.transmission]);
+  }
+  if (position) await client.query('UPDATE showcase_state SET revision=revision+1 WHERE id=1');
+}
+
 export async function seedPortableCatalog(db, root, storage) {
   await db.query('CREATE TABLE IF NOT EXISTS portable_seeds (id VARCHAR(80) PRIMARY KEY) ENGINE=InnoDB');
   const copied = [];
@@ -157,7 +178,7 @@ export async function seedPortableCatalog(db, root, storage) {
           await upgradeCover(client,root,storage,copied);
           await retireExamples(client);
         }
-        return;
+        return seedShowcase(client,root,storage,copied);
       }
       await client.query("INSERT IGNORE INTO portable_seeds VALUES ('demo-911-gt3-touring-v1')");
       await mkdir(storage, { recursive: true });
@@ -177,6 +198,7 @@ export async function seedPortableCatalog(db, root, storage) {
         await client.query('INSERT INTO photos (id,vehicle_id,storage_key,alt,cover,width,height) VALUES ($1,$2,$3,$4,true,$5,$6)',
           [randomUUID(),id,photo.key,photo.alt || name + ', imagen de referencia',photo.width,photo.height]);
       }
+      await seedShowcase(client,root,storage,copied);
     });
   } catch (error) {
     await Promise.all(copied.map(file => rm(file,{force:true})));

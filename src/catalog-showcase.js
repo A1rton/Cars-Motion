@@ -1,155 +1,171 @@
 import gsap from 'gsap'
 import { catalogIcon } from './catalog-icons.js'
 import { revealContent } from './content-motion.js'
+import { imageUrl } from './catalog-data.js'
+import { referenceShowcase } from './reference-vehicles.js'
 import './showroom.css'
 
-const selection = ['mercedes-a200-progressive', 'porsche-911', 'ford-mustang']
-const caption = {
-  'mercedes-a200': 'El carácter del Clase A, en formato compacto.',
-  'porsche-911': 'La línea del 911. El bóxer del GT3.',
-  'ford-mustang': 'La presencia de un gran turismo americano.',
-}
-
-function showroomSlides(vehicles, maker, connected) {
-  const published = vehicles.filter(v => v.images?.[0]?.src || v.configuratorUrl)
-  const liveMercedes = connected && (published.find(v => v.id === selection[0] && v.condition === 'new' && v.configuratorUrl) || published.find(v => v.configuratorUrl && v.condition === 'new' && maker(v).toLowerCase().includes('mercedes') &&
-    /^a\s*200\b/i.test(v.name) && /progressive/i.test(v.version || '')))
-  const findVehicle = id => vehicles.find(v => v.id === id)
-  const featured = [
-    liveMercedes || findVehicle(selection[0]) || findVehicle('mercedes-a200'),
-    ...selection.slice(1).map(findVehicle),
-  ].filter(Boolean)
-  const models = featured.length ? featured : published.filter(v => v.images?.[0]?.src).slice(0, 3)
-  return models.map(v => {
-    const brand = maker(v)
-    return {
-      photo: v.images?.[0], configurator: v.condition === 'new' && v.configuratorUrl,
-      brand, model: [v.name, v.version].filter(Boolean).join(' '),
-      text: (v.id === 'porsche-911' && v.version !== 'GT3 Touring' ? '' : caption[v.id]) || v.category || '',
-      href: '#autos/ficha/' + encodeURIComponent(v.id),
-      specs: [['Potencia', v.power ? v.power + ' CV' : ''], ['Tracción', v.drive],
-        ['Transmisión', v.transmission?.includes('7G-DCT') ? '7G-DCT' : v.transmission], ['Carrocería', v.category], ['Puertas', v.doors]]
-        .filter(([,value]) => value).slice(0, 3),
-    }
+export function demoShowcase(vehicles, maker) {
+  return referenceShowcase.flatMap(ad => {
+    const vehicle = vehicles.find(v => v.id === ad.id)
+    return vehicle ? [{ ...ad, brandName: maker(vehicle), name: vehicle.name, version: vehicle.version,
+      configuratorUrl: vehicle.configuratorUrl,
+      photo: {src: imageUrl(ad.photo.src), small: imageUrl(ad.photo.small)} }] : []
   })
 }
 
-export function initCatalogShowcase(container, cards, vehicles, maker, connected) {
-  const slides = showroomSlides(vehicles, maker, connected)
+export function initCatalogShowcase(container, cards, slides, start = 0) {
   const hero = container.querySelector('.cm-hero')
+  if (!slides.length) {
+    hero.classList.add('cm-no-showcase')
+    hero.innerHTML = '<h1 class="sr-only" tabindex="-1">Autos</h1>'
+    return {show() {}, hide() {}, destroy() {}}
+  }
+  hero.setAttribute('aria-label', 'Más vendidos')
+  hero.setAttribute('aria-roledescription', 'carrusel')
   hero.innerHTML = `
     <h1 class="cm-title" tabindex="-1">Más vendidos</h1>
     <div class="cm-slide-controls" role="group" aria-label="Vehículos destacados" ${slides.length < 2 ? 'hidden' : ''}>
+      <span class="cm-progress" aria-hidden="true"><b></b> / ${String(slides.length).padStart(2, '0')}</span>
       <button type="button" class="cm-slide-prev" aria-label="Vehículo anterior">${catalogIcon('chevron-left')}</button>
       <button type="button" class="cm-slide-next" aria-label="Vehículo siguiente">${catalogIcon('chevron-right')}</button>
     </div>
     <div class="cm-scene"></div>
-    <div class="cm-hero-content">
-      <div class="cm-identity"><p class="cm-show-brand"></p><h2 class="cm-show-model"></h2><p class="cm-show-caption"></p></div>
-      <div class="cm-hero-actions"><a class="pill-button button-dark cm-config">Configurar ${catalogIcon('arrow-right')}</a>
-        <a class="text-link cm-feature-model">Ver ficha técnica ${catalogIcon('arrow-up-right')}</a></div>
-    </div>
-    <div class="cm-hero-details"><dl class="cm-show-specs"></dl></div>`
+    <div class="cm-hero-content"></div>`
   const find = selector => hero.querySelector(selector)
   const scene = find('.cm-scene')
-  const pictures = slides.map(({ photo }, index) => {
+  const content = find('.cm-hero-content')
+  const media = matchMedia('(prefers-reduced-motion: reduce)')
+  const reduced = () => media.matches || document.documentElement.classList.contains('motion-paused')
+  let index = start, timer, sequence, entrance, inView = false, manuallyNavigated = false
+  const cardTweens = new Set()
+
+  // All copies share a grid cell. Even the longest entry reserves its space.
+  const views = slides.map((slide, i) => {
     const picture = document.createElement('picture')
     picture.className = 'cm-slide'
-    picture.dataset.visible = String(index === 0)
-    picture.setAttribute('aria-hidden', String(index !== 0))
-    if (photo?.src) {
-      const source = document.createElement('source')
-      source.media = '(max-width:600px)'
-      source.srcset = photo.small || photo.src
-      const img = document.createElement('img')
-      img.alt = photo.alt || [slides[index].brand, slides[index].model].join(' ')
-      img.src = photo.src
-      picture.append(source, img)
-    } else {
-      const empty = document.createElement('span')
-      empty.className = 'cm-slide-empty'
-      empty.textContent = 'Sin imagen'
-      picture.append(empty)
+    const model = [slide.name, slide.version].filter(Boolean).join(' ')
+    const source = document.createElement('source')
+    source.media = '(max-width:600px)'
+    source.srcset = slide.photo.small || slide.photo.src
+    const img = document.createElement('img')
+    img.alt = slide.brandName + ' ' + model
+    img.fetchPriority = i === index ? 'high' : 'low'
+    img.src = slide.photo.src
+    img.onerror = () => {
+      const fallback = document.createElement('span')
+      fallback.className = 'cm-slide-empty'
+      fallback.textContent = 'Imagen no disponible'
+      picture.replaceChildren(fallback)
     }
+    picture.append(source, img)
     scene.append(picture)
-    return picture
-  })
-  const specs = find('.cm-show-specs')
-  function display(index) {
-    const slide = slides[index]
-    find('.cm-show-brand').textContent = slide.brand
-    find('.cm-show-model').textContent = slide.model
-    find('.cm-show-caption').textContent = slide.text
-    find('.cm-feature-model').href = slide.href
-    const configure = find('.cm-config')
-    configure.hidden = !slide.configurator
-    if (slide.configurator) configure.href = slide.configurator
-    else configure.removeAttribute('href')
-    specs.replaceChildren(...slide.specs.map(([label, value]) => {
+    const info = document.createElement('div')
+    info.className = 'cm-ad'
+    info.innerHTML = '<p class="cm-show-brand"></p><h2 class="cm-show-model"></h2><p class="cm-show-caption"></p><dl class="cm-show-specs"></dl>'
+    info.querySelector('.cm-show-brand').textContent = slide.brandName
+    info.querySelector('.cm-show-model').textContent = model
+    info.querySelector('.cm-show-caption').textContent = slide.description
+    const specs = info.querySelector('dl')
+    for (const [label, value] of [['Potencia',slide.power],['Tracción',slide.drive],['Transmisión',slide.transmission]]) {
+      if (!value) continue
       const group = document.createElement('div')
       const term = document.createElement('dt')
       const detail = document.createElement('dd')
       term.textContent = label
       detail.textContent = value
       group.append(term, detail)
-      return group
-    }))
-  }
-  if (slides.length) display(0)
-  else {
-    hero.innerHTML = '<h1 class="cm-title" tabindex="-1">Autos</h1>'
-    return { show() {}, hide() {}, destroy() {}, watch() {}, forget() {} }
-  }
-  const media = matchMedia('(prefers-reduced-motion: reduce)')
-  const reduced = () => media.matches || document.documentElement.classList.contains('motion-paused')
-  let index = 0, timer, sequence, entrance, inView = false, manuallyNavigated = false
-  const cardTweens = new Set()
+      specs.append(group)
+    }
+    const actions = document.createElement('div')
+    actions.className = 'cm-hero-actions'
+    const href = '#autos/ficha/' + encodeURIComponent(slide.id)
+    if (slide.configuratorUrl) {
+      actions.innerHTML = `<a class="pill-button button-dark cm-config">Configurar ${catalogIcon('arrow-right')}</a>`
+      actions.firstElementChild.href = href + '/configurar'
+    }
+    const link = document.createElement('a')
+    link.href = href
+    link.className = slide.configuratorUrl ? 'text-link cm-feature-model' : 'pill-button button-dark cm-feature-model'
+    link.innerHTML = 'Ver ficha técnica ' + catalogIcon('arrow-up-right')
+    actions.append(link)
+    info.append(actions)
+    content.append(info)
+    picture.dataset.visible = String(i === index)
+    picture.setAttribute('aria-hidden', String(i !== index))
+    info.setAttribute('aria-hidden', String(i !== index))
+    return {picture, info, lines: [...info.children]}
+  })
 
+  function display() {
+    find('.cm-progress b').textContent = String(index + 1).padStart(2, '0')
+  }
+  display()
   function schedule() {
     clearTimeout(timer)
     if (slides.length > 1 && !manuallyNavigated && !reduced() && !container.hidden && inView && !document.hidden &&
-        !hero.matches(':focus-within, :hover')) {
+        !hero.matches(':focus-within') && !(matchMedia('(hover:hover)').matches && hero.matches(':hover'))) {
       timer = setTimeout(() => change(1), 5400)
     }
   }
 
+
   function change(step, animate = true) {
+    entrance?.progress(1).kill()
     sequence?.progress(1).kill()
-    const old = pictures[index]
+    const old = views[index]
     index = (index + step + slides.length) % slides.length
-    const next = pictures[index]
+    const next = views[index]
     const direction = Math.sign(step)
-    const details = [find('.cm-hero-content'), specs]
     const swap = () => {
-      old.setAttribute('aria-hidden', 'true')
-      next.setAttribute('aria-hidden', 'false')
-      display(index)
+      for (const element of [old.picture, old.info]) element.setAttribute('aria-hidden', 'true')
+      for (const element of [next.picture, next.info]) element.setAttribute('aria-hidden', 'false')
+      display()
     }
-    next.dataset.visible = 'true'
+    next.picture.dataset.visible = 'true'
     if (reduced() || !animate) {
       swap()
-      old.dataset.visible = 'false'
+      old.picture.dataset.visible = 'false'
     } else {
       sequence = gsap.timeline({ onComplete: () => {
-        old.dataset.visible = 'false'
-        gsap.set([old, next, ...details], { clearProps: 'transform,opacity' })
+        old.picture.dataset.visible = 'false'
+        gsap.set([old.picture, next.picture, ...next.lines, ...old.lines], {clearProps: 'transform,opacity'})
       } })
-      sequence.to(old, { xPercent: -34 * direction, opacity: 0, duration: .31, ease: 'power2.inOut' }, 0)
-      sequence.to(details, { x: -5 * direction, opacity: 0, duration: .24, ease: 'power2.in' }, 0)
-      sequence.call(swap, [], .27)
-      sequence.fromTo(next, { xPercent: 34 * direction, opacity: 0 },
-        { xPercent: 0, opacity: 1, duration: .46, ease: 'power2.out' }, .27)
-      sequence.fromTo(details, { x: 9 * direction, opacity: 0 },
-        { x: 0, opacity: 1, stagger: .05, duration: .34, ease: 'power2.out', immediateRender: false }, .3)
+      const travel = {duration:.78, ease:'power3.inOut'}
+      sequence.to(old.picture, {...travel, xPercent:-100 * direction}, 0)
+        .fromTo(next.picture, {xPercent:100 * direction}, {...travel, xPercent:0}, 0)
+        .to(old.lines, {x:-7 * direction, opacity:0, duration:.24, ease:'power2.in'}, .09)
+        .call(swap, [], .39)
+        .fromTo(next.lines, {x:10 * direction, opacity:0},
+          {x:0, opacity:1, stagger:.04, duration:.32, ease:'power2.out', immediateRender:false}, .39)
     }
     schedule()
   }
+  function navigate(step) {
+    manuallyNavigated = true
+    content.setAttribute('aria-live','polite')
+    change(step)
+  }
   find('.cm-slide-controls').addEventListener('click', event => {
     const button = event.target.closest('button')
-    if (!button) return
-    manuallyNavigated = true
-    change(button.matches('.cm-slide-prev') ? -1 : 1)
+    if (button) navigate(button.matches('.cm-slide-prev') ? -1 : 1)
   })
+  if (slides.length > 1) {
+    let touch
+    scene.addEventListener('touchstart', event => {
+      touch = event.touches.length === 1 ? event.touches[0] : null
+      clearTimeout(timer)
+    }, {passive:true})
+    scene.addEventListener('touchend', event => {
+      if (!touch) return
+      const end = event.changedTouches[0]
+      const dx = end.clientX - touch.clientX
+      if (Math.abs(dx) > 36 && Math.abs(dx) > Math.abs(end.clientY-touch.clientY) * 1.5) navigate(dx < 0 ? 1 : -1)
+      else schedule()
+      touch = null
+    }, {passive:true})
+    scene.addEventListener('touchcancel', schedule)
+  }
   hero.addEventListener('pointerenter', schedule)
   hero.addEventListener('pointerleave', schedule)
   hero.addEventListener('focusin', schedule)
@@ -185,10 +201,10 @@ export function initCatalogShowcase(container, cards, vehicles, maker, connected
     forget(card) { reveal.unobserve(card) },
     show(fresh) {
       if (fresh && index !== 0) change(-index, false)
-      if (pictures.length && fresh && !reduced()) {
+      if (fresh && !reduced()) {
         entrance?.progress(1).kill()
-        entrance = gsap.from(pictures[index], {
-          xPercent: -9, opacity: 0, duration: .62, ease: 'power3.out', clearProps: 'opacity,transform',
+        entrance = gsap.from(views[index].picture, {
+          xPercent: 6, opacity: 0, duration: .62, ease: 'power3.out', clearProps: 'opacity,transform',
         })
       }
       schedule()

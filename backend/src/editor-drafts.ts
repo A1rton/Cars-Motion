@@ -6,9 +6,11 @@ import type { Database, Transaction } from './db.js';
 import { HttpError, requireRevision } from './errors.js';
 import { filePaths, receivePhoto } from './storage.js';
 import { slug } from './validation.js';
+import { showcaseDraft, showcaseTarget } from './showcase-model.js';
 
-const slot = z.object({scope:z.enum(['new','vehicle','configurator']), target:slug})
-  .refine(s => s.scope!=='new' || s.target==='new');
+const targetName = z.union([slug,z.literal(showcaseTarget)]);
+const slot = z.object({scope:z.enum(['new','vehicle','configurator','showcase']), target:targetName})
+  .refine(s => (s.scope==='showcase') === (s.target===showcaseTarget) && (s.scope!=='new' || s.target==='new'));
 type Slot = z.infer<typeof slot>;
 const revision = z.number().int().min(0).max(2147483646);
 const change = z.object({
@@ -27,6 +29,7 @@ const view = (row?:Record<string,any>) => ({
 });
 
 async function baseVersion(client:Transaction,s:Slot) {
+  if(s.scope==='showcase') return (await client.query('SELECT revision FROM showcase_state WHERE id=1 FOR UPDATE')).rows[0].revision;
   if(s.scope==='new') return 0;
   const {rows:[unit]}=await client.query('SELECT revision FROM vehicles WHERE id=$1 FOR UPDATE',[s.target]);
   if (!unit) throw new HttpError(404,'El vehículo ya no existe.');
@@ -50,7 +53,7 @@ export function registerDrafts(app:FastifyInstance,db:Database,directory:string)
       const base=await baseVersion(client,s);
       const keys=key(body.owner,s);
       await client.query(`INSERT INTO editor_drafts(owner_id,scope,target,vehicle_id) VALUES ($1,$2,$3,$4)
-        ON DUPLICATE KEY UPDATE owner_id=owner_id`,[...keys,s.scope==='new'?null:s.target]);
+        ON DUPLICATE KEY UPDATE owner_id=owner_id`,[...keys,s.scope==='new'||s.scope==='showcase'?null:s.target]);
       const {rows:[row]}=await client.query('SELECT * FROM editor_drafts WHERE '+condition+' FOR UPDATE',keys);
       if(row.write_id===body.writeId) return {revision:row.revision};
       requireRevision(row.revision,body.revision);
@@ -64,14 +67,15 @@ export function registerDrafts(app:FastifyInstance,db:Database,directory:string)
           throw new HttpError(409,'El borrador conserva los importes en su moneda original. Volvé a abrirlo y revisá cada adicional.');
         }
       }
-      if (s.scope!=='configurator' && body.payload) {
+      if (s.scope==='showcase' && body.payload) showcaseDraft.parse(body.payload);
+      if ((s.scope==='new'||s.scope==='vehicle') && body.payload) {
         z.object({fields:z.record(z.string(),z.string()),features:z.record(z.string(),z.array(z.object({label:z.string(),value:z.string()}))),
           images:z.array(z.object({id:z.uuid()})).max(30),removed:z.array(z.uuid()).max(30)}).parse(body.payload);
       }
       if (s.scope !== 'configurator') {
         const oldImages = parse(row.payload)?.images ?? [];
-        const nextIds = new Set((body.payload?.images as {id:string}[] ?? []).map(image => image.id));
-        const retired = oldImages.map((image:{id:string}) => image.id).filter((id:string) => !nextIds.has(id));
+        const nextIds = new Set((body.payload?.images as {id:string|null}[] ?? []).flatMap(image => image.id ? [image.id] : []));
+        const retired = oldImages.map((image:{id:string}) => image.id).filter((id:string) => id && !nextIds.has(id));
         // A different tab may still hold these files. Keep their bytes available
         // for recovery and let the reference-aware cleanup remove them later.
         if (retired.length) {
@@ -92,13 +96,14 @@ export function registerDrafts(app:FastifyInstance,db:Database,directory:string)
 
   app.post('/api/admin/draft-photos/:target/:id',async request=>{
     permit(request,'inventory:write');
-    const {target,id}=z.object({target:slug,id:z.uuid()}).parse(request.params);
+    const {target,id}=z.object({target:targetName,id:z.uuid()}).parse(request.params);
     const owner=request.user!.id;
     const uploaded=await receivePhoto(request,directory);
     let used=false;
     try {
       const result=await authorized(db,request,'inventory:write',async client=>{
-        if(target!=='new') await baseVersion(client,{scope:'vehicle',target});
+        if(target===showcaseTarget) await baseVersion(client,{scope:'showcase',target});
+        else if(target!=='new') await baseVersion(client,{scope:'vehicle',target});
         const {rows}=await client.query(`SELECT p.id,r.photo_id AS released FROM editor_photos p
           LEFT JOIN released_editor_photos r ON r.photo_id=p.id WHERE p.owner_id=$1 AND p.target=$2 FOR UPDATE`,[owner,target]);
         if(rows.some(r=>r.id===id)) return {id,created:false};
@@ -122,16 +127,21 @@ export function registerDrafts(app:FastifyInstance,db:Database,directory:string)
   });
 }
 
-// Called inside the publication transaction, after locking the vehicle. A
-// validation error rolls the consumption back with the rest of the operation.
-export async function consumeDraft(client:Transaction,owner:string,s:Slot,expected:number,base:number) {
+// Both preview and publication must read the exact revision saved by this account.
+export async function readDraft(client:Transaction,owner:string,s:Slot,expected:number,base:number) {
   const keys=key(owner,s);
   const {rows:[row]}=await client.query('SELECT * FROM editor_drafts WHERE '+condition+' FOR UPDATE',keys);
   if(!row?.payload) throw new HttpError(409,'Este borrador ya se aplicó. Revisá la versión vigente.', 'REVISION_CONFLICT');
   requireRevision(row.revision,expected);
   requireRevision(row.base_revision,base);
-  await client.query('UPDATE editor_drafts SET payload=NULL,revision=revision+1,write_id=NULL WHERE '+condition,keys);
   return parse(row.payload);
+}
+
+// A validation error rolls consumption back with the rest of the transaction.
+export async function consumeDraft(client:Transaction,owner:string,s:Slot,expected:number,base:number) {
+  const payload=await readDraft(client,owner,s,expected,base);
+  await client.query('UPDATE editor_drafts SET payload=NULL,revision=revision+1,write_id=NULL WHERE '+condition,key(owner,s));
+  return payload;
 }
 
 export async function applyGallery(client:Transaction,owner:string,id:string,target:string,draft:Record<string,unknown>) {

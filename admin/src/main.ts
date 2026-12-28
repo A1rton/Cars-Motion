@@ -11,6 +11,7 @@ let renderVersion = 0;
 const allowed = (permission: string) => user?.permissions.includes(permission);
 const navigation = [
   ['summary','Resumen','inventory:read'], ['vehicles','Vehículos','inventory:read'],
+  ['mas-vendidos','Más vendidos','inventory:write'],
   ['contact','WhatsApp comercial','contact:write'], ['users','Usuarios y permisos','users:write'], ['settings','Mi cuenta',''],
 ];
 
@@ -159,6 +160,9 @@ async function render() {
         await renderConfigurator(main, id, !!allowed('catalog:write'), !!allowed('inventory:write'));
       } else if (id) await renderEditor(main, id, !!allowed('inventory:write'), !!allowed('catalog:write'));
       else await renderInventory(main, !!allowed('inventory:write'));
+    } else if (page === 'mas-vendidos' && allowed('inventory:write')) {
+      const { renderShowcase } = await import('./showcase');
+      if (version === renderVersion) await renderShowcase(main);
     } else if (page === 'contact') await renderWhatsApp(main);
     else if (page === 'users') await renderUsers(main, user.id);
     else {

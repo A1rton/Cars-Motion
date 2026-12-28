@@ -28,7 +28,7 @@ function pendingFiles(payload:Row) {
   return entries.filter(item=>item?.pendingFile);
 }
 
-export async function openDraft(main:HTMLElement,scope:'new'|'vehicle'|'configurator',target:string,base:number) {
+export async function openDraft(main:HTMLElement,scope:'new'|'vehicle'|'configurator'|'showcase',target:string,base:number) {
   const owner=main.dataset.userId!;
   const path='admin/drafts/'+scope+'/'+target;
   const prefix='cm:pending:'+owner+':'+path+':';
@@ -94,7 +94,14 @@ export async function openDraft(main:HTMLElement,scope:'new'|'vehicle'|'configur
     try {
       const latest=await currentEdition(scope,target,path);
       if(!status.isConnected) return;
-      compareEditions(read!(),latest.draft.payload && latest.draft.base===latest.base ? latest.draft.payload : latest.applied,async()=>{
+      function comparable(copy:Row) {
+        if(scope!=='showcase') return copy;
+        return {images:copy.images.map((item:Row)=>{
+          const vehicle=latest.vehicles.find((v:Row)=>v.id===item.vehicleId);
+          return {...item,model:vehicle?[vehicle.brandName,vehicle.name,vehicle.version,vehicle.year].filter(Boolean).join(' '):'Fuera del catálogo'};
+        })};
+      }
+      compareEditions(comparable(read!()),comparable(latest.draft.payload && latest.draft.base===latest.base ? latest.draft.payload : latest.applied),async()=>{
         // Only this explicit choice replaces the remote private draft. Verify both revisions again in the PUT.
         const writeId=crypto.randomUUID(),payload=structuredClone(read!());
         await api(path,'PUT',{owner,base:latest.base,revision:latest.draft.revision,writeId,payload});

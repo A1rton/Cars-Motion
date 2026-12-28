@@ -186,3 +186,12 @@ La tabla `configurator_photos` vincula cada carga a su vehículo. El límite de 
 #### Datos heredados
 
 El [esquema de lectura](src/configurator-visuals.ts) conserva la validación de las definiciones anteriores. La [proyección](src/configurator-model.ts) resuelve fotografías existentes, descarta las capas técnicas de la respuesta y mantiene una vista de respaldo cuando corresponde. La migración 005 conserva el original previo a la actualización. Ver [operación y respaldo](../docs/memoria/arquitectura-y-operacion.md#editor-comercial).
+
+## Más vendidos
+
+La migración 009 crea la revisión de la sección y las entradas ordenadas. Las rutas administrativas usan `inventory:write`, sesión, origen y protección CSRF en escrituras.
+
+- `GET /api/admin/showcase` devuelve la revisión, las publicaciones elegibles y la selección aplicada. El selector solo ofrece vehículos publicados con marca, modelo y versión activos.
+- `GET/PUT /api/admin/drafts/showcase/@showcase` reutiliza las revisiones de borrador por cuenta. El campo `images` contiene hasta 30 anuncios, cada uno con `vehicleId`, `id` de foto, `description`, `power`, `drive` y `transmission`. Una foto pendiente conserva su `pendingFile` hasta confirmar la carga privada en `POST /api/admin/draft-photos/@showcase/:id`. El destino reservado evita mezclarla con las galerías.
+- `POST /api/admin/showcase/preview` y `POST /api/admin/showcase/publish` reciben `owner`, `base` y `revision`. Validan el mismo borrador, sin aceptar enlaces. Cada anuncio necesita una publicación vigente, una foto y una descripción. Se pueden omitir características dejando el texto vacío. La vista previa obtiene fotos protegidas. Publicar sustituye la selección en una transacción y consume el borrador. Un conflicto devuelve 409.
+- `GET /api/public/vehicles?view=catalog&facets=true` incluye `showcase` independientemente de la paginación. Cada entrada devuelve la identidad vigente, `configuratorUrl` o null, la foto publicitaria y los cuatro textos. `GET /media/showcase/:id/:size` sirve solo fotos de anuncios publicados para vehículos públicos. Retirar una unidad del catálogo oculta el anuncio y su foto. Eliminarla definitivamente elimina la relación.

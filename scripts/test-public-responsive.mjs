@@ -55,7 +55,7 @@ async function fixture(page) {
     const result=selected ? items.slice(1,2) : second ? items.slice(-1)
       : [...items,...Array.from({length:13},(_,i)=>vehicle(1,10+i))]
     await route.fulfill({json:{items:result,total:selected?1:19,page:second?2:1,limit:18,
-      ...(query.has('facets') ? {facets,showcase:items.slice(0,1)}:{})}})
+      ...(query.has('facets') ? {facets,showcase:[{...items[0],photo:{src:'/media/mustang-1600.webp'}}]}:{})}})
   })
   return {photos,queries}
 }

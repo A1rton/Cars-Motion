@@ -31,7 +31,9 @@ function readable(payload:Row) {
       result.set(prefix+name,values[text] || text);
     }
   }
-  if(payload.fields) {
+  if(payload.images && !payload.fields) {
+    payload.images.forEach((image:Row,i:number)=>add('Posición '+(i+1)+' · ',image));
+  } else if(payload.fields) {
     add('',payload.fields);
     for(const rows of Object.values(payload.features??{}) as Row[][])
       for(const item of rows) result.set('Característica · '+(item.label || 'Sin nombre'),item.value || 'Sin completar');
@@ -51,6 +53,10 @@ function readable(payload:Row) {
   return result;
 }
 export async function currentEdition(scope:string,target:string,path:string) {
+  if(scope==='showcase') {
+    const [draft,record]=await Promise.all([api(path),api('admin/showcase')]);
+    return {draft,base:record.revision,applied:record.applied,vehicles:record.vehicles};
+  }
   const endpoint='admin/vehicles/'+encodeURIComponent(target);
   const [draft,record]=await Promise.all([api(path),scope==='new'?null:api(endpoint+(scope==='configurator'?'/configurator':''))]);
   const base=record?.revision??0;

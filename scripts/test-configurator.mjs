@@ -12,7 +12,7 @@ try {
     page.setDefaultTimeout(10000)
     page.on('pageerror',e=>failures.push(e.message))
     await page.goto(url+'#autos')
-    await page.locator('.cm-config:visible').first().click()
+    await page.locator('.catalog-card[data-id="mercedes-a200-progressive"] .cm-card-config').click()
     await page.getByText('Sin imagen',{exact:true}).filter({visible:true}).first().waitFor()
     assert.equal(await page.locator('.cfg-nav button').count(),1)
     await page.locator('.cfg-bill').filter({hasText:'52.000'}).waitFor()

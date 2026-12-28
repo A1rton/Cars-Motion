@@ -38,6 +38,12 @@ Esta síntesis registra el criterio disponible y la evidencia que otro integrant
 - Se retiran solo personalizaciones publicadas de ejemplo reconocidas por código y huella exacta, con copia verificada en el archivo de configuraciones. El paso de actualización deja intactos los Mercedes, las ediciones y los borradores. No restaurar ejemplos al reiniciar ni usar la marca como criterio para vaciar fichas.
 - Interior empieza con selección única. Pintura prescinde de descripción. La procedencia y la compatibilidad son desplegables. Las categorías conservan Subir y Bajar. Las llantas usan el recorte transparente incluso al desplazar o ampliar y solo aparecen en su tarjeta. Ver [guía y capturas](../GUIA-CONFIGURADOR.md).
 
+## Más vendidos · 28 de diciembre de 2026
+
+**Requisito aprobado.** Se reemplaza la selección automática de portadas por una selección editorial ordenada, con imágenes publicitarias propias. La marca, el modelo, la versión y los destinos corresponden a la publicación elegida. Descripción y especificaciones promocionales se editan manualmente en el anuncio y nunca se deducen de la foto. Mantener autoguardado por cuenta, revisión de conflictos y publicación explícita. [Flujo del empleado](producto-y-diseno.md) y [contrato](../../backend/API.md#más-vendidos).
+
+**En revisión.** La demo utiliza las tomas locales del 911 al atardecer, Mustang y Lexus. La denominación del Lexus sigue pendiente de confirmación, sin asignar especificaciones. La instalación solo incorpora ejemplos de inventario coincidentes una vez. [Pruebas de servidor](../../backend/test/showcase.test.ts) y [recorrido de navegador](../../backend/test/showcase.browser.ts).
+
 ## Pendientes verificados
 
 - Conseguir fotos autorizadas de cada color y llanta opcional por variante. Priorizar los casos de la [auditoría fotográfica](../configuradores/AUDITORIA-FOTOGRAFICA.md). Mantener el estado sin foto hasta contar con una toma compatible.
