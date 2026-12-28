@@ -118,7 +118,7 @@ try {
   await page.getByText('Cambios guardados',{exact:true}).waitFor();
   assert.equal((await (await visitor.request.get(publicVehiclePath)).json()).images.length,0);
   await saveForm(unitEndpoint);
-  await shop.getByRole('heading',{name:'MÁS VENDIDOS',exact:true}).waitFor();
+  await shop.getByRole('heading',{name:'Más vendidos',exact:true}).waitFor();
   await shop.locator('.cm-unit-price').getByText('USD 21.000').waitFor();
   await shop.locator('.cm-card-link').click();
   await shop.locator('.vd-facts').getByText('Service de 10.000 km').waitFor();
