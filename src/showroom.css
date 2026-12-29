@@ -22,114 +22,193 @@
 .cm-preview :is(.header,.footer,.skip-link) { display:none; }
 .cm-preview .page-shell { margin:0 auto; }
 .cm-hero:not(.cm-no-showcase) {
-  overflow-wrap: anywhere;
-  display: grid;
-  grid-template-columns: minmax(0, .91fr) minmax(0, 1.09fr);
-  grid-template-areas: "title controls" "copy car";
-  column-gap: clamp(24px, 4vw, 64px);
-  padding: clamp(22px, 2.4vw, 36px) max(var(--catalog-inset), (100% - 1150px) / 2) clamp(26px, 2.7vw, 42px);
-  background: #f5f5f3;
-  color: var(--ink);
-  container-type: inline-size;
+  position:relative;
+  isolation:isolate;
+  overflow:clip;
+  overflow-wrap:anywhere;
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  grid-template-rows:auto 1fr;
+  align-items:center;
+  min-height:clamp(440px, 40vw, 690px);
+  padding:clamp(24px, 2.65vw, 44px) var(--catalog-inset) clamp(30px, 3vw, 52px);
+  color:#fff;
+  background:#161d22;
+  container-type:inline-size;
+  touch-action:pan-y pinch-zoom;
 }
 #autos-catalogo .cm-title {
-  grid-area: title;
-  align-self:center;
-  margin: 0;
-  font: 590 clamp(27px, 3.45cqw, 46px)/1.1 'Plus Jakarta Sans', Arial, sans-serif;
-  letter-spacing: -.046em;
+  margin:0;
+  color:inherit;
+  font:550 clamp(28px, 3cqw, 45px)/1.07 'Plus Jakarta Sans', Arial, sans-serif;
+  letter-spacing:-.052em;
 }
 .cm-title:focus { outline:none; }
-.cm-scene {
-  grid-area: car;
-  position: relative;
-  min-width: 0;
-  width: min(100%, 540px);
-  height: clamp(175px, 22cqw, 245px);
-  margin-top: 18px;
-  place-self: center end;
-  overflow: hidden;
-  touch-action: pan-y pinch-zoom;
+.cm-scene, .cm-slide, .cm-slide img, .cm-scene::after {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
 }
-.cm-slide, .cm-slide img { position:absolute; inset:0; width:100%; height:100%; }
-.cm-slide img { object-fit:contain; }
-.cm-slide-empty { display:grid; height:100%; place-items:center; color:#525550; font-size:13px; }
-.cm-slide-controls { grid-area:controls; display:flex; gap:8px; align-items:center; justify-self:end; }
-.cm-progress { font-size:12px; color:#646863; font-variant-numeric:tabular-nums; margin-right:10px; }
-.cm-progress b { font-weight:650; color:var(--ink); }
+.cm-scene { z-index:-1; overflow:hidden; }
+.cm-slide { overflow:hidden; }
+.cm-slide img { object-fit:cover; object-position:77% 95%; }
+.cm-slide[data-frame="portrait"] img { object-fit:contain; object-position:70% center; }
+.cm-slide[data-frame="cutout"] img {
+  inset:16% 4% auto auto;
+  width:55%;
+  height:64%;
+  object-fit:contain;
+  object-position:center;
+}
+.cm-slide[data-frame="portrait"]::before {
+  content:"";
+  position:absolute;
+  inset:-32px;
+  background:var(--road) center / cover;
+  filter:blur(26px) brightness(.6);
+}
+.cm-scene::after {
+  content:"";
+  background:
+    linear-gradient(180deg,rgba(5,10,15,.67),transparent 29%),
+    linear-gradient(0deg,rgba(4,9,13,.82),transparent 38%),
+    linear-gradient(65deg,rgba(4,8,13,.73),transparent 55%);
+}
+.cm-slide-empty { display:grid; height:100%; place-items:center; font-size:14px; }
+.cm-slide-controls { display:flex; gap:10px; align-items:center; }
+.cm-progress { font-size:13px; font-variant-numeric:tabular-nums; margin-right:13px; word-spacing:.28em; }
+.cm-progress b { font-weight:700; }
 .cm-slide-controls button {
   display:grid;
   place-items:center;
   width:44px;
   height:44px;
-  border:1px solid #cdd0cb;
+  border:1px solid #ffffff85;
   border-radius:50%;
+  color:inherit;
   background:transparent;
+  transition:background .25s,border-color .25s;
 }
-.cm-slide-controls button:hover { background:#fff; }
+.cm-slide-controls button:hover { background:#ffffff21; border-color:#fff; }
 .cm-slide-controls svg { width:18px; height:18px; }
 .cm-slide[data-visible="false"], .cm-ad[aria-hidden="true"] { visibility:hidden; }
 .cm-hero-content {
-  grid-area:copy;
+  grid-column:1/-1;
+  align-self:end;
   display:grid;
-  align-items:center;
-  margin-top:clamp(22px, 2.5cqw, 38px);
+  margin-top:70px;
 }
-.cm-ad { grid-area:1/1; min-width:0; }
+.cm-ad {
+  grid-area:1/1;
+  min-width:0;
+  display:grid;
+  grid-template-columns:minmax(0, 41%) minmax(0, 1fr);
+  align-content:end;
+  color:#fff;
+}
+.cm-show-brand, .cm-show-model, .cm-show-caption, .cm-hero-actions { grid-column:1; }
 .cm-show-brand {
-  font-size:11px;
-  letter-spacing:.12em;
-  color:#555955;
+  font-size:clamp(11px,.9cqw,13px);
+  letter-spacing:.15em;
   text-transform:uppercase;
   font-weight:650;
 }
 #autos-catalogo .cm-show-model {
-  font: 570 clamp(25px, 2.6cqw, 37px)/1.12 var(--font-vehicle-heading);
-  letter-spacing:-.032em;
-  margin:5px 0 8px;
+  color:inherit;
+  font:550 clamp(30px, 3.8cqw, 58px)/1.04 var(--font-vehicle-heading);
+  letter-spacing:-.04em;
+  margin:7px 0 11px;
+  text-wrap:balance;
 }
-.cm-show-caption { color:#515451; font-size:clamp(13px, 1.05cqw, 15px); line-height:1.5; max-width:52ch; }
-.cm-hero-actions { display:flex; flex-wrap:wrap; align-items:center; gap:4px 20px; margin-top:20px; }
+.cm-show-caption { font-size:clamp(14px, 1.15cqw, 17px); line-height:1.45; max-width:44ch; }
+.cm-hero-actions { display:flex; flex-wrap:wrap; align-items:center; gap:4px 24px; margin-top:24px; }
 .cm-hero-actions a { font-size:13px; min-height:44px; }
-.cm-feature-model { gap:7px; }
+.cm-hero-actions .text-link { color:inherit; gap:10px; }
 .cm-feature-model svg { width:16px; height:16px; }
-.cm-show-specs { display:flex; margin:20px 0 0; }
+.cm-show-specs {
+  grid-area:1/2/5/3;
+  place-self:end;
+  display:flex;
+  align-items:stretch;
+  max-width:100%;
+  margin:0;
+}
 .cm-show-specs:empty { display:none; }
-.cm-show-specs div { min-width:0; padding:0 clamp(10px, 1.6cqw, 26px); border-left:1px solid #d7dad5; }
+.cm-show-specs div { min-width:0; padding-inline:clamp(14px, 2cqw, 34px); border-left:1px solid #ffffff59; }
 .cm-show-specs div:first-child { padding-left:0; border:0; }
 .cm-show-specs div:last-child { padding-right:0; }
-.cm-show-specs dt { font-size:12px; color:#525550; white-space:nowrap; }
-.cm-show-specs div:nth-child(-n+2) { min-width:calc(7.5ch + 14px); }
-.cm-show-specs div:last-child { min-width:0; }
-.cm-show-specs dd { margin:3px 0 0; font-size:clamp(12px, 1.02cqw, 14px); font-weight:650; line-height:1.3; }
-.cm-hero :is(a,button):focus-visible { outline:2px solid currentColor; outline-offset:3px; }
+.cm-show-specs dt { font-size:clamp(12px, .9cqw, 14px); color:#ffffffe6; white-space:nowrap; }
+.cm-show-specs dd { margin:5px 0 0; font-size:clamp(15px, 1.38cqw, 21px); font-weight:620; letter-spacing:-.02em; line-height:1.18; }
+.cm-hero :is(a,button):focus-visible { outline:2px solid #fff; outline-offset:3px; }
 .vd-configuration-note { border-left:2px solid currentColor; padding:.6em 1em; }
-@media(max-width: 980px) {
-  .cm-hero:not(.cm-no-showcase) { grid-template-columns:minmax(0,1fr) minmax(0,1fr); column-gap:18px; }
-  .cm-hero-actions { gap:4px 12px; }
+@media(max-width:1100px) {
+  .cm-hero-actions { gap:4px 16px; margin-top:18px; }
   .cm-hero-actions a { font-size:12px; }
   .cm-hero-actions .pill-button { padding-inline:16px; gap:16px; }
+  .cm-show-specs div { padding-inline:12px; }
+  .cm-show-specs dd { font-size:14px; }
+  .cm-show-specs dt { font-size:11px; }
 }
-@media(max-width:740px) {
-  .cm-hero:not(.cm-no-showcase) {
-    grid-template-columns:minmax(0,1fr) auto;
-    grid-template-areas:"title controls" "car car" "copy copy";
-    column-gap:8px;
-    padding-block:16px 24px;
+@media(max-width:900px) {
+  .cm-hero:not(.cm-no-showcase) { padding-inline:4%; padding-bottom:24px; }
+  .cm-ad { grid-template-columns:42% 1fr; }
+  .cm-show-specs div { padding-inline:10px; }
+  .cm-hero-actions .pill-button { padding-inline:14px; gap:12px; }
+}
+@media(min-width:761px) and (max-width:980px) {
+  .cm-slide[data-frame="wide"] img { object-position:62% 90%; }
+  .cm-show-caption { max-width:32cqw; }
+  #autos-catalogo .cm-show-model { font-size:clamp(26px,3.7cqw,30px); max-width:36cqw; }
+}
+@media(max-width:760px) {
+  .cm-hero:not(.cm-no-showcase) { padding:18px 5% 26px; min-height:0; }
+  .cm-slide-controls { gap:6px; }
+  .cm-progress { margin-right:4px; font-size:11px; word-spacing:0; }
+  .cm-slide-controls button { width:40px; height:40px; }
+  #autos-catalogo .cm-title { font-size:clamp(21px, 7.2cqw, 32px); }
+  /* Extend the road into the copy area without stretching the vehicle. */
+  .cm-slide::before {
+    content:"";
+    position:absolute;
+    inset:-24px;
+    background:var(--road) center bottom / 100% 600%;
+    filter:blur(20px);
   }
-  .cm-scene { height:clamp(126px, 46cqw, 215px); margin-top:12px; justify-self:center; }
-  .cm-hero-content { margin-top:16px; }
-  .cm-show-specs { margin-top:16px; }
-  .cm-hero-actions { margin-top:16px; }
+  .cm-slide img {
+    height:min(106cqw,470px);
+    object-position:72% 80%;
+    mask-image:linear-gradient(black 77%,transparent);
+  }
+  .cm-slide[data-frame="wide"] img { height:min(90cqw,460px); object-position:80% 80%; mask-image:linear-gradient(black 83%,transparent); }
+  .cm-slide[data-frame="portrait"] img { object-position:center; }
+  .cm-slide[data-frame="cutout"] img {
+    inset:64px 0 auto;
+    width:100%;
+    height:calc(min(84cqw,385px) - 74px);
+    mask-image:none;
+  }
+  .cm-scene::after {
+    background:linear-gradient(180deg,rgba(3,8,12,.76),transparent 22%,transparent 38%,rgba(3,8,13,.72) 64%,rgba(3,8,13,.85));
+  }
+  .cm-hero-content { margin-top:calc(min(84cqw,385px) - 58px); }
+  .cm-ad { grid-template-columns:1fr; }
+  #autos-catalogo .cm-show-model { font-size:clamp(26px,7.7cqw,38px); margin:5px 0 7px; }
+  .cm-show-caption { font-size:13px; }
+  .cm-show-specs { grid-area:auto; justify-self:start; margin-top:18px; }
+  .cm-show-specs div { padding-inline:clamp(11px,4cqw,24px); }
+  .cm-show-specs dt { font-size:11px; }
+  .cm-show-specs dd { font-size:clamp(13px,3.9cqw,17px); }
+  .cm-show-specs div:not(:last-child) { min-width:calc(8ch + 10px); }
+  .cm-hero-actions { margin-top:21px; gap:6px 22px; }
+  .cm-hero-actions .pill-button { padding-inline:19px; gap:18px; }
 }
-@media(max-width:480px) {
-  .cm-progress { display:none; }
-  .cm-slide-controls { gap:4px; }
-  #autos-catalogo .cm-title { font-size:clamp(21px, 7.4cqw, 28px); }
-}
-@media(max-width:360px) {
-  .cm-show-specs div { padding-inline:7px; }
-  .cm-show-specs div:nth-child(-n+2) { min-width:68px; }
-  .cm-show-specs div:first-child { min-width:58px; }
-  .cm-hero-actions .pill-button { padding-inline:12px; gap:9px; }
+@media(max-width:365px) {
+  .cm-hero:not(.cm-no-showcase) { padding-inline:4%; }
+  .cm-hero-actions { gap:4px 12px; }
+  .cm-hero-actions .pill-button { padding-inline:11px; gap:9px; }
+  .cm-show-specs div { padding-inline:9px; }
+  .cm-show-specs div:not(:last-child) { min-width:69px; }
+  .cm-slide-controls { gap:2px; }
+  .cm-progress { font-size:10px; }
 }

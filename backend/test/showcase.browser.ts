@@ -46,7 +46,7 @@ async function settled(model:string) {
 }
 try {
   const before=await publicAds(), vehicle=await listing();
-  assert.deepEqual(before.map((s:any)=>s.id),['porsche-911','ford-mustang','lexus-ls300h']);
+  assert.deepEqual(before.map((s:any)=>s.id),['porsche-911','mercedes-a200-progressive','ford-mustang']);
   await visitor.goto(origin+'/#autos');
   await visitor.locator('.cm-slide-prev').hover();
   await settled('911');
@@ -84,25 +84,26 @@ try {
     await visitor.setViewportSize({width,height});
     await settled('911');
     await shoot(visitor,'autos-'+width);
+    await step(true,'A 200');
+    assert.equal(await hero.locator('.cm-config:visible').getAttribute('href'),'#autos/ficha/mercedes-a200-progressive/configurar');
+    await shoot(visitor,'a200-'+width);
     await step(true,'Mustang');
+    assert.equal(await hero.locator('.cm-ad[aria-hidden=false] dd').count(),3);
     await shoot(visitor,'mustang-'+width);
-    await step(true,'LS 300h');
-    assert.equal(await hero.locator('.cm-config:visible').count(),0);
-    assert.equal(await hero.locator('.cm-ad[aria-hidden=false] dd').count(),0);
-    await shoot(visitor,'lexus-'+width);
-    await step(false,'Mustang');
+    await step(false,'A 200');
     await step(false,'911');
   }
   await hero.locator('.cm-scene').evaluate(scene=>{
     for(const [type,x] of [['touchstart',200],['touchend',50]] as const) {
       const touch=new Touch({identifier:12,target:scene,clientX:x,clientY:110});
-      scene.dispatchEvent(new TouchEvent(type,{touches:type==='touchstart'?[touch]:[],changedTouches:[touch]}));
+      scene.dispatchEvent(new TouchEvent(type,{bubbles:true,touches:type==='touchstart'?[touch]:[],changedTouches:[touch]}));
     }
   });
-  await settled('Mustang');
+  await settled('A 200');
   await step(false,'911');
   console.log('Carrusel verificado');
   await visitor.emulateMedia({reducedMotion:'reduce'});
+  await step(true,'A 200');
   await step(true,'Mustang');
   await hero.locator('.cm-feature-model:visible').click();
   await visitor.locator('#auto-ficha').waitFor();
@@ -150,6 +151,7 @@ try {
   await button('Vista previa').click();
   const frame=page.frameLocator('.ad-preview iframe');
   await frame.getByText('Texto del anuncio').waitFor();
+  await frame.locator('.cm-slide[data-visible=true][data-frame=cutout]').waitFor();
   assert.equal(await frame.locator('.cm-config:visible').getAttribute('href'),'#autos/ficha/bmw-x2/configurar');
   const url=await frame.locator('.cm-slide[data-visible=true] img').getAttribute('src');
   assert.equal((await app.inject(url!)).statusCode,401);

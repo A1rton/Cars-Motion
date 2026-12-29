@@ -145,25 +145,47 @@ async function retireExamples(client) {
 }
 
 async function seedShowcase(client, root, storage, copied) {
-  const marker = await client.query("INSERT IGNORE INTO portable_seeds VALUES ('showcase-v1')");
+  const marker = await client.query("INSERT IGNORE INTO portable_seeds VALUES ('showcase-v2')");
   if (!marker.rowCount) return;
   const {rows:[state]} = await client.query('SELECT revision FROM showcase_state WHERE id=1 FOR UPDATE');
-  if (state.revision || (await client.query('SELECT 1 FROM showcase_entries LIMIT 1')).rowCount) return;
-  let position = 0;
+  const {rows:old} = await client.query('SELECT vehicle_id,storage_key FROM showcase_entries ORDER BY position FOR UPDATE');
+  const upgrade = (await client.query("SELECT 1 FROM portable_seeds WHERE id='showcase-v1'")).rowCount;
+  // Version one created revision 1. Any publication (including clearing it)
+  // increments the revision and belongs to the dealer.
+  if (upgrade) {
+    if (state.revision !== 1 || old.map(row=>row.vehicle_id).join(',') !== 'porsche-911,ford-mustang,lexus-ls300h') return;
+    const originals = ['porsche-sunset','mustang','lexus'];
+    for (const [index,row] of old.entries()) {
+      const file = await readFile(join(storage,row.storage_key+'.webp')).catch(()=>null);
+      const original = await readFile(join(root,'dist/media',originals[index]+'-1600.webp')).catch(()=>null);
+      if (!original || !file?.equals(original)) return;
+    }
+  } else if (state.revision || old.length) return;
+  if ((await client.query("SELECT 1 FROM editor_drafts WHERE scope='showcase' AND payload IS NOT NULL LIMIT 1")).rowCount) return;
+  const selection = [];
   for (const ad of referenceShowcase) {
-    const {brand,name,version,year} = referenceVehicles.find(v => v.id === ad.id);
+    const {brand,name,version,year} = ad.id === 'mercedes-a200-progressive'
+      ? {brand:'mercedes-benz',name:'A 200',version:'Progressive',year:2023}
+      : referenceVehicles.find(v => v.id === ad.id);
     const matched = await client.query(`SELECT v.id FROM vehicles v
       JOIN models m ON m.id=v.model_id JOIN brands b ON b.id=m.brand_id LEFT JOIN versions ver ON ver.id=v.version_id
       WHERE v.id=$1 AND v.internal_code=$2 AND b.id=$3 AND m.name=$4 AND ver.name <=> $5 AND v.year=$6
         AND v.publication='published' AND b.active AND m.active AND (v.version_id IS NULL OR ver.active)
         AND v.\`condition\`='new' FOR UPDATE`,[ad.id,'DEMO-'+ad.id,brand,name,version,year]);
-    if (!matched.rowCount) continue;
+    if (matched.rowCount) selection.push(ad);
+  }
+  if (!selection.length || (upgrade && selection.length !== referenceShowcase.length)) return;
+  if (upgrade) {
+    await client.query('DELETE FROM showcase_entries');
+    for (const row of old) await client.query('INSERT IGNORE INTO storage_garbage(storage_key) VALUES ($1)',[row.storage_key]);
+  }
+  for (const [position,ad] of selection.entries()) {
     await mkdir(storage,{recursive:true});
     const photo = await copyReference(root,storage,ad.id,copied,ad.photo);
     await client.query(`INSERT INTO showcase_entries(vehicle_id,position,photo_id,storage_key,description,power,drive,transmission)
-      VALUES ($1,$2,$3,$4,$5,$6,$7,$8)`,[ad.id,position++,randomUUID(),photo.key,ad.description,ad.power,ad.drive,ad.transmission]);
+      VALUES ($1,$2,$3,$4,$5,$6,$7,$8)`,[ad.id,position,randomUUID(),photo.key,ad.description,ad.power,ad.drive,ad.transmission]);
   }
-  if (position) await client.query('UPDATE showcase_state SET revision=revision+1 WHERE id=1');
+  await client.query('UPDATE showcase_state SET revision=revision+1 WHERE id=1');
 }
 
 export async function seedPortableCatalog(db, root, storage) {
@@ -178,7 +200,7 @@ export async function seedPortableCatalog(db, root, storage) {
           await upgradeCover(client,root,storage,copied);
           await retireExamples(client);
         }
-        return seedShowcase(client,root,storage,copied);
+        return;
       }
       await client.query("INSERT IGNORE INTO portable_seeds VALUES ('demo-911-gt3-touring-v1')");
       await mkdir(storage, { recursive: true });
@@ -198,12 +220,13 @@ export async function seedPortableCatalog(db, root, storage) {
         await client.query('INSERT INTO photos (id,vehicle_id,storage_key,alt,cover,width,height) VALUES ($1,$2,$3,$4,true,$5,$6)',
           [randomUUID(),id,photo.key,photo.alt || name + ', imagen de referencia',photo.width,photo.height]);
       }
-      await seedShowcase(client,root,storage,copied);
     });
+    copied.length = 0;
+    await seedDemoConfigurator(db, root);
+    await transaction(db, client => seedShowcase(client,root,storage,copied));
   } catch (error) {
     await Promise.all(copied.map(file => rm(file,{force:true})));
     throw error;
   }
-  await seedDemoConfigurator(db, root);
   await seedReferenceConfigurators(db, root);
 }

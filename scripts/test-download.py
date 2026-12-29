@@ -116,10 +116,10 @@ def verify_catalog(page):
     expect(showcase.locator(".cm-feature-model:visible")).to_have_attribute("href", "#autos/ficha/porsche-911")
     expect(showcase.locator(".cm-slide[data-visible=true]")).to_have_count(1)
     expect(showcase.locator(".cm-show-model:visible")).to_have_text("911 GT3 Touring")
-    active_porsche = showcase.locator('.cm-slide[data-visible=true] img[src$="/media/porsche-sunset-1600.webp"]')
+    active_porsche = showcase.locator('.cm-slide[data-visible=true] img[src$="/media/showcase/911-1600.webp"]')
     expect(active_porsche).to_be_visible()
     showcase.get_by_role("button", name="Vehículo siguiente").click()
-    expect(showcase.locator(".cm-feature-model:visible")).to_have_attribute("href", "#autos/ficha/ford-mustang")
+    expect(showcase.locator(".cm-feature-model:visible")).to_have_attribute("href", "#autos/ficha/mercedes-a200-progressive")
     expect(showcase.locator(".cm-slide[data-visible=true]")).to_have_count(1)
     showcase.get_by_role("button", name="Vehículo anterior").click()
     expect(showcase.locator(".cm-feature-model:visible")).to_have_attribute("href", "#autos/ficha/porsche-911")
@@ -256,10 +256,10 @@ def verify_browser_context(context, url):
         const expected = mobileSource ? new URL(mobileSource.srcset, document.baseURI).href : img.src
         return img.complete && img.naturalWidth > 0 && img.currentSrc === expected
     })""")
-    mobile_porsche = page.locator('.cm-hero img[src$="/media/porsche-sunset-1600.webp"]')
+    mobile_porsche = page.locator('.cm-hero img[src$="/media/showcase/911-1600.webp"]')
     expect(mobile_porsche).to_have_count(1)
     assert urlsplit(mobile_porsche.evaluate("img => img.currentSrc")).path.endswith(
-        "/media/porsche-sunset-800.webp")
+        "/media/showcase/911-800.webp")
     page.goto(url)
     verify_brand_navigation(page)
     menu = page.locator(".menu-toggle")

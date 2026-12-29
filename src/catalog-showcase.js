@@ -5,6 +5,26 @@ import { imageUrl } from './catalog-data.js'
 import { referenceShowcase } from './reference-vehicles.js'
 import './showroom.css'
 
+// Studio cutouts have transparent corners, so they cannot fill a photo frame.
+// Sample only two pixels from local uploads, never the full-resolution bitmap.
+function framing(img) {
+  const ratio = img.naturalWidth / img.naturalHeight
+  if (ratio < 1.6) return 'portrait'
+  if (location.protocol !== 'file:' && new URL(img.currentSrc).origin === location.origin) {
+    const sample = document.createElement('canvas')
+    sample.width = 2
+    sample.height = 1
+    const ctx = sample.getContext('2d')
+    if (ctx) {
+      ctx.drawImage(img, 0, 0, 1, 1, 0, 0, 1, 1)
+      ctx.drawImage(img, img.naturalWidth-1, 0, 1, 1, 1, 0, 1, 1)
+      const pixels = ctx.getImageData(0, 0, 2, 1).data
+      if (!pixels[3] && !pixels[7]) return 'cutout'
+    }
+  }
+  return ratio > 2.1 ? 'wide' : 'landscape'
+}
+
 export function demoShowcase(vehicles, maker) {
   return referenceShowcase.flatMap(ad => {
     const vehicle = vehicles.find(v => v.id === ad.id)
@@ -46,11 +66,15 @@ export function initCatalogShowcase(container, cards, slides, start = 0) {
     picture.className = 'cm-slide'
     const model = [slide.name, slide.version].filter(Boolean).join(' ')
     const source = document.createElement('source')
-    source.media = '(max-width:600px)'
+    source.media = '(max-width:480px) and (max-resolution:1.5dppx)'
     source.srcset = slide.photo.small || slide.photo.src
     const img = document.createElement('img')
     img.alt = slide.brandName + ' ' + model
     img.fetchPriority = i === index ? 'high' : 'low'
+    img.onload = () => {
+      picture.dataset.frame = framing(img)
+      picture.style.setProperty('--road', 'url(' + JSON.stringify(img.currentSrc) + ')')
+    }
     img.src = slide.photo.src
     img.onerror = () => {
       const fallback = document.createElement('span')
@@ -81,12 +105,12 @@ export function initCatalogShowcase(container, cards, slides, start = 0) {
     actions.className = 'cm-hero-actions'
     const href = '#autos/ficha/' + encodeURIComponent(slide.id)
     if (slide.configuratorUrl) {
-      actions.innerHTML = `<a class="pill-button button-dark cm-config">Configurar ${catalogIcon('arrow-right')}</a>`
+      actions.innerHTML = `<a class="pill-button button-light cm-config">Configurar ${catalogIcon('arrow-right')}</a>`
       actions.firstElementChild.href = href + '/configurar'
     }
     const link = document.createElement('a')
     link.href = href
-    link.className = slide.configuratorUrl ? 'text-link cm-feature-model' : 'pill-button button-dark cm-feature-model'
+    link.className = slide.configuratorUrl ? 'text-link cm-feature-model' : 'pill-button button-light cm-feature-model'
     link.innerHTML = 'Ver ficha técnica ' + catalogIcon('arrow-up-right')
     actions.append(link)
     info.append(actions)
@@ -94,7 +118,8 @@ export function initCatalogShowcase(container, cards, slides, start = 0) {
     picture.dataset.visible = String(i === index)
     picture.setAttribute('aria-hidden', String(i !== index))
     info.setAttribute('aria-hidden', String(i !== index))
-    return {picture, info, lines: [...info.children]}
+    const lines = [...info.children].filter(node => node !== specs).concat([...specs.children])
+    return {picture, info, lines}
   })
 
   function display() {
@@ -131,13 +156,13 @@ export function initCatalogShowcase(container, cards, slides, start = 0) {
         old.picture.dataset.visible = 'false'
         gsap.set([old.picture, next.picture, ...next.lines, ...old.lines], {clearProps: 'transform,opacity'})
       } })
-      const travel = {duration:.78, ease:'power3.inOut'}
+      const travel = {duration:.92, ease:'power3.inOut'}
       sequence.to(old.picture, {...travel, xPercent:-100 * direction}, 0)
         .fromTo(next.picture, {xPercent:100 * direction}, {...travel, xPercent:0}, 0)
-        .to(old.lines, {x:-7 * direction, opacity:0, duration:.24, ease:'power2.in'}, .09)
-        .call(swap, [], .39)
-        .fromTo(next.lines, {x:10 * direction, opacity:0},
-          {x:0, opacity:1, stagger:.04, duration:.32, ease:'power2.out', immediateRender:false}, .39)
+        .to(old.lines, {y:-5, opacity:0, duration:.24, ease:'power2.in'}, .13)
+        .call(swap, [], .46)
+        .fromTo(next.lines, {y:9, opacity:0},
+          {y:0, opacity:1, stagger:.045, duration:.38, ease:'power2.out', immediateRender:false}, .46)
     }
     schedule()
   }
@@ -152,11 +177,11 @@ export function initCatalogShowcase(container, cards, slides, start = 0) {
   })
   if (slides.length > 1) {
     let touch
-    scene.addEventListener('touchstart', event => {
+    hero.addEventListener('touchstart', event => {
       touch = event.touches.length === 1 ? event.touches[0] : null
       clearTimeout(timer)
     }, {passive:true})
-    scene.addEventListener('touchend', event => {
+    hero.addEventListener('touchend', event => {
       if (!touch) return
       const end = event.changedTouches[0]
       const dx = end.clientX - touch.clientX
@@ -164,7 +189,7 @@ export function initCatalogShowcase(container, cards, slides, start = 0) {
       else schedule()
       touch = null
     }, {passive:true})
-    scene.addEventListener('touchcancel', schedule)
+    hero.addEventListener('touchcancel', () => { touch = null; schedule() })
   }
   hero.addEventListener('pointerenter', schedule)
   hero.addEventListener('pointerleave', schedule)
@@ -203,9 +228,9 @@ export function initCatalogShowcase(container, cards, slides, start = 0) {
       if (fresh && index !== 0) change(-index, false)
       if (fresh && !reduced()) {
         entrance?.progress(1).kill()
-        entrance = gsap.from(views[index].picture, {
-          xPercent: 6, opacity: 0, duration: .62, ease: 'power3.out', clearProps: 'opacity,transform',
-        })
+        entrance = gsap.timeline({defaults:{ease:'power3.out',clearProps:'opacity,transform'}})
+          .from(views[index].picture, {opacity:0, duration:.55})
+          .from(views[index].lines, {opacity:0,y:9,duration:.4,stagger:.045}, .12)
       }
       schedule()
     },

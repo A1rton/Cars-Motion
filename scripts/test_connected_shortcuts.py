@@ -82,9 +82,9 @@ def verify_connected(package):
             assert len(admin) == 11 and {v['id'] for v in admin} == {v['id'] for v in public}
             ads = api('/api/public/vehicles?view=catalog&facets=true')['showcase']
             edition = api('/api/admin/showcase')
-            assert [s['id'] for s in ads] == ['porsche-911', 'ford-mustang', 'lexus-ls300h']
+            assert [s['id'] for s in ads] == ['porsche-911', 'mercedes-a200-progressive', 'ford-mustang']
             assert [a['vehicleId'] for a in edition['applied']['images']] == [s['id'] for s in ads]
-            for ad, asset in zip(ads, ['porsche-sunset', 'mustang', 'lexus']):
+            for ad, asset in zip(ads, ['showcase/911', 'showcase/a200', 'showcase/mustang']):
                 for field, width in [('src', 1600), ('small', 800)]:
                     path = ad['photo'][field]
                     assert path.startswith('/media/showcase/')

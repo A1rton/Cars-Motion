@@ -42,7 +42,9 @@ Esta síntesis registra el criterio disponible y la evidencia que otro integrant
 
 **Requisito aprobado.** Se reemplaza la selección automática de portadas por una selección editorial ordenada, con imágenes publicitarias propias. La marca, el modelo, la versión y los destinos corresponden a la publicación elegida. Descripción y especificaciones promocionales se editan manualmente en el anuncio y nunca se deducen de la foto. Mantener autoguardado por cuenta, revisión de conflictos y publicación explícita. [Flujo del empleado](producto-y-diseno.md) y [contrato](../../backend/API.md#más-vendidos).
 
-**En revisión.** La demo utiliza las tomas locales del 911 al atardecer, Mustang y Lexus. La denominación del Lexus sigue pendiente de confirmación, sin asignar especificaciones. La instalación solo incorpora ejemplos de inventario coincidentes una vez. [Pruebas de servidor](../../backend/test/showcase.test.ts) y [recorrido de navegador](../../backend/test/showcase.browser.ts).
+**Composición aprobada.** Las fotos publicitarias del Porsche 911, Mercedes-Benz A 200 Progressive 2023 y Ford Mustang ocupan el fondo de Autos con controles y datos superpuestos. La vista previa comparte la distribución y el desplazamiento horizontal. El encuadre móvil reserva la parte superior para el auto.
+
+**Actualización de la demo.** Se sustituyen únicamente los tres ejemplos intactos de la primera edición, verificando revisión, selección, archivos y ausencia de borradores. Se conservan las ediciones propias, incluso una selección vacía. El Lexus sigue disponible en el inventario. [Pruebas de servidor](../../backend/test/showcase.test.ts) y [recorrido de navegador](../../backend/test/showcase.browser.ts).
 
 ## Pendientes verificados
 
