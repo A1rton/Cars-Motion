@@ -104,7 +104,7 @@ async function exercise(page,label) {
   await page.locator('.footer a[href="#autos"]').first().click()
   await page.locator('.catalog-card').first().waitFor()
   check(queries.filter(q=>q.has('facets')).length===1 && !queries.some(q=>q.get('page')==='2'),label+' inventario anticipado')
-  await inspect(page,label+'-autos','.cm-title,.cm-hero,.cm-show-model,.cm-hero-actions a,.cm-show-specs,.cm-result-head,.cm-card-info,.cm-model,.cm-version,.cm-unit-price,.cm-choice')
+  await inspect(page,label+'-autos','.cm-show-brand,.cm-show-caption,.cm-hero,.cm-show-model,.cm-hero-actions a,.cm-show-specs,.cm-result-head,.cm-card-info,.cm-model,.cm-version,.cm-unit-price,.cm-choice')
   await page.locator('.cm-search').scrollIntoViewIfNeeded()
   await inspect(page,label+'-tarjetas','.cm-search input,.cm-search-row,.cm-brands,.cm-brand,.cm-page-controls')
   const mobile=await page.locator('.cm-open-filters').isVisible()

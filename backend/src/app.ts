@@ -21,9 +21,11 @@ export async function buildApp(db: Database, config: Config) {
   app.addHook('onSend', async (request, reply, payload) => {
     // Only the public preview shell can be embedded by the same-origin editor.
     const preview = request.url === '/?cfg-preview=1' || request.url === '/?showcase-preview=1';
+    const publicPage = request.routeOptions.url === '/' || request.routeOptions.url === '/index.html';
+    const fontSource = publicPage && request.url !== '/?cfg-preview=1' ? ' https://cdn.fontshare.com/wf/' : '';
     reply.header('X-Content-Type-Options', 'nosniff').header('Referrer-Policy', 'no-referrer')
       .header('X-Frame-Options', preview ? 'SAMEORIGIN' : 'DENY')
-      .header('Content-Security-Policy', "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' blob:; font-src 'self'; connect-src 'self'; frame-ancestors " + (preview ? "'self'" : "'none'") + "; base-uri 'none'; form-action 'self'");
+      .header('Content-Security-Policy', "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' blob:; font-src 'self'" + fontSource + "; connect-src 'self'; frame-ancestors " + (preview ? "'self'" : "'none'") + "; base-uri 'none'; form-action 'self'");
     if (config.NODE_ENV === 'production') reply.header('Strict-Transport-Security', 'max-age=31536000');
     return payload;
   });

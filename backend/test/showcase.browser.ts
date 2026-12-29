@@ -48,14 +48,29 @@ try {
   const before=await publicAds(), vehicle=await listing();
   assert.deepEqual(before.map((s:any)=>s.id),['porsche-911','mercedes-a200-progressive','ford-mustang']);
   await visitor.goto(origin+'/#autos');
-  await visitor.locator('.cm-slide-prev').hover();
-  await settled('911');
   const hero=visitor.locator('.cm-hero');
+  await hero.waitFor();
+  const entered=Date.now();
+  await settled('911');
+  assert.equal(await hero.locator('.cm-slide-controls,.cm-title,.cm-progress').count(),0);
+  assert.ok(await hero.locator('h2').first().evaluate(el=>getComputedStyle(el).fontFamily.startsWith('Switzer')));
+  assert.ok(!await visitor.locator('.cm-result-head h2').evaluate(el=>getComputedStyle(el).fontFamily.includes('Switzer')));
+  assert.ok(await hero.locator('.cm-slide img').nth(1).evaluate(async img=>{
+    await (img as HTMLImageElement).decode();
+    return (img as HTMLImageElement).naturalWidth>0;
+  }));
+  await visitor.waitForFunction(()=>document.querySelectorAll('.cm-slide[data-visible=true]').length===2);
+  assert.ok(Date.now()-entered>=7000,'La primera foto debe permanecer al menos siete segundos');
+  await settled('A 200');
+  await hero.hover();
+  await visitor.waitForTimeout(8100);
+  await settled('A 200');
+  await hero.press('ArrowLeft');
+  await settled('911');
+  await hero.evaluate(el=>el.blur());
   // Check the direction in the middle of the GSAP timeline, not just its destination.
   await hero.evaluate(root=>{
-    root.addEventListener('click',event=>{
-      const button=(event.target as HTMLElement).closest('button');
-      if(!button) return;
+    root.addEventListener('keydown',()=>{
       const old=root.querySelector<HTMLElement>('.cm-slide[aria-hidden=false]')!;
       delete root.dataset.travel;
       const observer=new MutationObserver(()=>{
@@ -74,7 +89,8 @@ try {
   });
   const step=async(next:boolean,model:string)=>{
     const height=await hero.evaluate(el=>el.clientHeight);
-    await hero.locator(next?'.cm-slide-next':'.cm-slide-prev').click();
+    await hero.press(next?'ArrowRight':'ArrowLeft');
+    await hero.evaluate(el=>el.blur());
     await settled(model);
     assert.equal(await hero.evaluate(el=>el.clientHeight),height);
     if(!await visitor.evaluate(()=>matchMedia('(prefers-reduced-motion: reduce)').matches))
@@ -83,6 +99,9 @@ try {
   for(const [width,height] of [[1440,900],[820,1024],[390,844],[320,568]]) {
     await visitor.setViewportSize({width,height});
     await settled('911');
+    const bannerHeight=await hero.evaluate(el=>el.clientHeight);
+    if(width<=390) assert.ok(bannerHeight<=435);
+    if(width===820) assert.ok(bannerHeight<=370);
     await shoot(visitor,'autos-'+width);
     await step(true,'A 200');
     assert.equal(await hero.locator('.cm-config:visible').getAttribute('href'),'#autos/ficha/mercedes-a200-progressive/configurar');
@@ -103,6 +122,9 @@ try {
   await step(false,'911');
   console.log('Carrusel verificado');
   await visitor.emulateMedia({reducedMotion:'reduce'});
+  await visitor.mouse.move(0,0);
+  await visitor.waitForTimeout(8100);
+  await settled('911');
   await step(true,'A 200');
   await step(true,'Mustang');
   await hero.locator('.cm-feature-model:visible').click();
