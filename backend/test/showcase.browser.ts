@@ -59,13 +59,46 @@ try {
     await (img as HTMLImageElement).decode();
     return (img as HTMLImageElement).naturalWidth>0;
   }));
+  await hero.evaluate(root=>{
+    const errors:string[]=[]
+    const done:number[]=[]
+    let sample:FrameRequestCallback
+    let travelling=false
+    let opacity:number[]=[]
+    sample=[()=>{
+      const pictures=Array.from(root.querySelectorAll<HTMLElement>('.cm-slide[data-visible=true]'))
+      const copy=root.querySelector<HTMLElement>('.cm-ad[aria-hidden=false]')
+      if(pictures.length===2) {
+        travelling=true
+        opacity=[]
+        if(copy || !root.querySelector<HTMLElement>('.cm-hero-content')!.inert) errors.push('Contenido activo en movimiento')
+      } else if(travelling && copy) {
+        const x=pictures[0].getBoundingClientRect().x
+        if(Math.abs(x-root.getBoundingClientRect().x)>1) errors.push('Imagen desalineada')
+        const lines=copy.querySelectorAll('.cm-show-brand,h2,.cm-show-caption,.cm-hero-actions,dl div')
+        lines.forEach((el,i)=>{
+          const value=Number(getComputedStyle(el).opacity)
+          if(value<opacity[i]) errors.push('Retroceso de opacidad')
+          opacity[i]=value
+        })
+        if(!pictures[0].style.transform) {
+          travelling=false
+          done.push(Array.from(root.querySelectorAll('.cm-slide')).indexOf(pictures[0]))
+          if(opacity.some(v=>v!==1)) errors.push('Entrada incompleta')
+        }
+      }
+      if(done.length<6) requestAnimationFrame(sample)
+      else root.dataset.cycles=JSON.stringify({errors,done})
+    }][0]
+    requestAnimationFrame(sample)
+  })
   await visitor.waitForFunction(()=>document.querySelectorAll('.cm-slide[data-visible=true]').length===2);
   assert.ok(Date.now()-entered>=7000,'La primera foto debe permanecer al menos siete segundos');
-  await settled('A 200');
+  await visitor.waitForFunction(()=>document.querySelector('.cm-hero')?.hasAttribute('data-cycles'),null,{timeout:60000});
+  assert.deepEqual(JSON.parse((await hero.getAttribute('data-cycles'))!),{errors:[],done:[1,2,0,1,2,0]});
+  await settled('911');
   await hero.hover();
   await visitor.waitForTimeout(8100);
-  await settled('A 200');
-  await hero.press('ArrowLeft');
   await settled('911');
   await hero.evaluate(el=>el.blur());
   // Check the direction in the middle of the GSAP timeline, not just its destination.

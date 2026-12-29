@@ -72,7 +72,7 @@ export function initCatalogShowcase(container, cards, slides, start = 0) {
   const content = find('.cm-hero-content')
   const media = matchMedia('(prefers-reduced-motion: reduce)')
   const reduced = () => media.matches || document.documentElement.classList.contains('motion-paused')
-  let index = start, timer, sequence, entrance, navigation
+  let index = start, timer, sequence, navigation, phase = 'idle'
   let inView = false, active = false, touch, hovering = false
   const cardTweens = new Set()
 
@@ -144,63 +144,99 @@ export function initCatalogShowcase(container, cards, slides, start = 0) {
       !touch && !hovering && !hero.matches(':focus-visible, :has(a:focus)')
   }
 
-  function schedule() {
+  function schedule() { armTimer(interval) }
+
+  function armTimer(delay) {
     clearTimeout(timer)
-    if (navigation?.automatic) navigation = null
-    if (slides.length < 2 || !canPlay()) return
-    // The picture element selects the same responsive source for preload and display.
-    const next = views[(index + 1) % views.length]
-    next.img.decode().catch(() => {}) // A resize can replace currentSrc during decoding.
-    timer = setTimeout(() => navigate(1, true), interval)
+    if (navigation?.automatic) {
+      navigation = null
+      phase = 'idle'
+    }
+    if (phase !== 'idle' || slides.length < 2 || !canPlay()) return
+    views[(index + 1) % views.length].img.decode().catch(() => {})
+    timer = setTimeout(() => navigate(1, true), delay)
   }
 
   async function navigate(direction, automatic = false) {
+    if (phase === 'intro' && !automatic) sequence.progress(1)
+    if (!active || phase !== 'idle' || (automatic && !canPlay())) return
     clearTimeout(timer)
+    phase = 'loading'
     const request = {automatic}
     navigation = request
     for (let offset = 1; offset < views.length; offset++) {
-      const step = direction * offset
-      const {img} = views[(index + step + views.length) % views.length]
-      // With a slow photo keep the old slide intact. Ignore stale requests
-      // after leaving Autos, pausing playback or switching direction.
-      if (automatic || !img.complete) await img.decode().catch(() => {})
-      if (!active || request !== navigation || (automatic && !canPlay())) return
-      if (img.complete && img.naturalWidth) return change(step)
-      if (!img.complete) break
+      const target = (index + direction * offset + views.length) % views.length
+      const {img} = views[target]
+      try {
+        await img.decode()
+      } catch {
+        if (request !== navigation) return
+        if (!img.complete) break // The responsive source changed.
+        continue
+      }
+      if (request !== navigation) return
+      if (automatic && !canPlay()) break
+      navigation = null
+      return change(target, direction)
     }
+    navigation = null
+    phase = 'idle'
     schedule()
   }
 
-  function change(step, animate = true) {
-    entrance?.progress(1).kill()
-    sequence?.progress(1).kill()
-    const old = views[index]
-    index = (index + step + slides.length) % slides.length
-    const next = views[index]
-    const direction = Math.sign(step)
-    const swap = () => {
-      for (const element of [old.picture, old.info]) element.setAttribute('aria-hidden', 'true')
-      for (const element of [next.picture, next.info]) element.setAttribute('aria-hidden', 'false')
-    }
-    if (animate && !reduced()) gsap.set(next.picture, {xPercent:100 * direction})
+  function select(target) {
+    const old = views[index], next = views[target]
+    old.picture.dataset.visible = 'false'
+    old.picture.setAttribute('aria-hidden', 'true')
+    old.info.setAttribute('aria-hidden', 'true')
+    index = target
     next.picture.dataset.visible = 'true'
-    if (reduced() || !animate) {
-      swap()
-      old.picture.dataset.visible = 'false'
-    } else {
-      sequence = gsap.timeline({ onComplete: () => {
-        old.picture.dataset.visible = 'false'
-        gsap.set([old.picture, next.picture, ...next.lines, ...old.lines], {clearProps: 'transform,opacity'})
-      } })
-      const travel = {duration:1.12, ease:'power3.inOut'}
-      sequence.to(old.picture, {...travel, xPercent:-100 * direction}, 0)
-        .to(next.picture, {...travel, xPercent:0}, 0)
-        .to(old.lines, {x:-10 * direction, opacity:0, duration:.26, stagger:.022, ease:'power2.in'}, .06)
-        .call(swap, [], .56)
-        .fromTo(next.lines, {x:14 * direction, opacity:0},
-          {x:0, opacity:1, stagger:.065, duration:.52, ease:'power3.out', immediateRender:false}, .56)
+    next.picture.setAttribute('aria-hidden', 'false')
+    next.info.setAttribute('aria-hidden', 'false')
+  }
+
+  function begin(state) {
+    clearTimeout(timer)
+    phase = state
+    const started = performance.now()
+    sequence = gsap.timeline({onComplete() {
+      sequence = null
+      phase = 'idle'
+      content.inert = false
+      armTimer(Math.max(0, interval - (performance.now() - started)))
+    }})
+    return sequence
+  }
+
+  function change(target, direction) {
+    if (reduced()) {
+      select(target)
+      phase = 'idle'
+      return schedule()
     }
-    schedule()
+    const old = views[index], next = views[target]
+    // Prime the incoming copy while its grid cell is still hidden. Never
+    // expose a frame at full opacity before the stagger starts.
+    content.inert = true
+    gsap.set(next.lines, {opacity:0, y:8})
+    gsap.set(next.picture, {xPercent:100 * direction})
+    const travel = {duration:1.12, ease:'power3.inOut'}
+    begin('exit')
+      .to(old.lines, {y:-8, opacity:0, duration:.25, stagger:.018, ease:'power2.in'})
+      .call(() => {
+        phase = 'travel'
+        old.info.setAttribute('aria-hidden','true')
+        next.picture.dataset.visible = 'true'
+      })
+      .to(old.picture, {...travel, xPercent:-100 * direction})
+      .to(next.picture, {...travel, xPercent:0}, '<')
+      .call(() => {
+        phase = 'entry'
+        select(target)
+        gsap.set(old.lines, {clearProps:'transform,opacity'})
+      })
+      .to(next.lines, {y:0, opacity:1, stagger:.055, duration:.48, ease:'power3.out'})
+      .set([old.picture, next.picture, ...next.lines], {clearProps:'transform,opacity'})
   }
   if (slides.length > 1) {
     hero.addEventListener('keydown', event => {
@@ -253,7 +289,6 @@ export function initCatalogShowcase(container, cards, slides, start = 0) {
   function motionChanged() {
     if (reduced()) {
       sequence?.progress(1)
-      entrance?.progress(1)
       for (const tween of cardTweens) tween.progress(1)
     }
     schedule()
@@ -266,23 +301,22 @@ export function initCatalogShowcase(container, cards, slides, start = 0) {
     watch(card) { reveal.observe(card) },
     forget(card) { reveal.unobserve(card) },
     show(fresh) {
+      if (active) return
       active = true
-      if (fresh && index !== 0) change(-index, false)
+      if (fresh && index !== 0) select(0)
       if (fresh && !reduced()) {
-        entrance?.progress(1).kill()
-        entrance = gsap.timeline({defaults:{ease:'power3.out',clearProps:'opacity,transform'}})
-          .from(views[index].picture, {opacity:.25, scale:1.045, duration:1.65})
-          .from(views[index].lines, {opacity:0, y:14, duration:.7, stagger:.085}, .28)
-      }
-      schedule()
+        begin('intro')
+          .from(views[index].picture, {opacity:.25, scale:1.045, duration:1.65, ease:'power3.out', clearProps:'opacity,transform'})
+          .from(views[index].lines, {opacity:0, y:8, duration:.7, stagger:.085, ease:'power3.out', clearProps:'opacity,transform'}, .28)
+      } else schedule()
     },
     hide() {
       active = hovering = false
       touch = null
       navigation = null
       clearTimeout(timer)
-      sequence?.progress(1).kill()
-      entrance?.progress(1).kill()
+      sequence?.progress(1)
+      phase = 'idle'
     },
     destroy() {
       this.hide()

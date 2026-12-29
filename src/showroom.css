@@ -74,6 +74,10 @@
   color:white;
   text-shadow:0 1px 6px rgb(0 0 0 / .34);
 }
+@supports (grid-template-rows:subgrid) {
+  .cm-hero-content { grid-template-rows:repeat(4,auto); }
+  .cm-ad { grid-row:1/-1; grid-template-rows:subgrid; }
+}
 .cm-show-brand, .cm-show-model, .cm-show-caption, .cm-hero-actions { grid-column:1; }
 .cm-show-brand {
   font-size:clamp(11px, .95cqw, 14px);
@@ -165,7 +169,6 @@
   .cm-ad { grid-template-columns:minmax(0,1fr); }
   @supports (grid-template-rows:subgrid) {
     .cm-hero-content { grid-template-rows:repeat(5,auto); }
-    .cm-ad { grid-row:1/-1; grid-template-rows:subgrid; }
     .cm-show-specs { align-self:start; }
   }
   #autos-catalogo .cm-show-model { font-size:clamp(25px,7.5cqw,32px); margin:4px 0 6px; }
