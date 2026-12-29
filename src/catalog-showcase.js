@@ -6,7 +6,7 @@ import { referenceShowcase } from './reference-vehicles.js'
 import { connected } from './public-inventory.js'
 import './showroom.css'
 
-const interval = 7500
+const slideHoldMs = 2500
 
 // Switzer Variable, Indian Type Foundry. WOFF2 served directly by Fontshare
 // (https://api.fontshare.com/v2/css?f[]=switzer@1&display=swap).
@@ -144,9 +144,7 @@ export function initCatalogShowcase(container, cards, slides, start = 0) {
       !touch && !hovering && !hero.matches(':focus-visible, :has(a:focus)')
   }
 
-  function schedule() { armTimer(interval) }
-
-  function armTimer(delay) {
+  function schedule() {
     clearTimeout(timer)
     if (navigation?.automatic) {
       navigation = null
@@ -154,7 +152,7 @@ export function initCatalogShowcase(container, cards, slides, start = 0) {
     }
     if (phase !== 'idle' || slides.length < 2 || !canPlay()) return
     views[(index + 1) % views.length].img.decode().catch(() => {})
-    timer = setTimeout(() => navigate(1, true), delay)
+    timer = setTimeout(() => navigate(1, true), slideHoldMs)
   }
 
   async function navigate(direction, automatic = false) {
@@ -198,12 +196,11 @@ export function initCatalogShowcase(container, cards, slides, start = 0) {
   function begin(state) {
     clearTimeout(timer)
     phase = state
-    const started = performance.now()
     sequence = gsap.timeline({onComplete() {
       sequence = null
       phase = 'idle'
       content.inert = false
-      armTimer(Math.max(0, interval - (performance.now() - started)))
+      schedule()
     }})
     return sequence
   }

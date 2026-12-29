@@ -50,7 +50,6 @@ try {
   await visitor.goto(origin+'/#autos');
   const hero=visitor.locator('.cm-hero');
   await hero.waitFor();
-  const entered=Date.now();
   await settled('911');
   assert.equal(await hero.locator('.cm-slide-controls,.cm-title,.cm-progress').count(),0);
   assert.ok(await hero.locator('h2').first().evaluate(el=>getComputedStyle(el).fontFamily.startsWith('Switzer')));
@@ -62,6 +61,8 @@ try {
   await hero.evaluate(root=>{
     const errors:string[]=[]
     const done:number[]=[]
+    const holdTimes:number[]=[]
+    let settledAt=0
     let sample:FrameRequestCallback
     let travelling=false
     let opacity:number[]=[]
@@ -69,6 +70,7 @@ try {
       const pictures=Array.from(root.querySelectorAll<HTMLElement>('.cm-slide[data-visible=true]'))
       const copy=root.querySelector<HTMLElement>('.cm-ad[aria-hidden=false]')
       if(pictures.length===2) {
+        if(!travelling && settledAt) holdTimes.push(performance.now()-settledAt)
         travelling=true
         opacity=[]
         if(copy || !root.querySelector<HTMLElement>('.cm-hero-content')!.inert) errors.push('Contenido activo en movimiento')
@@ -83,19 +85,24 @@ try {
         })
         if(!pictures[0].style.transform) {
           travelling=false
+          settledAt=performance.now()
           done.push(Array.from(root.querySelectorAll('.cm-slide')).indexOf(pictures[0]))
           if(opacity.some(v=>v!==1)) errors.push('Entrada incompleta')
         }
       }
       if(done.length<6) requestAnimationFrame(sample)
-      else root.dataset.cycles=JSON.stringify({errors,done})
+      else root.dataset.cycles=JSON.stringify({errors,done,holdTimes})
     }][0]
     requestAnimationFrame(sample)
   })
   await visitor.waitForFunction(()=>document.querySelectorAll('.cm-slide[data-visible=true]').length===2);
-  assert.ok(Date.now()-entered>=7000,'La primera foto debe permanecer al menos siete segundos');
   await visitor.waitForFunction(()=>document.querySelector('.cm-hero')?.hasAttribute('data-cycles'),null,{timeout:60000});
-  assert.deepEqual(JSON.parse((await hero.getAttribute('data-cycles'))!),{errors:[],done:[1,2,0,1,2,0]});
+  const {errors:transitionErrors,done,holdTimes}=JSON.parse((await hero.getAttribute('data-cycles'))!);
+  assert.deepEqual(transitionErrors,[]);
+  assert.deepEqual(done,[1,2,0,1,2,0]);
+  assert.equal(holdTimes.length,5);
+  // El tiempo hasta el desplazamiento incluye los 2,50 s de lectura y la salida de los textos.
+  for (const elapsed of holdTimes) assert.ok(elapsed>=2450 && elapsed<4300,`Espera antes del desplazamiento: ${elapsed} ms`);
   await settled('911');
   await hero.hover();
   await visitor.waitForTimeout(8100);
