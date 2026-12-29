@@ -1,4 +1,5 @@
 import { loadBrands, publicData } from './public-inventory.js'
+import { editorialVehiclePhoto } from './editorial-vehicle-photo.js'
 
 export function mountPublicHome(signal, refreshLayout, renderEmblems) {
   const selection = document.querySelector('#seleccion')
@@ -15,6 +16,7 @@ export function mountPublicHome(signal, refreshLayout, renderEmblems) {
   let controller
 
   function renderSelection(items) {
+    let hasIllustrations = false
     const links = items.map(unit => {
       const link = document.createElement('a')
       link.className = 'vehicle-tile inventory-tile'
@@ -22,12 +24,19 @@ export function mountPublicHome(signal, refreshLayout, renderEmblems) {
       link.dataset.category = unit.category || ''
       link.innerHTML = '<span class="tile-media"><span class="tile-expand" aria-hidden="true">↗</span></span><span class="tile-caption"><span></span><span></span></span>'
       const media = link.querySelector('.tile-media')
-      const photo = unit.images[0]
+      const illustration = editorialVehiclePhoto(unit)
+      const photo = illustration || unit.images[0]
       if (photo) {
         const img = document.createElement('img')
         img.loading = 'lazy'
-        img.src = photo.small
+        img.src = photo.small || photo.src
         img.alt = photo.alt
+        if (illustration) {
+          hasIllustrations = true
+          img.className = 'tile-editorial'
+          img.srcset = illustration.small + ' 800w, ' + illustration.src + ' 1600w'
+          img.sizes = '(max-width: 600px) 90vw, (max-width: 1000px) 44vw, 29vw'
+        }
         media.prepend(img)
       } else {
         const placeholder = document.createElement('span')
@@ -58,7 +67,8 @@ export function mountPublicHome(signal, refreshLayout, renderEmblems) {
       }
       filters.append(button)
     }
-    note.textContent = items.length ? '' : 'Todavía no hay destacados publicados.'
+    note.textContent = hasIllustrations ? 'La selección incluye imágenes ilustrativas.' : ''
+    if (!items.length) note.textContent = 'Todavía no hay destacados publicados.'
     refreshLayout()
   }
 

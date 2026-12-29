@@ -2,7 +2,7 @@ import { prepareButtonMotion } from './button-motion.js'
 import { fields, ranges, conditionNames, known, validPrice, matchesFilters, labelFor, normalize, collator } from './catalog-filters.js'
 import { Flip } from 'gsap/Flip'
 import { loadVehicles, money, offerText } from './public-inventory.js'
-import { initCatalogShowcase } from './catalog-showcase.js'
+import { demoShowcase, initCatalogShowcase } from './catalog-showcase.js'
 import { catalogIcon as icon } from './catalog-icons.js'
 import './catalog.css'
 
@@ -105,7 +105,8 @@ export function initCatalog(container, { navigateBrand, brands, vehicles, invent
   }
   const cards = new Map(vehicles.map(vehicle => [vehicle.id, createCard(vehicle)]))
   let currentItems = vehicles
-  const showcase = initCatalogShowcase(container, cards, inventory?.showcase || vehicles, maker, connected)
+  const slides = connected ? inventory?.showcase || [] : demoShowcase(vehicles, maker)
+  const showcase = initCatalogShowcase(container, cards, slides)
   const pages = find('.cm-pages')
   const failed = find('.cm-failed')
   const grid = find('.cm-grid')

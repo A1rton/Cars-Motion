@@ -55,7 +55,7 @@ async function fixture(page) {
     const result=selected ? items.slice(1,2) : second ? items.slice(-1)
       : [...items,...Array.from({length:13},(_,i)=>vehicle(1,10+i))]
     await route.fulfill({json:{items:result,total:selected?1:19,page:second?2:1,limit:18,
-      ...(query.has('facets') ? {facets,showcase:items.slice(0,1)}:{})}})
+      ...(query.has('facets') ? {facets,showcase:[{...items[0],photo:{src:'/media/mustang-1600.webp'}}]}:{})}})
   })
   return {photos,queries}
 }
@@ -104,7 +104,7 @@ async function exercise(page,label) {
   await page.locator('.footer a[href="#autos"]').first().click()
   await page.locator('.catalog-card').first().waitFor()
   check(queries.filter(q=>q.has('facets')).length===1 && !queries.some(q=>q.get('page')==='2'),label+' inventario anticipado')
-  await inspect(page,label+'-autos','.cm-title,.cm-hero,.cm-show-model,.cm-hero-actions a,.cm-show-specs,.cm-result-head,.cm-card-info,.cm-model,.cm-version,.cm-unit-price,.cm-choice')
+  await inspect(page,label+'-autos','.cm-show-brand,.cm-show-caption,.cm-hero,.cm-show-model,.cm-hero-actions a,.cm-show-specs,.cm-result-head,.cm-card-info,.cm-model,.cm-version,.cm-unit-price,.cm-choice')
   await page.locator('.cm-search').scrollIntoViewIfNeeded()
   await inspect(page,label+'-tarjetas','.cm-search input,.cm-search-row,.cm-brands,.cm-brand,.cm-page-controls')
   const mobile=await page.locator('.cm-open-filters').isVisible()

@@ -62,7 +62,7 @@ export async function api(path: string, method = 'GET', body?: unknown, signal?:
       response.status >= 500 ? 'El servidor no pudo responder. Volvé a intentar.' : 'No se pudo completar la operación.');
     throw Object.assign(new Error(message), { status: response.status, details: result?.details, code: result?.code });
   }
-  if (method !== 'GET' && !/\/configurator\/(preview|copy|photos)$/.test(path) && /^admin\/(vehicles|photos|brands|models|versions|categories|branches|contact)(\/|$)/.test(path)) {
+  if (method !== 'GET' && !/\/configurator\/(preview|copy|photos)$/.test(path) && /^admin\/(vehicles|photos|brands|models|versions|categories|branches|contact|showcase\/publish)(\/|$)/.test(path)) {
     inventoryUpdates?.postMessage('updated');
   }
   return result;

@@ -173,16 +173,7 @@ export async function listVehicles(db: Database, query: unknown, isPublic: boole
   if (!catalog) return result;
   const facets = catalog.extra.facets && result.total > result.limit
     ? await catalogFacets(db, vehicleFrom + ' WHERE ' + publicCondition) : undefined;
-  let showcase;
-  if (facets) {
-    const highlights = await db.query(`${vehicleSelect} WHERE ${publicCondition}
-      AND (EXISTS (SELECT 1 FROM photos p WHERE p.vehicle_id=v.id)
-        OR EXISTS (SELECT 1 FROM vehicle_configurators c WHERE ${visibleConfigurator}))
-      ORDER BY (v.id='mercedes-a200-progressive' AND has_configurator) DESC,
-        v.featured DESC, v.updated_at DESC, v.id LIMIT 3`);
-    showcase = await attachPhotos(db, highlights.rows);
-  }
-  return { ...result, facets, cards: true, showcase };
+  return { ...result, facets, cards: true, includeShowcase: !!catalog.extra.facets };
 }
 
 export async function registerInventory(app: FastifyInstance, db: Database, cleanPhotos: () => Promise<void>) {
@@ -335,6 +326,7 @@ export async function registerInventory(app: FastifyInstance, db: Database, clea
         ON DUPLICATE KEY UPDATE storage_key=storage_garbage.storage_key`, [id]);
       await client.query(`INSERT IGNORE INTO storage_garbage (storage_key)
         SELECT storage_key FROM configurator_photos WHERE vehicle_id=$1`, [id]);
+      await client.query('INSERT IGNORE INTO storage_garbage (storage_key) SELECT storage_key FROM showcase_entries WHERE vehicle_id=$1',[id]);
       await client.query('DELETE FROM vehicles WHERE id=$1', [id]);
       await audit(client, request.user!.id, 'vehicle.delete', id, before);
     });

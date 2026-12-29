@@ -1,5 +1,7 @@
 import { revealContent } from './content-motion.js'
 import { initCatalog } from './catalog.js'
+import { initCatalogShowcase } from './catalog-showcase.js'
+import { prepareButtonMotion } from './button-motion.js'
 import { mountConfigurator } from './configurator.js'
 import { initDetail } from './vehicle-detail.js'
 import { connected, loadBrands, loadVehicles, publicData } from './public-inventory.js'
@@ -12,6 +14,29 @@ export function mountAutoRoutes({ signal, closeOverlays, contact, reduced, refre
   const studio = document.querySelector('#auto-configurador')
   const views = [home, listing, detail, studio]
   let configurator
+  if (window.parent !== window && location.search === '?showcase-preview=1' && location.hash === '#autos/preview') {
+    for (const view of views) view.hidden = view !== listing
+    document.body.classList.add('cm-preview')
+    const origin = location.origin
+    let preview
+    window.addEventListener('message', event => {
+      if (event.origin !== origin || event.source !== window.parent || event.data?.type !== 'showcase-preview' || preview) return
+      listing.innerHTML = '<header class="cm-hero"></header>'
+      preview = initCatalogShowcase(listing, new Map(), event.data.slides, event.data.index)
+      prepareButtonMotion(listing)
+      for (const link of listing.querySelectorAll('a')) {
+        link.target = '_blank'
+        link.rel = 'noopener'
+      }
+      preview.show(false)
+    }, {signal})
+    window.addEventListener('keydown', event => {
+      if (event.key === 'Escape') window.parent.postMessage({type:'showcase-close'},origin)
+    }, {signal})
+    signal.addEventListener('abort', () => preview?.destroy(), {once:true})
+    window.parent.postMessage({type:'showcase-ready'},origin)
+    return
+  }
   // Preview receives only the server-validated draft from its own admin frame.
   // It never queries a public vehicle, writes storage or creates a shareable URL.
   if (window.parent !== window && location.search === '?cfg-preview=1' && location.hash === '#autos/preview') {

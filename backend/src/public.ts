@@ -6,6 +6,7 @@ import { audit, type Database } from './db.js';
 import { HttpError, requireRevision } from './errors.js';
 import { listVehicles, findVehicle, publicCondition } from './inventory.js';
 import { contact, slug } from './validation.js';
+import { publishedShowcase } from './showcase.js';
 
 export function whatsappLink(row: Record<string, any>, settings: Record<string, any>, site: string) {
   const phone = row.branch_whatsapp || settings.whatsapp;
@@ -80,7 +81,8 @@ export async function registerPublic(app: FastifyInstance, db: Database, config:
   app.get('/api/public/vehicles', async request => {
     const result = await listVehicles(db, request.query, true);
     if ('cards' in result) {
-      return { ...result, items: result.items.map(publicCard), showcase: result.showcase?.map(publicCard) };
+      const {includeShowcase, ...catalog} = result;
+      return { ...catalog, items: result.items.map(publicCard), showcase: includeShowcase ? await publishedShowcase(db) : undefined };
     }
     const settings = (await db.query('SELECT * FROM contact_settings')).rows[0];
     return { ...result, items: result.items.map(row => publicVehicle(row, settings, config.PUBLIC_SITE_URL)) };
