@@ -1,3 +1,4 @@
+import { modelTitle, publicVersion } from '../backend/src/catalog-labels.ts'
 import Swiper from 'swiper'
 import 'swiper/css'
 import { money, offerText } from './public-inventory.js'
@@ -86,7 +87,7 @@ function renderSpecifications(section, vehicle) {
     ]])
   }
   groups.push(['Especificaciones', [
-    ['Carrocería', vehicle.category], [vehicle.condition ? 'Color' : 'Color de la imagen', vehicle.color], ['Combustible', vehicle.fuel],
+    ['Denominación', vehicle.reference], ['Carrocería', vehicle.category], [vehicle.condition ? 'Color' : 'Color de la imagen', vehicle.color], ['Combustible', vehicle.fuel],
     ['Motor', vehicle.engine], ['Potencia', withUnit(vehicle.power, 'CV')],
     ['Transmisión', vehicle.transmission], ['Tracción', vehicle.drive],
     ['Control de tracción', vehicle.tractionControl], ['Dirección', vehicle.steering],
@@ -102,7 +103,7 @@ function renderSpecifications(section, vehicle) {
     if (Array.isArray(vehicle[key])) groups.push([title, vehicle[key].map(fact => [fact.label, fact.value])])
   }
   groups.push(['Información comercial', [
-    ['Año', vehicle.condition === 'new' ? vehicle.year?.toString() : null],
+    ['Año', vehicle.condition === 'new' && !vehicle.demo ? vehicle.year?.toString() : null],
     ['Garantía', vehicle.condition === 'new' ? vehicle.warranty : null],
     ['Disponibilidad', vehicle.availabilityLabel], ['Sucursal', vehicle.location],
     ['Financiación', vehicle.financing], ['Entrega inmediata', vehicle.immediate],
@@ -124,7 +125,7 @@ function renderSpecifications(section, vehicle) {
   }
 }
 
-export function initDetail(container, { back, contact }) {
+export function initDetail(container, { back }) {
   container.innerHTML = `
     <div class="vd-shell">
       <div class="vd-nav">
@@ -230,7 +231,7 @@ export function initDetail(container, { back, contact }) {
     }
     setCredit(find('.vd-credit'), image)
     if (dialog.open) {
-      find('.vd-light-photo').src = image.src
+      find('.vd-light-photo').src = slides.children[index].firstElementChild.src
       find('.vd-light-photo').alt = image.alt
       find('.vd-light-counter').textContent = label
       setCredit(find('.vd-light-credit'), image)
@@ -283,13 +284,16 @@ export function initDetail(container, { back, contact }) {
     find('.vd-maker img').hidden = !brand?.logo
     if (brand?.logo) find('.vd-maker img').src = brand.logo
     find('.vd-maker span').textContent = maker
-    find('.vd-name').textContent = model.name
-    find('.vd-name').classList.toggle('vd-long-name', model.name.length > 36)
-    find('#vd-view-title').textContent = maker + ' ' + model.name
+    const title = modelTitle(model.name,model.version)
+    const combined = model.reference?.toLowerCase().startsWith(model.name.toLowerCase() + ' ')
+    const heading = combined ? title : model.name
+    find('.vd-name').textContent = heading
+    find('.vd-name').classList.toggle('vd-long-name', heading.length > 28)
+    find('#vd-view-title').textContent = maker + ' ' + title
     const isNew = model.condition === 'new'
     const isUsed = model.condition === 'used'
     const isListing = isNew || isUsed
-    const version = model.reference || model.version
+    const version = combined ? '' : publicVersion(model.version)
     find('.vd-version').textContent = version || ''
     find('.vd-version').hidden = !version
     find('.vd-condition').textContent = isListing ? [isNew ? 'Nuevo' : 'Usado', model.availabilityLabel].filter(Boolean).join(' · ') : 'Modelo de referencia'
@@ -347,7 +351,7 @@ export function initDetail(container, { back, contact }) {
       configure.href = '#autos/ficha/' + encodeURIComponent(model.id) + '/configurar'
       configure.insertAdjacentHTML('beforeend', icon('arrow-right'))
       actions.append(configure)
-    } else if (isNew && model.configurations?.length) {
+    } else if (consult && isNew && model.configurations?.length) {
       const options = document.createElement('select')
       const label = element('label', 'vd-configuration', 'Configurar vehículo')
       options.add(new Option('Elegí una combinación', ''))
@@ -362,14 +366,7 @@ export function initDetail(container, { back, contact }) {
       }
     }
     if (consult) addAction('Consultar por WhatsApp', consult)
-    else if (isListing) actions.append(element('p', 'vd-contact-status', 'WhatsApp sin configurar.'))
-    else {
-      const inquiry = element('button', 'vd-contact pill-button button-dark', 'Consultar por este modelo')
-      inquiry.type = 'button'
-      inquiry.insertAdjacentHTML('beforeend', icon('arrow-right'))
-      inquiry.onclick = () => contact(inquiry, model)
-      actions.append(inquiry)
-    }
+    actions.hidden = !actions.childElementCount
     renderSpecifications(find('.vd-specs'), model)
     prepareButtonMotion(container)
     slides.replaceChildren()
@@ -389,6 +386,18 @@ export function initDetail(container, { back, contact }) {
       const photo = element('img', 'vd-photo')
       photo.alt = image.alt
       photo.decoding = 'async'
+      photo.onerror = () => {
+        if (model !== vehicle || !slides.contains(photo)) return
+        if (image.small && image.small !== image.src && photo.getAttribute('src') !== image.small) {
+          photo.src = image.small
+          return
+        }
+        // Drop only the unusable view for this visit. Leave the stored gallery untouched.
+        const remaining = model.images.filter(item => item !== image)
+        const active = model.images[slider.activeIndex]
+        show({...vehicle,images:remaining},brands)
+        if (remaining.includes(active)) slider.slideTo(remaining.indexOf(active),0)
+      }
       if (image.width && image.height) { photo.width = image.width; photo.height = image.height }
       const slide = element('div', 'swiper-slide')
       slide.setAttribute('role', 'group')

@@ -95,7 +95,7 @@ def verify_connected(package):
             sheets = {file.stem: json.loads(file.read_text(encoding='utf-8'))
                       for file in (package / 'shared/configurators').glob('*.json')}
             assert len(sheets) >= 10
-            assert {v['id'] for v in public if v['configuratorUrl']} == set(sheets)
+            assert all(v['configuratorUrl'] is None for v in public)
             for v in public:
                 if (definition := sheets.get(v['id'])) is not None:
                     published = api('/api/public/vehicles/' + v['id'] + '/configurator')
@@ -107,7 +107,7 @@ def verify_connected(package):
                                  {'revision': published['revision'], 'selected': standard})
                     assert result['estimated'] and result['total'] == definition['basePrice']
                 if v['id'] == 'mercedes-a200-progressive':
-                    assert v['condition'] == 'new' and v['configuratorUrl']
+                    assert v['condition'] == 'new' and v['configuratorUrl'] is None
                     config = api('/api/public/vehicles/' + v['id'] + '/configurator')
                     assert config['definition']['estimated'] and not v['images']
                     continue

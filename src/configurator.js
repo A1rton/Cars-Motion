@@ -4,6 +4,7 @@ import { prepareButtonMotion } from './button-motion.js'
 import { brands, demoDefinition } from './catalog-data.js'
 import { publicData, money } from './public-inventory.js'
 import { standardSelection, changeSelection, previewQuote } from './configurator-selection.js'
+import { modelTitle } from '../backend/src/catalog-labels.ts'
 import { customerOptions } from '../backend/src/commercial-options.ts'
 import { createScene, wheelThumbnail } from './configurator-scene.js'
 import { createPriceDisplay } from './configurator-price.js'
@@ -158,8 +159,8 @@ export function mountConfigurator(root, vehicle, { connected, reduced, preview: 
       link.target = '_blank'
       link.rel = 'noopener noreferrer'
     }
-    const reason = draft ? 'Vista previa · Sin envío de consulta' : 'WhatsApp no disponible'
-    contact.replaceChildren(valid ? link : element('p', 'cfg-unavailable', reason))
+    if (valid) contact.append(link)
+    else if (draft) contact.append(element('p', 'cfg-unavailable', 'Vista previa · Sin envío de consulta'))
     prepareButtonMotion(contact)
   }
   function unavailable(message, retry, label) {
@@ -372,8 +373,10 @@ export function mountConfigurator(root, vehicle, { connected, reduced, preview: 
     const preview = quote || previewQuote(definition, selected)
     const lines = new Map(preview.lines.map(line => [line.optionId, line]))
     const paint = definition.stages.find(s => s.kind === 'colors')?.options.find(o => lines.has(o.id))
-    const cover = vehicle.images?.[0]
-    scene.show(paintChosen && paint?.image ? paint.image : cover, [vehicle.name,vehicle.version,paintChosen && paint?.label].filter(Boolean).join(' · '), !stage)
+    const cover = vehicle.images?.[0] || definition.visuals?.exterior?.find(image => !image.match?.length)
+    const specific = paintChosen && paint?.image
+    const title = modelTitle(vehicle.name, vehicle.version)
+    scene.show(specific || cover, specific ? title + ' · ' + paint.label : title, !stage, specific && cover)
     const entering = !stage || renderedStage !== stage
     renderedStage = stage
     if (entering) {
@@ -440,7 +443,7 @@ export function mountConfigurator(root, vehicle, { connected, reduced, preview: 
         : {revision:1,definition:demoDefinition(vehicle.id)}
       if (!payload?.definition) throw Error('Configuración inexistente.')
       if (request.signal.aborted) return
-      find('h1').textContent = [vehicle.name, vehicle.version].filter(Boolean).join(' ')
+      find('h1').textContent = modelTitle(vehicle.name, vehicle.version)
       if (definition && revision === payload.revision && definition.basePrice === payload.definition.basePrice) {
         if (coverChanged) draw()
         validate()
@@ -461,9 +464,10 @@ export function mountConfigurator(root, vehicle, { connected, reduced, preview: 
         }
         index = oldStage ? Math.max(0,stages.findIndex(s => s.id === oldStage)) : stages.length
       }
-      find('.cfg-edition').textContent = [definition.market, definition.year, '0 km'].join(' · ')
+      const market = /^local$/i.test(definition.market?.trim()) ? '' : definition.market
+      find('.cfg-edition').textContent = [market, definition.year, '0 km'].filter(Boolean).join(' · ')
       find('.cfg-maker').textContent = [vehicle.brandName || brands.find(b => b.id === vehicle.brand)?.name || vehicle.brand,
-        definition.market, definition.year].join(' · ')
+        market, definition.year].filter(Boolean).join(' · ')
       nav.hidden = !stages.length
       nav.replaceChildren(...[...stages.map(s => s.title),'Resumen'].map((label,i) => {
         const button = element('button','',stages[i] ? stageLabel(stages[i]) : label)

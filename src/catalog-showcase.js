@@ -1,6 +1,7 @@
 import gsap from 'gsap'
 import { catalogIcon } from './catalog-icons.js'
 import { revealContent } from './content-motion.js'
+import { modelTitle } from '../backend/src/catalog-labels.ts'
 import { imageUrl } from './catalog-data.js'
 import { referenceShowcase } from './reference-vehicles.js'
 import { connected } from './public-inventory.js'
@@ -75,12 +76,24 @@ export function initCatalogShowcase(container, cards, slides, start = 0) {
   let index = start, timer, sequence, navigation, phase = 'idle'
   let inView = false, active = false, touch, hovering = false
   const cardTweens = new Set()
+  const pause = document.createElement('button')
+  pause.type = 'button'
+  pause.className = 'cm-pause'
+  pause.dataset.motionPlain = ''
+  pause.onclick = () => document.getElementById('motion-toggle').click()
+  if (slides.length > 1) hero.insertBefore(pause,content)
+  function syncPause() {
+    pause.hidden = media.matches
+    pause.setAttribute('aria-label', reduced() ? 'Reanudar animaciones' : 'Pausar animaciones')
+    pause.dataset.paused = String(reduced())
+  }
+  syncPause()
 
   // All copies share a grid cell. Even the longest entry reserves its space.
   const views = slides.map((slide, i) => {
     const picture = document.createElement('picture')
     picture.className = 'cm-slide'
-    const model = [slide.name, slide.version].filter(Boolean).join(' ')
+    const model = modelTitle(slide.name, slide.version)
     const source = document.createElement('source')
     source.media = '(max-width:480px) and (max-resolution:1.5dppx)'
     source.srcset = slide.photo.small || slide.photo.src
@@ -240,7 +253,7 @@ export function initCatalogShowcase(container, cards, slides, start = 0) {
       if (event.altKey || event.ctrlKey || event.metaKey || !['ArrowLeft','ArrowRight'].includes(event.key)) return
       event.preventDefault()
       if (event.repeat) return
-      if (event.target.closest('a')) hero.focus({preventScroll:true})
+      if (event.target.closest('a,button')) hero.focus({preventScroll:true})
       navigate(event.key === 'ArrowRight' ? 1 : -1)
     })
     hero.addEventListener('touchstart', event => {
@@ -284,6 +297,7 @@ export function initCatalogShowcase(container, cards, slides, start = 0) {
   }, {threshold: .14})
   for (const card of cards.values()) reveal.observe(card)
   function motionChanged() {
+    syncPause()
     if (reduced()) {
       sequence?.progress(1)
       for (const tween of cardTweens) tween.progress(1)

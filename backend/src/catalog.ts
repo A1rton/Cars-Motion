@@ -1,3 +1,4 @@
+import { publicVersion, searchTerms } from './catalog-labels.js';
 import { z } from 'zod';
 import type { Database } from './db.js';
 
@@ -28,25 +29,28 @@ export function filterCatalog(extra: z.infer<typeof catalogFields>, search: stri
   for (const [key, expression] of Object.entries(columns)) filter(expression + '=', extra[key as keyof typeof columns]);
   if (extra.offer) filter('v.offer=', extra.offer === 'true');
   if (extra.singleOwner) filter("v.`condition`='used' AND v.single_owner=", extra.singleOwner === 'true');
-  for (const term of search.trim().split(/\s+/).filter(Boolean)) {
-    filter(`CONCAT_WS(' ',b.name,m.name,${columns.category},ver.name) LIKE `, '%' + term.replace(/[\\%_]/g, '\\$&') + '%');
+  const searchable = ['b.name','m.name',columns.category,'ver.name']
+    .map(field => `REPLACE(REPLACE(${field},' ',''),'-','')`).join(',');
+  for (const term of searchTerms(search)) {
+    filter(`CONCAT_WS(' ',${searchable}) LIKE `, '%' + term.replace(/[\\%_]/g, '\\$&') + '%');
   }
-  return { featured: 'v.featured DESC,v.updated_at DESC', asc: 'b.name,m.name', desc: 'b.name DESC,m.name DESC' }[extra.order];
+  return { featured: 'v.featured DESC,EXISTS(SELECT 1 FROM photos p WHERE p.vehicle_id=v.id) DESC,v.updated_at DESC', asc: 'b.name,m.name', desc: 'b.name DESC,m.name DESC' }[extra.order];
 }
 
 // Return distinct choices, never entire vehicles, prices, galleries or private data.
 // Keep the hierarchy between brands, models and versions when only one page is loaded.
 export async function catalogFacets(db: Database, source: string) {
   const fields = Object.entries(columns).map(([key, expression]) => expression + ' AS ' + key);
-  const { rows } = await db.query(`SELECT DISTINCT b.id AS brand, ${fields.join(',')}, v.offer, v.currency,
+  const { rows } = await db.query(`SELECT DISTINCT b.id AS brand, ${fields.join(',')}, v.offer, v.currency, v.\`condition\`,
     CASE WHEN v.\`condition\`='used' THEN v.single_owner END AS singleOwner ${source}`);
   const models = new Map();
   const choices: Record<string, string[]> = {};
   for (const row of rows) {
-    const { brand, name, version } = row;
+    const { brand, name } = row;
+    const version = publicVersion(row.version) ? row.version : null;
     models.set(JSON.stringify([brand,name,version]), { brand, name, version });
   }
-  for (const key of ['category','fuel','transmission','steering','doors','tractionControl','offer','currency','singleOwner']) {
+  for (const key of ['condition','category','fuel','transmission','steering','doors','tractionControl','offer','currency','singleOwner']) {
     const values = new Set<string>();
     for (const row of rows) {
       if (row[key] == null || row[key] === '') continue;

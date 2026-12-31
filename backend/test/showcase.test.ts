@@ -73,7 +73,7 @@ test('Más vendidos respeta permisos, publicación, revisiones e independencia d
     const start=await publicAds();
     assert.equal(start.length,3);
     assert.equal(start[1].power,'163 CV');
-    assert.equal(start[1].configuratorUrl,'#autos/ficha/mercedes-a200-progressive/configurar');
+    assert.ok(start.every((ad:any)=>ad.configuratorUrl===null));
     const {revision:base,applied}=await send('GET',path);
     const save=async(images:unknown[],revision=0,who=owner,auth=headers)=>send('PUT',draft,
       {base,revision,owner:who,writeId:randomUUID(),payload:{images}},200,auth);

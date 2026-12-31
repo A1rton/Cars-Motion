@@ -16,6 +16,14 @@ await mkdir(capture,{recursive:true});
 const seed=await portableSeed(config.STORAGE_DIR);
 await seed(db,repo,config.STORAGE_DIR);
 const email='editor@example.test', password=randomBytes(24).toString('hex');
+// A real, optional extra must be linked in the preview and in the published ad.
+const unit = (await db.query("SELECT definition FROM vehicle_configurators WHERE vehicle_id='bmw-x2'")).rows[0];
+const definition = JSON.parse(unit.definition);
+definition.sources = [{id:'ensayo',market:'Local',title:'Prueba',consulted:'2026-12-30'}];
+definition.stages = [{id:'equipo',title:'Equipo',kind:'equipment',mode:'multiple',options:[
+  {id:'extra',label:'Adicional de ensayo',description:'',price:100,standard:false,sources:['ensayo']}
+]}];
+await db.query("UPDATE vehicle_configurators SET definition=$1 WHERE vehicle_id='bmw-x2'", [JSON.stringify(definition)]);
 await bootstrap(db,{name:'Prueba',email,password});
 const app=await buildApp(db,config);
 await app.listen({host:'127.0.0.1',port});
@@ -140,11 +148,12 @@ try {
     await visitor.setViewportSize({width,height});
     await settled('911');
     const bannerHeight=await hero.evaluate(el=>el.clientHeight);
-    if(width<=390) assert.ok(bannerHeight<=435);
+    if(width<=390) assert.ok(bannerHeight<=345, String(bannerHeight));
     if(width===820) assert.ok(bannerHeight<=370);
     await shoot(visitor,'autos-'+width);
     await step(true,'A 200');
-    assert.equal(await hero.locator('.cm-config:visible').getAttribute('href'),'#autos/ficha/mercedes-a200-progressive/configurar');
+    assert.equal(await hero.locator('.cm-config:visible').count(),0);
+    assert.equal(await hero.locator('.cm-feature-model:visible').getAttribute('href'),'#autos/ficha/mercedes-a200-progressive');
     await shoot(visitor,'a200-'+width);
     await step(true,'Mustang');
     assert.equal(await hero.locator('.cm-ad[aria-hidden=false] dd').count(),3);

@@ -6,6 +6,7 @@ import { audit, type Database } from './db.js';
 import { HttpError, requireRevision } from './errors.js';
 import { listVehicles, findVehicle, publicCondition } from './inventory.js';
 import { contact, slug } from './validation.js';
+import { publicVersion } from './catalog-labels.js';
 import { publishedShowcase } from './showcase.js';
 
 export function whatsappLink(row: Record<string, any>, settings: Record<string, any>, site: string) {
@@ -13,11 +14,11 @@ export function whatsappLink(row: Record<string, any>, settings: Record<string, 
   if (!phone) return null;
   const price = row.price === null ? '' : row.currency + ' ' + Number(row.price).toLocaleString('es-AR', { maximumFractionDigits: 2 });
   const values: Record<string, string> = {
-    marca: row.brand_name, modelo: row.name, version: row.version || '', anio: row.year?.toString() || '',
+    marca: row.brand_name, modelo: row.name, version: publicVersion(row.version), anio: row.year?.toString() || '',
     kilometraje: row.mileage === null ? '' : Number(row.mileage).toLocaleString('es-AR') + ' km',
     precio: price, id: row.id, enlace: site.replace(/#.*$/, '').replace(/\/$/, '') + '/#autos/ficha/' + row.id,
   };
-  const message = settings[row.condition === 'used' ? 'message_used' : 'message_new'].replace(/\{([^}]+)\}/g, (_: string, key: string) => values[key] || '').trim();
+  const message = settings[row.condition === 'used' ? 'message_used' : 'message_new'].replace(/\{([^}]+)\}/g, (_: string, key: string) => values[key] || '').replace(/ {2,}/g,' ').trim();
   return 'https://wa.me/' + phone.slice(1) + '?text=' + encodeURIComponent(message);
 }
 

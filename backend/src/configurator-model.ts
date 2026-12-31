@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto';
-import { customerOptions, prepareOptions } from './commercial-options.js';
+import { customerOptions, hasChoices, prepareOptions } from './commercial-options.js';
 import { z } from 'zod';
 import { HttpError } from './errors.js';
 import { slug } from './validation.js';
@@ -158,6 +158,28 @@ export function calculateQuote(config: Configurator, selected: string[]) {
   const total = Math.round(config.basePrice * 100) + cents;
   if (!Number.isSafeInteger(total)) invalid('El total excede el importe admitido.');
   return {basePrice:config.basePrice, extras:cents/100, total:total/100, currency:config.currency, estimated:config.estimated, lines};
+}
+
+export function readDefinition(row: Record<string,unknown>, id:string, draft=false) {
+  const raw = typeof row.definition === 'string' ? JSON.parse(row.definition) : row.definition;
+  const definition = parseConfigurator(raw,draft);
+  if (!draft && isExample(id,row.internal_code,definition)) {
+    return {...definition,stages:[],sources:[],visuals:{}};
+  }
+  return definition;
+}
+
+// The catalog and both showcase views use the same rules as the public endpoint.
+export function offersConfiguration(row:Record<string,any>) {
+  if (!row.definition) return false;
+  try {
+    return hasChoices(publicDefinition(readDefinition(row,row.id)).stages);
+  } catch (error) {
+    // A legacy configuration in need of repair must not hide the whole inventory.
+    if (error instanceof z.ZodError || error instanceof SyntaxError ||
+        (error instanceof HttpError && error.statusCode === 400)) return false;
+    throw error;
+  }
 }
 
 // Exact serialized outputs of previous Windows seeds. Never

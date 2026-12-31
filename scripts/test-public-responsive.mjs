@@ -97,10 +97,9 @@ async function exercise(page,label) {
   }
   await page.locator('.footer').scrollIntoViewIfNeeded()
   await inspect(page,label+'-pie','.footer-columns,.footer button,.footer-links a,.footer-signoff')
-  await page.locator('.footer [data-page=financiacion]').click()
-  await page.locator('.future-dialog[open]').waitFor()
-  await inspect(page,label+'-aviso','.future-inner,.future-back,.future-dialog .dialog-close')
-  await page.keyboard.press('Escape')
+  await page.locator('.footer [data-page=nosotros]').click()
+  await page.locator('#experiencia:focus').waitFor()
+  check(!await page.locator('[data-page=financiacion]:visible').count(),label+' destinos')
   await page.locator('.footer a[href="#autos"]').first().click()
   await page.locator('.catalog-card').first().waitFor()
   check(queries.filter(q=>q.has('facets')).length===1 && !queries.some(q=>q.get('page')==='2'),label+' inventario anticipado')

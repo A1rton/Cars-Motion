@@ -5,6 +5,7 @@ import type { FastifyInstance, FastifyRequest } from 'fastify';
 import { authorized, permit, requireWritePermission } from './auth.js';
 import { audit, type Database, type Transaction } from './db.js';
 import { HttpError, requireRevision } from './errors.js';
+import { offersConfiguration } from './configurator-model.js';
 import { catalogFacets, catalogQuery, filterCatalog } from './catalog.js';
 import { editorIdentity, inventoryQuery, slug, taxonomySchemas, vehicleCreate, vehicleEditorCreate, vehicleEditorUpdate, vehicleUpdate } from './validation.js';
 
@@ -22,11 +23,18 @@ export const visibleConfigurator = `c.vehicle_id=v.id AND v.\`condition\`='new' 
 export const vehicleFrom = `FROM vehicles v JOIN models m ON m.id=v.model_id JOIN brands b ON b.id=m.brand_id
   LEFT JOIN versions ver ON ver.id=v.version_id LEFT JOIN categories cat ON cat.id=v.category_id
   LEFT JOIN branches br ON br.id=v.branch_id`;
-export const vehicleSelect = `SELECT v.*,EXISTS(SELECT 1 FROM vehicle_configurators c WHERE ${visibleConfigurator}) AS has_configurator,m.name,b.id AS brand,b.name AS brand_name,ver.name AS version,CASE WHEN cat.active THEN cat.name END AS category,
+// Project only candidates on this page. Never include raw definitions in API rows.
+export const candidateConfiguration = `(SELECT c.definition FROM vehicle_configurators c
+  WHERE ${visibleConfigurator} AND JSON_LENGTH(c.definition,'$.stages')>0) AS definition`;
+export const vehicleSelect = `SELECT v.*,${candidateConfiguration},m.name,b.id AS brand,b.name AS brand_name,ver.name AS version,CASE WHEN cat.active THEN cat.name END AS category,
   CASE WHEN br.active THEN br.name END AS location, CASE WHEN br.active THEN br.whatsapp END AS branch_whatsapp
   ${vehicleFrom}`;
 
 async function attachPhotos(db: Database, rows: Awaited<ReturnType<Database['query']>>['rows']) {
+  for (const row of rows) {
+    row.has_configurator = offersConfiguration(row);
+    delete row.definition;
+  }
   const vehicles = new Map(rows.map(row => [row.id, Object.assign(row, { images: [] as object[] })]));
   if (!vehicles.size) return rows;
   const placeholders = [...vehicles.keys()].map((_, index) => '$' + (index + 1)).join(',');

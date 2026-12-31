@@ -4,7 +4,9 @@ import { z } from 'zod';
 import { authorized, permit } from './auth.js';
 import type { Config } from './config.js';
 import { copyTemplate, linkPhotos, uploadPhoto, verifyMedia } from './configurator-media.js';
-import { isExample, calculateQuote, editorDefinition, publicDefinition, parseConfigurator, selectedOptions, type Configurator } from './configurator-model.js';
+import { modelTitle } from './catalog-labels.js';
+import { hasChoices } from './commercial-options.js';
+import { readDefinition, calculateQuote, editorDefinition, publicDefinition, parseConfigurator, selectedOptions, type Configurator } from './configurator-model.js';
 import { audit, type Database, type Transaction } from './db.js';
 import { HttpError, requireRevision } from './errors.js';
 import { visibleConfigurator, publicCondition, vehicleFrom } from './inventory.js';
@@ -24,17 +26,6 @@ async function loadPublic(db: Database, id: string) {
   const definition = publicDefinition(readDefinition(row,id));
   if (row.price != null) definition.basePrice = Number(row.price);
   return {revision:Number(row.revision), definition, brand:String(row.brand), whatsapp:row.whatsapp as string | null};
-}
-
-function readDefinition(row: Record<string,unknown>, id:string, draft=false) {
-  const value = row.definition;
-  const raw = typeof value === 'string' ? JSON.parse(value) : value;
-  // Parsing restores a stable key order after SQL JSON migrations.
-  const definition = parseConfigurator(raw,draft);
-  if (!draft && isExample(id,row.internal_code,definition)) {
-    return {...definition,stages:[],sources:[],visuals:{}};
-  }
-  return definition;
 }
 
 const compatible = `${vehicleFrom} JOIN vehicle_configurators c ON ${visibleConfigurator}
@@ -121,7 +112,7 @@ export function registerConfigurators(app: FastifyInstance, db: Database, config
       };
     });
     const model = definition.model.toLocaleLowerCase().startsWith(brand.toLocaleLowerCase() + ' ') ? definition.model : brand + ' ' + definition.model;
-    const title = 'Hola, quiero consultar por mi configuración de ' + model + ' ' + definition.version + ' (' + definition.year + ').';
+    const title = 'Hola, quiero consultar por mi configuración de ' + modelTitle(model,definition.version) + ' (' + definition.year + ').';
     const prices = ['Precio base: ' + format(result.basePrice), 'Adicionales: ' + format(result.extras),
       (result.estimated ? 'Total estimado de demostración: ' : 'Total configurado: ') + format(result.total)];
     const encode = (lines: string[]) => encodeURIComponent([title,...lines,...prices].join('\n'));
@@ -145,9 +136,12 @@ export function registerConfigurators(app: FastifyInstance, db: Database, config
       ${compatible} ORDER BY v.updated_at DESC LIMIT 100`,[id]);
     const choices = templates.filter(t => readDefinition(t,t.id).stages.length)
       .map(({id,title}) => ({id,title}));
-    const visibility = row.visible ? 'Visible en el catálogo' : !row.enabled ? 'Sin publicar' :
+    const stored = row.definition ? readDefinition(row,id,!row.enabled) : null;
+    const visibility = !row.enabled ? 'Sin publicar' :
+      !stored || !hasChoices(publicDefinition(stored).stages) ? 'Agregá una alternativa disponible para mostrar Configurar.' :
+      row.visible ? 'Visible en el catálogo' :
       row.publication!=='published' ? 'Listo para publicar con la ficha' : 'Revisá los datos de la ficha, su portada y la moneda para mostrar el configurador.';
-    return {revision:row.revision || 0, enabled:!!row.enabled, visibility, privateVehicle:!!row.private_vehicle, definition:row.definition ? editorDefinition(readDefinition(row,id,!row.enabled)) : null,
+    return {revision:row.revision || 0, enabled:!!row.enabled, visibility, privateVehicle:!!row.private_vehicle, definition:stored ? editorDefinition(stored) : null,
       ...(choices.length ? {templates:choices} : {})};
   });
   app.post(adminPath + '/photos', request => uploadPhoto(request,db,config,params.parse(request.params).id));
@@ -199,8 +193,10 @@ export function registerConfigurators(app: FastifyInstance, db: Database, config
         throw new HttpError(400,'Revisá los importes originales antes de aplicar el cambio de moneda.');
       const hidden=!!privateData && data.stages.some(s=>s.enabled===false);
       const definition = validate(vehicle,hidden ? {...data,stages:data.stages.filter(s=>s.enabled!==false)} : data,!body.enabled);
+      let selectable = false;
       if (body.enabled) {
         const visible = publicDefinition(definition);
+        selectable = hasChoices(visible.stages);
         calculateQuote(visible,visible.stages.flatMap(s => s.options.filter(o => o.standard).map(o => o.id)));
       }
       await linkPhotos(client,id,definition,body.enabled);
@@ -215,7 +211,7 @@ export function registerConfigurators(app: FastifyInstance, db: Database, config
         [owner,id,next,JSON.stringify({...data,commercialRevision:vehicle.revision})]);
       const publicRow=await client.query(`SELECT v.id ${vehicleFrom} JOIN vehicle_configurators c ON ${visibleConfigurator}
         WHERE v.id=$1 AND ${publicCondition}`,[id]);
-      return {revision:next,enabled:body.enabled,visible:!!publicRow.rowCount,definition};
+      return {revision:next,enabled:body.enabled,visible:!!publicRow.rowCount && selectable,definition};
     });
   });
 }

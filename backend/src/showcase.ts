@@ -5,23 +5,24 @@ import { authorized, permit } from './auth.js';
 import { audit, transaction, type Database, type Transaction } from './db.js';
 import { consumeDraft, readDraft } from './editor-drafts.js';
 import { HttpError, requireRevision } from './errors.js';
-import { publicCondition, vehicleFrom, visibleConfigurator } from './inventory.js';
+import { offersConfiguration } from './configurator-model.js';
+import { publicCondition, vehicleFrom, candidateConfiguration } from './inventory.js';
 import { showcaseDraft, showcaseTarget, type ShowcaseItem } from './showcase-model.js';
 import { filePaths } from './storage.js';
 
 const identity = `v.id,b.name AS brandName,m.name,ver.name AS version,v.year,v.color,
-  EXISTS(SELECT 1 FROM vehicle_configurators c WHERE ${visibleConfigurator}) AS configurable`;
+  v.internal_code,${candidateConfiguration}`;
 const fields = 'description,power,drive,transmission';
 const entryFields = 'vehicle_id AS vehicleId,photo_id AS id,' + fields;
 const edition = 'SELECT revision FROM showcase_state WHERE id=1';
 const command = z.object({owner:z.uuid(),base:z.number().int().nonnegative(),revision:z.number().int().positive()}).strict();
 
 function slide(vehicle: Record<string,any>, ad: Record<string,any>, preview = false) {
-  const { id, brandName, name, version, configurable } = vehicle;
+  const { id, brandName, name, version } = vehicle;
   const { description, power, drive, transmission } = ad;
   const path = (preview ? '/api/admin/showcase/photos/' : '/media/showcase/') + ad.id;
   return {id,brandName,name,version,description,power,drive,transmission,
-    configuratorUrl:configurable ? '#autos/ficha/'+id+'/configurar' : null,
+    configuratorUrl:offersConfiguration(vehicle) ? '#autos/ficha/'+id+'/configurar' : null,
     photo:{src:path+'/full',small:path+'/thumb'}};
 }
 

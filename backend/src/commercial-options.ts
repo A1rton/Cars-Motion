@@ -18,6 +18,12 @@ export function prepareOptions(stages:Group[]) {
   }
 }
 
+// Evaluate the customer projection, after filtering prices, availability and dependencies.
+// Standard items are mandatory even in a multiple-choice group.
+export function hasChoices(stages:Group[]) {
+  return stages.some(stage => stage.options.some(option => !option.standard));
+}
+
 export function customerOptions<T extends Group>(input:T[]) {
   const stages = structuredClone(input.filter(stage => stage.enabled !== false));
   prepareOptions(stages);

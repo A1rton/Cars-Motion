@@ -23,7 +23,7 @@ assert.ok(items.length >= 10);
 for (const id of ['porsche-911','mercedes-a200','mercedes-a200-progressive']) {
   const path = '/api/public/vehicles/' + id;
   const v = await (await req(path)).json();
-  assert.ok(v.configuratorUrl, id);
+  assert.equal(v.configuratorUrl, null, id);
   if(v.images[0]) await req(v.images[0].src);
   const def = await (await req(path + '/configurator')).json();
   assert.deepEqual(def.definition.stages, []);

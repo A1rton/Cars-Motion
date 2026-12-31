@@ -4,7 +4,7 @@ El A 200 W177 actualizado de Argentina es la referencia de calidad y comportamie
 
 ## Criterio comercial vigente en esta rama
 
-La [simplificación #47](https://github.com/A1rton/Cars-Motion/issues/47) sustituye los requisitos históricos de pintura simulada, bujes, vistas interiores y cenitales. Se mantienen la pantalla completa, la tipografía, la entrada lateral, las transiciones, el movimiento reducido y el contador del precio. El A 200 de demostración conserva su imagen existente y va al resumen mientras falten alternativas reales. Compará [escritorio](capturas/comercial-a200.png) y [celular](capturas/comercial-a200-movil.png). Para comprobar una selección con fotos y adicionales consultá la [guía del editor](../GUIA-CONFIGURADOR.md).
+La [simplificación #47](https://github.com/A1rton/Cars-Motion/issues/47) sustituye los requisitos históricos de pintura simulada, bujes, vistas interiores y cenitales. Se mantienen la pantalla completa, la tipografía, la entrada lateral, las transiciones, el movimiento reducido y el contador del precio. En la [revisión de experiencia](auditoria-ux.md), el A 200 de 2023 sin alternativas abre su ficha. Si no tiene portada propia se indica «Sin imagen». Las siguientes capturas de resumen son históricas. Compará [escritorio](capturas/comercial-a200.png) y [celular](capturas/comercial-a200-movil.png). Para comprobar una selección con fotos y adicionales consultá la [guía del editor](../GUIA-CONFIGURADOR.md).
 
 ## Capturas históricas y criterios anteriores
 

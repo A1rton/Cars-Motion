@@ -148,7 +148,7 @@ try {
   await shop.evaluate(() => scrollTo({top:0,behavior:'instant'}));
   await shop.screenshot({path:resolve(screenshots,'catalogo-conectado.png')});
   await shop.setViewportSize({width:390,height:844});
-  await shop.getByRole('button',{name:/^Filtrar/}).click();
+  await shop.getByRole('button',{name:/^Filtros/}).click();
   await shop.getByRole('dialog').waitFor();
   await shop.screenshot({path:resolve(screenshots,'filtros-movil.png')});
   await shop.getByRole('button',{name:'Cerrar filtros'}).click();

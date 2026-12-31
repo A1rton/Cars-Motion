@@ -63,6 +63,7 @@ jobs:
           node scripts/test-configurator-catalog.mjs
           node scripts/test-configurator-ux.mjs
           node scripts/test-public-responsive.mjs
+          ARTIFACTS_DIR=.work/admin-captures node scripts/test-catalog-ux.mjs
       - uses: actions/upload-artifact@v6
         if: always()
         with:

@@ -88,7 +88,7 @@ export async function renderConfigurator(main: HTMLElement, id: string, writable
       vehicle.currency+' '+Number(vehicle.price).toLocaleString('es-AR');
     details.append(el('strong',price),el('p',saved.visibility));
     if(saved.privateVehicle) details.append(el('p','La ficha tiene cambios privados. Acá se usan su último precio y su última portada aplicados.'));
-    if (!cover) details.append(el('p','Agregá una portada en la ficha para ver el auto.'));
+    if (!cover) details.append(el('p','Falta la portada. Agregá la foto en la ficha para mostrar el auto.'));
     if (canUpload && writable && !vehicle.images.length && vehicle.publication!=='published') {
       const picker=el('label','','photo-picker');
       const file=el('input');
@@ -223,7 +223,7 @@ export async function renderConfigurator(main: HTMLElement, id: string, writable
       const result = await api(endpoint,'PUT',{revision:saved.revision,enabled,definition,draftRevision,vehicleRevision:vehicle.revision});
       if(!form.isConnected) return;
       notify(result.visible ? 'Configurador visible en el catálogo.' : vehicle.publication==='published'
-        ? 'Opciones guardadas. Revisá la visibilidad en la ficha.' : 'Opciones guardadas. Publicá el vehículo para mostrarlas.');
+        ? 'Opciones guardadas. Revisá el estado del configurador.' : 'Opciones guardadas. Publicá el vehículo para mostrarlas.');
       if (result.enabled && vehicle.publication!=='published') { draft.finish();location.hash=back.hash; return; }
       await draft.reloadAfterApply(form,'Publicado. Falta actualizar el configurador.',()=>renderConfigurator(main,id,writable,canUpload));
     } catch(error){

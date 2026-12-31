@@ -1,3 +1,4 @@
+import { hasChoices } from '../backend/src/commercial-options.ts'
 import { referenceVehicles, referencePhoto } from './reference-vehicles.js'
 
 // Paths remain relative in both the HTTP preview and the portable offline copy.
@@ -23,13 +24,14 @@ export function demoDefinition(id) {
   const model = byId.get(id)
   return model && {...model, stages:[], sources:[], visuals:{}}
 }
-const configure = id => '#autos/ficha/' + encodeURIComponent(id) + '/configurar'
+const configure = id => hasChoices(demoDefinition(id)?.stages || [])
+  ? '#autos/ficha/' + encodeURIComponent(id) + '/configurar' : null
 
 export const vehicles = referenceVehicles.map(vehicle => {
   const { id, brand, name } = vehicle
   const photo = referencePhoto(id)
   return { ...vehicle,
-  condition:'new', mileage:0, configuratorUrl:byId.has(id) ? configure(id) : null,
+  condition:'new', mileage:0, configuratorUrl:configure(id),
   images: [{ src: imageUrl(photo.src), small: imageUrl(photo.small),
     width: photo.width, height: photo.height, alt: photo.alt || brands.find(item => item.id === brand).name + ' ' + name + ', vista de tres cuartos.' }],
   }
@@ -41,6 +43,6 @@ vehicles.push({
   id: demoId, brand: 'mercedes-benz', name: 'A 200', version: a200.version,
   condition: 'new', year: a200.year, mileage: 0, category: 'Compacto', demo: true,
   currency: a200.currency, price: a200.basePrice, doors: 5, images: [],
-  description: 'Configuración de demostración del hatchback argentino.',
+  description: 'Hatchback argentino de demostración.',
   configuratorUrl: configure(demoId),
 })

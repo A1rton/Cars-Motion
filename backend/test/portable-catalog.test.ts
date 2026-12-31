@@ -31,15 +31,23 @@ test('demo portable: plantillas del inventario, precios, control de revisión y 
     const headers = await login(app, 'portable@example.test', password);
     await db.query('UPDATE contact_settings SET whatsapp=$1', ['+5491111111111']);
     const vehicles = (await app.inject('/api/public/vehicles')).json().items;
-    assert.deepEqual(vehicles.filter((v: {configuratorUrl: string}) => v.configuratorUrl)
-      .map((v: {id: string}) => v.id).sort(), ids.sort());
+    assert.equal(vehicles.length,11);
+    assert.ok(vehicles.every((v: {configuratorUrl:string|null}) => v.configuratorUrl === null));
+    for (const [search, expected] of [
+      ['RS3',['audi-rs3']], ['RS 3',['audi-rs3']], ['Audi RS-3',['audi-rs3']],
+      ['A200',['mercedes-a200','mercedes-a200-progressive']], ['A 200',['mercedes-a200','mercedes-a200-progressive']],
+      ['LS300h',['lexus-ls300h']], ['BMW',['bmw-serie-1','bmw-x2']], ['inexistente',[]],
+    ] as const) {
+      const results = (await app.inject('/api/public/vehicles?view=catalog&search='+encodeURIComponent(search))).json();
+      assert.deepEqual(results.items.map((v:{id:string})=>v.id).sort(),expected,search);
+    }
     for (const id of ids) {
       const template = parseConfigurator(JSON.parse(await readFile(join(source, id+'.json'), 'utf8')));
       const definition = {...template,stages:[],sources:[],visuals:{}};
       const path = '/api/public/vehicles/' + id;
       const vehicle = (await app.inject(path)).json();
       assert.equal(vehicle.condition, 'new');
-      assert.equal(vehicle.configuratorUrl, '#autos/ficha/' + id + '/configurar');
+      assert.equal(vehicle.configuratorUrl, null);
       assert.equal(vehicle.price, definition.basePrice);
       const url = path + '/configurator';
       assert.deepEqual((await app.inject(url)).json(), {revision:1,definition:publicDefinition(definition)});
