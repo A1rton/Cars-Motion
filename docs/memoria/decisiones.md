@@ -38,6 +38,14 @@ Esta síntesis registra el criterio disponible y la evidencia que otro integrant
 - Se retiran solo personalizaciones publicadas de ejemplo reconocidas por código y huella exacta, con copia verificada en el archivo de configuraciones. El paso de actualización deja intactos los Mercedes, las ediciones y los borradores. No restaurar ejemplos al reiniciar ni usar la marca como criterio para vaciar fichas.
 - Interior empieza con selección única. Pintura prescinde de descripción. La procedencia y la compatibilidad son desplegables. Las categorías conservan Subir y Bajar. Las llantas usan el recorte transparente incluso al desplazar o ampliar y solo aparecen en su tarjeta. Ver [guía y capturas](../GUIA-CONFIGURADOR.md).
 
+## Más vendidos · 28 de diciembre de 2026
+
+**Requisito aprobado.** Se reemplaza la selección automática de portadas por una selección editorial ordenada, con imágenes publicitarias propias. La marca, el modelo, la versión y los destinos corresponden a la publicación elegida. Descripción y especificaciones promocionales se editan manualmente en el anuncio y nunca se deducen de la foto. Mantener autoguardado por cuenta, revisión de conflictos y publicación explícita. [Flujo del empleado](producto-y-diseno.md) y [contrato](../../backend/API.md#más-vendidos).
+
+**Composición actualizada.** Las fotos publicitarias del Porsche 911, Mercedes-Benz A 200 Progressive 2023 y Ford Mustang ocupan el fondo de Autos con identidad y acciones a la izquierda y datos técnicos a la derecha. El título de sección, las flechas y el contador dejan de mostrarse. La publicidad usa Switzer, entrada escalonada y desplazamiento automático con 2,50 segundos de lectura entre transiciones, pausa al interactuar y movimiento reducido. La vista previa comparte la distribución y el desplazamiento horizontal. El encuadre móvil reserva la parte superior para el auto.
+
+**Actualización de la demo.** Se sustituyen únicamente los tres ejemplos intactos de la primera edición, verificando revisión, selección, archivos y ausencia de borradores. Se conservan las ediciones propias, incluso una selección vacía. El Lexus sigue disponible en el inventario. [Pruebas de servidor](../../backend/test/showcase.test.ts) y [recorrido de navegador](../../backend/test/showcase.browser.ts).
+
 ## Pendientes verificados
 
 - Conseguir fotos autorizadas de cada color y llanta opcional por variante. Priorizar los casos de la [auditoría fotográfica](../configuradores/AUDITORIA-FOTOGRAFICA.md). Mantener el estado sin foto hasta contar con una toma compatible.
@@ -52,3 +60,5 @@ Esta síntesis registra el criterio disponible y la evidencia que otro integrant
 **En revisión · 2026-12-27.** La publicación confirmada invalida el editor anterior. Retirar una oferta conserva los cambios privados. Al cambiar de moneda se revisa cada adicional antes de cotizar. La instalación portable debe funcionar con los permisos originales de la cuenta de la demo. Ver [pruebas y capturas de la auditoría](auditoria-panel.md).
 
 **Requisito aprobado, implementación en revisión.** El inventario administrativo se adapta a tarjetas con acceso directo a la edición en móvil. Los filtros se mantienen al regresar. La ficha, la galería y el configurador conservan borradores privados, con recuperación local, revisiones y publicación explícita. Los adicionales desconocidos se distinguen de los gratuitos. La selección de color amplía la muestra con una transición de 300 ms y el foco de teclado es independiente. Ver [arquitectura, pruebas y límites](experiencia-y-borradores.md).
+
+**En revisión · 2026-12-31.** La [auditoría de experiencia](auditoria-ux.md) reúne las pruebas del catálogo, las fichas y el panel. El sitio ofrece Configurar cuando el cliente puede elegir. Los accesos sin contenido quedan fuera de la navegación. Los rótulos vacíos se omiten al presentar los datos. Se conservan la edición privada, las fotos y la identidad de las unidades. La solución de desplazamiento del [PR #55](https://github.com/A1rton/Cars-Motion/pull/55) se reutiliza sin sumar otro estilo.

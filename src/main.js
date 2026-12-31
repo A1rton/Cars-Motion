@@ -16,14 +16,6 @@ import './typography.css'
 gsap.registerPlugin(ScrollTrigger, Flip)
 prepareButtonMotion()
 
-// These destinations are deliberately reserved. Assign a URL here when each
-// independent page is developed; every navigation control uses the same map.
-const pages = {
-  nosotros: { title:'Nuestra historia, muy pronto.', description:'Estamos preparando un espacio para que conozcas más de CarsMotion y de nuestra pasión por los automóviles.', href:null },
-  financiacion: { title:'Financiación', description:'Próximamente vas a poder consultar acá las opciones de financiación.', href:null },
-  contacto: { title:'Pronto vamos a estar más cerca.', description:'Nuestro espacio de contacto está en camino. Muy pronto vas a poder conversar con CarsMotion.', href:null },
-}
-
 const $ = selector => document.querySelector(selector)
 const $$ = selector => [...document.querySelectorAll(selector)]
 const media = matchMedia('(prefers-reduced-motion: reduce)')
@@ -146,7 +138,7 @@ function setMenu(open, restoreFocus = true) {
   }
 }
 on(menuButton,'click',()=>setMenu(!menuOpen))
-on(menu.querySelector('a'),'click',()=>setMenu(false))
+on(menu,'click',event=>{ if(event.target.closest('a')) setMenu(false,false) })
 on($('.header .logo-link'),'click',()=>setMenu(false,false))
 on(matchMedia('(width > 1024px)'),'change',event=>{
   if(event.matches && menuOpen) {setMenu(false,false);$('.header .logo-link').focus({preventScroll:true})}
@@ -155,7 +147,7 @@ on(document,'keydown',event=>{
   if(!menuOpen)return
   if(event.key==='Escape'){event.preventDefault();setMenu(false);return}
   if(event.key==='Tab'){
-    const items=[$('.header .logo-link'), menuButton,...menu.querySelectorAll('a,button')]
+    const items=[$('.header .logo-link'), menuButton,...menu.querySelectorAll('a:not([hidden]),button:not([hidden])')]
     if(event.shiftKey&&document.activeElement===items[0]){event.preventDefault();items.at(-1).focus()}
     else if(!event.shiftKey&&document.activeElement===items.at(-1)){event.preventDefault();items[0].focus()}
   }
@@ -239,30 +231,27 @@ on(brandTrack, 'keydown', event => {
   target.scrollIntoView({ behavior: reduced() ? 'instant' : 'smooth', block: 'nearest', inline: 'nearest' })
 })
 
-async function showFuture(key, trigger, modelName) {
-  const page = pages[key]
-  if (!page) return
+let contacting = false
+async function openContact(trigger) {
+  if (!commercialHome || contacting) return
   const origin = menu.contains(trigger) ? menuButton : trigger
   setMenu(false, false)
-  if (connected && key === 'contacto') {
-    let message = 'WhatsApp todavía no está configurado.'
-    try {
-      const url = await commercialHome.contact()
-      if (url) { location.assign(url); return }
-    } catch { message = 'No se pudo cargar el contacto. Volvé a intentarlo.' }
-    $('#future-title').textContent = 'Contacto'
-    $('#future-description').textContent = message
+  contacting = true
+  try {
+    const url = await commercialHome.contact()
+    if (url) location.assign(url)
+    else if (origin === menuButton) origin.focus()
+  } catch {
+    if (disposed) return
+    $('#future-description').textContent = 'No se pudo cargar el contacto. Revisá tu conexión y volvé a intentarlo.'
+    $('.future-back').onclick = () => {
+      closeDialog(futureDialog)
+      openContact(origin)
+    }
     openDialog(futureDialog, origin)
-    return
-  }
-  $('#future-title').textContent = page.title
-  $('#future-description').textContent = modelName
-    ? 'Próximamente vas a poder consultarnos por el ' + modelName + '.'
-    : page.description
-  openDialog(futureDialog, origin)
+  } finally { contacting = false }
 }
-$$('button[data-page]').forEach(button => on(button, 'click', () => showFuture(button.dataset.page, button)))
-on($('.future-back'),'click',()=>closeDialog(futureDialog))
+$$('[data-page="contacto"]').forEach(button => on(button, 'click', () => openContact(button)))
 
 const tiles=$$('.vehicle-tile')
 $$('.filter').forEach(button=>on(button,'click',()=>{
@@ -311,10 +300,10 @@ mountAutoRoutes({
     setMenu(false, false)
     $$('dialog[open]').forEach(closeDialog)
   },
-  contact: (trigger, model) => showFuture('contacto', trigger, model.name),
   reduced,
-  refreshHome() {
-    commercialHome?.refresh()
+  refreshHome(options) {
+    commercialHome?.refresh(options)
+    if (options?.initial) return
     updateBrandArrows()
     refreshLayout()
   },

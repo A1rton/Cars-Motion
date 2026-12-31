@@ -59,7 +59,9 @@
   font-weight: 650;
   overflow-wrap: anywhere;
 }
-.vd-photo-empty { grid-area: gallery; margin: 0; padding: 2rem; text-align: center; background: #f5f5f2; color: #555956; }
+.vd-photo-empty { grid-area: gallery; margin: 0; padding-block: .75rem; font-size:14px; color:#555956; }
+.vd-text-only .vd-heading { margin-bottom:0; }
+.vd-text-only .vd-info { padding-top:12px; max-width:65ch; }
 .vd-gallery { grid-area: gallery; min-width: 0; }
 .vd-frame { position: relative; background: white; overflow: hidden; border-radius: 12px; }
 .vd-slider { width: 100%; }

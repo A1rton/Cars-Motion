@@ -80,12 +80,22 @@ def verify_connected(package):
             public = api('/api/public/vehicles')['items']
             admin = api('/api/admin/vehicles')['items']
             assert len(admin) == 11 and {v['id'] for v in admin} == {v['id'] for v in public}
+            ads = api('/api/public/vehicles?view=catalog&facets=true')['showcase']
+            edition = api('/api/admin/showcase')
+            assert [s['id'] for s in ads] == ['porsche-911', 'mercedes-a200-progressive', 'ford-mustang']
+            assert [a['vehicleId'] for a in edition['applied']['images']] == [s['id'] for s in ads]
+            for ad, asset in zip(ads, ['showcase/911', 'showcase/a200', 'showcase/mustang']):
+                for field, width in [('src', 1600), ('small', 800)]:
+                    path = ad['photo'][field]
+                    assert path.startswith('/media/showcase/')
+                    with client.open(origin + path) as photo:
+                        assert photo.read() == (package / f'dist/media/{asset}-{width}.webp').read_bytes()
             with client.open(origin + '/') as page:
                 assert b'name="carsmotion-inventory" content="connected"' in page.read()
             sheets = {file.stem: json.loads(file.read_text(encoding='utf-8'))
                       for file in (package / 'shared/configurators').glob('*.json')}
             assert len(sheets) >= 10
-            assert {v['id'] for v in public if v['configuratorUrl']} == set(sheets)
+            assert all(v['configuratorUrl'] is None for v in public)
             for v in public:
                 if (definition := sheets.get(v['id'])) is not None:
                     published = api('/api/public/vehicles/' + v['id'] + '/configurator')
@@ -97,7 +107,7 @@ def verify_connected(package):
                                  {'revision': published['revision'], 'selected': standard})
                     assert result['estimated'] and result['total'] == definition['basePrice']
                 if v['id'] == 'mercedes-a200-progressive':
-                    assert v['condition'] == 'new' and v['configuratorUrl']
+                    assert v['condition'] == 'new' and v['configuratorUrl'] is None
                     config = api('/api/public/vehicles/' + v['id'] + '/configurator')
                     assert config['definition']['estimated'] and not v['images']
                     continue
@@ -129,6 +139,8 @@ def verify_connected(package):
             remaining = api('/api/public/vehicles')['items']
             assert len(remaining) == 11 and all(v['id'] != unit['id'] for v in remaining)
             assert next(v for v in remaining if v['id'] == added)['price'] == 17500
+            assert api('/api/public/vehicles?view=catalog&facets=true')['showcase'] == [
+                s for s in ads if s['id'] != unit['id']]
 
 
 if __name__ == '__main__':

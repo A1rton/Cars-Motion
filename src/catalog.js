@@ -1,8 +1,9 @@
+import { modelTitle, publicVersion, searchTerms } from '../backend/src/catalog-labels.ts'
 import { prepareButtonMotion } from './button-motion.js'
 import { fields, ranges, conditionNames, known, validPrice, matchesFilters, labelFor, normalize, collator } from './catalog-filters.js'
 import { Flip } from 'gsap/Flip'
 import { loadVehicles, money, offerText } from './public-inventory.js'
-import { initCatalogShowcase } from './catalog-showcase.js'
+import { demoShowcase, initCatalogShowcase } from './catalog-showcase.js'
 import { catalogIcon as icon } from './catalog-icons.js'
 import './catalog.css'
 
@@ -19,10 +20,19 @@ function buildCard(vehicle, maker) {
   card.dataset.id = vehicle.id
   const link = el('a', 'cm-card-link')
   link.href = '#autos/ficha/' + vehicle.id
-  link.setAttribute('aria-label', 'Ver ficha de ' + maker + ' ' + vehicle.name)
+  const version = publicVersion(vehicle.version)
+  const identity = [maker, modelTitle(vehicle.name, version), vehicle.year].filter(Boolean).join(' ')
+  link.setAttribute('aria-label', 'Ver ficha de ' + identity)
   const frame = el('div', 'cm-card-frame')
   if (photo) {
     const img = el('img', 'cm-photo')
+    img.onerror = () => {
+      if (img.hasAttribute('srcset') && photo.small && photo.small !== photo.src) {
+        const alternate = img.currentSrc === new URL(photo.src, document.baseURI).href ? photo.small : photo.src
+        img.removeAttribute('srcset')
+        img.src = alternate
+      } else frame.replaceChildren(el('span', 'cm-photo-empty', 'Sin imagen'))
+    }
     img.src = photo.small || photo.src
     img.srcset = (photo.small || photo.src) + ' 800w, ' + photo.src + ' 1600w'
     img.sizes = '(min-width: 1450px) 22vw, (min-width: 901px) 32vw, (min-width: 620px) 45vw, 95vw'
@@ -34,12 +44,13 @@ function buildCard(vehicle, maker) {
   } else frame.append(el('span', 'cm-photo-empty', 'Sin imagen'))
   const info = el('div', 'cm-card-info')
   info.append(el('p', 'cm-maker', maker), el('h3','cm-model',vehicle.name))
-  if (vehicle.version) info.append(el('p', 'cm-version', vehicle.version))
-  const gearbox = vehicle.transmission || (vehicle.demo ? 'Transmisión a confirmar' : '')
-  const drivetrain = [conditionNames[vehicle.condition], gearbox, vehicle.doors && vehicle.doors + ' puertas'].filter(Boolean).join(' · ')
+  const subtitle = [version,vehicle.year].filter(Boolean).join(' · ')
+  if (subtitle) info.append(el('p', 'cm-version', subtitle))
+  const gearbox = vehicle.transmission
+  const drivetrain = [conditionNames[vehicle.condition], gearbox, vehicle.doors && vehicle.doors + '\u00a0puertas'].filter(Boolean).join(' · ')
   if (drivetrain) info.append(el('p', 'cm-category', drivetrain))
   if (!vehicle.demo) {
-    const summary = [vehicle.year, vehicle.condition === 'used' && Number.isFinite(vehicle.mileage) && vehicle.mileage.toLocaleString('es-AR') + ' km',
+    const summary = [vehicle.condition === 'used' && Number.isFinite(vehicle.mileage) && vehicle.mileage.toLocaleString('es-AR') + ' km',
       vehicle.availability === 'out_of_stock' && vehicle.availabilityLabel].filter(Boolean)
     if (summary.length) info.append(el('p', 'cm-category', summary.join(' · ')))
     if (validPrice(vehicle)) info.append(el('strong', 'cm-unit-price', money(vehicle.price, vehicle.currency) + (vehicle.priceIllustrative ? ' · Demo' : '')))
@@ -50,7 +61,7 @@ function buildCard(vehicle, maker) {
   if (vehicle.condition === 'new' && vehicle.configuratorUrl) {
     const configure = el('a', 'cm-card-config text-link', 'Configurar')
     configure.href = '#autos/ficha/' + encodeURIComponent(vehicle.id) + '/configurar'
-    configure.setAttribute('aria-label', 'Configurar ' + [maker,vehicle.name,vehicle.version,vehicle.year].filter(Boolean).join(' '))
+    configure.setAttribute('aria-label', 'Configurar ' + identity)
     configure.insertAdjacentHTML('beforeend', icon('arrow-right'))
     card.append(configure)
   }
@@ -76,23 +87,27 @@ export function initCatalog(container, { navigateBrand, brands, vehicles, invent
           <label class="cm-order"><span>Ordenar por</span><select id="catalog-order"><option value="featured">Destacados</option><option value="asc">Marca A–Z</option><option value="desc">Marca Z–A</option></select></label>
         </header>
         <div class="cm-search-row">
-          <label class="cm-search">${icon('search')}<span class="sr-only">Buscar marca o modelo</span><input type="search" maxlength="150" placeholder="Buscar marca o modelo" autocomplete="off"></label>
-          <button type="button" class="cm-open-filters cm-filter-open pill-button button-dark" aria-haspopup="dialog" aria-controls="cm-dialog">${icon('sliders-horizontal')} Filtrar <span data-filter-count>0</span></button>
+          <div class="cm-search"><label for="cm-query">${icon('search')}<span class="sr-only">Buscar marca o modelo</span></label><input id="cm-query" type="search" maxlength="150" placeholder="Marca o modelo" autocomplete="off">
+            <button type="button" class="cm-query-clear" aria-label="Borrar búsqueda" hidden>${icon('x')}</button>
+          </div>
+          <button type="button" class="cm-open-filters cm-filter-open pill-button button-dark" aria-haspopup="dialog" aria-controls="cm-dialog">${icon('sliders-horizontal')} Filtros <span data-filter-count hidden></span></button>
         </div>
-        <div class="cm-active cm-chips" role="group" aria-label="Filtros activos" hidden><button type="button" class="cm-clear text-link">Limpiar filtros</button></div>
+        <div class="cm-active cm-chips" role="group" aria-label="Filtros activos" hidden><button type="button" class="cm-clear text-link" data-catalog-reset>Limpiar todo</button></div>
         <div class="cm-grid"></div>
         <nav class="cm-pages" aria-label="Páginas del catálogo" hidden>
           <button type="button" aria-label="Página anterior">${icon('chevron-left')}</button>
           <span role="status"></span><button type="button" aria-label="Página siguiente">${icon('chevron-right')}</button>
         </nav>
         <div class="cm-failed" role="alert" hidden>No se pudieron cargar los resultados. <button type="button">Reintentar</button></div>
-        <div class="catalog-empty" hidden><h3></h3><p></p><button class="pill-button button-dark" type="button" data-catalog-reset>Ver todos los modelos ${icon('arrow-right')}</button></div>
+        <div class="catalog-empty" hidden><h3></h3><p></p></div>
       </section>
       <aside class="cm-sidebar" aria-label="Filtrar catálogo"><div class="cm-filter-panel">
         <div class="cm-panel-head"><h2 id="cm-filter-title">Filtros</h2>
+          <span role="status" data-mobile-results></span>
+          <button type="button" class="text-link cm-remove" hidden>Quitar filtros</button>
           <button type="button" data-motion-icon class="cm-close-filters button-light" aria-label="Cerrar filtros">${icon('x')}</button></div>
         <div class="cm-filter-groups"></div>
-        <button type="button" class="cm-filter-done pill-button button-dark">Ver resultados <span data-mobile-results></span> ${icon('arrow-right')}</button>
+        <button type="button" class="cm-filter-done pill-button button-dark">Ver resultados ${icon('arrow-right')}</button>
       </div></aside>
     </div></div>
     <dialog id="cm-dialog" class="cm-filter-dialog" aria-labelledby="cm-filter-title"></dialog>`
@@ -105,7 +120,8 @@ export function initCatalog(container, { navigateBrand, brands, vehicles, invent
   }
   const cards = new Map(vehicles.map(vehicle => [vehicle.id, createCard(vehicle)]))
   let currentItems = vehicles
-  const showcase = initCatalogShowcase(container, cards, inventory?.showcase || vehicles, maker, connected)
+  const slides = connected ? inventory?.showcase || [] : demoShowcase(vehicles, maker)
+  const showcase = initCatalogShowcase(container, cards, slides)
   const pages = find('.cm-pages')
   const failed = find('.cm-failed')
   const grid = find('.cm-grid')
@@ -189,19 +205,22 @@ export function initCatalog(container, { navigateBrand, brands, vehicles, invent
     parent.append(pair)
   }
 
-  const condition = group('Condición', true)
-  choices(condition, 'condition', [{id:'all',name:'Todos'}, {id:'new',name:connected ? 'Nuevos' : '0 km'}, {id:'used',name:'Usados'}])
-  if (!connected && !vehicles.some(vehicle => conditionNames[vehicle.condition])) {
-    condition.append(el('p', 'cm-filter-note', 'Los modelos de referencia todavía no tienen condición publicada.'))
-  }
-  if (connected) {
-    addSelect(condition, 'offer')
-    if (facets?.choices.singleOwner.length || vehicles.some(v => v.condition === 'used' && known(v.singleOwner))) addSelect(condition, 'singleOwner')
+  const conditions = facets?.choices.condition || (facets ? ['new','used'] : [...new Set(vehicles.map(v => v.condition).filter(Boolean))])
+  const hasUsed = conditions.includes('used')
+  const offers = facets?.choices.offer?.includes('true') || vehicles.some(v => v.offer)
+  const owners = facets?.choices.singleOwner?.length || vehicles.some(v => v.condition === 'used' && known(v.singleOwner))
+  if (conditions.length > 1 || filters.condition || offers || owners) {
+    const condition = group('Condición', true)
+    if (conditions.length > 1 || filters.condition) {
+      choices(condition, 'condition', [{id:'all',name:'Todos'}, {id:'new',name:'Nuevos'}, {id:'used',name:'Usados'}])
+    }
+    if (offers) addSelect(condition, 'offer')
+    if (owners) addSelect(condition, 'singleOwner')
   }
   const models = group('Marca y modelo', true)
   choices(models, 'brand', [{id:'all',name:'Todas'}, ...brands])
   for (const key of ['name', 'category', 'version']) addSelect(models, key)
-  const amounts = group('Precio, año y kilómetros')
+  const amounts = group(hasUsed ? 'Precio, año y kilómetros' : 'Precio y año')
   const currencies = facets?.choices.currency || [...new Set(vehicles.filter(validPrice).map(v => v.currency))]
   let priceCurrency = currencies.includes(initialState?.priceCurrency) ? initialState.priceCurrency : currencies.includes('ARS') ? 'ARS' : currencies[0] || 'ARS'
   if (currencies.length > 1) {
@@ -215,7 +234,7 @@ export function initCatalog(container, { navigateBrand, brands, vehicles, invent
   }
   addRange(amounts, 'priceMin', 'priceMax')
   addRange(amounts, 'yearMin', 'yearMax')
-  addRange(amounts, 'mileageMin', 'mileageMax')
+  if (hasUsed || filters.mileageMin || filters.mileageMax) addRange(amounts, 'mileageMin', 'mileageMax')
   const specs = group('Características técnicas')
   for (const key of ['fuel','tractionControl','doors','transmission','steering']) addSelect(specs, key)
 
@@ -231,7 +250,7 @@ export function initCatalog(container, { navigateBrand, brands, vehicles, invent
       let source = vehicles
       if (key === 'singleOwner') source = vehicles.filter(v => v.condition === 'used')
       if (key === 'name') source = withinBrand
-      if (key === 'version') source = withinBrand.filter(v => !filters.name || v.name === filters.name)
+      if (key === 'version') source = withinBrand.filter(v => publicVersion(v.version) && (!filters.name || v.name === filters.name))
       const values = (facets?.choices[key] || [...new Set(source.map(v => v[key]).filter(known).map(String))]).sort(collator.compare)
       const signature = JSON.stringify(values)
       if (control.dataset.options !== signature) {
@@ -239,7 +258,7 @@ export function initCatalog(container, { navigateBrand, brands, vehicles, invent
         for (const value of values) control.add(new Option(labelFor(key, value, brandName), value))
         control.dataset.options = signature
       }
-      control.disabled = !values.length
+      control.disabled = !values.length || (key === 'singleOwner' && filters.condition === 'new')
       control.value = filters[key] || ''
     }
     for (const button of panel.querySelectorAll('[data-brand], [data-condition]')) {
@@ -262,29 +281,30 @@ export function initCatalog(container, { navigateBrand, brands, vehicles, invent
     else if (value) filters[key] = value
     else delete filters[key]
     if (key === 'name') delete filters.version
+    if (key === 'condition' && value === 'new') delete filters.singleOwner
     render(!ranges[key], Boolean(ranges[key]))
   }
 
   function chips() {
     active.querySelectorAll('.cm-chip').forEach(chip => chip.remove())
     const entries = Object.entries(filters).map(([key, value]) => [key, fields[key] + ' · ' + labelFor(key, value, brandName) + (ranges[key] === 'price' ? ' ' + priceCurrency : '')])
-    if (search.value.trim()) entries.push(['search', search.value.trim()])
+    find('.cm-query-clear').hidden = !search.value
     for (const [key, label] of entries) {
       const chip = el('button', 'cm-chip', label)
       chip.type = 'button'
       chip.setAttribute('aria-label', 'Quitar filtro ' + label)
       chip.insertAdjacentHTML('beforeend', icon('x'))
       chip.onclick = () => {
-        if (key === 'search') search.value = ''
-        else change(key, '')
-        if (key === 'search') render(true)
+        change(key, '')
         const nextFocus = active.querySelector('.cm-chip') || search
         nextFocus.focus({preventScroll:true})
       }
       active.insertBefore(chip, clear)
     }
     active.hidden = !entries.length
-    find('[data-filter-count]').textContent = entries.length
+    const count = find('[data-filter-count]')
+    count.hidden = !entries.length
+    count.textContent = entries.length || ''
   }
 
   function state() {
@@ -310,13 +330,18 @@ export function initCatalog(container, { navigateBrand, brands, vehicles, invent
       }
       request = new AbortController()
       grid.setAttribute('aria-busy', 'true')
+      find('[data-mobile-results]').textContent = 'Buscando…'
+      find('.cm-remove').hidden = true
       if (debounce) timer = setTimeout(() => fetchPage(request.signal), 220)
       else return fetchPage(request.signal)
       return
     }
-    const tokens = normalize(search.value).split(/\s+/).filter(Boolean)
-    const selected = vehicles.filter(v => matchesFilters(v, filters, priceCurrency) &&
-      tokens.every(token => normalize(fullName(v) + ' ' + v.category + ' ' + (v.version || '')).includes(token)))
+    const tokens = searchTerms(normalize(search.value))
+    const selected = vehicles.filter(v => {
+      if (!matchesFilters(v, filters, priceCurrency)) return false
+      const fields = [maker(v), v.name, v.category, publicVersion(v.version)].map(value => normalize(value).replace(/[\s-]/g, ''))
+      return tokens.every(token => fields.some(field => field.includes(token)))
+    })
     if (connected && order.value === 'featured') selected.sort((a,b) => Number(b.featured) - Number(a.featured))
     if (order.value !== 'featured') {
       const direction = order.value === 'asc' ? 1 : -1
@@ -335,7 +360,7 @@ export function initCatalog(container, { navigateBrand, brands, vehicles, invent
       if (signal.aborted) return
       grid.replaceChildren()
       find('.cm-count').textContent = 'Sin conexión'
-      find('[data-mobile-results]').textContent = ''
+      find('[data-mobile-results]').textContent = 'Sin conexión'
       find('.catalog-empty').hidden = pages.hidden = true
       failed.hidden = false
     } finally {
@@ -369,7 +394,8 @@ export function initCatalog(container, { navigateBrand, brands, vehicles, invent
     }
     if (before) animation = Flip.from(before, { targets:survivors, duration:.5, ease:'power2.inOut' })
     find('.cm-count').textContent = total === 1 ? '1 modelo' : total + ' modelos'
-    find('[data-mobile-results]').textContent = '(' + total + ')'
+    find('[data-mobile-results]').textContent = find('.cm-count').textContent
+    find('.cm-remove').hidden = total > 0 || !Object.keys(filters).length
     const pageCount = facets ? Math.ceil(total / inventory.limit) : 1
     pages.hidden = pageCount <= 1
     pages.firstElementChild.disabled = page <= 1
@@ -379,12 +405,14 @@ export function initCatalog(container, { navigateBrand, brands, vehicles, invent
     empty.hidden = selected.length > 0
     if (!selected.length) {
       empty.querySelector('h3').textContent = vehicles.length ? 'Sin resultados para esta selección.' : 'Todavía no hay vehículos publicados.'
-      empty.querySelector('p').hidden = empty.querySelector('button').hidden = !vehicles.length
-      empty.querySelector('p').textContent = 'Quitá un filtro o probá con otra búsqueda.'
+      empty.querySelector('p').hidden = !vehicles.length
+      empty.querySelector('p').textContent = Object.keys(filters).length
+        ? 'Probá quitar un filtro o cambiar la búsqueda.' : 'Revisá cómo está escrito o probá con otra marca o modelo.'
     }
   }
 
   function clearAll() {
+    controls.forEach(control => { if (control.tagName === 'INPUT') control.value = '' })
     page = 1
     Object.keys(filters).forEach(key => delete filters[key])
     search.value = ''
@@ -431,7 +459,18 @@ export function initCatalog(container, { navigateBrand, brands, vehicles, invent
   failed.querySelector('button').onclick = () => jump(0)
   search.oninput = () => render(false, true)
   order.onchange = () => render(true)
-  clear.onclick = find('[data-catalog-reset]').onclick = reset
+  clear.onclick = reset
+  find('.cm-query-clear').onclick = () => {
+    search.value = ''
+    search.focus({preventScroll:true})
+    render()
+  }
+  find('.cm-remove').onclick = () => {
+    for (const key of Object.keys(filters)) delete filters[key]
+    navigateBrand('all')
+    render()
+    find('.cm-close-filters').focus()
+  }
   prepareButtonMotion(container)
   return {
     getState: state,

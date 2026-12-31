@@ -1,17 +1,43 @@
+import { modelTitle } from '../backend/src/catalog-labels.ts'
 import { revealContent } from './content-motion.js'
 import { initCatalog } from './catalog.js'
+import { initCatalogShowcase } from './catalog-showcase.js'
+import { prepareButtonMotion } from './button-motion.js'
 import { mountConfigurator } from './configurator.js'
 import { initDetail } from './vehicle-detail.js'
 import { connected, loadBrands, loadVehicles, publicData } from './public-inventory.js'
 import { brands as demoBrands, vehicles as demoVehicles } from './catalog-data.js'
 
-export function mountAutoRoutes({ signal, closeOverlays, contact, reduced, refreshHome, updateBrands }) {
+export function mountAutoRoutes({ signal, closeOverlays, reduced, refreshHome, updateBrands }) {
   const home = document.querySelector('#home-content')
   const listing = document.querySelector('#autos-catalogo')
   const detail = document.querySelector('#auto-ficha')
   const studio = document.querySelector('#auto-configurador')
   const views = [home, listing, detail, studio]
   let configurator
+  if (window.parent !== window && location.search === '?showcase-preview=1' && location.hash === '#autos/preview') {
+    for (const view of views) view.hidden = view !== listing
+    document.body.classList.add('cm-preview')
+    const origin = location.origin
+    let preview
+    window.addEventListener('message', event => {
+      if (event.origin !== origin || event.source !== window.parent || event.data?.type !== 'showcase-preview' || preview) return
+      listing.innerHTML = '<header class="cm-hero"></header>'
+      preview = initCatalogShowcase(listing, new Map(), event.data.slides, event.data.index)
+      prepareButtonMotion(listing)
+      for (const link of listing.querySelectorAll('a')) {
+        link.target = '_blank'
+        link.rel = 'noopener'
+      }
+      preview.show(false)
+    }, {signal})
+    window.addEventListener('keydown', event => {
+      if (event.key === 'Escape') window.parent.postMessage({type:'showcase-close'},origin)
+    }, {signal})
+    signal.addEventListener('abort', () => preview?.destroy(), {once:true})
+    window.parent.postMessage({type:'showcase-ready'},origin)
+    return
+  }
   // Preview receives only the server-validated draft from its own admin frame.
   // It never queries a public vehicle, writes storage or creates a shareable URL.
   if (window.parent !== window && location.search === '?cfg-preview=1' && location.hash === '#autos/preview') {
@@ -73,7 +99,8 @@ export function mountAutoRoutes({ signal, closeOverlays, contact, reduced, refre
     const view = configuring ? studio : isDetail ? detail : isCatalog ? listing : home
     const background = update && view === current && !view.hidden && status.hidden
     if (!background) status.hidden = true
-    if (initial && view === home) return
+    const experience = view === home && location.hash === '#experiencia'
+    if (initial && view === home && !experience) return
     if (configurator && (view !== studio || !background)) {
       configurator.destroy()
       configurator = null
@@ -156,20 +183,19 @@ export function mountAutoRoutes({ signal, closeOverlays, contact, reduced, refre
         return
       }
       configurator = mountConfigurator(studio, model, { connected, reduced })
-      title = 'Configurar ' + model.name + ' ' + (model.version || '') + ' | CarsMotion'
+      title = 'Configurar ' + modelTitle(model.name,model.version) + ' | CarsMotion'
     } else if (view === detail) {
       fiche ??= initDetail(detail, {
         back: () => history.state?.fromCatalog ? history.back() : go('#autos'),
-        contact,
       })
       fiche.show(model, brands)
-      title = (model.brandName || brands.find(brand => brand.id === model.brand)?.name || model.brand) + ' ' + model.name + ' | CarsMotion'
+      title = (model.brandName || brands.find(brand => brand.id === model.brand)?.name || model.brand) + ' ' + modelTitle(model.name,model.version) + ' | CarsMotion'
     } else {
       refreshHome()
     }
     document.title = title
     navItems.forEach(link => {
-      const active = view === home ? link.hash === '#inicio' : link.hash === '#autos'
+      const active = link.hash === (experience ? '#experiencia' : view === home ? '#inicio' : '#autos')
       if (active) link.setAttribute('aria-current', 'page')
       else link.removeAttribute('aria-current')
     })
@@ -181,6 +207,12 @@ export function mountAutoRoutes({ signal, closeOverlays, contact, reduced, refre
     }
     current = view
     if (background) return
+    if (experience && !(restore && history.state?.viewScroll != null)) {
+      const section = document.getElementById('experiencia')
+      section.focus({ preventScroll: true })
+      section.scrollIntoView({ block:'start', behavior:reduced() || initial ? 'instant' : 'smooth' })
+      return
+    }
     if (!initial) {
       const focusTarget = view.querySelector('h1[tabindex="-1"]') || view
       focusTarget.focus({ preventScroll: true })
@@ -205,19 +237,22 @@ export function mountAutoRoutes({ signal, closeOverlays, contact, reduced, refre
       window.scrollTo({ top: 0, behavior: reduced() ? 'instant' : 'smooth' })
       return
     }
-    if (link.hash.startsWith('#autos') || (link.hash === '#inicio' && (current !== home || pendingAuto))) {
+    if (link.hash.startsWith('#autos') || link.hash === '#experiencia' || link.hash === '#inicio') {
       event.preventDefault()
       go(link.hash)
     }
   }, { signal })
   window.addEventListener('hashchange', () => {
-    if (pendingAuto || current !== home || location.hash.startsWith('#autos')) render({ restore: true })
+    if (pendingAuto || current !== home || ['#experiencia','#inicio',''].includes(location.hash) || location.hash.startsWith('#autos')) render({ restore: true })
   }, { signal })
   if (connected && typeof BroadcastChannel === 'function') {
     const updates = new BroadcastChannel('carsmotion-inventory')
     updates.addEventListener('message', event => {
       if (event.data !== 'updated') return
-      if (/^#autos(?:\/|$)/.test(location.hash)) render({ update: true })
+      if (/^#autos(?:\/|$)/.test(location.hash)) {
+        refreshHome({initial:true})
+        render({ update: true })
+      }
       else refreshHome()
     }, { signal })
     signal.addEventListener('abort', () => updates.close(), { once: true })

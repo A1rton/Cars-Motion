@@ -5,6 +5,7 @@ Leé este índice al empezar. La documentación recoge decisiones recuperables d
 | Documento | Consultalo para |
 | --- | --- |
 | [Producto y diseño](producto-y-diseno.md) | Alcance, identidad visual, catálogo, administración y criterios editoriales |
+| [Auditoría de experiencia](auditoria-ux.md) | Recorridos de catálogo, configuración, accesibilidad y comparativas en revisión |
 | [Referencia del A 200](a200-referencia.md) | Animaciones, capturas comparables, diferencias por dispositivo y pruebas |
 | [Arquitectura y operación](arquitectura-y-operacion.md) | Rutas, datos, distribución de Windows, diagnóstico y verificación |
 | [Editor del configurador](../GUIA-CONFIGURADOR.md) | Portada, colores, recorte de llantas, opciones, borradores y publicación desde el panel |

@@ -53,7 +53,15 @@ try {
   browser=await chromium.launch({headless:true,channel:process.env.BROWSER_CHANNEL})
   console.log('Chromium',browser.version())
   const context=await browser.newContext({viewport:{width:1440,height:900},reducedMotion:'reduce',serviceWorkers:'block'})
-  await context.route('**/*',r=>{if(!r.request().url().startsWith(base+'/')){errors.push('Solicitud externa inesperada');return r.abort()}return r.continue()})
+  await context.route('**/*',r=>{
+    const req=r.request()
+    if(req.url().startsWith(base+'/'))return r.continue()
+    // Exercise the local fallback for the optional advertisement font offline.
+    if(req.resourceType()!=='font' || !req.url().startsWith('https://cdn.fontshare.com/wf/') || !req.url().endsWith('.woff2')) {
+      errors.push('Solicitud externa inesperada')
+    }
+    return r.abort()
+  })
   page=await context.newPage()
   shop=await context.newPage()
   for(const tab of [page,shop]){
@@ -97,7 +105,8 @@ try {
   await expectPrice('USD 188.550')
   await shop.getByRole('button',{name:'Resumen',exact:true}).click()
   await profile.waitFor()
-  await shop.getByText('WhatsApp no disponible',{exact:true}).waitFor()
+  await shop.locator('.cfg-bill').filter({hasText:'188.550'}).waitFor()
+  assert.equal(await shop.locator('.cfg-contact a,.cfg-unavailable').count(),0)
   console.log('Acceso por catálogo y ficha, cotización y dos opciones sin duplicar cargos, sin número por defecto.')
   await page.getByRole('link',{name:'WhatsApp comercial',exact:true}).click()
   await byLabel('Número de WhatsApp').first().fill('+'+phone)
@@ -156,9 +165,10 @@ try {
   assert.equal(locked.revision,3)
   assert.equal(JSON.parse(locked.definition).basePrice,178500)
   await shop.goto(base+'/#autos/ficha/mercedes-a200-progressive/configurar')
-  await shop.locator('.cfg-bill').filter({hasText:'52.000'}).waitFor()
-  await shop.locator('.cfg-art').getByText('Sin imagen').waitFor()
-  assert.equal(await shop.locator('.cfg-nav button').count(),1)
+  await shop.waitForURL(base+'/#autos/ficha/mercedes-a200-progressive')
+  await shop.locator('.vd-price strong').filter({hasText:'52.000'}).waitFor()
+  await shop.locator('.vd-photo-empty').waitFor()
+  assert.equal(await shop.locator('.cfg-nav button').count(),0)
   assert.deepEqual(errors,[])
   console.log('Baja confirmada en vivo, sin acceso directo ni por ficha ni catálogo, API 404 y ediciones persistentes después de la inicialización. Sin visitas a servicios externos.')
 } catch(e){

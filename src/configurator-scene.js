@@ -18,7 +18,7 @@ export function wheelThumbnail(option) {
 export function createScene(view, reduced) {
   let current, pending, serial = 0, summary = false, motion
   const note = view.querySelector('p')
-  function show(photo, title, review) {
+  function show(photo, title, review, fallback) {
     const src = localPhoto(photo?.src)
     const slide = review !== summary
     summary = review
@@ -27,6 +27,8 @@ export function createScene(view, reduced) {
     pending = null
     motion?.progress(1).kill()
     if (current && current.getAttribute('src') === src) {
+      current.alt = title
+      note.textContent = ''
       if (slide && !reduced()) motion = gsap.fromTo(current,{xPercent:12,opacity:.68},
         {xPercent:0,opacity:1,duration:.74,ease:'power3.out'})
       return
@@ -35,8 +37,10 @@ export function createScene(view, reduced) {
     const fail = () => {
       if (turn !== serial) return
       pending = null
+      if (fallback?.src && localPhoto(fallback.src) !== src) return show(fallback, 'Portada del vehículo', review)
       current?.remove()
       current = null
+      view.classList.add('cfg-no-photo')
       note.textContent = src ? 'No se pudo cargar la fotografía.' : 'Sin imagen'
     }
     if (!src) return fail()
@@ -48,6 +52,7 @@ export function createScene(view, reduced) {
       if (turn !== serial) return
       pending = null
       note.textContent = ''
+      view.classList.remove('cfg-no-photo')
       const previous = current
       current = img
       view.append(img)

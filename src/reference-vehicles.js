@@ -24,6 +24,16 @@ export const referenceVehicles = [
 }))
 
 
+// Shared demo examples. Commercial fields are copied only at installation.
+export const referenceShowcase = [
+  ['porsche-911', '911', 'La línea del 911. El bóxer del GT3.', '510 CV', 'Trasera', 'PDK de 7 marchas'],
+  ['mercedes-a200-progressive', 'a200', 'El carácter del Clase A en formato compacto.', '163 CV', 'Delantera', '7G-DCT'],
+  ['ford-mustang', 'mustang', 'La presencia de un gran turismo americano.', '492 CV', 'Trasera', 'Automática de 10 marchas'],
+].map(([id, asset, description, power, drive, transmission]) => ({
+  id, description, power, drive, transmission,
+  photo: {src: 'showcase/' + asset + '-1600.webp', small: 'showcase/' + asset + '-800.webp'},
+}))
+
 export function referencePhoto(id) {
   if (id === 'porsche-911') return {
     src:'catalog/studio/porsche-911-gt3-touring-frontal-1600.webp', small:'catalog/studio/porsche-911-gt3-touring-frontal-800.webp',

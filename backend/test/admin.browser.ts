@@ -118,7 +118,8 @@ try {
   await page.getByText('Cambios guardados',{exact:true}).waitFor();
   assert.equal((await (await visitor.request.get(publicVehiclePath)).json()).images.length,0);
   await saveForm(unitEndpoint);
-  await shop.getByRole('heading',{name:'MÁS VENDIDOS',exact:true}).waitFor();
+  await shop.getByRole('heading',{name:'Modelos',exact:true}).waitFor();
+  assert.equal(await shop.locator('.cm-hero img').count(),0,'Sin anuncios no se reutilizan fotos de la ficha');
   await shop.locator('.cm-unit-price').getByText('USD 21.000').waitFor();
   await shop.locator('.cm-card-link').click();
   await shop.locator('.vd-facts').getByText('Service de 10.000 km').waitFor();
@@ -147,7 +148,7 @@ try {
   await shop.evaluate(() => scrollTo({top:0,behavior:'instant'}));
   await shop.screenshot({path:resolve(screenshots,'catalogo-conectado.png')});
   await shop.setViewportSize({width:390,height:844});
-  await shop.getByRole('button',{name:/^Filtrar/}).click();
+  await shop.getByRole('button',{name:/^Filtros/}).click();
   await shop.getByRole('dialog').waitFor();
   await shop.screenshot({path:resolve(screenshots,'filtros-movil.png')});
   await shop.getByRole('button',{name:'Cerrar filtros'}).click();

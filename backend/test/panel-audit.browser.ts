@@ -269,7 +269,9 @@ test('01, 02, 05, 08, 09, 10, 15, 16 · configurador, monedas, opciones, visibil
     if(!await stage.evaluate(el=>(el as HTMLDetailsElement).open)) await stage.locator(':scope > summary').click();
     await stage.locator('[data-key=enabled]').uncheck();
   }
-  await button(p,'Publicar configurador').click();await p.getByText('Visible en el catálogo',{exact:true}).waitFor();
+  await button(p,'Publicar configurador').click();await p.getByText('Agregá una alternativa disponible para mostrar Configurar.',{exact:true}).waitFor();
+  assert.equal((await read('public/vehicles/'+id)).configuratorUrl,null);
+  await p.screenshot({path:resolve(evidence,'sin-alternativas.png')});
   assert.deepEqual((await read('public/vehicles/'+id+'/configurator')).definition.stages,[]);
   await p.getByText('Volver al vehículo',{exact:true}).click();
   await price(p).fill('61000');await saved(p);
@@ -278,7 +280,7 @@ test('01, 02, 05, 08, 09, 10, 15, 16 · configurador, monedas, opciones, visibil
   assert.equal((await (await visitor.request.get(publicPath)).json()).definition.basePrice,60000);
   await read(endpoint+'/withdraw','POST',{revision:(await read(endpoint)).revision});
   assert.equal((await visitor.request.get(publicPath)).status(),404);
-  assert.equal((await read(configPath)).visibility,'Listo para publicar con la ficha');
+  assert.equal((await read(configPath)).visibility,'Agregá una alternativa disponible para mostrar Configurar.');
   await visitor.close();
   await p.close();
 });
