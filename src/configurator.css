@@ -23,9 +23,10 @@
 }
 .cfg-top svg, .cfg-controls svg, .cfg-sources svg { width:18px; height:18px; }
 .cfg-nav {
-  background:#e9ebe9; max-width:100%; min-width:0; overflow-x:auto; scrollbar-width:thin;
+  background:#e9ebe9; max-width:100%; min-width:0; overflow-x:auto; scrollbar-width:none;
   padding:4px; border-radius:40px; color:var(--ink); justify-self:center;
 }
+.cfg-nav::-webkit-scrollbar { display:none; }
 .cfg-nav, .cfg-color-row .cfg-options {
   mask-image:linear-gradient(to right,transparent,#000 var(--fade-start,0px),#000 calc(100% - var(--fade-end,0px)),transparent);
 }
