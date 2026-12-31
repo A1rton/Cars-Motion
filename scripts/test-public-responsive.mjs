@@ -26,7 +26,10 @@ const vehicle = (count, index=0) => ({
   })),
 })
 const items = [5,0,1,15,30].map((count,i)=>vehicle(count,i))
-const brands = [{id:'bmw',name:'BMW'},{id:'prueba',name:'Marca'.repeat(16)}]
+const brands = [
+  {id:'bmw',name:'BMW'},{id:'prueba',name:'Marca'.repeat(16)},
+  {id:'toyota-local',name:'Toyota',logo:null},{id:'marca-de-prueba',name:' da ',logo:null},
+]
 const facets = {
   models:[{brand:'bmw',name:'Serie 1',version:items[0].version}],
   choices:{currency:['ARS'],singleOwner:[],offer:['false'],doors:['5'],category:['Compactos']},
@@ -108,6 +111,11 @@ async function exercise(page,label) {
   await inspect(page,label+'-tarjetas','.cm-search input,.cm-search-row,.cm-brands,.cm-brand,.cm-page-controls')
   const mobile=await page.locator('.cm-open-filters').isVisible()
   if(mobile)await page.locator('.cm-open-filters').click()
+  const toyota = page.locator('.cm-brands [data-brand="toyota-local"] img')
+  assert.match(await toyota.getAttribute('src'), /\/brands\/toyota\.svg$/)
+  assert.ok(await toyota.evaluate(async img=>{ await img.decode(); return img.naturalWidth > 0 }))
+  assert.equal(await page.locator('.cm-brands [data-brand="marca-de-prueba"]').count(), 0)
+  assert.equal(await page.locator('.cm-brands [data-brand="prueba"]').count(), 1)
   await inspect(page,label+'-filtros','.cm-brands,.cm-brand,.cm-choice,.cm-group summary,.cm-filter-done')
   if(label==='390x844'){
     await page.locator('.cm-group summary').filter({hasText:'Precio'}).click()

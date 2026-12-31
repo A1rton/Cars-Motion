@@ -96,6 +96,16 @@
 .cm-show-caption { font-size:clamp(14px, 1.24cqw, 18px); line-height:1.38; max-width:39ch; text-wrap:pretty; }
 .cm-hero-actions { display:flex; flex-wrap:wrap; align-items:center; gap:4px 24px; margin-top:22px; text-shadow:none; }
 .cm-hero-actions a { font:540 14px/1.2 var(--ad-type); min-height:44px; }
+.cm-hero-actions .roll-button.button-light {
+  border:0;
+  background:linear-gradient(var(--roll-paper),var(--roll-paper)) no-repeat top / 100% var(--roll-progress) #fff;
+  transition:background-size var(--roll-time) var(--roll-ease);
+}
+.cm-hero-actions .roll-button.button-light::before { content:none; }
+.motion-paused .cm-hero-actions .roll-button.button-light { transition:none; }
+@media (prefers-reduced-motion:reduce) {
+  .cm-hero-actions .roll-button.button-light { transition:none; }
+}
 .cm-hero-actions .text-link { color:inherit; gap:10px; }
 .cm-feature-model svg { width:16px; height:16px; }
 .cm-show-specs {

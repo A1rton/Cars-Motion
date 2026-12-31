@@ -17,7 +17,12 @@ export async function publicData(path, signal) {
 
 export async function loadBrands(signal) {
   const brands = await publicData('brands', signal)
-  return brands.map(brand => ({ ...brand, logo: brand.logo || demoBrands.find(item => item.id === brand.id)?.logo }))
+  const nameKey = name => name.trim().toLowerCase()
+  return brands.filter(brand => nameKey(brand.name) !== 'da').map(brand => {
+    const emblem = demoBrands.find(item => item.id === brand.id) ||
+      demoBrands.find(item => nameKey(item.name) === nameKey(brand.name))
+    return { ...brand, logo: brand.logo || emblem?.logo }
+  })
 }
 
 export function loadVehicles(signal, state) {
